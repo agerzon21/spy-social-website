@@ -15,6 +15,11 @@ Market's English names from the live ledger function, public, no key):
 
   python3 scripts/og-cards/make.py            # every card
   python3 scripts/og-cards/make.py --only a   # the Archive's only
+
+The archive-art job (scripts/archive-autorender, uq-autorender-1115) makes only the new copies' cards, from the
+pictures it just drew (an extra public/ folder read before this one) into its own folder, and leaves public/og alone:
+
+  python3 scripts/og-cards/make.py --only a --overlay <out> --keys u-<item>-<serial>,... --out <out>/og
 """
 from __future__ import annotations
 
@@ -33,6 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PUB = os.path.join(ROOT, 'public')
 OUT = os.path.join(PUB, 'og')
+OVERLAY: str | None = None
 LEDGER = 'https://ajobkfasquywiawjfdxg.supabase.co/functions/v1/ledger'
 
 W, H = 1200, 630
@@ -238,11 +244,25 @@ def swatch(data, item: str, flt: str | None):
     return None
 
 
-def archive_cards(fonts: Fonts, index: dict):
+def pic_path(rel: str) -> str:
+    """A picture under public/, the overlay's first (--overlay: the job's new pictures)."""
+    if OVERLAY and os.path.exists(os.path.join(OVERLAY, rel)):
+        return os.path.join(OVERLAY, rel)
+    return os.path.join(PUB, rel)
+
+
+def archive_cards(fonts: Fonts, index: dict, only: set | None = None):
     data = json.load(open(os.path.join(PUB, 'archive', 'data', 'en.json')))
     art = keys('archive/art/index.json')
     item_k, scene_k = keys('archive/item/index.json'), keys('archive/scene/index.json')
     motion = json.load(open(os.path.join(PUB, 'archive', 'motion', 'index.json')))
+    if OVERLAY:
+        art |= overlay_keys('art')
+        item_k |= overlay_keys('item')
+        scene_k |= overlay_keys('scene')
+        mo = os.path.join(OVERLAY, 'archive', 'motion', 'index.json')
+        if os.path.exists(mo):
+            motion = {**motion, **json.load(open(mo))}
     # The copies' floats (the glow's colour) from the live list; without it the Legendary gold.
     floats = {}
     try:
@@ -253,7 +273,7 @@ def archive_cards(fonts: Fonts, index: dict):
         print('uniques list unavailable, Legendary gold for every glow:', e, file=sys.stderr)
     out = {}
     for key in sorted(art):
-        if key.startswith('x-'):
+        if key.startswith('x-') or (only is not None and key not in only):
             continue
         if key.startswith('u-'):
             item, serial = key[2:].rsplit('-', 1)
@@ -265,16 +285,16 @@ def archive_cards(fonts: Fonts, index: dict):
             continue
         # The page's picture (lib/archive lookOf): the item alone, else its scene, else its tile.
         if key in item_k:
-            pic, kind = Image.open(os.path.join(PUB, 'archive', 'item', f'{key}.webp')), 'cut'
+            pic, kind = Image.open(pic_path(f'archive/item/{key}.webp')), 'cut'
             if item.startswith('background_'):
                 kind = 'tile'
         elif key in motion:
             langs = motion[key]
-            pic, kind = Image.open(os.path.join(PUB, 'archive', 'motion', f"{key}{'' if '*' in langs else '.en'}.poster.webp")), 'tile'
+            pic, kind = Image.open(pic_path(f"archive/motion/{key}{'' if '*' in langs else '.en'}.poster.webp")), 'tile'
         elif key in scene_k:
-            pic, kind = Image.open(os.path.join(PUB, 'archive', 'scene', f'{key}.webp')), 'tile'
+            pic, kind = Image.open(pic_path(f'archive/scene/{key}.webp')), 'tile'
         else:
-            pic, kind = Image.open(os.path.join(PUB, 'archive', 'art', f'{key}.webp')), 'tile'
+            pic, kind = Image.open(pic_path(f'archive/art/{key}.webp')), 'tile'
         tint = hex_rgb(swatch(data, item, floats.get(key)) or LEGENDARY)
         sub = f"{data['words']['unique']} {serial_text(serial)}" if serial else data['words']['unique']
         cn = codename(data, item, serial) if serial else None
@@ -330,10 +350,35 @@ def market_cards(fonts: Fonts, index: dict):
     index['m'] = out
 
 
+def overlay_keys(d: str) -> set:
+    p = os.path.join(OVERLAY, 'archive', d)
+    if not os.path.isdir(p):
+        return set()
+    return {f[:-5] for f in os.listdir(p) if f.endswith('.webp') and not f.endswith('-s.webp')}
+
+
 def main():
+    global OUT, OVERLAY
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', choices=['a', 'm'])
+    ap.add_argument('--overlay', help='an extra public/ folder whose pictures are read first (the job\'s new ones)')
+    ap.add_argument('--keys', help='only these Archive keys (comma-separated); with --out, nothing else is touched')
+    ap.add_argument('--out', help='write the cards and their index.json here instead of public/og')
     args = ap.parse_args()
+    OVERLAY = os.path.abspath(args.overlay) if args.overlay else None
+    if args.keys is not None:
+        if not args.out:
+            ap.error('--keys needs --out (public/og is only ever made whole)')
+        OUT = os.path.abspath(args.out)
+        index = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            archive_cards(Fonts(tmp), index, {k for k in args.keys.split(',') if k})
+        os.makedirs(OUT, exist_ok=True)
+        with open(os.path.join(OUT, 'index.json'), 'w') as fh:
+            json.dump({'a': dict(sorted(index.get('a', {}).items()))}, fh, separators=(',', ':'))
+            fh.write('\n')
+        print(f"cards: {len(index.get('a', {}))} Archive (only {args.keys})")
+        return
     path = os.path.join(OUT, 'index.json')
     index = json.load(open(path)) if os.path.exists(path) else {}
     with tempfile.TemporaryDirectory() as tmp:

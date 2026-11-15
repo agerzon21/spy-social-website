@@ -67,6 +67,28 @@ async function ledger<T>(query: string): Promise<T | null | undefined> {
 
 const card = (kind: 'a' | 'm', key: string) => (CARDS[kind][key] ? `${ORIGIN}/og/${kind}/${key}.jpg?v=${CARDS[kind][key]}` : null)
 
+/**
+ * The card the archive-art job drew after this deploy (uq-autorender-1115): its manifest in Storage lists each new
+ * copy's card hash; vercel.json serves /og/a/<key>.jpg from Storage when no committed file has it. Slow or missing:
+ * null (the host's card, as before).
+ */
+const LIVE_INDEX = 'https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/index.json'
+async function liveCard(key: string): Promise<string | null> {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), LEDGER_WAIT_MS)
+  try {
+    const r = await fetch(LIVE_INDEX, { signal: ctl.signal })
+    if (!r.ok) return null
+    const j = (await r.json()) as { copies?: Record<string, { og?: string }> }
+    const h = j.copies?.[key]?.og
+    return typeof h === 'string' && /^[0-9a-f]{8}$/.test(h) ? `${ORIGIN}/og/a/${key}.jpg?v=${h}` : null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const ROMAN: [number, string][] = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
 
 /** The copy's codename (src/lib/archive.ts codenameOf), in English. */
@@ -97,6 +119,9 @@ async function uniquePreview(path: string, host: string): Promise<Preview | null
   }
   if (!ITEM.test(item) || !SERIAL.test(m[2])) return { noindex: true }
   const serial = Number(m[2])
+  // A copy drawn after this deploy: its card from the job's manifest, read alongside the ledger.
+  const own = card('a', `u-${item}-${serial}`)
+  const late = own ? Promise.resolve(null) : liveCard(`u-${item}-${serial}`)
   const u = await ledger<Unique>(`op=unique&item=${encodeURIComponent(item)}&serial=${serial}`)
   if (u === null) return { noindex: true }
   const it = ARCHIVE.items[item]
@@ -115,7 +140,7 @@ async function uniquePreview(path: string, host: string): Promise<Preview | null
     description: `${head} ${line ?? 'Its picture, attributes, how it was minted and every sale, on the public record.'}`,
     url: `https://${host}/u/${encodeURIComponent(item)}/${serial}`,
     // Its own card only (never its plain Legendary's): not drawn yet, the host's card.
-    image: card('a', `u-${item}-${serial}`),
+    image: own ?? (await late),
     alt: cn ? `${cn} · ${name} ${number}, a SpySocial Unique` : `${name} ${number}, a SpySocial Unique`,
   }
 }

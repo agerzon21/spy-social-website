@@ -1,0 +1,137 @@
+# The Archive's pictures for every new Unique, within minutes of its mint, with no one at the Mac (uq-autorender-1115).
+# The same scripts the hand runs use (scripts/archive-art, archive-item-art, og-cards) draw each copy minted since the
+# last run with the app's own code (the shipped app, vars.ARCHIVE_APP_REF, plus scripts/archive-art/
+# standard-agents-1111.patch): the tile, the full-frame scene, the loops (10 languages where they carry words), the item
+# alone and "See it worn", and the link-preview card. They go to Supabase Storage (bucket archive-art, live/) through the
+# app server's archive-art function (it writes nothing else), and vercel.json serves them at the same addresses as the
+# committed pictures; the site reads live/index.json. No commit, no deploy.
+#
+# Starts: the app server's cron archive-art-kick (a repository_dispatch, at most once a minute while Uniques are minted),
+# this schedule (the safety net), or by hand (Actions > archive-art > Run workflow; `only` + `force` redraw copies).
+# A run with nothing new ends after the plan (about 20 s). Public repository: Actions minutes are free.
+# Secrets: ARCHIVE_APP_DEPLOY_KEY (a read-only deploy key of agerzon21/spy-social), ARCHIVE_ART_SECRET (the archive-art
+# function's). Variables: ARCHIVE_APP_REF (the app commit or branch the shipped build is from; required).
+name: archive-art
+
+on:
+  repository_dispatch:
+    types: [archive-art]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only these copies (u-<item>-<serial>, comma-separated); empty: every copy not drawn yet'
+        required: false
+        default: ''
+      force:
+        description: 'Draw them again even if drawn (after an app update changes their art)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: archive-art
+  cancel-in-progress: false
+
+env:
+  LEDGER_URL: ${{ vars.LEDGER_URL || 'https://ajobkfasquywiawjfdxg.supabase.co/functions/v1/ledger' }}
+  ARCHIVE_ART_FN: ${{ vars.ARCHIVE_ART_FN || 'https://ajobkfasquywiawjfdxg.supabase.co/functions/v1/archive-art' }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Plan (which copies have no picture)
+        id: plan
+        env:
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/aa"; echo "WORK=$WORK" >> "$GITHUB_ENV"
+          extra=()
+          if [ -n "${ONLY:-}" ]; then extra+=(--only "$ONLY"); fi
+          if [ "${FORCE:-}" = "true" ]; then extra+=(--force); fi
+          node scripts/archive-autorender/plan.mjs "$WORK" "${extra[@]}"
+
+      - name: Check the setup
+        if: steps.plan.outputs.count != '0'
+        env:
+          HAS_KEY: ${{ secrets.ARCHIVE_APP_DEPLOY_KEY != '' }}
+          HAS_SECRET: ${{ secrets.ARCHIVE_ART_SECRET != '' }}
+          APP_REF: ${{ vars.ARCHIVE_APP_REF }}
+        run: |
+          ok=1
+          [ "$HAS_KEY" = "true" ] || { echo "::error::secret ARCHIVE_APP_DEPLOY_KEY is not set"; ok=0; }
+          [ "$HAS_SECRET" = "true" ] || { echo "::error::secret ARCHIVE_ART_SECRET is not set"; ok=0; }
+          [ -n "$APP_REF" ] || { echo "::error::variable ARCHIVE_APP_REF is not set"; ok=0; }
+          [ $ok = 1 ]
+
+      - name: The app as shipped
+        if: steps.plan.outputs.count != '0'
+        uses: actions/checkout@v4
+        with:
+          repository: agerzon21/spy-social
+          ref: ${{ vars.ARCHIVE_APP_REF }}
+          ssh-key: ${{ secrets.ARCHIVE_APP_DEPLOY_KEY }}
+          path: app
+          persist-credentials: false
+
+      - name: The app's packages (cached by its lockfile)
+        if: steps.plan.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: app/node_modules
+          key: archive-app-nm-${{ runner.os }}-${{ hashFiles('app/package-lock.json', 'app/patches/**') }}
+
+      - name: Install
+        if: steps.plan.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          [ -d app/node_modules/expo ] || (cd app && npm ci --no-audit --no-fund)
+          git -C app apply "$GITHUB_WORKSPACE/scripts/archive-art/standard-agents-1111.patch"
+          npm ci --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/pw" && (cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.57.0 > /dev/null)
+          (cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps chromium chromium-headless-shell)
+          # The scripts' glyphs outside the app's own fonts (Devanagari, Bengali, Arabic, CJK), as the Mac has them.
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji > /dev/null
+          python3 -m pip install --quiet pillow numpy fonttools brotli
+
+      - name: Metro's cache (by app commit)
+        if: steps.plan.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aa/ovf/tree/.metro-cache
+          key: archive-metro-${{ runner.os }}-${{ vars.ARCHIVE_APP_REF }}-${{ hashFiles('scripts/archive-art/standard-agents-1111.patch') }}
+
+      - name: Draw
+        if: steps.plan.outputs.count != '0'
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw
+          PLAYWRIGHT_PKG: ${{ runner.temp }}/pw/package.json
+        run: scripts/archive-autorender/render.sh app "$WORK" "$WORK/out"
+
+      - name: Upload to Storage and the manifest
+        if: steps.plan.outputs.count != '0'
+        env:
+          ARCHIVE_ART_SECRET: ${{ secrets.ARCHIVE_ART_SECRET }}
+        run: node scripts/archive-autorender/upload.mjs "$WORK" "$WORK/out" --dest "fn:$ARCHIVE_ART_FN"
+
+      - name: More waiting (a burst bigger than one run)
+        if: success() && steps.plan.outputs.left != '0' && steps.plan.outputs.left != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run archive-art.yml --ref main

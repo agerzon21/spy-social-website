@@ -7,8 +7,9 @@ import fs from 'fs';
 import { createRequire } from 'module';
 const require = createRequire(process.env.PLAYWRIGHT_PKG || '/Users/alexgerzon/Documents/Projects/spy-social/.claude/handoff/scratchpad/tools/pw/package.json');
 const { chromium } = require('playwright');
+// The headless shell: ARCHIVE_CHROME, else the Mac's Playwright cache, else Playwright's own (Linux CI, uq-autorender-1115).
 const HSD = process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1234/';
-const HS = HSD + fs.readdirSync(HSD).find((d) => d.startsWith('chrome')) + '/chrome-headless-shell';
+const HS = process.env.ARCHIVE_CHROME || (fs.existsSync(HSD) ? HSD + fs.readdirSync(HSD).find((d) => d.startsWith('chrome')) + '/chrome-headless-shell' : undefined);
 const [OUT, UNIQ, PXS] = process.argv.slice(2);
 const PX = Number(PXS || 1200);
 const PLATE = '#8e99ae';
