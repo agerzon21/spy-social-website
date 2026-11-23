@@ -625,7 +625,7 @@ const fr: Strings = {
       {
         tag: "Mise à jour du week-end",
         summary:
-          "Trois mises à jour du nouveau SpySocial ce week-end, avant son lancement\u00A0: un texte plus lisible, une aide plus claire pour les nouveaux joueurs, un démarrage plus rapide dans le navigateur et des liens de salon qui mènent au salon.",
+          "Trois mises à jour du nouveau SpySocial ce week-end, avant son lancement\u00A0: un texte plus lisible, une aide plus claire pour les nouveaux joueurs, un site web plus rapide et des liens de salon qui mènent au salon.",
         sections: [
           {
             label: "Améliorations",
@@ -637,7 +637,7 @@ const fr: Strings = {
               { title: "Code ami", text: "Le nombre de scans restants baisse dès qu’un ami scanne ton code." },
               { title: "Liens de salon", text: "Si un ami t’envoie l’adresse de son salon depuis son navigateur, l’ouvrir te mène maintenant à l’écran pour rejoindre le salon, au lieu de «\u00A0Salon indisponible\u00A0»." },
               { title: "Petits téléphones", text: "Sur les téléphones les plus étroits, l’étiquette affichée pendant que tu réponds indique maintenant que c’est ensuite à toi de poser la question." },
-              { title: "Jouer dans le navigateur", text: "Le jeu se charge plus vite. Sur un téléphone, si tu le tournes à l’horizontale pendant une partie, une carte «\u00A0Tiens ton téléphone à la verticale\u00A0» apparaît, et ta partie continue pendant que tu le tournes." },
+              { title: "Sur le web", text: "play.spysocial.app se charge plus vite. C’est l’espace de ton compte\u00A0: connecte-toi avec le compte créé dans l’appli pour retrouver ton agent, ton Coffre, le Marché noir et tes échanges. On joue dans l’appli\u00A0; le jeu dans le navigateur arrivera plus tard, avec la version PC." },
               { title: "Langues", text: "Les textes en arabe, hindi, bengali, chinois et indonésien s’affichent mieux\u00A0: plus de mots coupés, de retours à la ligne bizarres ni de mots dans le désordre. En français, l’appli parle maintenant partout de «\u00A0membre\u00A0» et non plus d’«\u00A0abonnement\u00A0» (et de «\u00A0membro\u00A0» en portugais)." },
             ],
           },
@@ -1105,6 +1105,8 @@ const fr: Strings = {
         { title: "Packs de la communauté", text: "Parcours dans Communauté les packs créés par les joueurs. Les membres écrivent les leurs avec le créateur de packs et les partagent." },
         { title: "10 langues", text: "Anglais, espagnol et russe, plus le français, le portugais (Brésil), le chinois (simplifié), l'hindi, l'arabe, le bengali et l'indonésien en bêta. Chacun voit le jeu dans sa langue." },
         { title: "Notifications", text: "Pour les invitations et demandes d'amis, les échanges, les offres du Marché noir et les Soirées jeux où tu as touché « Me le rappeler »." },
+        { title: "Révélation des rôles", text: "Dans les parties en ligne, appuie sur ta carte\u00A0: la lumière s’éteint et un projecteur éclaire ton rôle. Autour d’une même table\u00A0? En créant un salon privé, choisis «\u00A0Même pièce\u00A0», et «\u00A0Poker face\u00A0» fait que les cartes ne trahissent rien au premier coup d’œil." },
+        { title: "Ton compte sur le web", text: "Connecte-toi sur play.spysocial.app avec le compte créé dans l’appli pour retrouver ton agent, ton Coffre, le Marché noir et tes échanges. On joue dans l’appli." },
       ],
       practiceMembers: { title: "Partie d'entraînement", text: "Apprends Spy Talk et Spy Sketch avec des agents IA, en local ou en espion : un tutoriel guidé gratuit pour chaque jeu, puis des parties d'entraînement complètes, incluses dans toutes les formules, notées de A à F." },
       more: "Et aussi : statistiques, niveaux jusqu'à 100 avec prestige, succès, titres, cadres et célébrations, mentions avec @, mini-jeux dans l'Arcade, un micro plus rapide, un retour en partie sans accroc après la mise en veille du téléphone, et un nouveau look sur chaque écran.",

@@ -81,7 +81,7 @@ function releasesIn(words: Strings['whatsNew']['releases'], locale: string, laun
  * codes, 7 Music and sounds, 8 Recommended game time, 9 Safety built in (0, 1, 4 are in the cards). */
 const R = { translation: 2, agent: 3, colors: 5, codes: 6, music: 7, time: 8, safety: 9 } as const
 /** launch.notes.items by position. */
-const N = { practice: 0, clues: 1, rules: 2, friends: 3, intercepts: 4, intel: 5, community: 6, languages: 7, alerts: 8 } as const
+const N = { practice: 0, clues: 1, rules: 2, friends: 3, intercepts: 4, intel: 5, community: 6, languages: 7, alerts: 8, reveal: 9, web: 10 } as const
 
 function launchRelease(strings: Strings): Release {
   const n = strings.launch.notes
@@ -99,12 +99,14 @@ function launchRelease(strings: Strings): Release {
           LIVE.practiceMembers ? n.practiceMembers : n.items[N.practice], // practice-members-1117 (row 95): tutorial free, Practice Games for members
           n.items[N.clues],
           n.items[N.rules],
+          n.items[N.reveal], // whatsnew-22-1122: role reveal + Same Room / Poker Face (live for everyone since Nov 21)
           n.items[N.friends],
           r[R.colors],
           n.items[N.intercepts],
           n.items[N.intel],
           n.items[N.community],
           r[R.agent],
+          n.items[N.web], // whatsnew-22-1122: the web at launch is account-only (sign in, agent, Vault, Black Market, trades); games stay in the app
           n.items[N.languages],
           r[R.translation],
           n.items[N.alerts],

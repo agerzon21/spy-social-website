@@ -626,7 +626,7 @@ const es: Strings = {
       {
         tag: "Actualización de fin de semana",
         summary:
-          "Tres actualizaciones del nuevo SpySocial este fin de semana, antes del lanzamiento: se lee mejor, los nuevos jugadores tienen una ayuda más clara, en el navegador carga más rápido y los enlaces de una sala te llevan a la sala.",
+          "Tres actualizaciones del nuevo SpySocial este fin de semana, antes del lanzamiento: se lee mejor, los nuevos jugadores tienen una ayuda más clara, la web carga más rápido y los enlaces de una sala te llevan a la sala.",
         sections: [
           {
             label: "Mejoras",
@@ -638,7 +638,7 @@ const es: Strings = {
               { title: "Código de amigo", text: "Los escaneos que le quedan a tu código bajan en cuanto un amigo lo escanea." },
               { title: "Enlaces de sala", text: "Si un amigo te manda la dirección de su sala desde el navegador, al abrirla ahora llegas a la pantalla para unirte a la sala, en vez de ver «Sala no disponible»." },
               { title: "Teléfonos pequeños", text: "En los teléfonos más estrechos, la etiqueta que ves mientras respondes ahora dice que después preguntas tú." },
-              { title: "Jugar en el navegador", text: "El juego carga más rápido. En un teléfono, si lo pones de lado durante una partida, aparece la tarjeta «Pon el teléfono en vertical», y tu partida sigue mientras lo giras." },
+              { title: "En la web", text: "play.spysocial.app carga más rápido. Es para tu cuenta: inicia sesión con la cuenta que creaste en la app y ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios. Las partidas se juegan en la app; jugar en el navegador llegará más adelante, con la versión para PC." },
               { title: "Idiomas", text: "El texto en árabe, hindi, bengalí, chino e indonesio se ve mejor: sin palabras cortadas, saltos de línea raros ni palabras fuera de orden. En francés y portugués, la app ahora dice «membre» y «membro» para la membresía en todas partes, no «suscripción»." },
             ],
           },
@@ -1097,6 +1097,8 @@ const es: Strings = {
         { title: "Paquetes de la comunidad", text: "Explora en Comunidad los paquetes que hacen los jugadores. Los miembros escriben los suyos con el creador de paquetes y los comparten." },
         { title: "10 idiomas", text: "Inglés, español y ruso, y además francés, portugués (Brasil), chino (simplificado), hindi, árabe, bengalí e indonesio en beta. Cada quien ve el juego en su idioma." },
         { title: "Notificaciones", text: "Para invitaciones y solicitudes de amigos, intercambios, ofertas del Mercado Negro y las Noches de Juegos en las que tocaste Recordarme." },
+        { title: "Revelación de roles", text: "En las partidas en línea, toca tu carta: se apagan las luces y un reflector muestra tu rol. ¿Juegan alrededor de una mesa? Al crear una sala privada, elige «En persona» y «Cara de póker» hace que las cartas no delaten nada a simple vista." },
+        { title: "Tu cuenta en la web", text: "Inicia sesión en play.spysocial.app con la cuenta que creaste en la app para ver a tu agente, tu Bóveda, el Mercado Negro y tus intercambios. Las partidas se juegan en la app." },
       ],
       practiceMembers: { title: "Partida de práctica", text: "Aprende Spy Talk y Spy Sketch con agentes de IA, como local o como espía: un tutorial guiado gratis para cada juego y después partidas de práctica completas, incluidas en todas las membresías, con nota de la A a la F." },
       more: "Además: estadísticas, niveles hasta el 100 con prestigio, logros, títulos, marcos y celebraciones, menciones con @, minijuegos en el Arcade, un micrófono más rápido, volver a la partida sin tropiezos cuando tu teléfono se duerme y un nuevo aspecto en cada pantalla.",
