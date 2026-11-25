@@ -10,7 +10,8 @@
 # this schedule (the safety net), or by hand (Actions > archive-art > Run workflow; `only` + `force` redraw copies).
 # A run with nothing new ends after the plan (about 20 s). Public repository: Actions minutes are free.
 # Secrets: ARCHIVE_APP_DEPLOY_KEY (a read-only deploy key of agerzon21/spy-social), ARCHIVE_ART_SECRET (the archive-art
-# function's). Variables: ARCHIVE_APP_REF (the app commit or branch the shipped build is from; required).
+# function's). Variables: ARCHIVE_APP_REF (required): `web`, the branch play.spysocial.app and every OTA ship from, so
+# the job draws with what players run (PLAN.md "Which app the job draws with"); a sha pins it instead.
 name: archive-art
 
 on:
