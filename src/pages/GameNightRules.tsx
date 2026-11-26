@@ -28,7 +28,7 @@ const GameNightRules: React.FC = () => (
     <H2>What Game Night is</H2>
     <P>
       Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM
-      Eastern Time, and Saturday at 2 PM). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
+      Eastern Time, and Saturday from 2 to 4 PM). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
       seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and
       smaller ones if not enough players are waiting.{' '}
       {LIVE.gnRewardsRules
@@ -132,7 +132,7 @@ const GameNightRules: React.FC = () => (
               open one; it shows the odds only, not a list of the items. Once bought, a Game Night Intercept and the item it
               opens into work like any Intercept you earn, as our <PageLink to="/terms">Terms of Service</PageLink> (section
               9) describe. A spare copy of any After Hours item, however you got it (opened, bought or traded), shreds
-              for Game Night Intel instead of Intel, at the amount the app shows (never your first copy of an item; a
+              for Game Night Intel, not Intel, at the amount the app shows (never your first copy of an item; a
               Unique never shreds). Game Night{' '}
             </>
           ) : (
