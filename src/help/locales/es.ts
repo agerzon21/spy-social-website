@@ -219,7 +219,7 @@ const es: HelpText = {
           id: 'game-night',
           q: '¿Qué es la Noche de Juegos?',
           a: [
-            o.launch ? "Partidas en línea que organizamos, las noches que anunciamos en la app, normalmente los viernes de 8 a 10 PM y los sábados a las 2 PM, hora del Este de EE. UU. En el inicio, abre <b>Competir</b>, luego la pestaña <b>Noche de Juegos</b> y toca <b>Jugar ya</b>." : 'Partidas en línea que organizamos, las noches que anunciamos en la app, normalmente los viernes de 8 a 10 PM y los sábados a las 2 PM, hora del Este de EE. UU. Toca <b>Jugar ya</b> en la tarjeta de la Noche de Juegos del inicio.',
+            o.launch ? "Partidas en línea que organizamos, las noches que anunciamos en la app, normalmente los viernes de 8 a 10 PM y los sábados de 2 a 4 PM, hora del Este de EE. UU. En el inicio, abre <b>Competir</b>, luego la pestaña <b>Noche de Juegos</b> y toca <b>Jugar ya</b>." : 'Partidas en línea que organizamos, las noches que anunciamos en la app, normalmente los viernes de 8 a 10 PM y los sábados de 2 a 4 PM, hora del Este de EE. UU. Toca <b>Jugar ya</b> en la tarjeta de la Noche de Juegos del inicio.',
             "La Noche de Juegos pide una cuenta guardada: un invitado guarda la suya primero.",
             o.gnRewards
               ? 'Cada noche tiene sus propios paquetes y ajustes: la (i) junto a la noche los muestra. <b>Premios</b>, en la tarjeta, muestra lo que ganas: Intel de Noche de Juegos y los títulos ★.'
@@ -248,7 +248,7 @@ const es: HelpText = {
               id: 'game-night-weekly',
               q: '¿Cuándo es la Noche de Juegos?',
               a: [
-                'Una vez por semana: el viernes, normalmente de 8 a 10 PM, y la misma Noche de Juegos se juega otra vez el sábado a las 2 PM, hora del Este de EE. UU.',
+                'Una vez por semana: el viernes, normalmente de 8 a 10 PM, y la misma Noche de Juegos se juega otra vez el sábado de 2 a 4 PM, hora del Este de EE. UU.',
                 'Ven a cualquiera de las dos noches, o juega en ambas.',
                 o.launch ? "Anunciamos cada noche en la app, en el inicio, en Competir, en la pestaña Noche de Juegos." : 'Anunciamos cada noche en la app, en la tarjeta de la Noche de Juegos del inicio.',
               ],
