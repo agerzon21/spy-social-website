@@ -1070,7 +1070,7 @@ const Privacy: React.FC = () => {
           update is downloaded and waiting to start; this helps us check that fixes reach every phone) and when it was
           first and last used{PRIVACY.trading ? ", and which of your sign-in sessions registered an install (a session that never did can't trade)" : ''}; it's deleted with your account.
           {PRIVACY.gameDeviceChecks
-            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). We also use the install and sign-in session you play a game from to keep one account on one device at a time in a live game, so a second device can't act for you at the same time; these seat notes are deleted 30 days after you last play the game, or with your account. The other notes are kept for 90 days and deleted with your account."
+            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). We also use the install and sign-in session you play a game from to keep one account on one device at a time in a live game, so a second device can't act for you at the same time; these seat notes are deleted within 30 days after you last play the game, or with your account. The other notes are kept for 90 days and deleted with your account."
             : ''}
         </Item>
         {PRIVACY.browserLegal && (
@@ -1223,6 +1223,7 @@ const Privacy: React.FC = () => {
           {PRIVACY.modTranslate1106 ? ', translating reports and packs in review so that our moderators can read them' : ''}
           {PRIVACY.socialFeatures ? ', the checks of the social safety log and of the games parties play' : ''}
           {PRIVACY.trading ? ', the checks of trades' : ''}
+          {PRIVACY.gameDeviceChecks ? ', keeping one account on one device at a time in a live game' : ''}
           {PRIVACY.blackMarket ? ', the checks of the Black Market' : ''}, moderation
           {PRIVACY.banTombstone ? ', keeping banned, paused and muted players from coming back on a new account' : ''}, age
           limits and the protections for players under 18), protect accounts and prevent abuse
@@ -1311,7 +1312,7 @@ const Privacy: React.FC = () => {
           ? " Trades and their steps are kept for good, like the Intel ledger, with no link to you once you delete your account; a code we email for a big trade stops working after 10 minutes."
           : ''}
         {PRIVACY.gameDeviceChecks
-          ? ' The device notes for sign-in sessions, Play Online searches and games (see Device Information) are kept for 90 days, then deleted.'
+          ? ' The device notes for sign-in sessions, Play Online searches and games (see Device Information) are kept for 90 days, then deleted; the notes that keep one account on one device in a live game are deleted within 30 days after you last play that game.'
           : ''}
         {PRIVACY.blackMarket
           ? ' Black Market offers, listings and sales are kept for good in the same way, with no link to you once you delete your account; the coded copies of the codes we email you are deleted with your account.'
