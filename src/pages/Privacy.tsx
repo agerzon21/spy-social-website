@@ -1070,7 +1070,7 @@ const Privacy: React.FC = () => {
           update is downloaded and waiting to start; this helps us check that fixes reach every phone) and when it was
           first and last used{PRIVACY.trading ? ", and which of your sign-in sessions registered an install (a session that never did can't trade)" : ''}; it's deleted with your account.
           {PRIVACY.gameDeviceChecks
-            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes only so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). These notes are kept for 90 days and deleted with your account."
+            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). We also use the install and sign-in session you play a game from to keep one account on one device at a time in a live game, so a second device can't act for you at the same time; these seat notes are deleted 30 days after you last play the game, or with your account. The other notes are kept for 90 days and deleted with your account."
             : ''}
         </Item>
         {PRIVACY.browserLegal && (
