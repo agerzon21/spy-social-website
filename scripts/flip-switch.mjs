@@ -32,6 +32,8 @@ const SWITCHES = {
   drawingMinorLeft1122: { live: [['drawingMinorLeft1122', true]], day: 'DRAWING_MINOR_LEFT_1122_DAY', step: 'row 999688 (same deploy)' },
   exportMinorLeftSkip: { live: [['exportMinorLeftSkip', true]], day: 'EXPORT_MINOR_LEFT_SKIP_DAY', step: '_data_export skips drawing_minor_left (not staged)' },
   // gn-recap-privacy-1124: the day server row 20261231999699 (get_gamenight_recap, Intel to that night's players only) is applied live; --day = that day. Privacy only.
+  // privacy-1127: the day the site goes up with the report-triage disclosure, BEFORE app_config.report_triage.enabled is set true; --day = that day. Privacy only.
+  reportTriage1127: { live: [['reportTriage1127', true]], day: 'REPORT_TRIAGE_1127_DAY', step: 'before report_triage enabled (policy first)' },
   gnRecap1124: { live: [['gnRecap1124', true]], day: 'GN_RECAP_1124_DAY', step: 'row 999699 (DEC2 #34)' },
   // gn-tiers4-1120: the day server row 20261231999719 (4 Game Night tiers, shred for Game Night Intel) is applied live, after the client OTA; --day = that day.
   gnTiers4_1120: { live: [['gnTiers4_1120', true]], day: 'GN_TIERS4_1120_DAY', step: 'row 999719 (gn-tiers4-1120)' },
