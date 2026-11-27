@@ -517,7 +517,7 @@ const en: HelpText = {
           id: 'who-can-trade',
           q: 'Who can trade, and what?',
           a: [
-            'You trade with friends, inside the app. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
+            'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             ...(o.launch ? [] : ['During the beta test, until the pre-launch reset, the account-age, counted-games and new-device rules are off: every adult player can trade once their email is confirmed.']),
             ...(o.launch ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),

@@ -487,7 +487,7 @@ const id: HelpText = {
           id: 'who-can-trade',
           q: 'Siapa yang bisa tukar, dan apa saja?',
           a: [
-            'Kamu bertukar dengan teman, di dalam aplikasi. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
+            'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
             ...(o.launch ? [] : ['Selama uji beta, sampai reset sebelum peluncuran, aturan umur akun, permainan yang dihitung, dan perangkat baru tidak berlaku: setiap pemain dewasa bisa bertukar begitu email-nya dikonfirmasi.']),
             ...(o.launch ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),

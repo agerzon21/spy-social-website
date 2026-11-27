@@ -487,7 +487,7 @@ const ptBR: HelpText = {
           id: 'who-can-trade',
           q: 'Quem pode trocar, e o quê?',
           a: [
-            'Você troca com amigos, dentro do app. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
+            'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
             ...(o.launch ? [] : ['Durante o teste beta, até o reset pré-lançamento, as regras de idade da conta, partidas contadas e novo aparelho estão desligadas: qualquer adulto pode trocar assim que confirmar o e-mail.']),
             ...(o.launch ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),

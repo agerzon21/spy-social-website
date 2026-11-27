@@ -483,7 +483,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'who-can-trade',
         q: 'Qui peut échanger, et quoi ?',
         a: [
-          "Tu échanges avec tes amis, dans l'appli. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
+          "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
             ...(o.launch ? [] : ['Pendant le test bêta, jusqu’à la réinitialisation d’avant le lancement, les règles d’ancienneté du compte, de parties comptées et de nouvel appareil sont levées : chaque joueur adulte peut échanger dès que son e-mail est confirmé.']),
           ...(o.launch ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
