@@ -737,7 +737,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'shops-closed',
             q: 'Pourquoi les boutiques sont-elles fermées ?',
             a: [
-              "Juste avant le lancement, la boutique Intel et la boutique Soirée jeux ferment. L'appli affiche <b>Les boutiques rouvrent au lancement</b>.",
+              "Juste avant le lancement, les boutiques ferment. L'appli affiche <b>Les boutiques rouvrent au lancement</b>.",
               'Elles rouvrent au lancement officiel.',
             ],
           },

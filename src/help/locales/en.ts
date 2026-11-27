@@ -771,7 +771,7 @@ const en: HelpText = {
               id: 'shops-closed',
               q: 'Why are the shops closed?',
               a: [
-                'Just before launch, the Intel shop and the Game Night shop close. The app says <b>Shops reopen at launch</b>.',
+                'Just before launch, the shops close. The app says <b>Shops reopen at launch</b>.',
                 'They open again at full launch.',
               ],
             },

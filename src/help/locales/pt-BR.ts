@@ -741,7 +741,7 @@ const ptBR: HelpText = {
               id: 'shops-closed',
               q: 'Por que as lojas estão fechadas?',
               a: [
-                'Pouco antes do lançamento, a loja de Intel e a loja da Noite de Jogos fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
+                'Pouco antes do lançamento, as lojas fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
                 'Elas reabrem no lançamento oficial.',
               ],
             },

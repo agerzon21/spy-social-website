@@ -741,7 +741,7 @@ const es: HelpText = {
               id: 'shops-closed',
               q: '¿Por qué están cerradas las tiendas?',
               a: [
-                'Justo antes del lanzamiento se cierran la tienda de Intel y la tienda de la Noche de Juegos. La app dice <b>Las tiendas reabren con el lanzamiento</b>.',
+                'Justo antes del lanzamiento se cierran las tiendas. La app dice <b>Las tiendas reabren con el lanzamiento</b>.',
                 'Vuelven a abrir con el lanzamiento oficial.',
               ],
             },

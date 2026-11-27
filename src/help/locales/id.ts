@@ -741,7 +741,7 @@ const id: HelpText = {
               id: 'shops-closed',
               q: 'Kenapa toko tutup?',
               a: [
-                'Tepat sebelum peluncuran, toko Intel dan toko Malam Permainan tutup. Aplikasi menulis <b>Toko dibuka kembali saat peluncuran</b>.',
+                'Tepat sebelum peluncuran, toko-toko tutup. Aplikasi menulis <b>Toko dibuka kembali saat peluncuran</b>.',
                 'Toko dibuka lagi saat peluncuran resmi.',
               ],
             },
