@@ -742,7 +742,7 @@ const ptBR: HelpText = {
               q: 'Por que as lojas estão fechadas?',
               a: [
                 'Pouco antes do lançamento, as lojas fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
-                'Elas reabrem no lançamento oficial.',
+                'Elas reabrem logo depois do reset, cerca de uma hora mais tarde.',
               ],
             },
             ]),
@@ -774,7 +774,7 @@ const ptBR: HelpText = {
               ? [
                 o.launch
                   ? 'Elas foram adicionadas no lançamento da 2.2 e são suas. Todos da lista de testadores ganharam o <b>Pin beta</b> e o título <b>Beta tester</b>. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o lançamento.'
-                  : 'Elas chegam no lançamento oficial da 2.2, num cartão de agradecimento quando você abre o app, e são suas. Todos da lista de testadores ganham o <b>Pin beta</b> e o título <b>Beta tester</b>.',
+                  : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas. Todos da lista de testadores ganham o <b>Pin beta</b> e o título <b>Beta tester</b>.',
                 o.launch
                   ? "Quem terminou pelo menos uma partida com outros jogadores até o reset pré-lançamento (jogada até o fim, em qualquer sala, então aparece nas Estatísticas; partidas de treino não contam) também ganhou o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro."
                   : "Termine pelo menos uma partida com outros jogadores até o reset pré-lançamento (jogada até o fim, em qualquer sala, então aparece nas suas Estatísticas; partidas de treino não contam) e você também ganha o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.",
@@ -785,7 +785,7 @@ const ptBR: HelpText = {
               : [
                 o.launch
                   ? 'Elas foram adicionadas no lançamento da 2.2 e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o lançamento.'
-                  : 'Elas chegam no lançamento oficial da 2.2, num cartão de agradecimento quando você abre o app, e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.',
+                  : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.',
               ]),
             ...(o.launch ? [] : ['O que você tem agora numa versão de teste é para testar e será apagado antes do lançamento. Suas recompensas não dependem disso, desde que você continue na mesma conta salva.']),
             'Para usar o pin: <b>Conta</b>, <b>Editar agente</b>, <b>Acessórios</b>, <b>Pin beta</b>, <b>Salvar</b>.',
@@ -811,7 +811,7 @@ const ptBR: HelpText = {
               id: 'beta-reset',
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
-                "O SpySocial ainda está em teste. Antes do lançamento oficial, itens, interceptações, Intel, negociações do Mercado Negro e trocas serão zerados, e todo mundo começa do zero.",
+                "O SpySocial ainda está em teste. Quando o jogo for lançado nas lojas, itens, interceptações, Intel, negociações do Mercado Negro e trocas serão zerados, e todo mundo começa do zero.",
                 "Sua conta, seus amigos e seus pacotes continuam, assim como seu XP, seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, os títulos de códigos e tudo o que você comprou na App Store ou no Google Play.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
                 "Os planos de membro dados para o teste terminam no lançamento." + (o.intelZero ? " Sua sequência recomeça do dia 0." : ''),

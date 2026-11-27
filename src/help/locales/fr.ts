@@ -738,7 +738,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             q: 'Pourquoi les boutiques sont-elles fermées ?',
             a: [
               "Juste avant le lancement, les boutiques ferment. L'appli affiche <b>Les boutiques rouvrent au lancement</b>.",
-              'Elles rouvrent au lancement officiel.',
+              'Elles rouvrent juste après la réinitialisation, environ une heure plus tard.',
             ],
           },
           ]),
@@ -770,7 +770,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             ? [
               o.launch
                 ? "Elles ont été ajoutées au lancement de la 2.2 et restent à toi. Tous les testeurs de la liste ont reçu le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>. Une carte de remerciement s'affiche à ta première ouverture de l'appli après le lancement."
-                : "Elles arrivent au lancement officiel de la 2.2, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi. Tous les testeurs de la liste reçoivent le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>.",
+                : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi. Tous les testeurs de la liste reçoivent le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>.",
               o.launch
                 ? "Les testeurs qui ont terminé au moins une partie avec d'autres joueurs d’ici la réinitialisation d’avant le lancement (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans leurs Stats ; les parties d'entraînement ne comptent pas) ont aussi reçu le titre <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre."
                 : "Termine au moins une partie avec d'autres joueurs d’ici la réinitialisation d’avant le lancement (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans tes Stats ; les parties d'entraînement ne comptent pas) et tu reçois aussi le titre <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
@@ -781,7 +781,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             : [
               o.launch
                 ? "Elles ont été ajoutées au lancement de la 2.2 et restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre. Une carte de remerciement s'affiche à ta première ouverture de l'appli après le lancement."
-                : "Elles arrivent au lancement officiel de la 2.2, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
+                : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
             ]),
           ...(o.launch ? [] : ["Ce que tu as maintenant dans une version de test sert à tester et sera effacé avant le lancement. Tes récompenses n'en dépendent pas, tant que tu gardes le même compte sauvegardé."]),
           "Pour porter le pin : <b>Compte</b>, <b>Modifier l'agent</b>, <b>Accessoires</b>, <b>Pin bêta</b>, <b>Enregistrer</b>.",
@@ -807,7 +807,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'beta-reset',
             q: "L'appli dit que tout sera réinitialisé avant le lancement. Ça veut dire quoi ?",
             a: [
-              "SpySocial est encore en test. Avant le lancement officiel, les objets, les interceptions, l'Intel, les transactions du Marché noir et les échanges seront réinitialisés, et tout le monde repartira de zéro.",
+              "SpySocial est encore en test. À la sortie du jeu sur les stores, les objets, les interceptions, l'Intel, les transactions du Marché noir et les échanges seront réinitialisés, et tout le monde repartira de zéro.",
               "Ton compte, tes amis et tes packs restent, tout comme ton XP, ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, les titres obtenus par code et tout ce que tu as acheté sur l'App Store ou Google Play.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               "Les statuts de membre offerts pour le test prennent fin au lancement." + (o.intelZero ? " Ta série repart du jour 0." : ''),

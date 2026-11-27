@@ -742,7 +742,7 @@ const es: HelpText = {
               q: '¿Por qué están cerradas las tiendas?',
               a: [
                 'Justo antes del lanzamiento se cierran las tiendas. La app dice <b>Las tiendas reabren con el lanzamiento</b>.',
-                'Vuelven a abrir con el lanzamiento oficial.',
+                'Vuelven a abrir justo después del reinicio, aproximadamente una hora más tarde.',
               ],
             },
             ]),
@@ -774,7 +774,7 @@ const es: HelpText = {
               ? [
                 o.launch
                   ? 'Se añadieron en el lanzamiento de la 2.2 y son tuyas. Todos los de la lista de testers recibieron el <b>Pin beta</b> y el título <b>Tester beta</b>. La primera vez que abres la app tras el lanzamiento aparece una tarjeta de agradecimiento.'
-                  : 'Llegan con el lanzamiento oficial de la 2.2, en una tarjeta de agradecimiento al abrir la app, y son tuyas. Todos los de la lista de testers reciben el <b>Pin beta</b> y el título <b>Tester beta</b>.',
+                  : 'Llegan cuando la 2.2 sale en las tiendas, en una tarjeta de agradecimiento al abrir la app, y son tuyas. Todos los de la lista de testers reciben el <b>Pin beta</b> y el título <b>Tester beta</b>.',
                 o.launch
                   ? "Quienes terminaron al menos una partida con otros jugadores a más tardar en el reinicio previo al lanzamiento (jugada hasta el final, en cualquier sala, así que aparece en sus Estadísticas; las partidas de práctica no cuentan) recibieron además el título <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía."
                   : "Termina al menos una partida con otros jugadores a más tardar en el reinicio previo al lanzamiento (jugada hasta el final, en cualquier sala, así que aparece en tus Estadísticas; las partidas de práctica no cuentan) y recibirás además el título <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía.",
@@ -785,7 +785,7 @@ const es: HelpText = {
               : [
                 o.launch
                   ? 'Se añadieron en el lanzamiento de la 2.2 y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía. La primera vez que abres la app tras el lanzamiento aparece una tarjeta de agradecimiento.'
-                  : 'Llegan con el lanzamiento oficial de la 2.2, en una tarjeta de agradecimiento al abrir la app, y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía.',
+                  : 'Llegan cuando la 2.2 sale en las tiendas, en una tarjeta de agradecimiento al abrir la app, y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía.',
               ]),
             ...(o.launch ? [] : ['Lo que tienes ahora en una versión de prueba es para probar y se borra antes del lanzamiento. Tus recompensas no dependen de eso, siempre que sigas con la misma cuenta guardada.']),
             'Para ponerte el pin: <b>Cuenta</b>, <b>Editar agente</b>, <b>Accesorios</b>, <b>Pin beta</b>, <b>Guardar</b>.',
@@ -811,7 +811,7 @@ const es: HelpText = {
               id: 'beta-reset',
               q: "La app dice que todo se reinicia antes del lanzamiento. ¿Qué significa?",
               a: [
-                "SpySocial todavía está en pruebas. Antes del lanzamiento oficial se reinician los objetos, las intercepciones, el Intel, las operaciones del Mercado Negro y los intercambios, y todos empiezan de cero.",
+                "SpySocial todavía está en pruebas. Cuando el juego salga en las tiendas se reinician los objetos, las intercepciones, el Intel, las operaciones del Mercado Negro y los intercambios, y todos empiezan de cero.",
                 "Tu cuenta, tus amigos y tus paquetes se quedan, y también tu XP, tu nivel, tus logros, tus estadísticas, tus notas de las partidas de práctica, los títulos de códigos y todo lo que compraste en la App Store o Google Play.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
                 "Las membresías dadas para la prueba terminan en el lanzamiento." + (o.intelZero ? " Tu racha vuelve a empezar desde el día 0." : ''),
