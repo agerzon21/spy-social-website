@@ -75,43 +75,43 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'The reset happens at release',
-        body: 'When SpySocial is released in the stores, Intercepts and items reset. Intel from games is reset by release morning. Game Night Intel you earned comes back. Your account, name, level, XP and store-bought membership stay.',
+        body: 'When SpySocial is released in the stores, Intercepts, items and Intel from games reset. Game Night Intel you earned comes back. Your account, name, level, XP and store-bought membership stay.',
       },
       ru: {
         title: 'Обнуление произойдёт в день релиза',
-        body: 'Когда SpySocial выйдет в магазинах, перехваты и предметы обнулятся. Разведданные за игры обнулятся к утру релиза. Заработанные разведданные игрового вечера вернутся. Аккаунт, имя, уровень, опыт и купленная в магазине подписка останутся.',
+        body: 'Когда SpySocial выйдет в магазинах, перехваты, предметы и разведданные за игры обнулятся. Заработанные разведданные игрового вечера вернутся. Аккаунт, имя, уровень, опыт и купленная в магазине подписка останутся.',
       },
       es: {
         title: 'El reinicio llega con el lanzamiento',
-        body: 'Cuando SpySocial salga en las tiendas, las intercepciones y los objetos se reinician. El Intel de las partidas se reinicia antes de la mañana del lanzamiento. El Intel de Noche de Juegos que ganaste vuelve. Tu cuenta, tu nombre, tu nivel, tu XP y tu membresía comprada en la tienda se mantienen.',
+        body: 'Cuando SpySocial salga en las tiendas, las intercepciones, los objetos y el Intel de las partidas se reinician. El Intel de Noche de Juegos que ganaste vuelve. Tu cuenta, tu nombre, tu nivel, tu XP y tu membresía comprada en la tienda se mantienen.',
       },
       fr: {
         title: 'La réinitialisation a lieu à la sortie',
-        body: 'À la sortie de SpySocial sur les stores, les interceptions et les objets sont réinitialisés. L’Intel des parties l’est d’ici le matin de la sortie. L’Intel de Soirée jeux que tu as gagné te revient. Ton compte, ton nom, ton niveau, ton XP et ton statut de membre acheté en boutique restent.',
+        body: 'À la sortie de SpySocial sur les stores, les interceptions, les objets et l’Intel des parties sont réinitialisés. L’Intel de Soirée jeux que tu as gagné te revient. Ton compte, ton nom, ton niveau, ton XP et ton statut de membre acheté en boutique restent.',
       },
       'pt-BR': {
         title: 'O reset acontece no lançamento',
-        body: 'Quando o SpySocial for lançado nas lojas, interceptações e itens são zerados. O Intel das partidas é zerado até a manhã do lançamento. O Intel da Noite de Jogos que você ganhou volta. Sua conta, seu nome, seu nível, seu XP e seu plano de membro comprado na loja continuam.',
+        body: 'Quando o SpySocial for lançado nas lojas, interceptações, itens e o Intel das partidas são zerados. O Intel da Noite de Jogos que você ganhou volta. Sua conta, seu nome, seu nível, seu XP e seu plano de membro comprado na loja continuam.',
       },
       id: {
         title: 'Reset terjadi saat rilis',
-        body: 'Saat SpySocial dirilis di toko aplikasi, sadapan dan item direset. Intel dari permainan direset sebelum pagi rilis. Intel Malam Permainan yang kamu dapat akan kembali. Akun, nama, level, XP, dan keanggotaan yang kamu beli di toko tetap ada.',
+        body: 'Saat SpySocial dirilis di toko aplikasi, sadapan, item, dan Intel dari permainan direset. Intel Malam Permainan yang kamu dapat akan kembali. Akun, nama, level, XP, dan keanggotaan yang kamu beli di toko tetap ada.',
       },
       'zh-Hans': {
         title: '重置将在发布时进行',
-        body: 'SpySocial 在应用商店发布时，密函和物品会重置。对局获得的情报会在发布当天早上之前重置。你获得的游戏之夜情报会返还。你的账号、名字、等级、经验值和在商店购买的会员保持不变。',
+        body: 'SpySocial 在应用商店发布时，密函、物品和对局获得的情报会重置。你获得的游戏之夜情报会返还。你的账号、名字、等级、经验值和在商店购买的会员保持不变。',
       },
       hi: {
         title: 'रीसेट रिलीज़ के समय होगा',
-        body: 'जब SpySocial स्टोर में रिलीज़ होगा, तब इंटरसेप्ट और आइटम रीसेट होंगे। गेम से मिला इंटेल रिलीज़ की सुबह तक रीसेट हो जाएगा। आपका कमाया गेम नाइट इंटेल वापस मिलेगा। आपका अकाउंट, नाम, लेवल, XP और स्टोर से खरीदी गई मेंबरशिप बने रहेंगे।',
+        body: 'जब SpySocial स्टोर में रिलीज़ होगा, तब इंटरसेप्ट, आइटम और गेम से मिला इंटेल रीसेट होंगे। आपका कमाया गेम नाइट इंटेल वापस मिलेगा। आपका अकाउंट, नाम, लेवल, XP और स्टोर से खरीदी गई मेंबरशिप बने रहेंगे।',
       },
       ar: {
         title: 'إعادة الضبط تتم عند الإصدار',
-        body: 'عند إصدار SpySocial في المتجرين، يُعاد ضبط الملفات والعناصر. ويُعاد ضبط إنتل الألعاب بحلول صباح الإصدار. ويعود إليك إنتل ليلة الألعاب الذي كسبته. ويبقى حسابك واسمك ومستواك ونقاط الخبرة وعضويتك المشتراة من المتجر.',
+        body: 'عند إصدار SpySocial في المتجرين، يُعاد ضبط الملفات والعناصر وإنتل الألعاب. ويعود إليك إنتل ليلة الألعاب الذي كسبته. ويبقى حسابك واسمك ومستواك ونقاط الخبرة وعضويتك المشتراة من المتجر.',
       },
       bn: {
         title: 'রিসেট হবে রিলিজের সময়',
-        body: 'SpySocial স্টোরে রিলিজ হলে ইন্টারসেপ্ট আর আইটেম রিসেট হবে। গেম থেকে পাওয়া ইন্টেল রিলিজের সকালের মধ্যে রিসেট হবে। আপনার অর্জিত গেম নাইট ইন্টেল ফিরে আসবে। আপনার অ্যাকাউন্ট, নাম, লেভেল, XP আর স্টোর থেকে কেনা সদস্যপদ থাকবে।',
+        body: 'SpySocial স্টোরে রিলিজ হলে ইন্টারসেপ্ট, আইটেম আর গেম থেকে পাওয়া ইন্টেল রিসেট হবে। আপনার অর্জিত গেম নাইট ইন্টেল ফিরে আসবে। আপনার অ্যাকাউন্ট, নাম, লেভেল, XP আর স্টোর থেকে কেনা সদস্যপদ থাকবে।',
       },
     },
   },
