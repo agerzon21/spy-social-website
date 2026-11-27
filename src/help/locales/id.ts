@@ -46,7 +46,7 @@ const id: HelpText = {
           q: 'Apakah SpySocial gratis?',
           a: [
             'Ya. Kedua game, Main online, room privat, dan Malam Permainan gratis, tanpa iklan.',
-            `Keanggotaan opsional membuka paket premium dan beberapa tampilan untuk agenmu. Tidak ada yang kamu beli yang membantumu menang.${o.purchases ? '' : ' Keanggotaan mulai dijual dengan versi 2.2.'}`,
+            `Keanggotaan opsional membuka paket premium dan beberapa tampilan untuk agenmu. Tidak ada yang kamu beli yang membantumu menang.${o.purchases ? '' : ' Keanggotaan mulai dijual saat peluncuran resmi.'}`,
           ],
         },
         {
@@ -830,7 +830,7 @@ const id: HelpText = {
           id: 'membership-includes',
           q: 'Apa saja isi keanggotaan?',
           a: [
-            ...(o.purchases ? [] : ['Keanggotaan mulai dijual dengan versi 2.2.']),
+            ...(o.purchases ? [] : ['Keanggotaan mulai dijual saat peluncuran resmi.']),
             'Semua paket premium, termasuk yang baru. Semua orang memainkannya di room yang kamu host dan di mejamu di Main online.',
             'Buat paket sendiri di pembuat paket dan bagikan ke komunitas.',
             '+50% XP di setiap permainan, dan room khusus anggota di Main online.',
@@ -1166,6 +1166,7 @@ const id: HelpText = {
           a: [
             'Pembaruan diunduh di latar belakang. Tutup SpySocial sepenuhnya (geser keluar), buka, lalu tutup dan buka sekali lagi.',
             'Kalau itu versi baru di App Store atau Google Play, perbarui di sana.',
+            'Versi lama aplikasi masih bisa dibuka, tetapi fitur online memerlukan pembaruan.',
           ],
         },
         {
@@ -1196,7 +1197,7 @@ const id: HelpText = {
             'Perbarui SpySocial di App Store atau Google Play kalau ada pembaruan.',
             'Tutup sepenuhnya (geser keluar), buka, lalu tutup dan buka sekali lagi.',
             'Mulai ulang ponselmu dan cek masih ada ruang kosong: pembaruan bisa gagal di ponsel yang penuh.',
-            'Masih crash? Pakai <b>Akun</b>, <b>Pengaturan</b>, <b>Laporkan masalah</b> kalau bisa dibuka, atau email ke <email/> dengan model ponsel, versi sistem, apa yang sedang kamu lakukan, dan waktunya beserta zona waktumu.',
+            'Masih crash? Pakai <b>Pengaturan & bantuan</b>, <b>Bantuan & dukungan</b>, <b>Laporkan masalah</b> kalau bisa dibuka, atau email ke <email/> dengan model ponsel, versi sistem, apa yang sedang kamu lakukan, dan waktunya beserta zona waktumu.',
             'Kalau kamu sedang bermain, aplikasi menyambungkanmu lagi, atau ketuk <b>Kembali</b> di kartu room-mu di Beranda. Kursimu tetap disimpan.',
           ],
         },

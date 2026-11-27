@@ -42,7 +42,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'SpySocial est-il gratuit ?',
         a: [
           'Oui. Les deux jeux, Jouer en ligne, les salons privés et la soirée jeux sont gratuits, sans publicité.',
-          `Devenir membre, c'est facultatif : ça débloque les packs premium et quelques looks pour ton agent. Rien de ce que tu achètes ne t'aide à gagner.${o.purchases ? '' : " Le statut de membre sera en vente avec la version 2.2."}`,
+          `Devenir membre, c'est facultatif : ça débloque les packs premium et quelques looks pour ton agent. Rien de ce que tu achètes ne t'aide à gagner.${o.purchases ? '' : " Le statut de membre sera en vente au lancement officiel."}`,
         ],
       },
       {
@@ -826,7 +826,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'membership-includes',
         q: "Que comprend le statut de membre ?",
         a: [
-          ...(o.purchases ? [] : ["Le statut de membre sera en vente avec la version 2.2."]),
+          ...(o.purchases ? [] : ["Le statut de membre sera en vente au lancement officiel."]),
           'Tous les packs premium, nouveaux compris. Tout le monde y joue dans les salons dont tu es l’hôte et à ta table de Jouer en ligne.',
           'Crée tes propres packs avec le créateur et partage-les dans la communauté.',
           '+50 % d\'XP à chaque partie, et des salons réservés aux membres à Jouer en ligne.',
@@ -1162,6 +1162,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Les mises à jour se téléchargent en arrière-plan. Ferme complètement SpySocial (balaie-la), ouvre-la, puis ferme-la et rouvre-la encore une fois.",
           "Si c'est une nouvelle version sur l'App Store ou Google Play, mets-la à jour là-bas.",
+          "Une ancienne version de l'appli s'ouvre encore, mais les fonctions en ligne demandent la mise à jour.",
         ],
       },
       {
@@ -1192,7 +1193,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Mets à jour SpySocial dans l'App Store ou Google Play s'il y a une mise à jour.",
           'Ferme-la complètement (balaie-la), ouvre-la, puis ferme-la et rouvre-la une fois de plus.',
           "Redémarre ton téléphone et vérifie qu'il reste de la place : une mise à jour peut échouer sur un téléphone plein.",
-          "Ça plante encore ? Va dans <b>Compte</b>, <b>Réglages</b>, <b>Signaler un problème</b> si tu y arrives, ou écris à <email/> avec le modèle de ton téléphone, la version du système, ce que tu faisais, et l'heure avec ton fuseau horaire.",
+          "Ça plante encore ? Va dans <b>Réglages et aide</b>, <b>Aide et assistance</b>, <b>Signaler un problème</b> si tu y arrives, ou écris à <email/> avec le modèle de ton téléphone, la version du système, ce que tu faisais, et l'heure avec ton fuseau horaire.",
           "Si tu étais en partie, l'appli te reconnecte, ou touche <b>Revenir</b> sur la carte de ton salon, sur l'accueil. Ta place est gardée.",
         ],
       },

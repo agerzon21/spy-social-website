@@ -46,7 +46,7 @@ const ptBR: HelpText = {
           q: 'O SpySocial é grátis?',
           a: [
             'Sim. Os dois jogos, o Jogar online, as salas privadas e a Noite de Jogos são grátis e sem anúncios.',
-            `Ser membro é opcional e libera os pacotes premium e alguns visuais para o seu agente. Nada que você compra ajuda a ganhar.${o.purchases ? '' : ' O plano de membro começa a ser vendido com a versão 2.2.'}`,
+            `Ser membro é opcional e libera os pacotes premium e alguns visuais para o seu agente. Nada que você compra ajuda a ganhar.${o.purchases ? '' : ' O plano de membro começa a ser vendido no lançamento oficial.'}`,
           ],
         },
         {
@@ -830,7 +830,7 @@ const ptBR: HelpText = {
           id: 'membership-includes',
           q: 'O que o plano de membro inclui?',
           a: [
-            ...(o.purchases ? [] : ['O plano de membro começa a ser vendido com a versão 2.2.']),
+            ...(o.purchases ? [] : ['O plano de membro começa a ser vendido no lançamento oficial.']),
             'Todos os pacotes premium, inclusive os novos. Todo mundo joga com eles nas salas em que você é o anfitrião e na sua mesa de Jogar online.',
             'Crie seus próprios pacotes com o criador e compartilhe na comunidade.',
             '+50% de XP em toda partida e salas só para membros no Jogar online.',
@@ -1166,6 +1166,7 @@ const ptBR: HelpText = {
           a: [
             'As atualizações baixam em segundo plano. Feche o SpySocial de vez (deslize para fora), abra, depois feche e abra mais uma vez.',
             'Se for uma versão nova na App Store ou no Google Play, atualize por lá.',
+            'Uma versão antiga do app ainda abre, mas os recursos online precisam da atualização.',
           ],
         },
         {
@@ -1196,7 +1197,7 @@ const ptBR: HelpText = {
             'Atualize o SpySocial na App Store ou no Google Play, se houver atualização.',
             'Feche o app por completo (deslize para fora), abra, depois feche e abra mais uma vez.',
             'Reinicie o celular e veja se há espaço livre: uma atualização pode falhar com o celular cheio.',
-            'Continua? Use <b>Conta</b>, <b>Ajustes</b>, <b>Relatar um problema</b> se conseguir chegar lá, ou escreva para <email/> com o modelo do celular, a versão do sistema, o que você estava fazendo e o horário com seu fuso.',
+            'Continua? Use <b>Ajustes e ajuda</b>, <b>Ajuda e suporte</b>, <b>Relatar um problema</b> se conseguir chegar lá, ou escreva para <email/> com o modelo do celular, a versão do sistema, o que você estava fazendo e o horário com seu fuso.',
             'Se você estava numa partida, o app reconecta, ou toque em <b>Voltar</b> no cartão da sua sala, na tela inicial. Seu lugar fica guardado.',
           ],
         },

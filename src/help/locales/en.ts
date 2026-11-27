@@ -76,7 +76,7 @@ const en: HelpText = {
           q: 'Is SpySocial free?',
           a: [
             'Yes. Both games, Play Online, private rooms and Game Night are free, with no ads.',
-            `Optional memberships unlock the premium packs and some looks for your agent. Nothing you buy helps you win.${o.purchases ? '' : ' Memberships go on sale with version 2.2.'}`,
+            `Optional memberships unlock the premium packs and some looks for your agent. Nothing you buy helps you win.${o.purchases ? '' : ' Memberships go on sale at full launch.'}`,
           ],
         },
         {
@@ -860,7 +860,7 @@ const en: HelpText = {
           id: 'membership-includes',
           q: 'What does a membership include?',
           a: [
-            ...(o.purchases ? [] : ['Memberships go on sale with version 2.2.']),
+            ...(o.purchases ? [] : ['Memberships go on sale at full launch.']),
             'Every premium pack, new ones included. Everyone plays them in rooms you host and at your Play Online table.',
             'Make your own packs in Pack Creator and share them in Community.',
             '+50% XP on every game, and members-only lobbies in Play Online.',
@@ -1196,6 +1196,7 @@ const en: HelpText = {
           a: [
             'Updates download in the background. Close SpySocial completely (swipe it away), open it, then close and open it once more.',
             'If it’s a new version in the App Store or Google Play, update it there.',
+            'An older version of the app can still open, but online features need the update.',
           ],
         },
         {
@@ -1226,7 +1227,7 @@ const en: HelpText = {
             'Update SpySocial in the App Store or Google Play if there’s an update.',
             'Close it completely (swipe it away), open it, then close and open it once more.',
             'Restart your phone, and check it has some free storage: an update can fail on a full phone.',
-            'Still crashing? Use <b>Account</b>, <b>Settings</b>, <b>Report a Problem</b> if you can reach it, or email <email/> with your phone model, system version, what you were doing, and the time with your time zone.',
+            'Still crashing? Use <b>Settings & Help</b>, then <b>Help & Support</b>, then <b>Report a Problem</b> if you can reach it, or email <email/> with your phone model, system version, what you were doing, and the time with your time zone.',
             'If you were in a game, the app reconnects you, or tap <b>Rejoin</b> on your room’s card on Home. Your seat is kept.',
           ],
         },
