@@ -27,7 +27,7 @@ const I1: PublishedIncident = {
   published: 'the day of the reset',
   summary:
     'Before launch, every Intercept opened while SpySocial was being tested was wiped, together with the copies it gave. The Intel those pre-launch copies were shredded for goes with them, and the Intel spent before launch on items the wipe took back is refunded. Intel from games, daily claims and streaks stays.',
-  rule: 'Per account, from its Intel rows before the wipe: Intel spent on Intel-shop items and requisitions comes back; Intel made by shredding pre-launch copies is taken back, never below 0.',
+  rule: 'Per account, from its Intel rows before the wipe: Intel spent on items and requisitions comes back; Intel made by shredding pre-launch copies is taken back, never below 0.',
 }
 
 /**
