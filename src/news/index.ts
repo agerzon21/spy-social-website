@@ -11,6 +11,8 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
 
 /** An entry's day as the list writes it ('November 24, 2026') at noon UTC, or null if it can't be read. */
 function dayOf(text: string): Date | null {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text.trim())
+  if (iso) return new Date(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]), 12))
   const m = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(text.trim())
   const month = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1
   return m && month >= 0 ? new Date(Date.UTC(Number(m[3]), month, Number(m[2]), 12)) : null

@@ -260,7 +260,7 @@ export const NEWS: NewsEntry[] = [
   },
   {
     id: 'launch',
-    date: 'December 8, 2026',
+    date: '2026-12-08',   // sort key only (undated): the full launch
     undated: true,
     links: [
       {
