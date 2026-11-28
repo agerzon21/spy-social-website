@@ -28,6 +28,10 @@ import {
 // app_config.terms_version so everyone agrees again.
 const GOVERNING_STATE = 'Pennsylvania'
 
+// auto-suspend-1128: section 8's automatic pause after several reports (LIVE.autoSuspend1128). Ends with a space.
+const AUTO_SUSPEND_TERMS =
+  "If several players report the same player within a day for something serious, such as hate, sexual content, spam, sharing personal information or trading for real money, we may automatically pause that player from public rooms and events for up to 24 hours, until a person reviews the reports. A pause like this doesn't count against you unless we confirm it, and you can appeal it with the code in the notice (see Appeals below). "
+
 const SupportEmail = () => <PageLink to="/contact-us">support@spysocial.app</PageLink>
 
 const Terms: React.FC = () => {
@@ -522,10 +526,13 @@ const Terms: React.FC = () => {
             monsters are not against the drawing rules. In a private room, the check does nothing by itself about
             anything less serious{LIVE.safetyFacts1114 ? ", except that where a player under 18 or one who hasn't told us their age can see the drawing, a sexual drawing is taken off the board at once and a person decides the rest" : ''}. A person reviews every permanent decision within 24 hours. If you think the check
             got it wrong, you can appeal by email with the code in the notice (see Appeals below), and a person will
-            look at it. Other decisions on reports and penalties are made by a person.
+            look at it.{' '}
+            {/* LIVE.autoSuspend1128 (auto-suspend-1128): the automatic pause after several reports (app_config.auto_suspend). */}
+            {LIVE.autoSuspend1128 && AUTO_SUSPEND_TERMS}
+            Other decisions on reports and penalties are made by a person.
           </>
         ) : (
-          ' Decisions on reports and penalties are made by a person.'
+          ` ${LIVE.autoSuspend1128 ? AUTO_SUSPEND_TERMS : ''}Decisions on reports and penalties are made by a person.`
         )}
       </P>
       <H3>What we can do</H3>

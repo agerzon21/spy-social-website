@@ -98,6 +98,8 @@ const SWITCHES = {
   noPackPass1117: { live: [['noPackPass1117', true]], day: 'NO_PACK_PASS_1117_DAY', step: 'publish' },
   // intel-zero-1117: before Dec 7, once economy_reset_decisions holds D1 = zero on live (RUNBOOK_reset_answers_1117.sql), never after B1.
   intelZero1117: { live: [['intelZero1117', true]], day: 'INTEL_ZERO_1117_DAY', step: 'D1 zero on live, before Dec 7' },
+  // auto-suspend-1128: Terms 8's automatic pause after several reports; in the site push BEFORE app_config.auto_suspend goes on (step B), never after.
+  autoSuspend1128: { live: [['autoSuspend1128', true]], day: 'AUTO_SUSPEND_1128_DAY', step: 'AUTO-SUSPEND-PLAN-1128 step B (before it)' },
   // legal-gn-1117: on (--day re-dates it to the publish day). gnRewardsRules (above) now also moves Terms' and Privacy's Last Updated.
   tutorialGate1117: { live: [['tutorialGate1117', true]], day: 'TUTORIAL_GATE_1117_DAY', step: 'publish' },
   // archive-origins-1119 (B12): the Archive's Origins seal, Dec 6 (website commit A), before the Dec 8 genesis. No legal text, no date.
