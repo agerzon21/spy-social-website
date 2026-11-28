@@ -30,7 +30,7 @@ const GOVERNING_STATE = 'Pennsylvania'
 
 // auto-suspend-1128: section 8's automatic pause after several reports (LIVE.autoSuspend1128). Ends with a space.
 const AUTO_SUSPEND_TERMS =
-  "If several players report the same player within a day for something serious, such as hate, sexual content, spam, sharing personal information or trading for real money, we may automatically pause that player from public rooms and events for up to 24 hours, until a person reviews the reports. A pause like this doesn't count against you unless we confirm it, and you can appeal it with the code in the notice (see Appeals below). "
+  "If several players report the same player within a day for something serious, such as hate, sexual content, an offensive name or picture, spam, sharing personal information or trading for real money, we may automatically pause that player from public rooms, trading and new friend requests for up to 24 hours, until a person reviews the reports. A pause like this doesn't count against you unless we confirm it, and you can appeal it with the code in the notice (see Appeals below). A pause doesn't change a membership or its billing; cancelling and refunds are still handled by Apple or Google. "
 
 const SupportEmail = () => <PageLink to="/contact-us">support@spysocial.app</PageLink>
 
