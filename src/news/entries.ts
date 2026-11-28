@@ -52,6 +52,52 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 'beta-preview-nov-29',
+    date: 'November 29, 2026',
+    text: {
+      en: {
+        title: 'Beta app update',
+        body: 'Beta testers got an app update on Sunday, November 29. Close the app fully and reopen it to get it. The Russian Black Market now reads more clearly (offers and listings), Arabic text was fixed throughout, the Game Night page shows a Sign In button when you are signed out and Join Now works again, and the tutorial overlay no longer sits on top of the Android buttons. Wording was also fixed in several other languages.',
+      },
+      es: {
+        title: 'Actualización de la app beta',
+        body: 'Los beta testers recibieron una actualización de la app el domingo 29 de noviembre. Cierra la app por completo y ábrela de nuevo para recibirla. El Mercado Negro en ruso se lee con más claridad (ofertas y anuncios), se corrigieron los textos en árabe, la página de Noche de Juegos muestra el botón Iniciar sesión cuando no has entrado y Unirse ya funciona de nuevo, y la superposición del tutorial ya no tapa los botones de Android. También se corrigieron textos en otros idiomas.',
+      },
+      ru: {
+        title: 'Обновление бета-приложения',
+        body: 'В воскресенье, 29 ноября, бета-тестеры получили обновление приложения. Чтобы его получить, полностью закройте приложение и откройте снова. Чёрный рынок на русском теперь читается понятнее (предложения и лоты), тексты на арабском исправлены, на странице игрового вечера без входа в аккаунт появилась кнопка «Войти», а «Присоединиться» снова работает. Подсказка в обучении больше не закрывает кнопки на Android. Формулировки исправлены и в некоторых других языках.',
+      },
+      fr: {
+        title: 'Mise à jour de l’app bêta',
+        body: 'Les bêta-testeurs ont reçu une mise à jour de l’app le dimanche 29 novembre. Fermez complètement l’app et rouvrez-la pour l’obtenir. Le Marché noir en russe est plus clair (offres et annonces), les textes en arabe ont été corrigés, la page Soirée jeux affiche un bouton Se connecter quand vous n’êtes pas connecté et Rejoindre fonctionne de nouveau, et la superposition du tutoriel ne cache plus les boutons sur Android. Des formulations ont aussi été corrigées dans d’autres langues.',
+      },
+      'pt-BR': {
+        title: 'Atualização do app beta',
+        body: 'Os beta testers receberam uma atualização do app no domingo, 29 de novembro. Feche o app por completo e abra de novo para recebê-la. O Mercado Negro em russo ficou mais claro (ofertas e anúncios), os textos em árabe foram corrigidos, a página da Noite de Jogos mostra o botão Entrar quando você não está conectado e Participar voltou a funcionar, e a sobreposição do tutorial não cobre mais os botões no Android. Também corrigimos textos em outros idiomas.',
+      },
+      id: {
+        title: 'Pembaruan aplikasi beta',
+        body: 'Beta tester mendapat pembaruan aplikasi pada Minggu, 29 November. Tutup aplikasi sepenuhnya lalu buka lagi untuk mendapatkannya. Pasar Gelap dalam bahasa Rusia kini lebih jelas (penawaran dan daftar jual), teks bahasa Arab diperbaiki, halaman Malam Permainan menampilkan tombol Masuk saat kamu belum masuk dan Gabung Sekarang berfungsi lagi, dan lapisan tutorial tidak lagi menutupi tombol di Android. Teks di beberapa bahasa lain juga diperbaiki.',
+      },
+      'zh-Hans': {
+        title: '测试版应用更新',
+        body: '11 月 29 日星期日，测试玩家收到了应用更新。请完全关闭应用后重新打开即可获得。俄语黑市的文字更清晰（报价和挂单），阿拉伯语文字已修正，未登录时游戏之夜页面会显示“登录”按钮，“立即加入”也恢复正常，教程的遮罩不再盖住安卓上的按钮。其他几种语言的措辞也已修正。',
+      },
+      hi: {
+        title: 'बीटा ऐप अपडेट',
+        body: 'रविवार, 29 नवंबर को बीटा टेस्टर्स को ऐप अपडेट मिला। इसे पाने के लिए ऐप को पूरी तरह बंद करके दोबारा खोलें। रूसी भाषा में ब्लैक मार्केट अब ज़्यादा साफ़ पढ़ा जाता है (ऑफ़र और लिस्टिंग), अरबी टेक्स्ट ठीक किया गया, साइन इन न होने पर गेम नाइट पेज पर साइन इन बटन दिखता है और अभी जुड़ें फिर से काम करता है, और ट्यूटोरियल ओवरले अब Android के बटनों को नहीं ढकता। कुछ और भाषाओं के शब्द भी ठीक किए गए।',
+      },
+      ar: {
+        title: 'تحديث تطبيق البيتا',
+        body: 'تلقّى مختبرو البيتا تحديثًا للتطبيق يوم الأحد 29 نوفمبر. أغلقوا التطبيق تمامًا ثم افتحوه من جديد للحصول عليه. أصبح السوق السوداء بالروسية أوضح (العروض والقوائم)، وصُحّحت النصوص العربية، وتعرض صفحة ليلة الألعاب زر تسجيل الدخول عند عدم تسجيل الدخول، وعاد زر الانضمام الآن إلى العمل، ولم تعد طبقة الشرح تغطي الأزرار على أندرويد. كما صُحّحت صياغات في لغات أخرى.',
+      },
+      bn: {
+        title: 'বিটা অ্যাপ আপডেট',
+        body: 'রবিবার, ২৯ নভেম্বর বিটা টেস্টাররা অ্যাপ আপডেট পেয়েছেন। এটি পেতে অ্যাপ পুরোপুরি বন্ধ করে আবার খুলুন। রুশ ভাষায় ব্ল্যাক মার্কেট এখন আরও পরিষ্কার পড়া যায় (অফার ও লিস্টিং), আরবি লেখা ঠিক করা হয়েছে, সাইন ইন না থাকলে গেম নাইট পেজে সাইন ইন বোতাম দেখা যায় এবং এখনই যোগ দিন আবার কাজ করে, আর টিউটোরিয়ালের ওভারলে এখন Android-এর বোতাম ঢেকে দেয় না। আরও কিছু ভাষার শব্দও ঠিক করা হয়েছে।',
+      },
+    },
+  },
+  {
     id: 'reset',
     date: 'December 7, 2026',
     undated: true,
