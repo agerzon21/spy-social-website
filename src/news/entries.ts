@@ -349,7 +349,7 @@ export const NEWS: NewsEntry[] = [
         body: 'The first Game Night after the full launch runs twice: the first Friday after it, 8 to 10 PM Eastern, and again the first Saturday after it, 2 to 4 PM Eastern. It’s the same Spy Talk night both days, so come to either or play both.',
       },
       ru: {
-        title: 'Вечер премьеры',
+        title: 'Вечер открытия',
         body: 'Первый игровой вечер после официального запуска пройдёт дважды: в первую пятницу после запуска, с 20:00 до 22:00 по восточному времени США, и ещё раз в первую субботу после запуска, с 14:00 до 16:00 по восточному времени. Оба дня — это один и тот же вечер Spy Talk: приходите в любой или на оба.',
       },
       es: {
