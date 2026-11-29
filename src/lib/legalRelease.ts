@@ -2461,8 +2461,11 @@ const latestOf = (...days: Array<string | null>): string =>
 /** policy-audit-1123: unconditional text (Privacy: Beta 3 survey fields and answers deleted by Dec 1, the browser version's birth year and crash reports, Creator Mode videos; Terms 6: creator videos vs our own advertising). Both Last Updated dates never earlier than this day. */
 export const POLICY_AUDIT_1123_DAY = 'November 23, 2026'
 export const WORDING_1125_DAY = 'November 25, 2026'
-/** privacy-1201: Privacy only: AI chat translation is for members; usage events stay after an account is deleted until their 180 days end. */
-export const PRIVACY_1201_DAY = 'December 1, 2026'
+/** PRIVACY-DATE-1129 (SITE-DEC7-FLIP-1202): W1 changes Privacy's Your Browser text when LIVE.browserLinks goes off (the Dec 7 push); Last Updated never earlier than this day then. */
+export const PRIVACY_W1_1129_DAY = 'December 7, 2026'
+/** privacy-1201: Privacy only: AI chat translation is for members; usage events stay after an account is deleted until their 180 days end.
+ * SITE-DEC7-FLIP-1202: with LIVE.browserLinks off this also carries PRIVACY_W1_1129_DAY (kept off the latestOf line so it merges with the Thursday branch). */
+export const PRIVACY_1201_DAY = LIVE.browserLinks ? 'December 1, 2026' : PRIVACY_W1_1129_DAY
 /** practice-included-1201: Terms 3 and Privacy's Practice Games item: included with every membership, no daily limit (owner Dec 1). */
 export const PRACTICE_INCLUDED_1201_DAY = 'December 1, 2026'
 
