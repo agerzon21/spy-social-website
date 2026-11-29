@@ -83,7 +83,7 @@ const en = {
       news: "SpySocial news and announcements: the beta tests, the full launch and Game Nights, with dates, times and how to take part.",
       roadmap:
         "What's coming to SpySocial: everything in version 2.2, from Play Online and Spy Sketch to automatic chat translation, and what's planned next: ranked games, seasons and tournaments.",
-      press: "SpySocial's press kit: what the game is, the fact sheet, the launch date, logos and screenshots to download, and the press contact.",
+      press: "SpySocial's press kit: what the game is, the fact sheet, logos and screenshots to download, and the press contact.",
       deleteAccount: 'How to delete your SpySocial account and its data, in the app or by email, and what stays for a while after.',
     },
   },

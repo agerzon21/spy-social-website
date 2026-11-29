@@ -60,7 +60,7 @@ const id: Strings = {
       news: "Kabar dan pengumuman SpySocial: beta, peluncuran resmi, dan Malam Permainan, lengkap dengan tanggal, jam, dan cara ikut.",
       roadmap:
         'Yang akan datang di SpySocial: semua isi versi 2.2, dari Main online dan Spy Sketch sampai terjemahan otomatis chat, dan rencana berikutnya: ranked, season, dan turnamen.',
-      press: 'Kit pers SpySocial: tentang game-nya, lembar fakta, tanggal rilis, logo dan screenshot untuk diunduh, serta kontak pers.',
+      press: 'Kit pers SpySocial: tentang game-nya, lembar fakta, logo dan screenshot untuk diunduh, serta kontak pers.',
       deleteAccount: 'Cara menghapus akun SpySocial dan datanya, lewat aplikasi atau email, serta apa yang masih disimpan untuk sementara.',
     },
   },

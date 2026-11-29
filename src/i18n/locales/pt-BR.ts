@@ -60,7 +60,7 @@ const ptBR: Strings = {
       news: "Notícias e anúncios do SpySocial: os betas, o lançamento oficial e as Noites de Jogos, com datas, horários e como participar.",
       roadmap:
         'O que vem aí no SpySocial: tudo da versão 2.2, do Jogar online e do Spy Sketch à tradução automática do chat, e o que está planejado depois: partidas ranqueadas, temporadas e torneios.',
-      press: 'O kit de imprensa do SpySocial: o que é o jogo, a ficha técnica, a data de lançamento, logos e capturas de tela para baixar e o contato para imprensa.',
+      press: 'O kit de imprensa do SpySocial: o que é o jogo, a ficha técnica, logos e capturas de tela para baixar e o contato para imprensa.',
       deleteAccount: 'Como excluir sua conta do SpySocial e os dados dela, no app ou por e-mail, e o que ainda fica guardado por um tempo.',
     },
   },
