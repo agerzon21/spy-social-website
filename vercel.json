@@ -81,6 +81,15 @@
       ]
     },
     {
+      "source": "/archive/live/index.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30"
+        }
+      ]
+    },
+    {
       "source": "/archive/:dir(art|item|motion|scene|worn)/index.json",
       "headers": [
         {
@@ -202,7 +211,7 @@
       "statusCode": 301
     },
     {
-      "source": "/archive/:path((?!art/|data/|item/|worn/|scene/|motion/).*)",
+      "source": "/archive/:path((?!art/|data/|item/|worn/|scene/|motion/|live/).*)",
       "destination": "https://archive.spysocial.app/:path",
       "statusCode": 301
     },
@@ -355,6 +364,18 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/archive/:dir(art|item|motion|scene|worn)/:file",
+      "destination": "https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/:dir/:file"
+    },
+    {
+      "source": "/archive/live/index.json",
+      "destination": "https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/index.json"
+    },
+    {
+      "source": "/og/a/:file",
+      "destination": "https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/og/a/:file"
+    },
     { "source": "/ledger{/}?", "has": [{ "type": "host", "value": "archive.spysocial.app" }, { "type": "query", "key": "lang", "value": "(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:-Hans|-BR)?" }], "destination": "/_host/pre/archive/ledger/:lang.html" },
     { "source": "/ledger{/}?", "missing": [{ "type": "query", "key": "lang" }], "has": [{ "type": "host", "value": "archive.spysocial.app" }, { "type": "header", "key": "accept-language", "value": "^\\s*(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:[-_;,].*)?$" }], "destination": "/_host/pre/archive/ledger/:lang.html" },
     { "source": "/ledger{/}?", "has": [{ "type": "host", "value": "archive.spysocial.app" }], "destination": "/_host/pre/archive/ledger/en.html" },

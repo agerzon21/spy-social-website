@@ -10,8 +10,9 @@
  * The words and tables come from the app's own code (public/archive/data/<lang>.json, scripts/archive-data/run.sh):
  * a copy's float read digit by digit gives its attributes exactly as the app's certificate lists them, and its serial
  * its codename, so a Unique minted after the export still reads right. The pictures (public/archive/art) are the app's
- * own Unique tiles, drawn from each copy's float (scripts/archive-art/run.sh); a copy minted after the last run shows
- * its own name and colour on a plain card until the next run (ownArtOf), never its plain Legendary.
+ * own Unique tiles, drawn from each copy's float (scripts/archive-art/run.sh); a copy minted since is drawn by the
+ * archive-art job within minutes (loadLiveIndex) and until then shows its own name and colour on a plain card
+ * (ownArtOf), never its plain Legendary.
  */
 import type { LangCode } from '../i18n'
 import { early } from './early'
@@ -229,13 +230,37 @@ export function loadArchiveData(code: LangCode | string): Promise<ArchiveData | 
   return p
 }
 
-/** The pictures drawn so far (public/archive/art/index.json: the keys). */
+/**
+ * The pictures drawn after this deploy (uq-autorender-1115): the archive-art job (.github/workflows/archive-art.yml,
+ * scripts/archive-autorender) draws each new Unique with the same scripts within minutes of its mint and puts the
+ * files in Storage (bucket archive-art, live/); vercel.json serves them at the same addresses as the committed ones
+ * (/archive/art/..., a committed file first) and /archive/live/index.json lists them. Merged into the indexes below;
+ * slow or missing (a local build, Storage down): nothing extra, the committed pictures and "Picture coming soon".
+ */
+export type LiveCopy = { f?: string; art?: 1; scene?: 1; item?: 1; worn?: 1; motion?: string[]; og?: string }
+const LIVE_WAIT_MS = 3000
+let liveCache: Promise<Record<string, LiveCopy>> | null = null
+export function loadLiveIndex(): Promise<Record<string, LiveCopy>> {
+  if (!liveCache) {
+    const read = early('/archive/live/index.json')
+      .then((r) => (r.ok ? (r.json() as Promise<{ copies?: Record<string, LiveCopy> }>) : null))
+      .then((j) => (j && typeof j.copies === 'object' && j.copies ? j.copies : {}))
+      .catch(() => ({}))
+    liveCache = Promise.race([read, new Promise<Record<string, LiveCopy>>((ok) => setTimeout(() => ok({}), LIVE_WAIT_MS))])
+  }
+  return liveCache
+}
+const liveKeys = (live: Record<string, LiveCopy>, has: (c: LiveCopy) => unknown) => Object.keys(live).filter((k) => /^u-[a-z0-9_]+-\d+$/.test(k) && has(live[k]))
+
+/** The pictures drawn so far (public/archive/art/index.json: the keys, and the job's since: loadLiveIndex). */
 let artCache: Promise<Set<string>> | null = null
 export function loadArtIndex(): Promise<Set<string>> {
   if (!artCache) {
-    artCache = early('/archive/art/index.json')
+    const committed = early('/archive/art/index.json')
       .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
-      .then((keys) => new Set(keys))
+      .catch(() => [] as string[])
+    artCache = Promise.all([committed, loadLiveIndex()])
+      .then(([keys, live]) => new Set([...keys, ...liveKeys(live, (c) => c.art)]))
       .catch(() => new Set<string>())
   }
   return artCache
@@ -271,8 +296,16 @@ export function loadLookIndex(): Promise<Looks> {
     const motion = early('/archive/motion/index.json')
       .then((r) => (r.ok ? (r.json() as Promise<Record<string, string[]>>) : {}))
       .catch(() => ({}))
-    lookCache = Promise.all([keys('/archive/item/index.json'), keys('/archive/worn/index.json'), keys('/archive/scene/index.json'), motion]).then(
-      ([item, worn, scene, motion]) => ({ item, worn, scene, motion }),
+    lookCache = Promise.all([keys('/archive/item/index.json'), keys('/archive/worn/index.json'), keys('/archive/scene/index.json'), motion, loadLiveIndex()]).then(
+      ([item, worn, scene, motion, live]) => {
+        // The job's pictures join the committed ones (a committed key keeps its own entry).
+        for (const k of liveKeys(live, (c) => c.item)) item.add(k)
+        for (const k of liveKeys(live, (c) => c.worn)) worn.add(`${k}-m`).add(`${k}-f`)
+        for (const k of liveKeys(live, (c) => c.scene)) scene.add(k)
+        const moving: Record<string, string[]> = { ...motion }
+        for (const k of liveKeys(live, (c) => Array.isArray(c.motion) && c.motion.length)) if (!moving[k]) moving[k] = live[k].motion as string[]
+        return { item, worn, scene, motion: moving }
+      },
     )
   }
   return lookCache

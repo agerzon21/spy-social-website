@@ -461,7 +461,7 @@ function earlyScript(host, ledger, langChunks, routes) {
   var L=document.documentElement.getAttribute('lang')||'en',P=location.pathname,E=window.__ssEarly={},A=${JSON.stringify(ledger)},m;
   var f=function(u){E[u]=fetch(u)},l=function(q){if(A)f(A+'?'+q)};
   if(!new RegExp(${JSON.stringify(`^/(${(SHARED_PAGES[host] ?? []).map((p) => p.slice(1)).join('|') || '-'})/?$`)}).test(P)){
-  f('/archive/art/index.json');f('/archive/item/index.json');f('/archive/worn/index.json');f('/archive/scene/index.json');f('/archive/motion/index.json');
+  f('/archive/art/index.json');f('/archive/item/index.json');f('/archive/worn/index.json');f('/archive/scene/index.json');f('/archive/motion/index.json');f('/archive/live/index.json');
   ${reads}}
   var g=function(c){var k=document.createElement('link');k.rel='modulepreload';k.crossOrigin='';k.href='/'+c;document.head.appendChild(k)};
   var R=${JSON.stringify(routes)};for(var i=0;i<R.length;i++)if(new RegExp(R[i][0]).test(P)){R[i][1].forEach(g);R[i][2].forEach(function(c){var k=document.createElement('link');k.rel='stylesheet';k.crossOrigin='';k.href='/'+c;document.head.appendChild(k)});break}
