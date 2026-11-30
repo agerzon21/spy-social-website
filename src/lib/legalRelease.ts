@@ -1642,7 +1642,7 @@ export const LIVE = {
    * Release day, after both stores show the app publicly: set this to true (one line), npm run build (exit 0), commit, safe_push.
    * Off again the same way if a store pulls the app.
    */
-  storesLive: false,
+  storesLive: true,
   /**
    * The launch reminder form on /hello (RPC launch_reminder_signup, owner Nov 7): Privacy's Launch Reminder section, Resend's item, a Data
    * Retention sentence and Consent. Stays on until the launch email is sent and the addresses are deleted; then off with its own Last Updated.
