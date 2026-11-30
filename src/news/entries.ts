@@ -53,7 +53,7 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 export const NEWS: NewsEntry[] = [
   {
     id: 'update-nov-30',
-    date: 'December 1, 2026',
+    date: 'November 30, 2026',
     text: {
       en: {
         title: 'A big update for the app',
