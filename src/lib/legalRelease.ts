@@ -1713,7 +1713,7 @@ export const LIVE = {
    * Aggregates only (an item's price, its changes, trades and Intel traded per window, each day's trades, middle price and
    * price), a price only with at least five counted trades; never a player, an order or a single trade. Turns on its
    * routes, its footer link and a sentence in Privacy's Data Sharing. Before the server file and the ledger version are
-   * live, the pages say "Market opens December 8" (the function answers 400 for an op it doesn't know), so the site may
+   * live, the pages say "Market opens at full launch" (the function answers 400 for an op it doesn't know), so the site may
    * go up first; set MARKET_SITE_DAY (below) to the push day.
    */
   marketSite: true,
@@ -2771,7 +2771,7 @@ export const GIFTS_BOUND_DAY = 'November 26, 2026'
 export const ONEDEVICE_DAY = 'November 30, 2026'
 
 /** LIVE.launchTesterMail's day in PRIVACY_LAST_UPDATED (store-privacy-1108): the day the site goes up with it on, just before the launch email to the 2.2 testers, never after. */
-export const LAUNCH_TESTER_MAIL_DAY = 'December 8, 2026'
+export const LAUNCH_TESTER_MAIL_DAY = 'November 30, 2026' // set to the push day when launchTesterMail goes on
 
 /** LIVE.emailCodes22's day (Terms 3, Privacy's sign-in lines): the day the site went up with it on. */
 export const EMAIL_CODES_22_DAY = 'November 11, 2026'

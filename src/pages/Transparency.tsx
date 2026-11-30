@@ -1,6 +1,6 @@
 import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, H3, P, PageLink, SupportEmail } from '../components/legal/LegalText'
-import { LIVE } from '../lib/legalRelease'
+import { LEGAL_LAST_UPDATED, LIVE } from '../lib/legalRelease'
 import { PUBLISHED_INCIDENTS, RULE_CHANGES } from '../lib/transparency'
 import { dayInMonth, MONTHLY_REPORTS } from '../lib/transparencyReports'
 
@@ -12,7 +12,7 @@ import { dayInMonth, MONTHLY_REPORTS } from '../lib/transparencyReports'
 
 /** The day this page's text last changed (LIVE.uniquesRarer: its rule changes, the day the server file is applied). */
 const UPDATED = LIVE.launchSite
-  ? 'December 8, 2026' // 2.2 is out: the monthly report's first date and the Intel fingerprint's start told in the past (site-launch-walk)
+  ? LEGAL_LAST_UPDATED // (the launch day, set in legalRelease) 2.2 is out: the monthly report's first date and the Intel fingerprint's start told in the past (site-launch-walk)
   : LIVE.launchResetIncident
   ? 'December 7, 2026' // incident I-1 and the Dec 7 gift-trading rule change (website update U0, the day WI runs)
   : 'November 26, 2026' // the gift rule (gift and code items bound; Transparency rows). Before it, November 16, 2026: incident I-3, Beta Black Market sales undone (published Nov 16), in the list; it came after every

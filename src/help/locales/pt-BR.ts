@@ -337,10 +337,10 @@ const ptBR: HelpText = {
               ? [
                   'Cada um vê a partida no seu idioma, segredo e dicas incluídos, então uma mesma mesa pode misturar idiomas.',
                   o.autoTranslation
-                    ? 'Mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'
+                    ? 'Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'
                     : 'Toque em <b>Traduzir</b> numa mensagem para ler no seu idioma.',
                 ]
-              : ['Numa sala privada, o anfitrião escolhe o idioma da partida para o segredo e as dicas.', ...(o.autoTranslation ? ['Mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'] : [])]),
+              : ['Numa sala privada, o anfitrião escolhe o idioma da partida para o segredo e as dicas.', ...(o.autoTranslation ? ['Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'] : [])]),
             ...(o.autoTranslation ? ['O Jogar online pode oferecer adicionar seu idioma ao tradutor do próprio telefone. É opcional, e mantém as linhas em inglês do chat traduzidas quando nosso tradutor está ocupado.'] : []),
             ...(o.autoTranslation ? ["Abaixo de uma mensagem traduzida, toque em <b>Ver original</b> para lê-la como foi escrita."] : []),
             ...(o.u6153 ? ["Quando você troca o idioma nos <b>Ajustes</b>, o app mostra um indicador de carregamento enquanto passa para o novo idioma."] : []),
