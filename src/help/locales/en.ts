@@ -367,7 +367,7 @@ const en: HelpText = {
               ? [
                   'Everyone sees the game in their own language, the secret and the hints included, so one table can mix languages.',
                   o.autoTranslation
-                    ? 'Messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'
+                    ? 'For members, messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'
                     : 'Tap <b>Translate</b> on a message to read it in your language.',
                 ]
               : ['In a private room, the host picks the game’s language for the secret and the hints.', ...(o.autoTranslation ? ['Messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'] : [])]),
