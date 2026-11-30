@@ -52,6 +52,20 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 'update-nov-30',
+    date: 'December 1, 2026',
+    text: {
+      en: {
+        title: 'A big update for the app',
+        body: 'A fresh Home screen, a new look for Compete and the menus, nicer role reveals, and a tidier Spy Talk header. Game Night, Vault, Black Market and trading got a polish too, and Practice now plays much closer to the real thing. It arrives by itself: close and reopen the app.',
+      },
+      ru: {
+        title: 'Большое обновление приложения',
+        body: 'Новый главный экран, свежий вид Compete и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. Game Night, Vault, Black Market и обмен тоже стали лучше, а Practice теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
+      },
+    },
+  },
+  {
     id: 'beta-preview-nov-29',
     date: 'November 29, 2026',
     text: {
