@@ -1184,7 +1184,7 @@ const id: HelpText = {
           id: 'laggy',
           q: "Game-nya lag",
           a: [
-            "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Kamu juga bisa mematikan <b>Latar bergerak</b>, <b>Item berkilau</b>, atau <b>Momen besar</b> satu per satu. Mati = lebih mulus di ponsel lama.",
+            "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Untuk memilih satu per satu, matikan dulu <b>Mode performa</b>, lalu matikan <b>Latar bergerak</b>, <b>Item berkilau</b>, atau <b>Momen besar</b> satu per satu. Mati = lebih mulus di ponsel lama.",
             "Tutup aplikasi lain, mulai ulang SpySocial, dan pastikan koneksi Wi-Fi atau data selulermu stabil.",
           ],
         },

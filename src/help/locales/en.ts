@@ -1214,7 +1214,7 @@ const en: HelpText = {
           id: 'laggy',
           q: 'The game is laggy',
           a: [
-            'Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). You can also switch off <b>Moving backgrounds</b>, <b>Shiny items</b> or <b>Big moments</b> one by one. Off = smoother on older phones.',
+            'Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). To pick them one by one, turn <b>Performance mode</b> off first, then switch off <b>Moving backgrounds</b>, <b>Shiny items</b> or <b>Big moments</b>. Off = smoother on older phones.',
             'Close other apps, restart SpySocial, and check you’re on a steady Wi-Fi or mobile connection.',
           ],
         },

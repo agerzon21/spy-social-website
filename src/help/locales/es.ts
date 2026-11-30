@@ -1184,7 +1184,7 @@ const es: HelpText = {
           id: 'laggy',
           q: "El juego va lento",
           a: [
-            "Abre <b>Ajustes</b>, luego <b>Rendimiento</b>, y activa el <b>Modo rendimiento</b> (menos efectos, juego más fluido). También puedes desactivar una por una las opciones <b>Fondos animados</b>, <b>Objetos brillantes</b> o <b>Grandes momentos</b>. Desactivado = más fluido en teléfonos antiguos.",
+            "Abre <b>Ajustes</b>, luego <b>Rendimiento</b>, y activa el <b>Modo rendimiento</b> (menos efectos, juego más fluido). Para elegirlas una por una, desactiva primero el <b>Modo rendimiento</b> y luego desactiva <b>Fondos animados</b>, <b>Objetos brillantes</b> o <b>Grandes momentos</b>. Desactivado = más fluido en teléfonos antiguos.",
             "Cierra otras apps, reinicia SpySocial y comprueba que tienes una conexión estable de Wi-Fi o datos móviles.",
           ],
         },

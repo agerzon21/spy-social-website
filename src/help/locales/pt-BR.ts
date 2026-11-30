@@ -1184,7 +1184,7 @@ const ptBR: HelpText = {
           id: 'laggy',
           q: "O jogo está travando",
           a: [
-            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Você também pode desativar um por um <b>Fundos animados</b>, <b>Itens brilhantes</b> ou <b>Grandes momentos</b>. Desativado = mais fluido em celulares antigos.",
+            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desative <b>Fundos animados</b>, <b>Itens brilhantes</b> ou <b>Grandes momentos</b>. Desativado = mais fluido em celulares antigos.",
             "Feche outros apps, reinicie o SpySocial e confira se você está numa conexão estável de Wi-Fi ou dados móveis.",
           ],
         },

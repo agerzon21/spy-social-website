@@ -1180,7 +1180,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'laggy',
         q: "Le jeu rame",
         a: [
-          "Ouvre <b>Réglages</b>, puis <b>Performances</b>, et active le <b>Mode performance</b> (moins d'effets, jeu plus fluide). Tu peux aussi désactiver un par un <b>Arrière-plans animés</b>, <b>Objets brillants</b> ou <b>Grands moments</b>. Désactivé = plus fluide sur les vieux téléphones.",
+          "Ouvre <b>Réglages</b>, puis <b>Performances</b>, et active le <b>Mode performance</b> (moins d'effets, jeu plus fluide). Pour choisir un par un, désactive d'abord le <b>Mode performance</b>, puis désactive <b>Arrière-plans animés</b>, <b>Objets brillants</b> ou <b>Grands moments</b>. Désactivé = plus fluide sur les vieux téléphones.",
           "Ferme les autres applis, redémarre SpySocial et vérifie que ta connexion Wi-Fi ou mobile est stable.",
         ],
       },
