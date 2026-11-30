@@ -77,7 +77,7 @@ const en = {
     release: (out: boolean): string =>
       out
         ? `Version 2.2 is out now, a free update on the App Store and Google Play.`
-        : `Version 2.2 is coming soon. SpySocial is already on the App Store and Google Play, and 2.2 is a free update.`,
+        : `SpySocial is on the App Store and Google Play, and version 2.2 is a free update.`,
     price: 'Free to download and play. No ads.',
     /** The US prices, formatted in the page's language: a month, a year, Lifetime. */
     membership: (month: string, year: string, life: string) =>
