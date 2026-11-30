@@ -841,7 +841,7 @@ const en: HelpText = {
               id: 'beta-reset',
               q: "The app says everything resets before launch. What does that mean?",
               a: [
-                "SpySocial is still being tested. When the game releases on the stores, items, Intercepts, Intel, Black Market deals and trades are reset, and everyone starts from scratch.",
+                "You’re playing in early access, while SpySocial is still being finished. When the game releases on the stores, this Thursday, the economy resets: items, Intercepts, Intel, Black Market deals and trades are reset, and everyone starts from scratch.",
                 "Your account, friends and packs stay, and so do your XP, level, achievements, stats, Practice Game grades, titles from codes and anything bought in a store.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
                 "Memberships given for the test end at launch." + (o.intelZero ? " Your daily streak starts again from day 0." : ''),
@@ -1007,6 +1007,7 @@ const en: HelpText = {
           a: [
             'A <b>guest</b> can play the tutorials and private rooms right away. A guest account lives on one phone, and signing out deletes it for good.',
             `A <b>saved</b> account (Apple, Google or your email${o.passwordless ? ', with a code we email you, no password' : ''}) keeps your name, progress and membership on any phone, and lets you play online, join Game Night and add friends.`,
+            'A guest who taps Play Online sees <b>Save Your Account to Play Online</b>: online games need a saved account, so everyone in the game can be reported and blocked.',
             'You can save a guest account at any time from your Account page, without losing anything. Friends, Trades and the Black Market ask a guest to save it first.',
             ...(o.guestSaveBeforeBuy ? ["To buy a membership, a guest saves the account first (with Apple, Google or an email), so the membership is never lost. The purchase goes on once it’s saved."] : []),
             ...(o.u6152 ? ["Until you save, a <b>Save Your Account</b> card shows on Game Over after every game. Tap × to stop it showing on that phone."] : []),
@@ -1197,6 +1198,24 @@ const en: HelpText = {
             'Updates download in the background. Close SpySocial completely (swipe it away), open it, then close and open it once more.',
             'If it’s a new version in the App Store or Google Play, update it there.',
             'An older version of the app can still open, but online features need the update.',
+            'If a downloaded update is waiting, the app says <b>Update ready</b>. Tap <b>Restart</b> to finish it, or <b>Later</b> to wait.',
+          ],
+        },
+        {
+          id: 'time-to-update',
+          q: 'The app says Time to Update',
+          a: [
+            'SpySocial only lets you play online on the newest version. On the <b>Time to Update</b> screen, tap <b>Open the App Store</b> (or <b>Open Google Play</b>), update the app, then tap <b>Check Again</b>.',
+            'If the update won’t download, your phone may be almost out of storage. Free up some space, then tap <b>Check Again</b>.',
+            'Everything offline still works while you update.',
+          ],
+        },
+        {
+          id: 'laggy',
+          q: 'The game is laggy',
+          a: [
+            'Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). You can also switch off <b>Moving backgrounds</b>, <b>Shiny items</b> or <b>Big moments</b> one by one. Off = smoother on older phones.',
+            'Close other apps, restart SpySocial, and check you’re on a steady Wi-Fi or mobile connection.',
           ],
         },
         {
