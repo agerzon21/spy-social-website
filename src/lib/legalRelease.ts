@@ -2403,7 +2403,7 @@ export const LIVE = {
    * AUTO_SUSPEND_1128_DAY moves LEGAL_LAST_UPDATED. No new data (reports are already kept): Privacy unchanged.
    * A website fact: set in LIVE, never in PRIVACY_AHEAD. Off again only if step B is rolled back for good.
    */
-  autoSuspend1128: false,
+  autoSuspend1128: true,
 }
 
 /**
