@@ -811,7 +811,7 @@ const id: HelpText = {
               id: 'beta-reset',
               q: "Aplikasi bilang semuanya direset sebelum peluncuran. Apa artinya?",
               a: [
-                "SpySocial masih diuji. Saat game dirilis di toko aplikasi, item, sadapan, Intel, transaksi Pasar Gelap, dan pertukaran direset, dan semua mulai dari nol.",
+                "Kamu bermain di akses awal, selagi SpySocial masih disempurnakan. Saat game dirilis di toko aplikasi, hari Kamis ini, ekonominya direset: item, sadapan, Intel, transaksi Pasar Gelap, dan pertukaran direset, dan semua mulai dari nol.",
                 "Akun, teman, dan paketmu tetap ada, begitu juga XP, level, pencapaian, statistik, nilai permainan latihan, gelar dari kode, dan semua yang kamu beli di App Store atau Google Play.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
                 "Keanggotaan yang diberikan untuk uji coba berakhir saat peluncuran." + (o.intelZero ? " Rentetan harianmu mulai lagi dari hari 0." : ''),
@@ -977,6 +977,7 @@ const id: HelpText = {
           a: [
             '<b>Tamu</b> bisa langsung ikut tutorial dan main di room privat. Akun tamu hanya ada di satu ponsel, dan keluar dari akun menghapusnya selamanya.',
             `Akun <b>tersimpan</b> (Apple, Google, atau emailmu${o.passwordless ? ', dengan kode yang kami kirim lewat email, tanpa kata sandi' : ''}) menyimpan nama, progres, dan keanggotaanmu di ponsel mana pun, dan membuka Main online, Malam Permainan, dan fitur teman.`,
+            "Tamu yang mengetuk Main online akan melihat <b>Simpan akunmu untuk main online</b>: main online butuh akun tersimpan, supaya semua orang di permainan bisa dilaporkan dan diblokir.",
             'Kamu bisa menyimpan akun tamu kapan saja dari halaman Akun, tanpa kehilangan apa pun. Teman, Pertukaran, dan Pasar Gelap meminta tamu menyimpan akunnya dulu.',
             ...(o.guestSaveBeforeBuy ? ["Untuk membeli keanggotaan, tamu menyimpan akun dulu (dengan Apple, Google, atau email) agar keanggotaan tidak pernah hilang. Pembelian dilanjutkan setelah akun tersimpan."] : []),
             ...(o.u6152 ? ["Sampai akunmu disimpan, kartu <b>Simpan akunmu</b> muncul di layar akhir setiap permainan. Ketuk × agar kartu itu tidak muncul lagi di ponsel itu."] : []),
@@ -1167,6 +1168,24 @@ const id: HelpText = {
             'Pembaruan diunduh di latar belakang. Tutup SpySocial sepenuhnya (geser keluar), buka, lalu tutup dan buka sekali lagi.',
             'Kalau itu versi baru di App Store atau Google Play, perbarui di sana.',
             'Versi lama aplikasi masih bisa dibuka, tetapi fitur online memerlukan pembaruan.',
+            "Kalau ada pembaruan yang sudah diunduh dan menunggu, aplikasi menampilkan <b>Pembaruan siap</b>. Ketuk <b>Mulai ulang</b> untuk menyelesaikannya, atau <b>Nanti</b> untuk menunggu.",
+          ],
+        },
+        {
+          id: 'time-to-update',
+          q: "Aplikasi bilang Saatnya memperbarui",
+          a: [
+            "SpySocial hanya membolehkan main online di versi terbaru. Di layar <b>Saatnya memperbarui</b>, ketuk <b>Buka App Store</b> (atau <b>Buka Google Play</b>), perbarui aplikasinya, lalu ketuk <b>Periksa lagi</b>.",
+            "Kalau pembaruan tidak mau terunduh, penyimpanan ponselmu mungkin hampir penuh. Kosongkan sedikit ruang, lalu ketuk <b>Periksa lagi</b>.",
+            "Semua fitur offline tetap berfungsi selama kamu memperbarui.",
+          ],
+        },
+        {
+          id: 'laggy',
+          q: "Game-nya lag",
+          a: [
+            "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Kamu juga bisa mematikan <b>Latar bergerak</b>, <b>Item berkilau</b>, atau <b>Momen besar</b> satu per satu. Mati = lebih mulus di ponsel lama.",
+            "Tutup aplikasi lain, mulai ulang SpySocial, dan pastikan koneksi Wi-Fi atau data selulermu stabil.",
           ],
         },
         {

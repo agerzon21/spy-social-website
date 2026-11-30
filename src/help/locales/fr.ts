@@ -807,7 +807,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'beta-reset',
             q: "L'appli dit que tout sera réinitialisé avant le lancement. Ça veut dire quoi ?",
             a: [
-              "SpySocial est encore en test. À la sortie du jeu sur les stores, les objets, les interceptions, l'Intel, les transactions du Marché noir et les échanges seront réinitialisés, et tout le monde repartira de zéro.",
+              "Tu joues en accès anticipé, pendant que SpySocial est encore en cours de finalisation. Quand le jeu sortira sur les stores, ce jeudi, l'économie sera réinitialisée : les objets, les interceptions, l'Intel, les transactions du Marché noir et les échanges seront réinitialisés, et tout le monde repartira de zéro.",
               "Ton compte, tes amis et tes packs restent, tout comme ton XP, ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, les titres obtenus par code et tout ce que tu as acheté sur l'App Store ou Google Play.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               "Les statuts de membre offerts pour le test prennent fin au lancement." + (o.intelZero ? " Ta série repart du jour 0." : ''),
@@ -973,6 +973,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Un <b>invité</b> peut faire les tutoriels et jouer tout de suite dans les salons privés. Un compte invité vit sur un seul téléphone, et se déconnecter le supprime pour de bon.",
           `Un compte <b>sauvegardé</b> (Apple, Google ou ton e-mail${o.passwordless ? ', avec un code envoyé par e-mail, sans mot de passe' : ''}) garde ton nom, ta progression et ton statut de membre sur n'importe quel téléphone, et te permet de jouer en ligne, de rejoindre la soirée jeux et d'ajouter des amis.`,
+          "Un invité qui touche Jouer en ligne voit <b>Sauvegarde ton compte pour jouer en ligne</b> : pour jouer en ligne, il faut un compte sauvegardé, pour que chaque joueur de la partie puisse être signalé et bloqué.",
           "Tu peux sauvegarder un compte invité à tout moment depuis la page de ton compte, sans rien perdre. Amis, Échanges et le Marché noir demandent d'abord à un invité de le sauvegarder.",
           ...(o.guestSaveBeforeBuy ? ["Pour acheter un statut de membre, un invité sauvegarde d'abord son compte (avec Apple, Google ou un e-mail), pour ne jamais perdre ce statut. L'achat continue dès que le compte est sauvegardé."] : []),
           ...(o.u6152 ? ["Tant que tu ne l'as pas sauvegardé, une carte <b>Sauvegarde ton compte</b> s'affiche sur l'écran de fin après chaque partie. Touche × pour ne plus la voir sur ce téléphone."] : []),
@@ -1163,6 +1164,24 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Les mises à jour se téléchargent en arrière-plan. Ferme complètement SpySocial (balaie-la), ouvre-la, puis ferme-la et rouvre-la encore une fois.",
           "Si c'est une nouvelle version sur l'App Store ou Google Play, mets-la à jour là-bas.",
           "Une ancienne version de l'appli s'ouvre encore, mais les fonctions en ligne demandent la mise à jour.",
+          "Si une mise à jour téléchargée attend, l'appli affiche <b>Mise à jour prête</b>. Touche <b>Redémarrer</b> pour la terminer, ou <b>Plus tard</b> pour attendre.",
+        ],
+      },
+      {
+        id: 'time-to-update',
+        q: "L'appli affiche « Mise à jour nécessaire »",
+        a: [
+          "SpySocial ne te laisse jouer en ligne que sur la dernière version. Sur l'écran <b>Mise à jour nécessaire</b>, touche <b>Ouvrir l'App Store</b> (ou <b>Ouvrir Google Play</b>), mets l'appli à jour, puis touche <b>Vérifier à nouveau</b>.",
+          "Si la mise à jour ne se télécharge pas, ton téléphone n'a peut-être presque plus d'espace. Libère de l'espace, puis touche <b>Vérifier à nouveau</b>.",
+          "Tout ce qui se fait hors ligne continue de fonctionner pendant la mise à jour.",
+        ],
+      },
+      {
+        id: 'laggy',
+        q: "Le jeu rame",
+        a: [
+          "Ouvre <b>Réglages</b>, puis <b>Performances</b>, et active le <b>Mode performance</b> (moins d'effets, jeu plus fluide). Tu peux aussi désactiver un par un <b>Arrière-plans animés</b>, <b>Objets brillants</b> ou <b>Grands moments</b>. Désactivé = plus fluide sur les vieux téléphones.",
+          "Ferme les autres applis, redémarre SpySocial et vérifie que ta connexion Wi-Fi ou mobile est stable.",
         ],
       },
       {

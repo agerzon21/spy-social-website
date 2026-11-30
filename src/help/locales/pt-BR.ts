@@ -811,7 +811,7 @@ const ptBR: HelpText = {
               id: 'beta-reset',
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
-                "O SpySocial ainda está em teste. Quando o jogo for lançado nas lojas, itens, interceptações, Intel, negociações do Mercado Negro e trocas serão zerados, e todo mundo começa do zero.",
+                "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. Quando o jogo for lançado nas lojas, nesta quinta-feira, a economia é zerada: itens, interceptações, Intel, negociações do Mercado Negro e trocas são zerados, e todo mundo começa do zero.",
                 "Sua conta, seus amigos e seus pacotes continuam, assim como seu XP, seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, os títulos de códigos e tudo o que você comprou na App Store ou no Google Play.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
                 "Os planos de membro dados para o teste terminam no lançamento." + (o.intelZero ? " Sua sequência recomeça do dia 0." : ''),
@@ -977,6 +977,7 @@ const ptBR: HelpText = {
           a: [
             'Um <b>visitante</b> pode fazer os tutoriais e jogar em salas privadas na hora. Uma conta de visitante fica num celular só, e sair dela apaga a conta para sempre.',
             `Uma conta <b>salva</b> (Apple, Google ou seu e-mail${o.passwordless ? ', com um código que mandamos, sem senha' : ''}) guarda seu nome, seu progresso e seu plano de membro em qualquer celular, e libera o Jogar online, a Noite de Jogos e os amigos.`,
+            "Um visitante que toca em Jogar online vê <b>Salve sua conta para jogar online</b>: para jogar online é preciso uma conta salva, assim dá para denunciar e bloquear qualquer pessoa na partida.",
             'Você pode salvar uma conta de visitante quando quiser na página da sua conta, sem perder nada. Amigos, Trocas e o Mercado Negro pedem que o visitante salve a conta primeiro.',
             ...(o.guestSaveBeforeBuy ? ["Para comprar um plano de membro, o visitante salva a conta primeiro (com Apple, Google ou e-mail), para nunca perder o plano. A compra segue assim que a conta é salva."] : []),
             ...(o.u6152 ? ["Até você salvar, um cartão <b>Salve sua conta</b> aparece no fim de jogo depois de cada partida. Toque no × para ele não aparecer mais nesse celular."] : []),
@@ -1167,6 +1168,24 @@ const ptBR: HelpText = {
             'As atualizações baixam em segundo plano. Feche o SpySocial de vez (deslize para fora), abra, depois feche e abra mais uma vez.',
             'Se for uma versão nova na App Store ou no Google Play, atualize por lá.',
             'Uma versão antiga do app ainda abre, mas os recursos online precisam da atualização.',
+            "Se uma atualização já baixada estiver esperando, o app mostra <b>Atualização pronta</b>. Toque em <b>Reiniciar</b> para concluir, ou em <b>Depois</b> para esperar.",
+          ],
+        },
+        {
+          id: 'time-to-update',
+          q: "O app diz Hora de atualizar",
+          a: [
+            "O SpySocial só deixa você jogar online na versão mais recente. Na tela <b>Hora de atualizar</b>, toque em <b>Abrir a App Store</b> (ou <b>Abrir o Google Play</b>), atualize o app e depois toque em <b>Verificar de novo</b>.",
+            "Se a atualização não baixar, seu celular pode estar quase sem espaço. Libere espaço e toque em <b>Verificar de novo</b>.",
+            "Tudo o que funciona offline continua funcionando enquanto você atualiza.",
+          ],
+        },
+        {
+          id: 'laggy',
+          q: "O jogo está travando",
+          a: [
+            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Você também pode desativar um por um <b>Fundos animados</b>, <b>Itens brilhantes</b> ou <b>Grandes momentos</b>. Desativado = mais fluido em celulares antigos.",
+            "Feche outros apps, reinicie o SpySocial e confira se você está numa conexão estável de Wi-Fi ou dados móveis.",
           ],
         },
         {

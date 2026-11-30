@@ -811,7 +811,7 @@ const es: HelpText = {
               id: 'beta-reset',
               q: "La app dice que todo se reinicia antes del lanzamiento. ¿Qué significa?",
               a: [
-                "SpySocial todavía está en pruebas. Cuando el juego salga en las tiendas se reinician los objetos, las intercepciones, el Intel, las operaciones del Mercado Negro y los intercambios, y todos empiezan de cero.",
+                "Estás en acceso anticipado, mientras SpySocial se sigue terminando. Cuando el juego salga en las tiendas, este jueves, la economía se reinicia: los objetos, las intercepciones, el Intel, las operaciones del Mercado Negro y los intercambios se reinician, y todos empiezan de cero.",
                 "Tu cuenta, tus amigos y tus paquetes se quedan, y también tu XP, tu nivel, tus logros, tus estadísticas, tus notas de las partidas de práctica, los títulos de códigos y todo lo que compraste en la App Store o Google Play.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
                 "Las membresías dadas para la prueba terminan en el lanzamiento." + (o.intelZero ? " Tu racha vuelve a empezar desde el día 0." : ''),
@@ -977,6 +977,7 @@ const es: HelpText = {
           a: [
             'Un <b>invitado</b> puede hacer los tutoriales y jugar en salas privadas al instante. Una cuenta de invitado vive en un solo teléfono, y cerrar sesión la borra para siempre.',
             `Una cuenta <b>guardada</b> (con Apple, Google o tu correo${o.passwordless ? ', con un código que te enviamos, sin contraseña' : ''}) conserva tu nombre, tu progreso y tu membresía en cualquier teléfono, y te deja jugar en línea, entrar a la Noche de Juegos y añadir amigos.`,
+            "Un invitado que toca Jugar en línea ve <b>Guarda tu cuenta para jugar en línea</b>: para jugar en línea hace falta una cuenta guardada, para que se pueda reportar y bloquear a cualquiera en la partida.",
             'Puedes guardar una cuenta de invitado cuando quieras desde la página de tu cuenta, sin perder nada. Amigos, Intercambios y el Mercado Negro le piden a un invitado que la guarde primero.',
             ...(o.guestSaveBeforeBuy ? ["Para comprar una membresía, un invitado guarda primero la cuenta (con Apple, Google o un correo), para no perder nunca la membresía. La compra sigue en cuanto se guarda."] : []),
             ...(o.u6152 ? ["Hasta que la guardes, una tarjeta <b>Guarda tu cuenta</b> aparece en el final de cada partida. Toca × para que deje de salir en ese teléfono."] : []),
@@ -1167,6 +1168,24 @@ const es: HelpText = {
             'Las actualizaciones se descargan en segundo plano. Cierra SpySocial del todo (deslízala fuera), ábrela, y luego ciérrala y ábrela una vez más.',
             'Si es una versión nueva en el App Store o Google Play, actualízala ahí.',
             'Una versión antigua de la app todavía se abre, pero las funciones en línea necesitan la actualización.',
+            "Si hay una actualización descargada esperando, la app dice <b>Actualización lista</b>. Toca <b>Reiniciar</b> para terminarla, o <b>Más tarde</b> para esperar.",
+          ],
+        },
+        {
+          id: 'time-to-update',
+          q: "La app dice Hora de actualizar",
+          a: [
+            "SpySocial solo te deja jugar en línea con la última versión. En la pantalla <b>Hora de actualizar</b>, toca <b>Abrir App Store</b> (o <b>Abrir Google Play</b>), actualiza la app y luego toca <b>Comprobar de nuevo</b>.",
+            "Si la actualización no se descarga, puede que tu teléfono casi no tenga espacio. Libera espacio y toca <b>Comprobar de nuevo</b>.",
+            "Todo lo que no usa internet sigue funcionando mientras actualizas.",
+          ],
+        },
+        {
+          id: 'laggy',
+          q: "El juego va lento",
+          a: [
+            "Abre <b>Ajustes</b>, luego <b>Rendimiento</b>, y activa el <b>Modo rendimiento</b> (menos efectos, juego más fluido). También puedes desactivar una por una las opciones <b>Fondos animados</b>, <b>Objetos brillantes</b> o <b>Grandes momentos</b>. Desactivado = más fluido en teléfonos antiguos.",
+            "Cierra otras apps, reinicia SpySocial y comprueba que tienes una conexión estable de Wi-Fi o datos móviles.",
           ],
         },
         {
