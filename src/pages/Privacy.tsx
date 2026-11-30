@@ -1070,7 +1070,7 @@ const Privacy: React.FC = () => {
           update is downloaded and waiting to start; this helps us check that fixes reach every phone) and when it was
           first and last used{PRIVACY.trading ? ", and which of your sign-in sessions registered an install (a session that never did can't trade)" : ''}; it's deleted with your account.
           {PRIVACY.gameDeviceChecks
-            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes only so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). These notes are kept for 90 days and deleted with your account."
+            ? " We also note which install each of your sign-in sessions is on, which install each Play Online search was made from and which install you played each game from. We use these notes so that two accounts on one device at the same moment aren't seated at the same Play Online table or put in the same party, and so that counted games for trading are played by different people (people who share a home or Wi-Fi aren't affected). We also use the install and sign-in session you play a game from to keep one account on one device at a time in a live game, so a second device can't act for you at the same time; these seat notes are deleted about 30 days after you last play the game, or with your account. The other notes are kept for 90 days and deleted with your account."
             : ''}
         </Item>
         {PRIVACY.browserLegal && (
@@ -1078,7 +1078,7 @@ const Privacy: React.FC = () => {
             The browser version keeps your sign-in and your choices on that computer (such as your language and the
             tips you've seen) in your browser's storage, and while you're signed in, some game data so it loads
             quickly (such as recent room codes and, once you play, other players' avatars). Signing out removes your sign-in and that
-            game data from the browser; your choices stay until you clear the browser's data. {PRIVACY.coverage1116 ? "The game itself uses no cookies (Vercel's security check can set one, see Vercel below)" : 'It uses no cookies'}, and
+            game data from the browser, along with your recent Market picks, the note that your membership ended, your drawing-check notes, a guest's chosen name, a half-drawn turn, a Creator Mode exit waiting to be sent, and which game you hold a seat in on this device (the game, the sign-in session and your account ID, stored only in your browser). Your game settings, progress and marks (like mini-game best scores, saved practice games and their transcripts, your Creator Mode setting, your Drawing Check answers, your age answer and items you've marked) stay in the browser, kept apart for each account (the keys carry your account ID), so another account that signs in here doesn't see them. They, and your language and light or dark look, stay until you clear the browser's data; deleting your account does not remove them from a browser you used, and a guest's are left behind once the guest account is deleted at sign-out. {PRIVACY.coverage1116 ? "The game itself uses no cookies (Vercel's security check can set one, see Vercel below)" : 'It uses no cookies'}, and
             we don't use your browser's storage for advertising or tracking. During early access, playing in the browser version is open to everyone: you can sign in or play as a guest at play.spysocial.app. The list of invited browser players we kept before is no longer used to decide who can play.
             {PRIVACY.siteStorage1115 &&
               " Our website (spysocial.app, with its Archive and Market pages) shows itself in the language named in the link you opened, the language you picked on it before, or else the first of your browser's preferred languages that it offers. It keeps the language and the light or dark look you pick in your browser's storage, and, for that visit only, short technical notes (such as whether a page already tried to open the app, or to reload after it failed to load). They stay on your device: the website doesn't send them to us, and we don't use them for advertising or tracking."}
@@ -1223,6 +1223,7 @@ const Privacy: React.FC = () => {
           {PRIVACY.modTranslate1106 ? ', translating reports and packs in review so that our moderators can read them' : ''}
           {PRIVACY.socialFeatures ? ', the checks of the social safety log and of the games parties play' : ''}
           {PRIVACY.trading ? ', the checks of trades' : ''}
+          {PRIVACY.gameDeviceChecks ? ', keeping one account on one device at a time in a live game' : ''}
           {PRIVACY.blackMarket ? ', the checks of the Black Market' : ''}, moderation
           {PRIVACY.banTombstone ? ', keeping banned, paused and muted players from coming back on a new account' : ''}, age
           limits and the protections for players under 18), protect accounts and prevent abuse
@@ -1311,7 +1312,7 @@ const Privacy: React.FC = () => {
           ? " Trades and their steps are kept for good, like the Intel ledger, with no link to you once you delete your account; a code we email for a big trade stops working after 10 minutes."
           : ''}
         {PRIVACY.gameDeviceChecks
-          ? ' The device notes for sign-in sessions, Play Online searches and games (see Device Information) are kept for 90 days, then deleted.'
+          ? ' The device notes for sign-in sessions, Play Online searches and games (see Device Information) are kept for 90 days, then deleted; the notes that keep one account on one device in a live game are deleted about 30 days after you last play that game.'
           : ''}
         {PRIVACY.blackMarket
           ? ' Black Market offers, listings and sales are kept for good in the same way, with no link to you once you delete your account; the coded copies of the codes we email you are deleted with your account.'
