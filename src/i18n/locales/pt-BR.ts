@@ -1066,7 +1066,7 @@ const ptBR: Strings = {
         { title: "10 idiomas", text: "Inglês, espanhol e russo, além de francês, português (Brasil), chinês (simplificado), hindi, árabe, bengali e indonésio em beta. Cada um vê o jogo no próprio idioma." },
         { title: "Notificações", text: "Para convites e pedidos de amigos, trocas, ofertas do Mercado Negro e as Noites de Jogos em que você tocou em Me avise." },
       ],
-      practiceMembers: { title: "Partida de treino", text: "Aprenda Spy Talk e Spy Sketch com agentes de IA, como local ou como espião: um tutorial guiado grátis para cada jogo e depois, para membros, partidas de treino completas, até 5 por dia, com nota de A a F." },
+      practiceMembers: { title: "Partida de treino", text: "Aprenda Spy Talk e Spy Sketch com agentes de IA, como local ou como espião: um tutorial guiado grátis para cada jogo e depois partidas de treino completas, incluídas em todos os planos, com nota de A a F." },
       more: "E mais: estatísticas, níveis até 100 com prestígio, conquistas, títulos, molduras e comemorações, menções com @, minijogos no Arcade, um microfone mais rápido, volta ao jogo sem tropeço depois que o celular dorme e um visual novo em todas as telas.",
       newLabel: "Novidades da 2.2",
       moreLabel: "E mais",

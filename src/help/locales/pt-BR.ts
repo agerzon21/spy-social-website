@@ -291,7 +291,7 @@ const ptBR: HelpText = {
               id: 'practice-members',
               q: 'Quem pode jogar as partidas de treino?',
               a: [
-                'As partidas de treino são para membros: até 5 por dia. O dia começa à meia-noite UTC. Depois das suas 5, uma partida salva ainda pode ser continuada.',
+                'As partidas de treino estão incluídas em todos os planos. Uma partida salva pode ser continuada a qualquer momento.',
                 ...(o.practiceAi
                   ? ['Membros recebem uma nota de A a F em toda partida e, se você tem 16 anos ou mais e toca em <b>Experimentar</b> quando o app pergunta, comentários opcionais da IA sobre suas frases enquanto joga; para os outros, quem avalia é o celular. Para parar, desative <b>Avaliar minhas frases de treino com IA</b> nos Ajustes. Uma linha que só devolve a pergunta (“E você, o que acha?”) não é uma resposta e recebe nota baixa.']
                   : []),
@@ -835,7 +835,7 @@ const ptBR: HelpText = {
             'Todos os pacotes premium, inclusive os novos. Todo mundo joga com eles nas salas em que você é o anfitrião e na sua mesa de Jogar online.',
             'Crie seus próprios pacotes com o criador e compartilhe na comunidade.',
             '+50% de XP em toda partida e salas só para membros no Jogar online.',
-            ...(o.practiceMembers ? ['Partidas de treino, até 5 por dia, com notas de A a F' + (o.practiceAi ? ' e comentários opcionais da IA (16+).' : '.')] : []),
+            ...(o.practiceMembers ? ['Partidas de treino, incluídas em todos os planos, com notas de A a F' + (o.practiceAi ? ' e comentários opcionais da IA (16+).' : '.')] : []),
             'A moldura, a etiqueta e o título do seu nível. Você pode liderar um grupo e ter 8 ofertas abertas no Mercado Negro em vez de 4.',
             'Nunca muda como você joga ou pontua. Os pacotes grátis continuam grátis para todos.',
           ],

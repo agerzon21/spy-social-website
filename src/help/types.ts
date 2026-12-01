@@ -78,7 +78,7 @@ export interface HelpOpts {
   membershipSwitch: boolean
   /** A Google Play membership stops renewing by itself beside a Lifetime (LIVE.helpGooglePassStop). */
   googlePassStop: boolean
-  /** Practice Games for members, 5 a day (LIVE.practiceMembers): #practice-members, #membership-includes' line. */
+  /** Practice Games included with every membership (LIVE.practiceMembers): #practice-members, #membership-includes' line. */
   practiceMembers: boolean
   /** The Practice Games' AI rating is on (LIVE.practiceAi): #practice-members' AI line. */
   practiceAi: boolean

@@ -1066,7 +1066,7 @@ const Terms: React.FC = () => {
           <li>
             Any membership unlocks every pack that isn't free, new ones included, for as long as it lasts
             {LIVE.customPacks ? ', and lets you make custom packs (see section 6)' : ''}
-            {LIVE.practiceMembers ? ". It also opens practice games (full games against the app's AI agents, with grades and, if you're 16 or older and agree, AI feedback on your lines), up to 5 a day (the tutorials need no membership)" : ''}.
+            {LIVE.practiceMembers ? ". It also opens practice games (full games against the app's AI agents, with grades and, if you're 16 or older and agree, AI feedback on your lines), included with every membership (the tutorials need no membership)" : ''}.
             {/* legal-coverage-1119: the rest of what the app's Membership entry lists (app lib/glossary entries.ts 'Membership'; the XP multiplier m_member, Play Online's Members only from 62.15.2, the party leader rule, the Black Market's 8 / 4 offers). */}
             {' '}Members also earn more XP from their games, can choose at Play Online to be matched only with other
             members, can start and lead a party (see section 4), and can have 8 Black Market offers open at once

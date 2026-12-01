@@ -1063,7 +1063,7 @@ const es: Strings = {
         { title: "10 idiomas", text: "Inglés, español y ruso, y además francés, portugués (Brasil), chino (simplificado), hindi, árabe, bengalí e indonesio en beta. Cada quien ve el juego en su idioma." },
         { title: "Notificaciones", text: "Para invitaciones y solicitudes de amigos, intercambios, ofertas del Mercado Negro y las Noches de Juegos en las que tocaste Recordarme." },
       ],
-      practiceMembers: { title: "Partida de práctica", text: "Aprende Spy Talk y Spy Sketch con agentes de IA, como local o como espía: un tutorial guiado gratis para cada juego y después, para miembros, partidas de práctica completas, hasta 5 al día, con nota de la A a la F." },
+      practiceMembers: { title: "Partida de práctica", text: "Aprende Spy Talk y Spy Sketch con agentes de IA, como local o como espía: un tutorial guiado gratis para cada juego y después partidas de práctica completas, incluidas en todas las membresías, con nota de la A a la F." },
       more: "Además: estadísticas, niveles hasta el 100 con prestigio, logros, títulos, marcos y celebraciones, menciones con @, minijuegos en el Arcade, un micrófono más rápido, volver a la partida sin tropiezos cuando tu teléfono se duerme y un nuevo aspecto en cada pantalla.",
       newLabel: "Novedades de la 2.2",
       moreLabel: "Y más",

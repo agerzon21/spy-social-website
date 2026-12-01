@@ -1228,7 +1228,7 @@ export const LIVE = {
   practiceAi: true,
   /**
    * (practice-members-1117, owner Tue Nov 17) Practice Games become MEMBERS ONLY: an active membership (Monthly, Yearly or
-   * Lifetime; a membership we give, testers' included, counts), at most 5 a day (the UTC day), with the AI rating turned
+   * Lifetime; a membership we give, testers' included, counts), included with every membership since Dec 1, 2026 (first at most 5 a day, the UTC day), with the AI rating turned
    * on (app server 20261231999836_practice_members_1117, NEXT-BATCH row 95: start_practice_game counts the practice games
    * each account starts per UTC day in practice_game_days, deleted after 14 days; practice-rate refuses a non-member's
    * line, not_member). The tutorials stay free for everyone and still open Play Online. On, it adds to Privacy's Practice
@@ -2463,6 +2463,8 @@ export const POLICY_AUDIT_1123_DAY = 'November 23, 2026'
 export const WORDING_1125_DAY = 'November 25, 2026'
 /** privacy-1201: Privacy only: AI chat translation is for members; usage events stay after an account is deleted until their 180 days end. */
 export const PRIVACY_1201_DAY = 'December 1, 2026'
+/** practice-included-1201: Terms 3 and Privacy's Practice Games item: included with every membership, no daily limit (owner Dec 1). */
+export const PRACTICE_INCLUDED_1201_DAY = 'December 1, 2026'
 
 /** LIVE.practiceResults's day in PRIVACY_LAST_UPDATED: the day practice_results_1111 (run sheet step 47) is applied and the site goes up with it on. Never earlier than November 13, 2026. */
 export const PRACTICE_RESULTS_DAY = 'November 13, 2026'
@@ -2811,7 +2813,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
   : LIVE.partyNoMember
     ? PARTY_NO_MEMBER_DAY // Terms' party bullet: a party whose leader goes with no member left closes for everyone (party-no-member-1118, server row 107)
   : LIVE.practiceMembers
-    ? PRACTICE_AI_DAY // Terms 3's membership item (practice games, 5 a day) and Terms 5's Play Online tutorial line (practice-members-1117, row 95)
+    ? PRACTICE_AI_DAY // Terms 3's membership item (practice games, included with every membership) and Terms 5's Play Online tutorial line (practice-members-1117, row 95)
   : LIVE.gnRewardsRules
     ? GN_REWARDS_RULES_DAY // Terms 5 and 9: Game Night pays Game Night Intel, the ★ titles and Game Night Intercepts; no night's titles, no winner's Enigma (legal-gn-1117, row 83, Fri Nov 20). If row 95 is applied BEFORE row 83, move these two lines above practiceMembers
   : LIVE.sameOdds
@@ -2921,7 +2923,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
       : LIVE.intelLedger
       ? 'October 30, 2026' // Terms 9: no Intel by hand, the ledger kept whole, the launch reset's Intel (E0, WI): set to the day the site goes up with it on
       : 'October 28, 2026' // Intercepts on (Terms 9; Safety; Game Night rules) and Terms 6's Post Anonymously / Show My Name (20261201680000) and Packs Studio wording; the Community Rules' swearing line (section 5: fine in private packs, censored in Community, 20261201790000), Terms 6's reviewer edits to a Community submission (a mild swear hidden, an entry taken out, the theme changed; told to the creator; 20261201860000); before it, October 27, 2026 (Custom, Community and featured Packs), October 25 (section 5: no votes at Play Online tables), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null)
 
 /**
  * "Last Updated" on the Privacy Policy and Delete Account, which can run ahead of the Terms (PRIVACY_AHEAD): the
@@ -3124,7 +3126,7 @@ export const PRIVACY_LAST_UPDATED: string = latestOf(sinceLlc(
       : LIVE.intelLedger
       ? 'October 30, 2026' // the Intel ledger kept for good without the account, its client part 2 years (E0): set to the day the site goes up with it on
       : 'October 28, 2026' // the Intercepts item, AI Players (spybots), Test Versions, the packs' Post Anonymously / Show My Name and Studio facts, the pack review notices' push, child-safety preservation, every pack translated by OpenAI (Microsoft only as the fallback: translate-pack v4), the AI pre-review of Community submissions and the reviewer's edits told to the creator (app server 20261201860000; policy first, the same day); before it, October 27, 2026 (Custom, Community and featured Packs, pack auto-translate), October 25 (owner live moderation), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY)
 
 /**
  * The launch text that no feature switch covers: the UK online safety text (Terms section 7's line on suicide,

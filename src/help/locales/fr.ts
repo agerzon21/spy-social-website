@@ -287,7 +287,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'practice-members',
             q: "Qui peut jouer aux parties d'entraînement ?",
             a: [
-              "Les parties d'entraînement sont réservées aux membres : jusqu'à 5 par jour. La journée commence à minuit UTC. Après tes 5 parties, une partie sauvegardée peut toujours être reprise.",
+              "Les parties d'entraînement sont incluses dans toutes les formules. Une partie sauvegardée peut être reprise à tout moment.",
               ...(o.practiceAi
                 ? ["Les membres ont une note de A à F à chaque partie et, si tu as 16 ans ou plus et que tu touches <b>Essayer</b> quand l'appli le propose, des conseils facultatifs de l'IA sur tes phrases pendant la partie ; pour les autres, c'est le téléphone qui note. Pour arrêter, désactive <b>Noter mes phrases d'entraînement avec l'IA</b> dans les Réglages. Une ligne qui ne fait que renvoyer la question (« Et toi, t'en penses quoi ? ») n'est pas une réponse : elle a une note basse."]
                 : []),
@@ -831,7 +831,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           'Tous les packs premium, nouveaux compris. Tout le monde y joue dans les salons dont tu es l’hôte et à ta table de Jouer en ligne.',
           'Crée tes propres packs avec le créateur et partage-les dans la communauté.',
           '+50 % d\'XP à chaque partie, et des salons réservés aux membres à Jouer en ligne.',
-          ...(o.practiceMembers ? ["Les parties d'entraînement, jusqu'à 5 par jour, avec des notes de A à F" + (o.practiceAi ? " et les conseils de l'IA en option (16+)." : ".")] : []),
+          ...(o.practiceMembers ? ["Les parties d'entraînement, incluses dans toutes les formules, avec des notes de A à F" + (o.practiceAi ? " et les conseils de l'IA en option (16+)." : ".")] : []),
           "Le cadre, l'étiquette et le titre de ton rang. Tu peux mener un groupe et avoir 8 offres ouvertes au Marché noir au lieu de 4.",
           "Ça ne change jamais ta façon de jouer ni tes points. Les packs gratuits restent gratuits pour tous.",
         ],

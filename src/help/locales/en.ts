@@ -6,7 +6,7 @@ import type { HelpText } from '../types'
  * winner's Enigma (the other languages: the same words cut from their own lines). help-new-1117 (2026-11-17, against app int/u62-15-prep 05c21a1e3 and NEXT-BATCH rows 70 / 83 / 85 / 95,
  * gamenight-rewards-1116/FINAL-SPEC.md, signup v42): #question-rounds (glossary setting.question_rounds), #game-night-weekly (owner Nov 17:
  * one night a week, Friday and again Saturday), #game-night-rewards + #game-night-intercepts (Game Night Intel 500 / 200, 0 for a leave, idle,
- * late, a spybot table or a voided walk-out; the four ★ counters; tiers 400 / 800 / 10,000; After Hours), #practice-members (5 a day, UTC; the AI
+ * late, a spybot table or a voided walk-out; the four ★ counters; tiers 400 / 800 / 10,000; After Hours), #practice-members (included with every membership; the AI
  * line 16+, Settings' Rate My Practice Lines with AI), #membership-switch + #two-memberships (membershipSwitch.ts), #sign-up-email (emailCode.ts;
  * the weak-password line signup v42 answers older apps with), each behind its switch (types.ts). help-u6214-1117 (2026-11-17, against int/u62-14 0c526325f): #voting / #winning's Vote Results
  * head (lib/voteHead 'tape': FINAL VOTE + online.vote_head.*, moments.voting.hud.called_by), #wax-seal's Info entries (seal-info-1116) and
@@ -321,7 +321,7 @@ const en: HelpText = {
               id: 'practice-members',
               q: 'Who can play Practice Games?',
               a: [
-                'Practice Games are for members: up to 5 a day. The day starts at midnight UTC. After your 5, a saved game can still be resumed.',
+                'Practice Games are included with every membership. A saved game can be resumed any time.',
                 ...(o.practiceAi
                   ? ['Members get a letter grade for every game and, if you are 16 or older and tap <b>Try It</b> when the app asks, optional AI feedback on your lines as you play; for everyone else, the phone grades. To stop it, turn off <b>Rate My Practice Lines with AI</b> in Settings. A line that only turns the question back (“What do you think?”) isn’t an answer, so it scores low.']
                   : []),
@@ -865,7 +865,7 @@ const en: HelpText = {
             'Every premium pack, new ones included. Everyone plays them in rooms you host and at your Play Online table.',
             'Make your own packs in Pack Creator and share them in Community.',
             '+50% XP on every game, and members-only lobbies in Play Online.',
-            ...(o.practiceMembers ? ['Practice Games, up to 5 a day, with letter grades' + (o.practiceAi ? ' and optional AI feedback (16 and older).' : '.')] : []),
+            ...(o.practiceMembers ? ['Practice Games, included with every membership, with letter grades' + (o.practiceAi ? ' and optional AI feedback (16 and older).' : '.')] : []),
             'Your rank’s border, tag and title. You can lead a party, and have 8 open Black Market offers instead of 4.',
             'It never changes how you play or score. The free packs stay free for everyone.',
           ],

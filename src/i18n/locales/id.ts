@@ -1066,7 +1066,7 @@ const id: Strings = {
         { title: "10 bahasa", text: "Inggris, Spanyol, dan Rusia, ditambah Prancis, Portugis (Brasil), Mandarin (Sederhana), Hindi, Arab, Bengali, dan Indonesia dalam versi beta. Semua orang melihat game dalam bahasanya sendiri." },
         { title: "Notifikasi", text: "Untuk undangan dan permintaan teman, pertukaran, penawaran Pasar Gelap, dan Malam Permainan yang kamu ketuk Ingatkan aku." },
       ],
-      practiceMembers: { title: "Permainan latihan", text: "Pelajari Spy Talk dan Spy Sketch bersama agen AI, sebagai warga atau sebagai mata-mata: tutorial terpandu gratis untuk tiap game, lalu untuk anggota, permainan latihan penuh, sampai 5 per hari, dengan nilai A sampai F." },
+      practiceMembers: { title: "Permainan latihan", text: "Pelajari Spy Talk dan Spy Sketch bersama agen AI, sebagai warga atau sebagai mata-mata: tutorial terpandu gratis untuk tiap game, lalu permainan latihan penuh, termasuk dalam setiap keanggotaan, dengan nilai A sampai F." },
       more: "Plus statistik, level hingga 100 dengan prestise, pencapaian, gelar, bingkai, dan selebrasi, mention dengan @, mini-game di Arkade, mikrofon yang lebih cepat, kembali ke game dengan mulus setelah ponsel tidur, dan tampilan baru di setiap layar.",
       newLabel: "Baru di 2.2",
       moreLabel: "Dan lainnya",

@@ -291,7 +291,7 @@ const id: HelpText = {
               id: 'practice-members',
               q: 'Siapa yang bisa main permainan latihan?',
               a: [
-                'Permainan latihan khusus anggota: sampai 5 per hari. Hari baru dimulai tengah malam UTC. Setelah 5 permainanmu, permainan yang tersimpan masih bisa dilanjutkan.',
+                'Permainan latihan termasuk dalam setiap keanggotaan. Permainan yang tersimpan bisa dilanjutkan kapan saja.',
                 ...(o.practiceAi
                   ? ['Anggota mendapat nilai huruf di setiap permainan dan, kalau kamu berusia 16 tahun ke atas dan mengetuk <b>Coba</b> saat aplikasi bertanya, masukan AI opsional untuk kalimatmu saat bermain; untuk yang lain, ponsel yang menilai. Untuk berhenti, matikan <b>Nilai kalimat latihanku dengan AI</b> di Pengaturan. Baris yang hanya membalikkan pertanyaan (“Kamu sendiri bagaimana?”) bukan jawaban, jadi nilainya rendah.']
                   : []),
@@ -835,7 +835,7 @@ const id: HelpText = {
             'Semua paket premium, termasuk yang baru. Semua orang memainkannya di room yang kamu host dan di mejamu di Main online.',
             'Buat paket sendiri di pembuat paket dan bagikan ke komunitas.',
             '+50% XP di setiap permainan, dan room khusus anggota di Main online.',
-            ...(o.practiceMembers ? ['Permainan latihan, sampai 5 per hari, dengan nilai huruf' + (o.practiceAi ? ' dan masukan AI opsional (16+).' : '.')] : []),
+            ...(o.practiceMembers ? ['Permainan latihan, termasuk dalam setiap keanggotaan, dengan nilai huruf' + (o.practiceAi ? ' dan masukan AI opsional (16+).' : '.')] : []),
             'Bingkai, label, dan gelar pangkatmu. Kamu bisa memimpin grup dan punya 8 penawaran terbuka di Pasar Gelap, bukan 4.',
             'Keanggotaan tidak pernah mengubah cara kamu bermain atau skormu. Paket gratis tetap gratis untuk semua.',
           ],

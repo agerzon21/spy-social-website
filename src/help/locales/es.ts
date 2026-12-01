@@ -291,7 +291,7 @@ const es: HelpText = {
               id: 'practice-members',
               q: '¿Quién puede jugar partidas de práctica?',
               a: [
-                'Las partidas de práctica son para miembros: hasta 5 al día. El día empieza a medianoche UTC. Después de tus 5, puedes retomar una partida guardada.',
+                'Las partidas de práctica están incluidas en todas las membresías. Puedes retomar una partida guardada en cualquier momento.',
                 ...(o.practiceAi
                   ? ['Los miembros reciben una nota de la A a la F en cada partida y, si tienes 16 años o más y tocas <b>Probar</b> cuando la app lo pregunta, comentarios opcionales de IA sobre tus frases mientras juegas; para los demás, puntúa el teléfono. Para dejar de recibirlos, desactiva <b>Puntuar mis frases de práctica con IA</b> en Ajustes. Una línea que solo devuelve la pregunta (“¿Y tú qué opinas?”) no es una respuesta, así que puntúa bajo.']
                   : []),
@@ -835,7 +835,7 @@ const es: HelpText = {
             'Todos los paquetes premium, incluidos los nuevos. Todos pueden jugarlos en las salas donde eres anfitrión y en tu mesa de Jugar en línea.',
             'Crea tus propios paquetes con el creador y compártelos en la comunidad.',
             '+50 % de XP en cada partida y salas solo para miembros en Jugar en línea.',
-            ...(o.practiceMembers ? ['Partidas de práctica, hasta 5 al día, con notas de la A a la F' + (o.practiceAi ? ' y comentarios opcionales de IA (16+).' : '.')] : []),
+            ...(o.practiceMembers ? ['Partidas de práctica, incluidas en todas las membresías, con notas de la A a la F' + (o.practiceAi ? ' y comentarios opcionales de IA (16+).' : '.')] : []),
             'El marco, la etiqueta y el título de tu rango. Puedes liderar un grupo y tener 8 ofertas abiertas en el Mercado Negro en vez de 4.',
             'Nunca cambia cómo juegas ni cómo puntúas. Los paquetes gratis siguen gratis para todos.',
           ],
