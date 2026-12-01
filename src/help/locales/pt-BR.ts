@@ -811,11 +811,11 @@ const ptBR: HelpText = {
               id: 'beta-reset',
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
-                "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. Quando o jogo for lançado nas lojas, nesta quinta-feira, a economia é zerada: itens, interceptações, Intel, negociações do Mercado Negro e trocas são zerados, e todo mundo começa do zero.",
-                "Sua conta, seus amigos e seus pacotes continuam, assim como seu XP, seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, os títulos de códigos e tudo o que você comprou na App Store ou no Google Play.",
+                "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. No reset do lançamento a economia recomeça do zero: o Intel vai a 0 e sua sequência recomeça, todas as interceptações e os itens delas são apagados (as de presente e de códigos também), trocas abertas e anúncios do Mercado Negro são cancelados, e os números de colecionável recomeçam.",
+                "Você mantém sua conta, seus amigos e seus pacotes, seu XP e seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, tudo o que comprou numa loja (planos e compras incluídos) e os presentes e títulos de criadores. Quem testou mantém o <b>Pin beta</b> e os títulos de testador.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
-                "Os planos de membro dados para o teste terminam no lançamento." + (o.intelZero ? " Sua sequência recomeça do dia 0." : ''),
-                "Quem testou vai ganhar uma recompensa especial pela ajuda.",
+                "O tempo de plano dado para o teste termina no reset. Os planos de membro abrem para venda no lançamento completo. Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
+                "Acha que algo deu errado? Escreva para <email/> com seu nome de usuário.",
                 "O aviso aparece no Cofre, no Mercado Negro e nas telas de trocas. Toque nele para ler mais, ou no X para escondê-lo naquele celular.",
               ],
             },
@@ -1076,7 +1076,7 @@ const ptBR: HelpText = {
           id: 'delete-account',
           q: 'Como excluo minha conta?',
           a: [
-            "No app: <b>Conta</b>, <b>Ajustes</b>, <b>Conta e acesso</b>, <b>Excluir conta</b>. Não dá para desfazer. Uma conta de visitante também é excluída ali, ou ao sair da conta.",
+            "No app: <b>Conta</b>, <b>Ajustes</b>, <b>Conta e acesso</b>, <b>Excluir conta</b> (a linha vermelha). Toque em <b>Enviar código</b> e digite o código de 6 dígitos que enviamos por e-mail: seu perfil e seu histórico de partidas são excluídos na hora. Não dá para desfazer. Uma conta de visitante também é excluída ali, ou ao sair da conta.",
             'Você também pode pedir por e-mail: veja <delete>Excluir sua conta</delete>.',
             "Excluir sua conta não cancela seu plano. Cancele primeiro na App Store ou no Google Play, ou você continuará sendo cobrado.",
           ],
@@ -1172,6 +1172,15 @@ const ptBR: HelpText = {
           ],
         },
         {
+          id: 'update-ready',
+          q: "O que significa o aviso “Atualização pronta”?",
+          a: [
+            "Uma versão nova já foi baixada. Toque em <b>Reiniciar</b> para concluir: leva só alguns segundos. Em alguns celulares o app pede para fechar e abrir o SpySocial de novo; faça isso.",
+            "Toque em <b>Depois</b> para escondê-lo por enquanto. Nada fica bloqueado.",
+            "Para jogar online você precisa da versão mais recente, então numa versão antiga não dá: a Home mostra <b>Atualize para jogar online</b> com um botão <b>Atualizar</b> que abre a App Store ou o Google Play. Tudo o que funciona offline continua funcionando.",
+          ],
+        },
+        {
           id: 'time-to-update',
           q: "O app diz Hora de atualizar",
           a: [
@@ -1184,7 +1193,7 @@ const ptBR: HelpText = {
           id: 'laggy',
           q: "O jogo está travando",
           a: [
-            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desative <b>Fundos animados</b>, <b>Itens brilhantes</b> ou <b>Grandes momentos</b>. Desativado = mais fluido em celulares antigos.",
+            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Ele desliga de uma vez <b>Fundos animados</b>, <b>Itens brilhantes</b>, <b>Agente em repouso</b>, <b>Brilho de carregamento</b> e <b>Pulsos e brilhos</b>. Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desligue o que quiser. <b>Grandes momentos</b> (comemorações completas, revelação de papéis e virada de cartas) tem o próprio interruptor: o Modo desempenho não mexe nele, e você pode desligá-lo à parte. Desativado = mais fluido em celulares antigos.",
             "Feche outros apps, reinicie o SpySocial e confira se você está numa conexão estável de Wi-Fi ou dados móveis.",
           ],
         },

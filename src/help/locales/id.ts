@@ -811,11 +811,11 @@ const id: HelpText = {
               id: 'beta-reset',
               q: "Aplikasi bilang semuanya direset sebelum peluncuran. Apa artinya?",
               a: [
-                "Kamu bermain di akses awal, selagi SpySocial masih disempurnakan. Saat game dirilis di toko aplikasi, hari Kamis ini, ekonominya direset: item, sadapan, Intel, transaksi Pasar Gelap, dan pertukaran direset, dan semua mulai dari nol.",
-                "Akun, teman, dan paketmu tetap ada, begitu juga XP, level, pencapaian, statistik, nilai permainan latihan, gelar dari kode, dan semua yang kamu beli di App Store atau Google Play.",
+                "Kamu bermain di akses awal, selagi SpySocial masih disempurnakan. Pada reset peluncuran, ekonomi mulai dari nol: Intel jadi 0 dan rentetan hariannya mulai lagi, semua sadapan beserta item-nya dihapus (termasuk yang dari hadiah dan kode), pertukaran yang terbuka dan listing Pasar Gelap dibatalkan, dan nomor koleksi mulai lagi.",
+                "Yang tetap ada: akun, teman, dan paketmu, XP dan level, pencapaian, statistik, nilai permainan latihan, semua yang kamu beli di toko aplikasi (termasuk keanggotaan dan pembelian), serta hadiah dan gelar dari kreator. Para penguji tetap punya <b>Pin Beta</b> dan gelar penguji.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
-                "Keanggotaan yang diberikan untuk uji coba berakhir saat peluncuran." + (o.intelZero ? " Rentetan harianmu mulai lagi dari hari 0." : ''),
-                "Para penguji akan mendapat hadiah khusus karena sudah membantu.",
+                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. Keanggotaan dibuka untuk dijual saat peluncuran penuh. Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
+                "Merasa ada yang salah? Kirim email ke <email/> dengan username-mu.",
                 "Pemberitahuan ini muncul di Brankas, Pasar Gelap, dan layar pertukaran. Ketuk untuk membaca lebih lanjut, atau ketuk X untuk menyembunyikannya di ponsel itu.",
               ],
             },
@@ -1076,7 +1076,7 @@ const id: HelpText = {
           id: 'delete-account',
           q: 'Bagaimana cara menghapus akunku?',
           a: [
-            "Di aplikasi: <b>Akun</b>, <b>Pengaturan</b>, <b>Akun & masuk</b>, <b>Hapus akun</b>. Ini tidak bisa dibatalkan. Akun tamu juga dihapus di sana, atau dengan keluar dari akun.",
+            "Di aplikasi: <b>Akun</b>, <b>Pengaturan</b>, <b>Akun & masuk</b>, <b>Hapus akun</b> (baris merah). Ketuk <b>Kirim Kode</b> dan ketik kode 6 digit yang kami kirim lewat email: profil dan riwayat permainanmu langsung dihapus. Ini tidak bisa dibatalkan. Akun tamu juga dihapus di sana, atau dengan keluar dari akun.",
             'Kamu juga bisa minta lewat email: lihat <delete>Hapus akunmu</delete>.',
             "Menghapus akunmu tidak membatalkan keanggotaanmu. Batalkan dulu di App Store atau Google Play, atau kamu akan terus ditagih.",
           ],
@@ -1172,6 +1172,15 @@ const id: HelpText = {
           ],
         },
         {
+          id: 'update-ready',
+          q: "Apa arti pop-up “Pembaruan siap”?",
+          a: [
+            "Versi baru sudah selesai diunduh. Ketuk <b>Mulai ulang</b> untuk menyelesaikannya: hanya beberapa detik. Di beberapa ponsel, aplikasi malah meminta kamu menutup lalu membuka SpySocial lagi; lakukan itu.",
+            "Ketuk <b>Nanti</b> untuk menyembunyikannya sementara. Tidak ada yang terkunci.",
+            "Main online butuh versi terbaru, jadi di versi lama kamu tidak bisa main online: Beranda menampilkan <b>Perbarui untuk bermain online</b> dengan tombol <b>Perbarui</b> yang membuka App Store atau Google Play. Semua fitur offline tetap berfungsi.",
+          ],
+        },
+        {
           id: 'time-to-update',
           q: "Aplikasi bilang Saatnya memperbarui",
           a: [
@@ -1184,7 +1193,7 @@ const id: HelpText = {
           id: 'laggy',
           q: "Game-nya lag",
           a: [
-            "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Untuk memilih satu per satu, matikan dulu <b>Mode performa</b>, lalu matikan <b>Latar bergerak</b>, <b>Item berkilau</b>, atau <b>Momen besar</b> satu per satu. Mati = lebih mulus di ponsel lama.",
+            "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Mode ini mematikan sekaligus <b>Latar bergerak</b>, <b>Item berkilau</b>, <b>Agen diam</b>, <b>Kilau pemuatan</b>, dan <b>Denyut dan cahaya</b>. Untuk memilih satu per satu, matikan dulu <b>Mode performa</b>, lalu matikan yang kamu mau. <b>Momen besar</b> (selebrasi penuh, pengungkapan peran, dan pembalikan kartu) punya sakelar sendiri: Mode performa tidak menyentuhnya, dan kamu bisa mematikannya terpisah. Mati = lebih mulus di ponsel lama.",
             "Tutup aplikasi lain, mulai ulang SpySocial, dan pastikan koneksi Wi-Fi atau data selulermu stabil.",
           ],
         },

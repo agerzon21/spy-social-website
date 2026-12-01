@@ -841,11 +841,11 @@ const en: HelpText = {
               id: 'beta-reset',
               q: "The app says everything resets before launch. What does that mean?",
               a: [
-                "You’re playing in early access, while SpySocial is still being finished. When the game releases on the stores, this Thursday, the economy resets: items, Intercepts, Intel, Black Market deals and trades are reset, and everyone starts from scratch.",
-                "Your account, friends and packs stay, and so do your XP, level, achievements, stats, Practice Game grades, titles from codes and anything bought in a store.",
+                "You’re playing in early access, while SpySocial is still being finished. At the launch reset the economy starts from scratch: Intel goes to 0 and your daily streak starts again, all Intercepts and the items from them are wiped (gift and code ones too), open trades and Black Market listings are cancelled, and collectible numbers start over.",
+                "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
-                "Memberships given for the test end at launch." + (o.intelZero ? " Your daily streak starts again from day 0." : ''),
-                "Testers get a special reward for helping.",
+                "Membership time given for the test ends at the reset. Memberships open for sale at full launch. Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.",
+                "Think something went wrong? Email <email/> with your username.",
                 "The note shows in the Vault, the Black Market and the trading screens. Tap it to read more, or tap X to hide it on that phone.",
               ],
             },
@@ -1106,7 +1106,7 @@ const en: HelpText = {
           id: 'delete-account',
           q: 'How do I delete my account?',
           a: [
-            "In the app: <b>Account</b>, <b>Settings</b>, <b>Account & Sign-In</b>, <b>Delete Account</b>. It can’t be undone. A guest account is deleted there too, or by signing out.",
+            "In the app: <b>Account</b>, <b>Settings</b>, <b>Account & Sign-In</b>, <b>Delete Account</b> (the red row). Tap <b>Send Code</b> and type the 6-digit code we email you: your profile and game history are deleted at once. It can’t be undone. A guest account is deleted there too, or by signing out.",
             'You can also ask us by email: see <delete>Delete your account</delete>.',
             "Deleting your account doesn’t cancel your membership. Cancel it in the App Store or Google Play first, or you’ll keep being charged.",
           ],
@@ -1202,6 +1202,15 @@ const en: HelpText = {
           ],
         },
         {
+          id: 'update-ready',
+          q: "What does the “Update ready” pop-up mean?",
+          a: [
+            "A new version has finished downloading. Tap <b>Restart</b> to finish: it takes a couple of seconds. On some phones the app asks you to close and reopen SpySocial instead; do that.",
+            "Tap <b>Later</b> to hide it for now. Nothing is locked.",
+            "Online play needs the latest version, so you can’t play online on an older one: Home shows <b>Update to play online</b> with an <b>Update</b> button that opens the App Store or Google Play. Everything offline still works.",
+          ],
+        },
+        {
           id: 'time-to-update',
           q: 'The app says Time to Update',
           a: [
@@ -1214,7 +1223,7 @@ const en: HelpText = {
           id: 'laggy',
           q: 'The game is laggy',
           a: [
-            'Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). To pick them one by one, turn <b>Performance mode</b> off first, then switch off <b>Moving backgrounds</b>, <b>Shiny items</b> or <b>Big moments</b>. Off = smoother on older phones.',
+            "Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). It switches off <b>Moving backgrounds</b>, <b>Shiny items</b>, <b>Hero agent idle</b>, <b>Loading shimmer</b> and <b>Pulses and glows</b> together. To pick them one by one, turn <b>Performance mode</b> off first, then switch off what you like. <b>Big moments</b> (full celebrations, role reveals and card flips) has its own switch: Performance mode leaves it alone, and you can turn it off separately. Off = smoother on older phones.",
             'Close other apps, restart SpySocial, and check you’re on a steady Wi-Fi or mobile connection.',
           ],
         },
