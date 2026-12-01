@@ -52,6 +52,17 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 'practice-with-membership',
+    date: 'December 1, 2026',
+    undated: true,
+    text: {
+      en: {
+        title: 'Practice Games come with membership',
+        body: 'Practice Games are now included with every membership. Train your skills whenever you like.',
+      },
+    },
+  },
+  {
     id: 'update-nov-30',
     date: 'November 30, 2026',
     text: {
