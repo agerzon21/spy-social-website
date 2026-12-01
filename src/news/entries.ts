@@ -52,6 +52,20 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 'update-dec-1',
+    date: 'December 1, 2026',
+    text: {
+      en: {
+        title: 'App update: new welcome screen and smoother updates',
+        body: 'A new welcome screen gives new and returning players their own door, and sign-up now checks your username as you type. When an update is ready, a pop-up offers Restart now, and Settings shows “You’re up to date.” Before your first online game you play a short tutorial, and the Spy Sketch tutorial has two new tool tips. Short tips in the Vault explain Intercepts and Trade Up. The web version has the new welcome screen too.',
+      },
+      ru: {
+        title: 'Обновление приложения за 1 декабря',
+        body: 'Новый экран приветствия даёт новым и возвращающимся игрокам отдельный вход, а при регистрации имя пользователя проверяется прямо при вводе. Когда обновление готово, всплывает окно «Перезапустить сейчас», а в настройках появилась строка «У вас последняя версия». Перед первой онлайн-игрой нужно пройти короткое обучение, а в обучении Spy Sketch появились две новые подсказки про инструменты. Короткие подсказки в Тайнике объясняют Перехваты и обмен. Веб-версия тоже получила новый экран приветствия.',
+      },
+    },
+  },
+  {
     id: 'practice-with-membership',
     date: 'December 1, 2026',
     undated: true,
