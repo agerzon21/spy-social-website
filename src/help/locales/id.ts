@@ -341,7 +341,7 @@ const id: HelpText = {
                     : 'Ketuk <b>Terjemahkan</b> pada pesan untuk membacanya dalam bahasamu.',
                 ]
               : ['Di room privat, host memilih bahasa permainan untuk rahasia dan petunjuk.', ...(o.autoTranslation ? ['Untuk member, pesan dalam bahasa lain diterjemahkan ke bahasamu otomatis. Untuk menerjemahkan hanya saat diketuk, matikan <b>Terjemahkan pesan otomatis</b> di Pengaturan.'] : [])]),
-            ...(o.autoTranslation ? ['Main online bisa menawarkan untuk menambahkan bahasamu ke penerjemah bawaan ponsel. Ini opsional, dan membuat baris bahasa Inggris di chat tetap diterjemahkan saat penerjemah kami sibuk.'] : []),
+            ...(o.autoTranslation ? ['Terjemahan chat gratis untuk semua: dikerjakan penerjemah bawaan ponselmu, dan pesannya ditandai <b>Diterjemahkan oleh ponselmu</b>. Member mendapat terjemahan AI yang lebih pintar dan paham permainannya. Main online bisa menawarkan untuk menambahkan bahasamu ke penerjemah ponsel.'] : []),
             ...(o.autoTranslation ? ["Di bawah pesan yang diterjemahkan, ketuk <b>Lihat aslinya</b> untuk membacanya seperti aslinya."] : []),
             ...(o.u6153 ? ["Saat kamu mengganti bahasa di <b>Pengaturan</b>, aplikasi menampilkan indikator memuat sampai beralih ke bahasa baru."] : []),
           ],

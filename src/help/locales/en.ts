@@ -371,7 +371,7 @@ const en: HelpText = {
                     : 'Tap <b>Translate</b> on a message to read it in your language.',
                 ]
               : ['In a private room, the host picks the game’s language for the secret and the hints.', ...(o.autoTranslation ? ['For members, messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'] : [])]),
-            ...(o.autoTranslation ? ['Play Online may offer to add your language to your phone’s own translator. It’s optional, and it keeps English chat lines translated when our translator is busy.'] : []),
+            ...(o.autoTranslation ? ['Chat translation is free for everyone: your phone’s built-in translator does it, and the message is marked <b>Translated by your phone</b>. Members get smarter AI translation that understands the game. Play Online may offer to add your language to your phone’s translator.'] : []),
             ...(o.autoTranslation ? ["Under a translated message, tap <b>Show original</b> to read it as it was written."] : []),
             ...(o.u6153 ? ["When you switch language in <b>Settings</b>, the app shows a loader while it turns to the new language."] : []),
           ],
