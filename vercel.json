@@ -330,17 +330,7 @@
       "permanent": false
     },
     {
-      "source": "/download",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/app",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/get",
+      "source": "/(download|app|get){/}?",
       "destination": "/",
       "permanent": false
     },

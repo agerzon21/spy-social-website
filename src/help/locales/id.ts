@@ -282,7 +282,7 @@ const id: HelpText = {
             o.practiceMembers ? "<b>Langkah 2, Permainan latihan</b> (khusus anggota): permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir." : "<b>Langkah 2, Permainan latihan:</b> permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir.",
             'Setiap langkah tutorial atau permainan latihan punya kartu pelatih yang menjelaskan apa yang harus dilakukan. Setelah tombol utamanya diketuk, kontrol yang perlu dipakai tetap menyala sampai dipakai, dan kamu bisa keluar dari kartu mana pun.',
             "Tiap game punya empat: sebagai warga atau mata-mata, di meja 4 atau 8 pemain. Nilai A di kedelapannya memberimu gelar <b>Nilai Sempurna</b> (khusus akun tersimpan).",
-            "Tutorial tiap game harus dilulusi sebelum kamu bisa memainkan game itu online, dengan akun tersimpan (nilai A–D mana pun lulus). Game latihan tidak diperlukan. Malam Game tidak pernah memintanya.",
+            "Tutorial tiap game harus dilulusi sebelum kamu bisa memainkan game itu online, dengan akun tersimpan (nilai A–D mana pun lulus). Permainan latihan tidak diperlukan. Malam Permainan tidak pernah memintanya.",
           ],
         },
         ...(o.practiceMembers
@@ -489,7 +489,7 @@ const id: HelpText = {
           a: [
             'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
-            ...(o.launch ? [] : ['Tukar-menukar nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
+            ...(o.launch ? [] : ['Pertukaran nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
             ...(o.launch ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
             'Tiap pihak menawarkan sampai 10 item, dan keduanya mengonfirmasi sebelum pertukaran terjadi. Pertukaran besar meminta kode yang kami kirim lewat email.',
             ...(o.interceptsInTrades ? ['Orang dewasa juga bisa memasukkan sadapan yang belum dibuka ke pertukaran: pilih berapa dari tiap tingkat. Masing-masing dihitung sebagai satu dari 10 item.'] : []),
@@ -565,7 +565,7 @@ const id: HelpText = {
             'Orang dewasa yang bisa bertukar: akun minimal 7 hari, email terkonfirmasi, 3 permainan yang dihitung, dan pertukaran tidak sedang dijeda.',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
             'Pemain di bawah 18 tahun bisa melihat, tapi tidak bisa membeli, menjual, atau menawar.',
-            ...(o.launch ? [] : ['Pasar Gelap ditutup bersama tukar-menukar sampai reset.']),
+            ...(o.launch ? [] : ['Pasar Gelap ditutup bersama pertukaran sampai reset.']),
             "Item dengan tanda hadiah berasal dari hadiah atau kode: tetap di akunmu.",
           ],
         },
@@ -725,7 +725,7 @@ const id: HelpText = {
           a: [
             'Mata uang yang kamu dapat dengan bermain: dari permainanmu, permainan pertama tiap hari dan rentetan harian, serta dari menghancurkan duplikat.',
             'Rentetan harianmu: satu permainan Main online sehari menjaganya. Permainan yang kamu mulai sebelum hari baru juga menjaganya, walau selesai setelahnya.',
-            o.launch ? 'Intel tidak pernah dijual dan tidak bernilai uang. Orang dewasa memakainya di Pasar Gelap dan bisa menukarnya dengan orang dewasa lain.' : "Intel tidak pernah dijual dan tidak bernilai uang. Orang dewasa bisa menukarnya dengan orang dewasa lain dan memakainya di Pasar Gelap. Selama beta, semua transaksi dibatalkan sebelum peluncuran resmi.",
+            o.launch ? 'Intel tidak pernah dijual dan tidak bernilai uang. Orang dewasa memakainya di Pasar Gelap dan bisa menukarnya dengan orang dewasa lain.' : "Intel tidak pernah dijual dan tidak bernilai uang. Pertukaran dan Pasar Gelap nonaktif sampai reset.",
             'Setiap perubahan Intel-mu tercatat sebagai satu baris di catatan Intel-mu, beserta alasannya. Lihat milikmu di <b>Riwayat Intel</b>, di dalam “Cara Kerja Intel”, pada pembaruan terbaru aplikasi.',
             'Di <b>Brankas</b>, Intel-mu punya ubin sendiri, tumpukan yang tumbuh sesuai jumlahnya. Ketuk untuk melihat yang didapat hari ini, didapat seluruhnya, dan dipakai seluruhnya. Intel yang tertahan di penawaran Pasar Gelap yang masih terbuka dihitung terpakai sampai kembali.',
           ],

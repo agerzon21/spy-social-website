@@ -291,7 +291,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               ...(o.practiceAi
                 ? ["Les membres ont une note de A à F à chaque partie et, si tu as 16 ans ou plus et que tu touches <b>Essayer</b> quand l'appli le propose, des conseils facultatifs de l'IA sur tes phrases pendant la partie ; pour les autres, c'est le téléphone qui note. Pour arrêter, désactive <b>Noter mes phrases d'entraînement avec l'IA</b> dans les Réglages. Une ligne qui ne fait que renvoyer la question (« Et toi, t'en penses quoi ? ») n'est pas une réponse : elle a une note basse."]
                 : []),
-              "Les tutoriels restent gratuits pour tous, et en réussir un compte toujours pour Jouer en ligne.",
+              "Les tutoriels restent gratuits pour tous. Il faut réussir le tutoriel d’un jeu (n’importe quelle note de A à D) avant d’y jouer en ligne.",
               "Sans abonnement, <b>Partie d'entraînement</b> sur la dernière carte du tutoriel est grisé et indique « L'entraînement est réservé aux membres ». Le tutoriel compte quand même. La ligne en dessous est un lien vers <b>Membres</b>.",
               "La note du téléphone lui-même, quand l'avis de l'IA est désactivé, traite de la même façon une ligne qui ne fait que renvoyer la question.",
             ],
@@ -721,7 +721,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           'La monnaie que tu gagnes en jouant : avec tes parties, ta première partie du jour et ta série quotidienne, et en déchiquetant des doublons.',
           'Ta série : une partie de Jouer en ligne par jour la garde. Une partie lancée avant le nouveau jour la garde aussi, même si elle finit après.',
-          o.launch ? "L'Intel n'est jamais vendu et n'a aucune valeur en argent. Les adultes le dépensent au Marché noir et peuvent l'échanger avec d'autres adultes." : "L’Intel n’est jamais vendu et n’a aucune valeur en argent. Les adultes peuvent l’échanger avec d’autres adultes et le dépenser au Marché noir. Pendant la bêta, tous les échanges sont annulés avant le lancement officiel.",
+          o.launch ? "L'Intel n'est jamais vendu et n'a aucune valeur en argent. Les adultes le dépensent au Marché noir et peuvent l'échanger avec d'autres adultes." : "L’Intel n’est jamais vendu et n’a aucune valeur en argent. Les échanges et le Marché noir sont désactivés jusqu’à la réinitialisation.",
           "Chaque changement de ton Intel est une ligne de ton registre Intel, avec son motif. Consulte le tien dans <b>Historique d'Intel</b>, depuis « Comment fonctionne l'Intel », sur la dernière mise à jour de l'appli.",
           "Dans le <b>Coffre</b>, ton Intel a sa propre tuile, une pile qui grandit avec le montant. Touche-la pour voir ce que tu as gagné aujourd'hui, gagné en tout et dépensé en tout. L'Intel bloqué dans une offre ouverte du Marché noir compte comme dépensé jusqu'à son retour.",
         ],
