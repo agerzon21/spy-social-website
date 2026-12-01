@@ -584,7 +584,7 @@ const Privacy: React.FC = () => {
         </Item>
         <Item label="Translations">
           {PRIVACY.autoTranslation &&
-            "Chat messages, questions and answers written in a language other than your app's language are translated for you automatically, unless you turn off Translate messages automatically in the app's Settings; then a message is translated only when you tap Translate on it. Messages in your own language aren't translated. "}
+            "Members see chat messages, questions and answers written in a language other than their app's language translated automatically, unless they turn off Translate messages automatically in the app's Settings; other players see the message as written. When a member reads a message, our service may send its text to OpenAI to translate it, but only if the player who wrote it is 16 or older and chose Translate in the app's \"Before You Translate\" note that names OpenAI. Your own message is never sent for translation unless a member is reading it. "}
           {PRIVACY.autoTranslation ? 'To translate a message' : 'When you tap Translate on a message'}, the app asks
           our translation service, which sends the text to {serverTranslator} and keeps the translation for 24 hours,
           so other players reading the same message get it without sending it again.{backupTranslation}
@@ -702,7 +702,7 @@ const Privacy: React.FC = () => {
         <Item label="Usage Data">
           Simple events about how the app is used (for example which screens are opened and which features are used),
           recorded by our own servers and kept for 180 days. They contain no message text. We don't use third-party
-          analytics or advertising trackers.{' '}
+          analytics or advertising trackers. When an account is deleted, its usage events stay until their 180 days are up, with the account's old ID but no name, email or other detail that says who it was.{' '}
           {/* LIVE.launchSite: the Beta Pin's window and the testers' early features ended at the launch (site-launch-walk). */}
           {PRIVACY.launchSite
             ? "Until version 2.2's full launch, we also used these events and your device's platform to recognize saved accounts that used a test version of the app (on iPhone, Android or the web) and were created before the pre-launch reset, and gave them a Beta Pin for their avatar as a thank-you; we keep only that the account has it. Until the launch, we also used them, with the app's version, to let saved accounts that recently used a test version on a phone try features that weren't open to everyone yet."
@@ -1282,6 +1282,7 @@ const Privacy: React.FC = () => {
         {PRIVACY.scheduledRetention
           ? `, and security logs (such as sign-ups, sign-ins, ${PRIVACY.passwordless ? 'sign-in codes sent' : PRIVACY.emailCodes22 ? 'sign-in codes sent, password resets' : 'password resets'} and email changes, which can include your email address and IP address) for 180 days.`
           : '.'}{' '}
+        When an account is deleted, its usage events stay until their 180 days are up, with the account's old ID but no name, email or other detail that says who it was.{' '}
         Rate-limit notes are deleted after 2 days, notes about joining rooms after 24 hours, and the coded records of
         account emails and sign-up requests {PRIVACY.retentionSweep ? 'after a day' : 'after a day of no use, the next time a request clears them'}.
         {PRIVACY.unconfirmedSignups ? ' An email sign-up that is never confirmed is deleted about 24 hours after the last confirmation email we sent for it.' : ''}
