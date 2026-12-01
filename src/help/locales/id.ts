@@ -282,7 +282,7 @@ const id: HelpText = {
             o.practiceMembers ? "<b>Langkah 2, Permainan latihan</b> (khusus anggota): permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir." : "<b>Langkah 2, Permainan latihan:</b> permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir.",
             'Setiap langkah tutorial atau permainan latihan punya kartu pelatih yang menjelaskan apa yang harus dilakukan. Setelah tombol utamanya diketuk, kontrol yang perlu dipakai tetap menyala sampai dipakai, dan kamu bisa keluar dari kartu mana pun.',
             "Tiap game punya empat: sebagai warga atau mata-mata, di meja 4 atau 8 pemain. Nilai A di kedelapannya memberimu gelar <b>Nilai Sempurna</b> (khusus akun tersimpan).",
-            o.launch ? "Lulus tutorial sebuah game membuka Main online untuk game itu (dengan akun tersimpan). Permainan latihan tidak diperlukan. Malam Permainan tidak pernah memintanya." : "Saat ini kamu tidak perlu keduanya untuk main online. Malam Permainan tidak pernah memintanya.",
+            "Tutorial tiap game harus dilulusi sebelum kamu bisa memainkan game itu online, dengan akun tersimpan (nilai A–D mana pun lulus). Game latihan tidak diperlukan. Malam Game tidak pernah memintanya.",
           ],
         },
         ...(o.practiceMembers
@@ -295,7 +295,7 @@ const id: HelpText = {
                 ...(o.practiceAi
                   ? ['Anggota mendapat nilai huruf di setiap permainan dan, kalau kamu berusia 16 tahun ke atas dan mengetuk <b>Coba</b> saat aplikasi bertanya, masukan AI opsional untuk kalimatmu saat bermain; untuk yang lain, ponsel yang menilai. Untuk berhenti, matikan <b>Nilai kalimat latihanku dengan AI</b> di Pengaturan. Baris yang hanya membalikkan pertanyaan (“Kamu sendiri bagaimana?”) bukan jawaban, jadi nilainya rendah.']
                   : []),
-                'Tutorial tetap gratis untuk semua orang, dan lulus salah satunya tetap dihitung untuk Main online.',
+                'Tutorial tetap gratis untuk semua orang. Kamu harus lulus tutorial sebuah game (nilai A–D mana pun) sebelum bisa memainkannya online.',
                 'Tanpa keanggotaan, <b>Permainan latihan</b> di kartu terakhir tutorial berwarna abu-abu dan bertuliskan «Permainan latihan khusus anggota». Tutorial tetap dihitung. Baris di bawahnya adalah tautan ke <b>Keanggotaan</b>.',
                 'Nilai dari ponsel sendiri, saat umpan balik AI mati, memperlakukan kalimat yang hanya membalikkan pertanyaan dengan cara yang sama.',
               ],
@@ -489,16 +489,14 @@ const id: HelpText = {
           a: [
             'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
-            ...(o.launch ? [] : ['Selama uji beta, sampai reset sebelum peluncuran, aturan umur akun, permainan yang dihitung, dan perangkat baru tidak berlaku: setiap pemain dewasa bisa bertukar begitu email-nya dikonfirmasi.']),
+            ...(o.launch ? [] : ['Tukar-menukar nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
             ...(o.launch ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
             'Tiap pihak menawarkan sampai 10 item, dan keduanya mengonfirmasi sebelum pertukaran terjadi. Pertukaran besar meminta kode yang kami kirim lewat email.',
             ...(o.interceptsInTrades ? ['Orang dewasa juga bisa memasukkan sadapan yang belum dibuka ke pertukaran: pilih berapa dari tiap tingkat. Masing-masing dihitung sebagai satu dari 10 item.'] : []),
-            ...(o.interceptsInTrades && !o.launch ? ['Selama uji beta, sampai reset sebelum peluncuran, sadapan belum dibuka apa pun bisa masuk pertukaran, dari mana pun asalnya. Toh sadapan mulai dari nol saat peluncuran.'] : []),
             'Yang kamu masukkan ke pertukaran yang masih terbuka disimpan untuknya: tidak bisa masuk ke pertukaran lain atau ke Pasar Gelap pada saat yang sama. Jika Intel dalam pertukaran terpakai sebelum pertukaran terjadi, muncul peringatan di sisi itu, dan pertukaran tidak bisa terjadi sampai jumlahnya diturunkan.',
             'Aplikasi menandai item yang bisa ditukar. Keanggotaan dan isinya, hadiah level, dan item dari game arkade tidak pernah bisa.' + (o.gnRewardsRules ? " Begitu juga yang berasal dari kode, atau yang kami atau staf kami berikan kepadamu: tetap di akunmu." : " Begitu juga yang berasal dari kode, atau yang kami atau staf kami berikan kepadamu, termasuk Pilihan Developer: tetap di akunmu.") + (o.launch ? " Intel tidak pernah terikat ke satu akun, dari mana pun asalnya." : ''),
             "Item dengan tanda hadiah berasal dari hadiah atau kode: tetap di akunmu.",
             'Intel hanya bisa ditukar antar orang dewasa.',
-            ...(o.launch ? [] : ["Selama uji beta, sampai reset sebelum peluncuran, semua pemain dewasa juga bisa menukar Intel." + (o.intelZero ? " Tepat sebelum peluncuran, Intel setiap akun menjadi 0, termasuk Intel yang didapat selama uji coba." : " Saat reset sebelum peluncuran, semua Intel yang ditukar dikembalikan: yang memberi mendapatkannya kembali, dan setiap orang hanya menyimpan Intel yang ia dapatkan sendiri."), "Item dari kode atau hadiah tetap di akunmu: tidak bisa ditukar, dijual, atau dipakai di Tukar Tambah. (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"]),
             'Membeli atau menjual item, Intel, atau akun dengan uang sungguhan melanggar aturan.',
           ],
         },
@@ -537,7 +535,6 @@ const id: HelpText = {
           a: [
             'Pertukaran dijeda sebentar setelah email atau cara masuk berubah, setelah masuk dari perangkat baru, setelah kamu membatalkan pertukaranmu (30 hari), atau saat kamu menguncinya sendiri.',
             'Jeda karena perangkat baru berlangsung 24 jam; karena perubahan email atau cara masuk, 3 hari.',
-            ...(o.launch ? [] : ['Selama uji beta, sampai reset sebelum peluncuran, masuk di perangkat baru atau mengganti email atau cara masuk tidak menjeda pertukaran.']),
             'Ini melindungi itemmu kalau ada orang lain yang masuk ke akunmu.',
             'Kami juga bisa menjeda pertukaran sebuah akun, untuk melindunginya atau selama kami memeriksa dugaan penipuan.',
             "Pemeriksaan permainan adil menjeda pertukaran dan Pasar Gelap selama berlangsung. Selama reputasimu Diblokir, tukar item, hadiah, dan Pasar Gelap tetap tertutup sampai reputasi pulih: lihat <b>Reputasi</b> di Pengaturan.",
@@ -567,9 +564,8 @@ const id: HelpText = {
           a: [
             'Orang dewasa yang bisa bertukar: akun minimal 7 hari, email terkonfirmasi, 3 permainan yang dihitung, dan pertukaran tidak sedang dijeda.',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
-            ...(o.launch ? [] : ['Selama uji beta, sampai reset sebelum peluncuran, aturan umur akun dan permainan yang dihitung juga tidak berlaku di sini.']),
             'Pemain di bawah 18 tahun bisa melihat, tapi tidak bisa membeli, menjual, atau menawar.',
-            ...(o.launch ? [] : ["Selama beta, semua pemain dewasa bisa membeli dan menjual di sini. Semua penjualan selama pengujian dibatalkan sebelum peluncuran: pembeli mendapatkan kembali Intel yang dibayarnya, dan penjual mengembalikan apa yang diterimanya."]),
+            ...(o.launch ? [] : ['Pasar Gelap ditutup bersama tukar-menukar sampai reset.']),
             "Item dengan tanda hadiah berasal dari hadiah atau kode: tetap di akunmu.",
           ],
         },
@@ -1170,16 +1166,16 @@ const id: HelpText = {
             'Pembaruan diunduh di latar belakang. Tutup SpySocial sepenuhnya (geser keluar), buka, lalu tutup dan buka sekali lagi.',
             'Kalau itu versi baru di App Store atau Google Play, perbarui di sana.',
             'Versi lama aplikasi masih bisa dibuka, tetapi fitur online memerlukan pembaruan.',
-            "Kalau ada pembaruan yang sudah diunduh dan menunggu, aplikasi menampilkan <b>Pembaruan siap</b>. Ketuk <b>Mulai ulang</b> untuk menyelesaikannya, atau <b>Nanti</b> untuk menunggu.",
+            "Kalau ada pembaruan yang sudah diunduh dan menunggu, aplikasi menampilkan <b>Pembaruan siap</b>. Ketuk <b>Perbarui sekarang</b> untuk menyelesaikannya, atau <b>Nanti</b> untuk menunggu.",
           ],
         },
         {
           id: 'update-ready',
           q: "Apa arti pop-up “Pembaruan siap”?",
           a: [
-            "Versi baru sudah selesai diunduh. Ketuk <b>Mulai ulang</b> untuk menyelesaikannya: hanya beberapa detik. Di beberapa ponsel, aplikasi malah meminta kamu menutup lalu membuka SpySocial lagi; lakukan itu.",
+            "Versi baru sudah selesai diunduh. Ketuk <b>Perbarui sekarang</b> untuk menyelesaikannya: hanya beberapa detik. Di beberapa ponsel, aplikasi malah meminta kamu menutup lalu membuka SpySocial lagi; lakukan itu.",
             "Ketuk <b>Nanti</b> untuk menyembunyikannya sementara. Tidak ada yang terkunci.",
-            "Main online butuh versi terbaru, jadi di versi lama kamu tidak bisa main online: Beranda menampilkan <b>Perbarui untuk bermain online</b> dengan tombol <b>Perbarui</b> yang membuka App Store atau Google Play. Semua fitur offline tetap berfungsi.",
+            "Main online butuh versi terbaru, jadi di versi lama kamu tidak bisa main online: Beranda menampilkan <b>Perbarui sekarang</b> yang membuka App Store atau Google Play. Semua fitur offline tetap berfungsi.",
           ],
         },
         {

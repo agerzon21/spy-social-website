@@ -282,7 +282,7 @@ const es: HelpText = {
             o.practiceMembers ? "<b>Paso 2, Partidas de práctica</b> (para miembros): partidas completas de 5 a 9 minutos contra agentes de IA, con nota de la A a la F. Se desbloquean al superar el tutorial de ese juego, y puedes seguir donde la dejaste." : "<b>Paso 2, Partidas de práctica:</b> partidas completas de 5 a 9 minutos contra agentes de IA, con nota de la A a la F. Se desbloquean al superar el tutorial de ese juego, y puedes seguir donde la dejaste.",
             'Cada paso de un tutorial o de una partida de práctica tiene una tarjeta de guía que dice qué hacer. Al tocar su botón principal, el control que hay que usar sigue iluminado hasta que se use, y se puede salir desde cualquier tarjeta.',
             "Cada juego tiene cuatro: como local o como espía, en una mesa de 4 o de 8. Una A en las ocho te da el título <b>Puras A</b> (solo cuentas guardadas).",
-            o.launch ? "Superar el tutorial de un juego abre Jugar en línea para ese juego (con una cuenta guardada). Las partidas de práctica no hacen falta. La Noche de Juegos nunca lo pide." : "Hoy no necesitas ninguno de los dos para jugar en línea. La Noche de Juegos nunca los pide.",
+            "Debes superar el tutorial de cada juego antes de jugarlo en línea, con una cuenta guardada (vale cualquier nota de A a D). Las partidas de práctica no hacen falta. La Noche de Juegos nunca lo pide.",
           ],
         },
         ...(o.practiceMembers
@@ -295,7 +295,7 @@ const es: HelpText = {
                 ...(o.practiceAi
                   ? ['Los miembros reciben una nota de la A a la F en cada partida y, si tienes 16 años o más y tocas <b>Probar</b> cuando la app lo pregunta, comentarios opcionales de IA sobre tus frases mientras juegas; para los demás, puntúa el teléfono. Para dejar de recibirlos, desactiva <b>Puntuar mis frases de práctica con IA</b> en Ajustes. Una línea que solo devuelve la pregunta (“¿Y tú qué opinas?”) no es una respuesta, así que puntúa bajo.']
                   : []),
-                'Los tutoriales siguen siendo gratis para todos, y superar uno sigue contando para Jugar en línea.',
+                'Los tutoriales siguen siendo gratis para todos. Debes superar el tutorial de un juego (vale cualquier nota de A a D) antes de jugarlo en línea.',
                 'Sin membresía, <b>Partida de práctica</b> en la última tarjeta del tutorial aparece en gris y dice «Las partidas de práctica son para miembros». El tutorial sigue contando. La línea de debajo es un enlace a <b>Membresía</b>.',
                 'La nota del propio teléfono, cuando la opinión de la IA está desactivada, trata igual una línea que solo devuelve la pregunta.',
               ],
@@ -489,16 +489,14 @@ const es: HelpText = {
           a: [
             'Intercambias con amigos, en la app o en play.spysocial.app con tu sesión iniciada. Necesitas una cuenta de al menos 7 días, el correo confirmado y 3 partidas que cuenten (partidas terminadas que suman a tus estadísticas, con al menos otras 2 cuentas guardadas en otros teléfonos).',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
-            ...(o.launch ? [] : ['Durante la prueba beta, hasta el reinicio previo al lanzamiento, no se aplican las reglas de antigüedad de la cuenta, partidas contadas ni dispositivo nuevo: cualquier jugador adulto puede intercambiar en cuanto confirme su correo.']),
+            ...(o.launch ? [] : ['Los intercambios están desactivados hasta el reinicio (antes del 7 de diciembre, quizá antes).']),
             ...(o.launch ? ["Los testers que jugaron 3 partidas que cuentan durante la prueba beta no necesitan otras 3."] : ["Los testers que jueguen 3 partidas que cuenten durante la prueba beta no necesitarán otras 3 después del lanzamiento."]),
             'Cada lado ofrece hasta 10 objetos, y los dos confirman antes de que se haga. Los intercambios grandes piden un código que te enviamos por correo.',
             ...(o.interceptsInTrades ? ['Los adultos también pueden poner intercepciones sin abrir en un intercambio: eligen cuántas de cada nivel. Cada una cuenta como uno de los 10.'] : []),
-            ...(o.interceptsInTrades && !o.launch ? ['Durante la beta, hasta el reinicio previo al lanzamiento, cualquier intercepción sin abrir puede entrar en un intercambio, sea cual sea su origen. De todos modos, las intercepciones empiezan de cero con el lanzamiento.'] : []),
             'Lo que pones en un intercambio abierto queda reservado para él: no puede ir a otro intercambio ni al Mercado Negro al mismo tiempo. Si el Intel de un intercambio se gasta antes de que se haga, aparece un aviso en ese lado y el intercambio no puede hacerse hasta que se baje la cantidad.',
             'La app marca qué objetos se pueden intercambiar. La membresía y lo que incluye, las recompensas de nivel y los objetos de los juegos arcade nunca se pueden.' + (o.gnRewardsRules ? " Tampoco lo que venga de un código ni lo que te demos nosotros o nuestro equipo: se queda en tu cuenta." : " Tampoco lo que venga de un código ni lo que te demos nosotros o nuestro equipo, incluida una Elección del desarrollador: se queda en tu cuenta.") + (o.launch ? " El Intel nunca queda ligado a una cuenta, venga de donde venga." : ''),
             "Los objetos con marca de regalo vienen de un regalo o de un código: se quedan en tu cuenta.",
             'El Intel solo se puede intercambiar entre adultos.',
-            ...(o.launch ? [] : ["Durante la prueba beta, hasta el reinicio previo al lanzamiento, todos los jugadores adultos también pueden intercambiar Intel." + (o.intelZero ? " Justo antes del lanzamiento, el Intel de cada cuenta pasa a 0, incluido el que se ganó en la prueba." : " Con el reinicio previo al lanzamiento se devuelve todo el Intel intercambiado: quien lo dio lo recupera y cada uno se queda solo con el Intel que ganó."), "Los objetos de un código o un regalo se quedan en tu cuenta: no se pueden intercambiar, vender ni usar en un Canje. (Los objetos de regalo de antes del 26 de noviembre se pueden intercambiar hasta el reinicio previo al lanzamiento, que los elimina.)"]),
             'Comprar o vender objetos, Intel o cuentas por dinero real va contra las reglas.',
           ],
         },
@@ -537,7 +535,6 @@ const es: HelpText = {
           a: [
             'Los intercambios se pausan un tiempo tras un cambio de correo o de forma de inicio de sesión, tras iniciar sesión en un dispositivo nuevo, tras revertir tus intercambios (30 días) o cuando los bloqueas tú.',
             'La pausa por un dispositivo nuevo dura 24 horas; la de un cambio de correo o de inicio de sesión, 3 días.',
-            ...(o.launch ? [] : ['Durante la prueba beta, hasta el reinicio previo al lanzamiento, iniciar sesión en un dispositivo nuevo o cambiar el correo o el método de inicio de sesión no pausa los intercambios.']),
             'Así se protegen tus objetos si alguien más entra en tu cuenta.',
             'También podemos pausar nosotros los intercambios de una cuenta, para protegerla o mientras revisamos un posible fraude.',
             "Una revisión de juego limpio pausa los intercambios y el Mercado Negro mientras dura. Con la reputación Bloqueada, los intercambios, los regalos y el Mercado Negro siguen cerrados hasta que se recupere: mira <b>Reputación</b> en Ajustes.",
@@ -567,9 +564,8 @@ const es: HelpText = {
           a: [
             'Los adultos que pueden intercambiar: una cuenta de al menos 7 días, el correo confirmado, 3 partidas que cuenten y sin pausa de intercambios.',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
-            ...(o.launch ? [] : ['Durante la prueba beta, hasta el reinicio previo al lanzamiento, aquí tampoco se aplican las reglas de antigüedad de la cuenta ni de partidas contadas.']),
             'Los menores de 18 pueden mirar, pero no comprar, vender ni hacer ofertas.',
-            ...(o.launch ? [] : ["Durante la beta, todos los jugadores adultos pueden comprar y vender aquí. Todas las ventas hechas durante la prueba se deshacen antes del lanzamiento: quien compró recupera el Intel que pagó y quien vendió devuelve lo que recibió."]),
+            ...(o.launch ? [] : ['El Mercado Negro está cerrado junto con los intercambios hasta el reinicio.']),
             "Los objetos con marca de regalo vienen de un regalo o de un código: se quedan en tu cuenta.",
           ],
         },
@@ -729,7 +725,7 @@ const es: HelpText = {
           a: [
             'La moneda que ganas jugando: con tus partidas, tu primera partida del día y tu racha diaria, y al triturar copias repetidas.',
             'Tu racha: una partida de Jugar en línea al día la mantiene. Una partida que empiezas antes del nuevo día también la mantiene, aunque termine después.',
-            o.launch ? 'El Intel nunca se vende y no vale dinero. Los adultos lo gastan en el Mercado Negro y pueden intercambiarlo con otros adultos.' : "El Intel nunca se vende y no vale dinero. Los adultos pueden intercambiarlo con otros adultos y gastarlo en el Mercado Negro. Durante la beta, todos los tratos se deshacen antes del lanzamiento oficial.",
+            o.launch ? 'El Intel nunca se vende y no vale dinero. Los adultos lo gastan en el Mercado Negro y pueden intercambiarlo con otros adultos.' : "El Intel nunca se vende y no vale dinero. Los intercambios y el Mercado Negro están desactivados hasta el reinicio.",
             'Cada cambio en tu Intel es una línea en tu registro de Intel, con su motivo. Consulta el tuyo en <b>Historial de Intel</b>, dentro de «Cómo funciona Intel», en la actualización más reciente de la app.',
             'En la <b>Bóveda</b>, tu Intel tiene su propia ficha, una pila que crece con la cantidad. Tócala para ver lo ganado hoy, lo ganado en total y lo gastado en total. El Intel retenido en una oferta abierta del Mercado Negro cuenta como gastado hasta que vuelve.',
           ],
@@ -1170,16 +1166,16 @@ const es: HelpText = {
             'Las actualizaciones se descargan en segundo plano. Cierra SpySocial del todo (deslízala fuera), ábrela, y luego ciérrala y ábrela una vez más.',
             'Si es una versión nueva en el App Store o Google Play, actualízala ahí.',
             'Una versión antigua de la app todavía se abre, pero las funciones en línea necesitan la actualización.',
-            "Si hay una actualización descargada esperando, la app dice <b>Actualización lista</b>. Toca <b>Reiniciar</b> para terminarla, o <b>Más tarde</b> para esperar.",
+            "Si hay una actualización descargada esperando, la app dice <b>Actualización lista</b>. Toca <b>Actualizar ahora</b> para terminarla, o <b>Más tarde</b> para esperar.",
           ],
         },
         {
           id: 'update-ready',
           q: "¿Qué significa el aviso «Actualización lista»?",
           a: [
-            "Ya se descargó una versión nueva. Toca <b>Reiniciar</b> para terminar: tarda un par de segundos. En algunos teléfonos la app te pide cerrar y volver a abrir SpySocial; hazlo.",
+            "Ya se descargó una versión nueva. Toca <b>Actualizar ahora</b> para terminar: tarda un par de segundos. En algunos teléfonos la app te pide cerrar y volver a abrir SpySocial; hazlo.",
             "Toca <b>Más tarde</b> para ocultarlo por ahora. No se bloquea nada.",
-            "Para jugar en línea necesitas la última versión, así que con una anterior no puedes: Inicio muestra <b>Actualiza para jugar en línea</b> con un botón <b>Actualizar</b> que abre App Store o Google Play. Sin conexión, todo sigue funcionando.",
+            "Para jugar en línea necesitas la última versión, así que con una anterior no puedes: Inicio muestra <b>Actualizar ahora</b> que abre App Store o Google Play. Sin conexión, todo sigue funcionando.",
           ],
         },
         {

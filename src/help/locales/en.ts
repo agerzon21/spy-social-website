@@ -280,7 +280,7 @@ const en: HelpText = {
               a: [
                 'Once a week: on Friday, usually 8 to 10 PM Eastern, then the same Game Night is played again on Saturday from 2 to 4 PM Eastern.',
                 'Come to either night, or play both.',
-                o.launch ? "We announce each night in the app, on Home, in Compete, on the Game Night tab." : 'We announce each night in the app, on Home’s Game Night card.',
+                "Each game’s tutorial must be passed before you can play that game online, with a saved account (any grade A–D passes). The Practice Games aren’t needed. Game Night never asks.",
               ],
             },
             ]
@@ -325,7 +325,7 @@ const en: HelpText = {
                 ...(o.practiceAi
                   ? ['Members get a letter grade for every game and, if you are 16 or older and tap <b>Try It</b> when the app asks, optional AI feedback on your lines as you play; for everyone else, the phone grades. To stop it, turn off <b>Rate My Practice Lines with AI</b> in Settings. A line that only turns the question back (“What do you think?”) isn’t an answer, so it scores low.']
                   : []),
-                'The tutorials stay free for everyone, and passing one still counts for Play Online.',
+                'The tutorials stay free for everyone. You must pass a game’s tutorial (any grade A–D) before you can play that game online.',
                 'Without a membership, <b>Practice Game</b> on the tutorial’s last card is greyed out and says “Practice Games are for members”. The tutorial still counts. The line under it is a link to <b>Membership</b>.',
                 'The phone’s own grade, used when AI feedback is off, treats a line that only turns the question back the same way.',
               ],
@@ -519,16 +519,14 @@ const en: HelpText = {
           a: [
             'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
-            ...(o.launch ? [] : ['During the beta test, until the pre-launch reset, the account-age, counted-games and new-device rules are off: every adult player can trade once their email is confirmed.']),
+            ...(o.launch ? [] : ['Trading is off until the reset (by December 7, maybe earlier).']),
             ...(o.launch ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
             'Each side offers up to 10 items, and both confirm before the trade happens. Big trades ask for a code we email you.',
             ...(o.interceptsInTrades ? ['Adults can also put unopened Intercepts in a trade: choose how many of each tier. Each one counts as one of the 10.'] : []),
-            ...(o.interceptsInTrades && !o.launch ? ['During the beta test, until the pre-launch reset, every unopened Intercept can go in a trade, however you got it. Intercepts start fresh at launch anyway.'] : []),
             'What you put in an open trade is held for it: it can’t go into another trade or onto the Black Market at the same time. If Intel in a trade is spent before the trade happens, a warning shows on that side, and the trade can’t go through until the amount is lowered.',
             'The app marks which items can be traded. Memberships and what they include, level rewards and arcade items never can.' + (o.gnRewardsRules ? " Neither can anything from a code, or anything we or our staff give you: it stays with your account." : " Neither can anything from a code, or anything we or our staff give you, a Developer’s Pick included: it stays with your account.") + (o.launch ? " Intel is never tied to an account, whatever it came from." : ''),
             "Items with a gift mark came from a gift or a code; they stay with your account.",
             'Intel can be traded only between adults.',
-            ...(o.launch ? [] : ["During the beta test, until the pre-launch reset, every adult player can trade Intel too." + (o.intelZero ? " Right before launch, every account’s Intel goes to 0, the Intel earned in the test included." : " At the pre-launch reset, every Intel amount traded goes back: whoever gave it gets it back, and everyone keeps only the Intel they earned."), "Items from a code or a gift stay with your account: they can’t be traded, sold or used in Trade Up. (Gift items from before November 26 can still be traded until the pre-launch reset, which removes them.)"]),
             'Buying or selling items, Intel or accounts for real money is against the rules.',
           ],
         },
@@ -567,7 +565,6 @@ const en: HelpText = {
           a: [
             'Trading pauses for a while after your email or sign-in method changes, after a sign-in on a new device, after you reverse your trades (30 days), or when you lock it yourself.',
             'A new device’s pause lasts 24 hours; an email or sign-in change’s, 3 days.',
-            ...(o.launch ? [] : ['During the beta test, until the pre-launch reset, a sign-in on a new device or an email or sign-in change doesn’t pause trading.']),
             'It’s there to protect your items if someone else gets into your account.',
             'We can also pause an account’s trading ourselves, to protect it or while we look into fraud.',
             "A fair-play hold pauses trading and the Black Market while it lasts. With a Banned reputation, trading, gifts and the Black Market stay closed until it recovers: see <b>Reputation</b> in Settings.",
@@ -597,9 +594,8 @@ const en: HelpText = {
           a: [
             'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games and no trading pause.',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
-            ...(o.launch ? [] : ['During the beta test, until the pre-launch reset, the account-age and counted-games rules are off here too.']),
             'Players under 18 can look, but can’t buy, sell or make offers.',
-            ...(o.launch ? [] : ["During the beta, every adult player can buy and sell here. Every sale made while SpySocial is being tested is undone before the launch: buyers get back the Intel they paid, and sellers give back what they received."]),
+            ...(o.launch ? [] : ['The Black Market is closed with trading until the reset.']),
             "Items with a gift mark came from a gift or a code; they stay with your account.",
           ],
         },
@@ -759,7 +755,7 @@ const en: HelpText = {
           a: [
             'The currency you earn by playing: from your games, your first game of the day and your daily streak, and from shredding spare copies.',
             'Your streak: one Play Online game a day keeps it. A game you start before the new day keeps it too, even if it ends after.',
-            o.launch ? 'Intel is never sold and has no cash value. Adults spend it on the Black Market and can trade it with other adults.' : "Intel is never sold and has no cash value. Adults can trade it with other adults and spend it on the Black Market. During the beta, every deal is undone before full launch.",
+            o.launch ? 'Intel is never sold and has no cash value. Adults spend it on the Black Market and can trade it with other adults.' : "Intel is never sold and has no cash value. Trading and the Black Market are off until the reset.",
             'Every change to your Intel is a line in your Intel ledger, with its reason. Read yours under <b>Intel History</b> in How Intel Works, on the app’s newest update.',
             'In the <b>Vault</b>, your Intel has its own tile, a stack that grows with the amount. Tap it for what you earned today, earned in all and spent in all. Intel held in an open Black Market offer counts as spent until it comes back.',
           ],
@@ -1200,16 +1196,16 @@ const en: HelpText = {
             'Updates download in the background. Close SpySocial completely (swipe it away), open it, then close and open it once more.',
             'If it’s a new version in the App Store or Google Play, update it there.',
             'An older version of the app can still open, but online features need the update.',
-            'If a downloaded update is waiting, the app says <b>Update ready</b>. Tap <b>Restart</b> to finish it, or <b>Later</b> to wait.',
+            'If a downloaded update is waiting, the app says <b>Update ready</b>. Tap <b>Update now</b> to finish it, or <b>Later</b> to wait.',
           ],
         },
         {
           id: 'update-ready',
           q: "What does the “Update ready” pop-up mean?",
           a: [
-            "A new version has finished downloading. Tap <b>Restart</b> to finish: it takes a couple of seconds. On some phones the app asks you to close and reopen SpySocial instead; do that.",
+            "A new version has finished downloading. Tap <b>Update now</b> to finish: it takes a couple of seconds. On some phones the app asks you to close and reopen SpySocial instead; do that.",
             "Tap <b>Later</b> to hide it for now. Nothing is locked.",
-            "Online play needs the latest version, so you can’t play online on an older one: Home shows <b>Update to play online</b> with an <b>Update</b> button that opens the App Store or Google Play. Everything offline still works.",
+            "Online play needs the latest version, so you can’t play online on an older one: Home shows an <b>Update now</b> button that opens the App Store or Google Play. Everything offline still works.",
           ],
         },
         {

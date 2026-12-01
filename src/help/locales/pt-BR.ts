@@ -282,7 +282,7 @@ const ptBR: HelpText = {
             o.practiceMembers ? "<b>Passo 2, Partidas de treino</b> (para membros): partidas completas de 5 a 9 minutos contra agentes de IA, com nota de A a F. Elas são liberadas quando você conclui o tutorial daquele jogo, e dá para continuar de onde parou." : "<b>Passo 2, Partidas de treino:</b> partidas completas de 5 a 9 minutos contra agentes de IA, com nota de A a F. Elas são liberadas quando você conclui o tutorial daquele jogo, e dá para continuar de onde parou.",
             'Cada passo de um tutorial ou de uma partida de treino tem um cartão de guia que diz o que fazer. Depois de tocar no botão principal dele, o controle a usar continua iluminado até ser usado, e dá para sair de qualquer cartão.',
             "Cada jogo tem quatro: como local ou como espião, numa mesa de 4 ou de 8. Tirar A nas oito dá o título <b>Nota dez</b> (só contas salvas).",
-            o.launch ? "Concluir o tutorial de um jogo libera o Jogar online para esse jogo (com uma conta salva). As partidas de treino não são necessárias. A Noite de Jogos nunca pede." : "Hoje você não precisa de nenhum dos dois para jogar online. A Noite de Jogos nunca pede.",
+            "É preciso passar no tutorial de cada jogo antes de jogá-lo online, com uma conta salva (qualquer nota de A a D passa). As partidas de treino não são necessárias. A Noite de Jogos nunca pede.",
           ],
         },
         ...(o.practiceMembers
@@ -295,7 +295,7 @@ const ptBR: HelpText = {
                 ...(o.practiceAi
                   ? ['Membros recebem uma nota de A a F em toda partida e, se você tem 16 anos ou mais e toca em <b>Experimentar</b> quando o app pergunta, comentários opcionais da IA sobre suas frases enquanto joga; para os outros, quem avalia é o celular. Para parar, desative <b>Avaliar minhas frases de treino com IA</b> nos Ajustes. Uma linha que só devolve a pergunta (“E você, o que acha?”) não é uma resposta e recebe nota baixa.']
                   : []),
-                'Os tutoriais continuam grátis para todos, e passar em um ainda conta para o Jogar online.',
+                'Os tutoriais continuam grátis para todos. É preciso passar no tutorial de um jogo (qualquer nota de A a D) antes de jogá-lo online.',
                 'Sem assinatura, <b>Partida de treino</b> no último cartão do tutorial fica cinza e diz «As partidas de treino são para membros». O tutorial continua valendo. A linha embaixo é um link para <b>Membros</b>.',
                 'A nota do próprio celular, usada quando o feedback da IA está desligado, trata do mesmo jeito uma fala que só devolve a pergunta.',
               ],
@@ -489,16 +489,14 @@ const ptBR: HelpText = {
           a: [
             'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
-            ...(o.launch ? [] : ['Durante o teste beta, até o reset pré-lançamento, as regras de idade da conta, partidas contadas e novo aparelho estão desligadas: qualquer adulto pode trocar assim que confirmar o e-mail.']),
+            ...(o.launch ? [] : ['As trocas ficam desativadas até o reset (até 7 de dezembro, talvez antes).']),
             ...(o.launch ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
             'Cada lado oferece até 10 itens, e os dois confirmam antes da troca. Trocas grandes pedem um código que mandamos por e-mail.',
             ...(o.interceptsInTrades ? ['Adultos também podem colocar Interceptações fechadas numa troca: escolha quantas de cada nível. Cada uma conta como um dos 10 itens.'] : []),
-            ...(o.interceptsInTrades && !o.launch ? ['Durante o teste beta, até o reset pré-lançamento, qualquer Interceptação fechada pode entrar numa troca, não importa como você a conseguiu. De qualquer forma, as Interceptações recomeçam do zero no lançamento.'] : []),
             'O que você coloca numa troca aberta fica reservado para ela: não pode ir para outra troca nem para o Mercado Negro ao mesmo tempo. Se o Intel de uma troca for gasto antes de a troca acontecer, aparece um aviso naquele lado, e a troca não pode acontecer até a quantia ser reduzida.',
             'O app marca quais itens dá para trocar. O plano de membro e o que ele inclui, as recompensas de nível e os itens dos jogos de arcade nunca dão.' + (o.gnRewardsRules ? " Nem o que vem de um código, nem o que nós ou nossa equipe damos a você: fica na sua conta." : " Nem o que vem de um código, nem o que nós ou nossa equipe damos a você, incluindo uma Escolha do desenvolvedor: fica na sua conta.") + (o.launch ? " O Intel nunca fica preso a uma conta, venha de onde vier." : ''),
             "Os itens com a marca de presente vieram de um presente ou de um código: ficam na sua conta.",
             'Intel só pode ser trocado entre adultos.',
-            ...(o.launch ? [] : ["Durante o teste beta, até o reset pré-lançamento, todos os adultos também podem trocar Intel." + (o.intelZero ? " Logo antes do lançamento, o Intel de toda conta vai a 0, inclusive o ganho no teste." : " No reset pré-lançamento, todo o Intel trocado volta: quem deu recebe de volta, e cada um fica só com o Intel que ganhou."), "Os itens de um código ou presente ficam na sua conta: não dá para trocar, vender nem usar na Fusão. (Itens de presente de antes de 26 de novembro ainda podem ser trocados até o reset pré-lançamento, que os remove.)"]),
             'Comprar ou vender itens, Intel ou contas por dinheiro de verdade é contra as regras.',
           ],
         },
@@ -537,7 +535,6 @@ const ptBR: HelpText = {
           a: [
             'As trocas pausam por um tempo depois de mudar o e-mail ou a forma de login, depois de entrar num aparelho novo, depois de reverter suas trocas (30 dias) ou quando você mesmo as tranca.',
             'A pausa por aparelho novo dura 24 horas; a por mudança de e-mail ou de login, 3 dias.',
-            ...(o.launch ? [] : ['Durante o teste beta, até o reset pré-lançamento, entrar em um novo aparelho ou mudar o e-mail ou a forma de entrar não pausa as trocas.']),
             'Isso protege seus itens se outra pessoa entrar na sua conta.',
             'Também podemos pausar nós mesmos as trocas de uma conta, para protegê-la ou enquanto verificamos uma fraude.',
             "Uma verificação de jogo limpo pausa as trocas e o Mercado Negro enquanto durar. Com a reputação Banida, trocas, presentes e o Mercado Negro ficam fechados até ela se recuperar: veja <b>Reputação</b> em Ajustes.",
@@ -567,9 +564,8 @@ const ptBR: HelpText = {
           a: [
             'Adultos que podem trocar: conta com pelo menos 7 dias, e-mail confirmado, 3 partidas contadas e trocas sem pausa.',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
-            ...(o.launch ? [] : ['Durante o teste beta, até o reset pré-lançamento, as regras de idade da conta e de partidas contadas também estão desligadas aqui.']),
             'Menores de 18 podem olhar, mas não podem comprar, vender nem fazer ofertas.',
-            ...(o.launch ? [] : ["Durante o beta, todos os adultos podem comprar e vender aqui. Toda venda feita durante o teste é desfeita antes do lançamento: quem comprou recebe de volta o Intel que pagou, e quem vendeu devolve o que recebeu."]),
+            ...(o.launch ? [] : ['O Mercado Negro fica fechado junto com as trocas até o reset.']),
             "Os itens com a marca de presente vieram de um presente ou de um código: ficam na sua conta.",
           ],
         },
@@ -1170,16 +1166,16 @@ const ptBR: HelpText = {
             'As atualizações baixam em segundo plano. Feche o SpySocial de vez (deslize para fora), abra, depois feche e abra mais uma vez.',
             'Se for uma versão nova na App Store ou no Google Play, atualize por lá.',
             'Uma versão antiga do app ainda abre, mas os recursos online precisam da atualização.',
-            "Se uma atualização já baixada estiver esperando, o app mostra <b>Atualização pronta</b>. Toque em <b>Reiniciar</b> para concluir, ou em <b>Depois</b> para esperar.",
+            "Se uma atualização já baixada estiver esperando, o app mostra <b>Atualização pronta</b>. Toque em <b>Atualizar agora</b> para concluir, ou em <b>Depois</b> para esperar.",
           ],
         },
         {
           id: 'update-ready',
           q: "O que significa o aviso “Atualização pronta”?",
           a: [
-            "Uma versão nova já foi baixada. Toque em <b>Reiniciar</b> para concluir: leva só alguns segundos. Em alguns celulares o app pede para fechar e abrir o SpySocial de novo; faça isso.",
+            "Uma versão nova já foi baixada. Toque em <b>Atualizar agora</b> para concluir: leva só alguns segundos. Em alguns celulares o app pede para fechar e abrir o SpySocial de novo; faça isso.",
             "Toque em <b>Depois</b> para escondê-lo por enquanto. Nada fica bloqueado.",
-            "Para jogar online você precisa da versão mais recente, então numa versão antiga não dá: a Home mostra <b>Atualize para jogar online</b> com um botão <b>Atualizar</b> que abre a App Store ou o Google Play. Tudo o que funciona offline continua funcionando.",
+            "Para jogar online você precisa da versão mais recente, então numa versão antiga não dá: a Home mostra <b>Atualizar agora</b> que abre a App Store ou o Google Play. Tudo o que funciona offline continua funcionando.",
           ],
         },
         {

@@ -269,9 +269,7 @@ const Terms: React.FC = () => {
         {LIVE.socialSignIn ? ' (or Apple or Google sign-in)' : ''}, being 13 or older, and agreeing to the Community Rules.
         {/* legal-gn-1117 (LIVE.tutorialGate1117): the gate is passing the game's tutorial (How to Play's Step 1), never a grade in a practice game. */}
         {LIVE.coverage1110 &&
-          (LIVE.practiceMembers
-            ? " Play Online may also ask you to pass a game's tutorial first (the tutorials are free for everyone), unless you've already finished a few Play Online games of that game; private rooms and Game Night's Play Now don't ask."
-            : " Play Online may also ask you to pass a game's tutorial first (in How to Play), unless you've already finished a few Play Online games of that game; private rooms and Game Night's Play Now don't ask.")}
+          " To play a game online in public rooms, you must first pass that game's tutorial (any grade from A to D passes; the tutorials are free for everyone). Private rooms and Game Night's Play Now don't ask."}
         {/* Play Online's presets all have rules.room_votes_in_game false (live, 2026-10-25), call_room_vote refuses kick and
             end votes in a standard game, and a Play Online table has no lobby; only a hosted event room (events.format
             'room', off while app_config.events_enabled is false) has them. */}
@@ -926,8 +924,8 @@ const Terms: React.FC = () => {
                   ? "While SpySocial was being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in were off for trades and the Black Market, and adults could trade Intel. At that reset every amount of Intel traded went back: whoever gave it got it back, never below 0, and right before launch every account's Intel was set to 0 (see Intel above). We published both as incidents on our transparency page."
                   : "While SpySocial was being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in were off for trades and the Black Market, and adults could trade Intel. At that reset every amount of Intel traded went back: whoever gave it got it back, and everyone kept only the Intel they earned, never below 0. We published this as an incident on our transparency page."
                 : LIVE.intelZero1117
-                  ? "While SpySocial is being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in are off for trades and the Black Market, and adults can trade Intel. A confirmed email, trading only with friends, the 7-day protection and every rule for players under 18 still apply. At that reset every amount of Intel traded goes back: whoever gave it gets it back, never below 0, even if it was already spent; then, right before launch, every account's Intel goes to 0 (see Intel above). We publish both as incidents on our transparency page."
-                  : "While SpySocial is being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in are off for trades and the Black Market, and adults can trade Intel. A confirmed email, trading only with friends, the 7-day protection and every rule for players under 18 still apply. At that reset every amount of Intel traded goes back: whoever gave it gets it back, and everyone keeps only the Intel they earned, never below 0, even if it was already spent. We publish this as an incident on our transparency page."}
+                  ? "Trading and the Black Market are off until the pre-launch reset. At that reset every amount of Intel traded goes back: whoever gave it gets it back, never below 0, even if it was already spent; then, right before launch, every account's Intel goes to 0 (see Intel above). We publish both as incidents on our transparency page."
+                  : "Trading and the Black Market are off until the pre-launch reset. At that reset every amount of Intel traded goes back: whoever gave it gets it back, and everyone keeps only the Intel they earned, never below 0, even if it was already spent. We publish this as an incident on our transparency page."}
             </li>
             <li>
               Not every item can be traded; the app marks the ones that can.{' '}
@@ -1005,7 +1003,7 @@ const Terms: React.FC = () => {
               {/* LIVE.launchSite: Intel moves on it from the launch, so the condition goes (site-launch-walk). LIVE.testerMarket: Beta 2's open market from Nov 9 (server opened it Nov 9, 12:23 UTC) (its sales undone before the launch, Collectibles bullet above). */}
               {LIVE.launchSite
                 ? '.'
-                : ", and during the beta it is open to every adult player (its sales are undone before the launch, as described above)."}{' '}
+                : ", and it is closed, with trading, until the reset."}{' '}
               Players under 18 can look but can't buy, sell or make offers. No emailed code is needed on the Black Market;
               instead no offer can be priced below an item's minimum price, what one copy of it shreds for{LIVE.interceptsMarket ? " (for an unopened Intercept, what the items its tier gives shred for on average, by its odds)" : ''}.
             </li>
@@ -1024,7 +1022,7 @@ const Terms: React.FC = () => {
                 request. What they hold comes back to you (Intel from a buy offer waits for you to collect it, and you can
                 collect it while locked), and other players' offers on your listing go back to them. Nothing reopens when the
                 lock ends; you place them again. Sales already made stay as they are.
-                {LIVE.launchSite ? '' : " While SpySocial is being tested, a new device or a change of sign-in doesn't pause trading, so neither closes anything until the pre-launch reset."}{' '}
+               
                 If we correct your birth year and you're under 18, your offers and listings close, and what they hold or earned
                 comes back to you at once.
               </li>
