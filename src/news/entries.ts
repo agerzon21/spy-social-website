@@ -57,11 +57,11 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'App update: new welcome screen and smoother updates',
-        body: 'A new welcome screen gives new and returning players their own door, and sign-up now checks your username as you type. When an update is ready, a pop-up offers Restart now, and Settings shows “You’re up to date.” Before your first online game you play a short tutorial, and the Spy Sketch tutorial has two new tool tips. Short tips in the Vault explain Intercepts and Trade Up. The web version has the new welcome screen too.',
+        body: 'A new welcome screen gives new and returning players their own door, and sign-up now checks your username as you type. When an update is ready, a pop-up offers Update now, and Settings shows “You’re up to date.” Before your first online game you play a short tutorial, and the Spy Sketch tutorial has two new tool tips. Short tips in the Vault explain Intercepts and Trade Up. The web version has the new welcome screen too.',
       },
       ru: {
-        title: 'Обновление приложения за 1 декабря',
-        body: 'Новый экран приветствия даёт новым и возвращающимся игрокам отдельный вход, а при регистрации имя пользователя проверяется прямо при вводе. Когда обновление готово, всплывает окно «Перезапустить сейчас», а в настройках появилась строка «У вас последняя версия». Перед первой онлайн-игрой нужно пройти короткое обучение, а в обучении Spy Sketch появились две новые подсказки про инструменты. Короткие подсказки в Тайнике объясняют Перехваты и обмен. Веб-версия тоже получила новый экран приветствия.',
+        title: 'Обновление приложения: новый экран приветствия и более плавные обновления',
+        body: 'Новый экран приветствия даёт новым и возвращающимся игрокам отдельный вход, а при регистрации имя пользователя проверяется прямо при вводе. Когда обновление готово, появляется окно с кнопкой «Обновить сейчас», а в настройках — строка «У вас последняя версия». Перед первой онлайн-игрой нужно пройти короткое обучение, а в обучении Spy Sketch появились две новые подсказки про инструменты. Короткие подсказки в Тайнике объясняют, что такое перехваты и «Улучшение». Веб-версия тоже получила новый экран приветствия.',
       },
     },
   },
@@ -73,6 +73,10 @@ export const NEWS: NewsEntry[] = [
       en: {
         title: 'Practice Games come with membership',
         body: 'Practice Games are now included with every membership. Train your skills whenever you like.',
+      },
+      ru: {
+        title: 'Тренировочные игры входят в подписку',
+        body: 'Тренировочные игры теперь входят в каждую подписку. Оттачивайте навыки когда угодно.',
       },
     },
   },
