@@ -808,6 +808,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             q: "L'appli dit que tout sera réinitialisé avant le lancement. Ça veut dire quoi ?",
             a: [
               "Tu joues en accès anticipé, pendant que SpySocial est encore en cours de finalisation. Lors de la réinitialisation du lancement, l'économie repart de zéro : l'Intel passe à 0 et ta série repart, toutes les interceptions et leurs objets sont effacés (ceux offerts ou obtenus par code aussi), les échanges en cours et les annonces du Marché noir sont annulés, et les numéros de collection repartent de zéro.",
+              "<b>Quand ?</b> L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               "Le temps de membre offert pour le test prend fin à la réinitialisation. Les formules membre ouvrent à la vente au lancement complet. Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
@@ -1010,6 +1011,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Je n'arrive pas à me connecter",
         a: [
           ...(o.passwordless ? ["Tu peux te connecter avec Apple, Google ou un code à 6 chiffres envoyé par e-mail. Il n'y a plus de mot de passe : si l'appli en demande encore un, mets-la à jour dans l'App Store ou Google Play."] : []),
+          "Sur l’écran d’accueil, touche <b>Already have an account? Log in</b>, puis connecte-toi comme avant.",
           "Connecte-toi de la même façon qu'avant. Un autre e-mail, ou Masquer mon adresse e-mail d'Apple, ouvre un nouveau compte vide à la place du tien.",
           "Si l'appli s'ouvre sur l'écran de connexion avec <b>Session fermée sur cet appareil</b>, ta connexion y a été fermée de notre côté, en général parce que le compte a été déconnecté partout. Reconnecte-toi de la même façon : ta progression est sauvegardée. Un compte invité ne peut pas se reconnecter.",
           "Si l'appli affiche « Ce compte ne peut pas se connecter », écris à <email/> depuis l'adresse du compte et nous regarderons.",
@@ -1190,6 +1192,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Le jeu rame",
         a: [
           "Ouvre <b>Réglages</b>, puis <b>Performances</b>, et active le <b>Mode performance</b> (moins d'effets, jeu plus fluide). Il désactive d'un coup <b>Arrière-plans animés</b>, <b>Objets brillants</b>, <b>Agent au repos</b>, <b>Scintillement de chargement</b> et <b>Pulsations et lueurs</b>. Pour choisir un par un, désactive d'abord le <b>Mode performance</b>, puis coupe ce que tu veux. <b>Grands moments</b> (célébrations complètes, révélation des rôles et retournement des cartes) a son propre interrupteur : le Mode performance n'y touche pas, et tu peux le couper à part. Désactivé = plus fluide sur les vieux téléphones.",
+          "Tu ouvres beaucoup d’Interceptions ? Active <b>Ouverture rapide</b> dans <b>Réglages</b>, <b>Affichage</b> : elles s’ouvrent direct sur les résultats. Ce que tu obtiens est identique.",
           "Ferme les autres applis, redémarre SpySocial et vérifie que ta connexion Wi-Fi ou mobile est stable.",
         ],
       },

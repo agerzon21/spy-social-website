@@ -842,6 +842,7 @@ const en: HelpText = {
               q: "The app says everything resets before launch. What does that mean?",
               a: [
                 "You’re playing in early access, while SpySocial is still being finished. At the launch reset the economy starts from scratch: Intel goes to 0 and your daily streak starts again, all Intercepts and the items from them are wiped (gift and code ones too), open trades and Black Market listings are cancelled, and collectible numbers start over.",
+                "<b>When?</b> Intel and items reset by December 7, maybe earlier.",
                 "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
                 "Membership time given for the test ends at the reset. Memberships open for sale at full launch. Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.",
@@ -1044,6 +1045,7 @@ const en: HelpText = {
           q: 'I can’t sign in',
           a: [
             ...(o.passwordless ? ['You can sign in with Apple, Google or a 6-digit code we email you. There are no passwords any more: if the app still asks for one, update it in the App Store or Google Play.'] : []),
+            "In the Welcome screen, tap <b>Already have an account? Log in</b>, then sign in the same way as before.",
             'Use the same way in as before. A different email, or Apple’s Hide My Email, opens a new, empty account instead of yours.',
             'If the app opens on Log In with <b>You Were Signed Out on This Device</b>, your sign-in there was ended on our side, usually because the account was signed out everywhere. Sign in again the same way: your progress is saved. A guest account can’t sign back in.',
             'If the app says “This account can’t sign in”, email <email/> from the account’s address and we’ll look.',
@@ -1224,6 +1226,7 @@ const en: HelpText = {
           q: 'The game is laggy',
           a: [
             "Open <b>Settings</b>, then <b>Performance</b>, and turn on <b>Performance mode</b> (fewer effects, smoother game). It switches off <b>Moving backgrounds</b>, <b>Shiny items</b>, <b>Hero agent idle</b>, <b>Loading shimmer</b> and <b>Pulses and glows</b> together. To pick them one by one, turn <b>Performance mode</b> off first, then switch off what you like. <b>Big moments</b> (full celebrations, role reveals and card flips) has its own switch: Performance mode leaves it alone, and you can turn it off separately. Off = smoother on older phones.",
+            "Opening lots of Intercepts? Turn on <b>Quick Open</b> in <b>Settings</b>, <b>Display</b>: they open straight to the results. What you get is the same.",
             'Close other apps, restart SpySocial, and check you’re on a steady Wi-Fi or mobile connection.',
           ],
         },

@@ -812,6 +812,7 @@ const id: HelpText = {
               q: "Aplikasi bilang semuanya direset sebelum peluncuran. Apa artinya?",
               a: [
                 "Kamu bermain di akses awal, selagi SpySocial masih disempurnakan. Pada reset peluncuran, ekonomi mulai dari nol: Intel jadi 0 dan rentetan hariannya mulai lagi, semua sadapan beserta item-nya dihapus (termasuk yang dari hadiah dan kode), pertukaran yang terbuka dan listing Pasar Gelap dibatalkan, dan nomor koleksi mulai lagi.",
+                "<b>Kapan?</b> Intel dan item direset paling lambat 7 Desember, mungkin lebih awal.",
                 "Yang tetap ada: akun, teman, dan paketmu, XP dan level, pencapaian, statistik, nilai permainan latihan, semua yang kamu beli di toko aplikasi (termasuk keanggotaan dan pembelian), serta hadiah dan gelar dari kreator. Para penguji tetap punya <b>Pin Beta</b> dan gelar penguji.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
                 "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. Keanggotaan dibuka untuk dijual saat peluncuran penuh. Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
@@ -1014,6 +1015,7 @@ const id: HelpText = {
           q: 'Aku tidak bisa masuk',
           a: [
             ...(o.passwordless ? ['Kamu bisa masuk dengan Apple, Google, atau kode 6 digit yang kami kirim lewat email. Sekarang tidak ada kata sandi lagi: kalau aplikasi masih memintanya, perbarui di App Store atau Google Play.'] : []),
+            "Di layar sambutan, ketuk <b>Already have an account? Log in</b>, lalu masuk dengan cara yang sama seperti sebelumnya.",
             'Masuklah dengan cara yang sama seperti dulu. Email lain, atau Sembunyikan Email Saya dari Apple, membuka akun baru yang kosong, bukan akunmu.',
             'Jika aplikasi terbuka di layar Masuk dengan <b>Sesimu di Perangkat Ini Telah Berakhir</b>, sesimu di sana diakhiri dari pihak kami, biasanya karena akun itu dikeluarkan dari semua perangkat. Masuk lagi dengan cara yang sama: progresmu tersimpan. Akun tamu tidak bisa masuk lagi.',
             'Kalau aplikasi menulis “Akun ini tidak bisa masuk”, email ke <email/> dari alamat akun itu dan kami akan memeriksanya.',
@@ -1194,6 +1196,7 @@ const id: HelpText = {
           q: "Game-nya lag",
           a: [
             "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Mode ini mematikan sekaligus <b>Latar bergerak</b>, <b>Item berkilau</b>, <b>Agen diam</b>, <b>Kilau pemuatan</b>, dan <b>Denyut dan cahaya</b>. Untuk memilih satu per satu, matikan dulu <b>Mode performa</b>, lalu matikan yang kamu mau. <b>Momen besar</b> (selebrasi penuh, pengungkapan peran, dan pembalikan kartu) punya sakelar sendiri: Mode performa tidak menyentuhnya, dan kamu bisa mematikannya terpisah. Mati = lebih mulus di ponsel lama.",
+            "Membuka banyak Intercept? Aktifkan <b>Buka Cepat</b> di <b>Pengaturan</b>, <b>Tampilan</b>: langsung terbuka ke hasil. Yang kamu dapat sama saja.",
             "Tutup aplikasi lain, mulai ulang SpySocial, dan pastikan koneksi Wi-Fi atau data selulermu stabil.",
           ],
         },

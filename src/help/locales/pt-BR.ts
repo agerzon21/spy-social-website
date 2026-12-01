@@ -812,6 +812,7 @@ const ptBR: HelpText = {
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
                 "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. No reset do lançamento a economia recomeça do zero: o Intel vai a 0 e sua sequência recomeça, todas as interceptações e os itens delas são apagados (as de presente e de códigos também), trocas abertas e anúncios do Mercado Negro são cancelados, e os números de colecionável recomeçam.",
+                "<b>Quando?</b> Intel e itens são reiniciados até 7 de dezembro, talvez antes.",
                 "Você mantém sua conta, seus amigos e seus pacotes, seu XP e seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, tudo o que comprou numa loja (planos e compras incluídos) e os presentes e títulos de criadores. Quem testou mantém o <b>Pin beta</b> e os títulos de testador.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
                 "O tempo de plano dado para o teste termina no reset. Os planos de membro abrem para venda no lançamento completo. Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
@@ -1014,6 +1015,7 @@ const ptBR: HelpText = {
           q: 'Não consigo entrar',
           a: [
             ...(o.passwordless ? ['Você pode entrar com Apple, com Google ou com um código de 6 dígitos que mandamos por e-mail. Não há mais senhas: se o app ainda pedir uma, atualize-o na App Store ou no Google Play.'] : []),
+            "Na tela de boas-vindas, toque em <b>Already have an account? Log in</b> e entre do mesmo jeito de antes.",
             'Entre do mesmo jeito de antes. Outro e-mail, ou o Ocultar Meu E-mail da Apple, abre uma conta nova e vazia no lugar da sua.',
             'Se o app abrir na tela de login com <b>Sua sessão neste dispositivo foi encerrada</b>, encerramos seu login ali do nosso lado, geralmente porque a conta foi desconectada de todos os aparelhos. Entre de novo do mesmo jeito: seu progresso está salvo. Uma conta de visitante não consegue entrar de novo.',
             'Se o app disser “Esta conta não pode entrar”, escreva para <email/> pelo e-mail da conta, e nós verificamos.',
@@ -1194,6 +1196,7 @@ const ptBR: HelpText = {
           q: "O jogo está travando",
           a: [
             "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Ele desliga de uma vez <b>Fundos animados</b>, <b>Itens brilhantes</b>, <b>Agente em repouso</b>, <b>Brilho de carregamento</b> e <b>Pulsos e brilhos</b>. Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desligue o que quiser. <b>Grandes momentos</b> (comemorações completas, revelação de papéis e virada de cartas) tem o próprio interruptor: o Modo desempenho não mexe nele, e você pode desligá-lo à parte. Desativado = mais fluido em celulares antigos.",
+            "Abrindo muitas Interceptações? Ative <b>Abertura rápida</b> em <b>Ajustes</b>, <b>Tela</b>: elas abrem direto nos resultados. O que você ganha é igual.",
             "Feche outros apps, reinicie o SpySocial e confira se você está numa conexão estável de Wi-Fi ou dados móveis.",
           ],
         },
