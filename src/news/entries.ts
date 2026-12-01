@@ -135,43 +135,43 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'The reset happens by December 7',
-        body: 'SpySocial is in early release. Intel and items reset by December 7, maybe earlier. You keep your account, name and level; XP, achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and items, your daily streak, and open trades and listings.',
+        body: 'SpySocial is in early release. Intel and items reset by December 7, maybe earlier. You keep your account, name and level; XP, game achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and items, your daily streak, and open trades and listings. Vault and trading achievements reset with the items.',
       },
       ru: {
         title: 'Обнуление произойдёт до 7 декабря',
-        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулятся до 7 декабря, возможно раньше. Остаются: аккаунт, имя и уровень; опыт, достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнуляются: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления.',
+        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулятся до 7 декабря, возможно раньше. Остаются: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнуляются: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнуляются вместе с предметами.',
       },
       es: {
         title: 'El reinicio llega antes del 7 de diciembre',
-        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reinician antes del 7 de diciembre, quizá antes. Conservas tu cuenta, nombre y nivel; XP, logros y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reinician: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos.',
+        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reinician antes del 7 de diciembre, quizá antes. Conservas tu cuenta, nombre y nivel; XP, logros del juego y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reinician: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos. Los logros de la Bóveda y de intercambio se reinician con los objetos.',
       },
       fr: {
         title: 'La réinitialisation a lieu d’ici le 7 décembre',
-        body: 'SpySocial est en sortie anticipée. L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant. Tu gardes ton compte, ton nom et ton niveau ; ton XP, tes succès et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours.',
+        body: 'SpySocial est en sortie anticipée. L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant. Tu gardes ton compte, ton nom et ton niveau ; ton XP, tes succès de jeu et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours. Les succès du Coffre et d’échange sont réinitialisés avec les objets.',
       },
       'pt-BR': {
         title: 'O reset acontece até 7 de dezembro',
-        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens são zerados até 7 de dezembro, talvez antes. Você mantém sua conta, nome e nível; XP, conquistas e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. São zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos.',
+        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens são zerados até 7 de dezembro, talvez antes. Você mantém sua conta, nome e nível; XP, conquistas do jogo e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. São zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos. As conquistas do Cofre e de troca são zeradas com os itens.',
       },
       id: {
         title: 'Reset terjadi paling lambat 7 Desember',
-        body: 'SpySocial sedang dalam rilis awal. Intel dan item direset paling lambat 7 Desember, mungkin lebih cepat. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka.',
+        body: 'SpySocial sedang dalam rilis awal. Intel dan item direset paling lambat 7 Desember, mungkin lebih cepat. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item.',
       },
       'zh-Hans': {
         title: '重置将在12月7日前进行',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品将在12月7日前重置，可能更早。你保留：账号、名字和等级；经验值、成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品将在12月7日前重置，可能更早。你保留：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就会随物品一起重置。',
       },
       hi: {
         title: 'रीसेट 7 दिसंबर तक होगा',
-        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम 7 दिसंबर तक रीसेट होंगे, शायद उससे पहले। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग।',
+        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम 7 दिसंबर तक रीसेट होंगे, शायद उससे पहले। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट होंगी।',
       },
       ar: {
         title: 'إعادة الضبط تتم قبل 7 ديسمبر',
-        body: 'SpySocial في إصدار مبكر. يُعاد ضبط الإنتل والعناصر قبل 7 ديسمبر، وربما أبكر. تحتفظ بحسابك واسمك ومستواك؛ ونقاط الخبرة والإنجازات والإحصاءات؛ وعضويتك المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبته. يُعاد ضبط: كل الإنتل الآخر، والملفات والعناصر، وسلسلتك اليومية، والمبادلات والعروض المفتوحة.',
+        body: 'SpySocial في إصدار مبكر. يُعاد ضبط الإنتل والعناصر قبل 7 ديسمبر، وربما أبكر. تحتفظ بحسابك واسمك ومستواك؛ ونقاط الخبرة وإنجازات اللعبة والإحصاءات؛ وعضويتك المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبته. يُعاد ضبط: كل الإنتل الآخر، والملفات والعناصر، وسلسلتك اليومية، والمبادلات والعروض المفتوحة. وتُعاد إنجازات الخزنة والتبادل مع العناصر.',
       },
       bn: {
         title: 'রিসেট হবে ৭ ডিসেম্বরের মধ্যে',
-        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম ৭ ডিসেম্বরের মধ্যে রিসেট হবে, হয়তো আরও আগে। আপনার থাকবে: অ্যাকাউন্ট, নাম ও লেভেল; XP, অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হবে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং।',
+        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম ৭ ডিসেম্বরের মধ্যে রিসেট হবে, হয়তো আরও আগে। আপনার থাকবে: অ্যাকাউন্ট, নাম ও লেভেল; XP, গেমের অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হবে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং। ভল্ট ও ট্রেডিংয়ের অর্জন আইটেমের সাথে রিসেট হবে।',
       },
     },
   },
