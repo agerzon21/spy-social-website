@@ -439,10 +439,10 @@ const fr: Strings = {
         "<b>Salons publics</b> avec des joueurs que ton enfant ne connaît pas\u00A0: les tables de «\u00A0Jouer en ligne\u00A0», où l'appli place les joueurs automatiquement et où tout le monde joue avec les mêmes règles standard, et les soirées jeux que nous organisons à heure fixe. Les joueurs ne peuvent pas créer de salons publics, et aucun joueur n'en est l'hôte.",
       public: (playOnline: boolean) =>
         `<b>Salons publics et soirées jeux</b> avec des joueurs que ton enfant ne connaît pas${playOnline ? ', dont «\u00A0Jouer en ligne\u00A0», qui place automatiquement les joueurs à une table' : ''}.`,
-      buy: "<b>Des achats\u00A0:</b> packs et formules membres, via l'App Store ou Google Play.",
+      buy: "<b>Ce qu'on peut acheter\u00A0:</b> packs et formules membres, via l'App Store ou Google Play.",
       /** `buy` once only memberships are sold (LIVE.membershipsOnly). */
       buyMembers:
-        "<b>Des achats\u00A0:</b> uniquement le statut de membre (la formule mensuelle ou annuelle, et l'Accès à vie), via l'App Store ou Google Play. Être membre débloque les packs qui ne sont pas gratuits\u00A0; rien d'autre n'est vendu.",
+        "<b>Ce qu'on peut acheter\u00A0:</b> uniquement le statut de membre (la formule mensuelle ou annuelle, et l'Accès à vie), via l'App Store ou Google Play. Être membre débloque les packs qui ne sont pas gratuits\u00A0; rien d'autre n'est vendu.",
       /** Once Intercepts are live (LIVE.intercepts). Use the app's own word for Intercepts. */
       intercepts:
         "<b>Interceptions\u00A0:</b> des récompenses gagnées en jouant, chacune avec un objet au hasard, comme un nouveau look pour l'agent. Elles ne s'achètent pas, ni avec de l'argent ni avec la monnaie gagnée dans le jeu, et l'appli affiche les chances avant qu'on en ouvre une.",
@@ -794,6 +794,8 @@ const fr: Strings = {
         {
           title: 'Ton agent et le Coffre',
           text: "Crée ton propre avatar d'espion et gagne de nouveaux looks en jouant. Le Coffre ne vend que le statut de membre\u00A0: tous les packs premium dans les salons dont tu es l'hôte et à ta table de Jouer en ligne, le créateur de packs et le droit de mener un groupe. Tout est facultatif, et rien ne change la façon de jouer.",
+          titlePurchases: 'Ton agent',
+          textPurchases: "Crée ton propre avatar d'espion et gagne de nouveaux looks en jouant.",
         },
         {
           title: 'Soirées jeux',

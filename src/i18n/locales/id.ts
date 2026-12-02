@@ -795,6 +795,8 @@ const id: Strings = {
         {
           title: 'Agenmu dan Brankas',
           text: "Buat avatar mata-matamu sendiri dan dapatkan tampilan baru dengan bermain. Brankas hanya menjual keanggotaan: semua paket premium di room yang kamu host dan di mejamu di Main online, pembuat paket, dan memimpin grup. Semuanya opsional, dan tidak ada yang mengubah cara bermain.",
+          titlePurchases: 'Agenmu',
+          textPurchases: "Buat avatar mata-matamu sendiri dan dapatkan tampilan baru dengan bermain.",
         },
         { title: 'Malam Permainan', text: 'Permainan online terjadwal. Ketuk “Ingatkan aku” dan kami akan mengingatkanmu sebelum dimulai.' },
         {
