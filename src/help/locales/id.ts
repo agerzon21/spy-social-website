@@ -738,7 +738,7 @@ const id: HelpText = {
               q: 'Kenapa toko tutup?',
               a: [
                 'Tepat sebelum peluncuran, toko-toko tutup. Aplikasi menulis <b>Toko dibuka kembali saat peluncuran</b>.',
-                'Toko dibuka lagi tepat setelah reset, sekitar satu jam kemudian.',
+                'Toko dibuka lagi begitu reset selesai, sekitar 2 jam setelah tutup.',
               ],
             },
             ]),

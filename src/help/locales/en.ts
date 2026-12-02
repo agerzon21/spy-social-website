@@ -768,7 +768,7 @@ const en: HelpText = {
               q: 'Why are the shops closed?',
               a: [
                 'Just before launch, the shops close. The app says <b>Shops reopen at launch</b>.',
-                'They open again right after the reset, about an hour later.',
+                'They open again as soon as the reset is done, about 2 hours after they close.',
               ],
             },
             ]),

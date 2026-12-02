@@ -738,7 +738,7 @@ const es: HelpText = {
               q: '¿Por qué están cerradas las tiendas?',
               a: [
                 'Justo antes del lanzamiento se cierran las tiendas. La app dice <b>Las tiendas reabren con el lanzamiento</b>.',
-                'Vuelven a abrir justo después del reinicio, aproximadamente una hora más tarde.',
+                'Vuelven a abrir en cuanto termina el reinicio, unas 2 horas después de cerrar.',
               ],
             },
             ]),
