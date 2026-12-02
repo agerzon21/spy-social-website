@@ -24,6 +24,7 @@ const EMAIL = 'support@spysocial.app'
 const OPTS: HelpOpts = {
   launch: LIVE.launchSite,
   browserPlay: false, // site-fresh-1130: no web play at launch; LIVE.browserLinks stays on for the sign-in links
+  browserOpen: LIVE.browserLinks, // site-p1-1202: the 'open until Monday, Dec 7' lines flip with the Monday push (browserLinks off), no text edit
   purchases: LIVE.purchases,
   passwordless: LIVE.passwordless,
   onePool: LIVE.onePool,

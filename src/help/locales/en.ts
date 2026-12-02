@@ -59,7 +59,7 @@ const en: HelpText = {
           id: 'from-a-video',
           q: "I came from a video. What is SpySocial?",
           a: [
-            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7; after that it comes with the PC version.",
+            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. " + (o.browserOpen ? "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7; after that it comes with the PC version." : "Browser play at play.spysocial.app is only for testers and creators we invite for now; it opens to everyone later, with the PC version."),
           ],
         },
         {
@@ -337,7 +337,7 @@ const en: HelpText = {
           q: "Can I play SpySocial on a computer?",
           a: [
             "You can sign in at play.spysocial.app with the account you made in the app. There you see your agent, your Vault, the Black Market and your trades.",
-            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it.",
+            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : o.browserOpen ? "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it." : "Browser play at play.spysocial.app is only for testers and creators we invite. It opens to everyone later, with the PC version; we will announce it.",
             "No account yet? Get the app from the App Store or Google Play and make one there.",
           ],
         },

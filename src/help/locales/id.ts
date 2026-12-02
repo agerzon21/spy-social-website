@@ -29,7 +29,7 @@ const id: HelpText = {
           id: 'from-a-video',
           q: "Saya datang dari sebuah video. Apa itu SpySocial?",
           a: [
-            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember; setelah itu hadir bersama versi PC.",
+            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. " + (o.browserOpen ? "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember; setelah itu hadir bersama versi PC." : "Bermain di browser di play.spysocial.app saat ini hanya untuk penguji dan kreator yang kami undang; nanti dibuka untuk semua orang, bersama versi PC."),
           ],
         },
         {
@@ -307,7 +307,7 @@ const id: HelpText = {
           q: "Bisakah saya main SpySocial di komputer?",
           a: [
             "Kamu bisa masuk di play.spysocial.app dengan akun yang kamu buat di aplikasi. Di sana kamu melihat agenmu, Brankasmu, Pasar Gelap, dan pertukaranmu.",
-            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember pukul 00.00 ET. Setelah itu hanya terbuka untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
+            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : o.browserOpen ? "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember pukul 00.00 ET. Setelah itu hanya terbuka untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya." : "Bermain di browser di play.spysocial.app saat ini hanya untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
             "Belum punya akun? Unduh aplikasinya dari App Store atau Google Play, lalu buat akun di sana.",
           ],
         },
