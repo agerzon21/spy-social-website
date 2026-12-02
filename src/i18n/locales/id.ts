@@ -589,6 +589,14 @@ const id: Strings = {
   whatsNew: {
     title: 'Yang baru',
     sub: 'Catatan rilis SpySocial. Pembaruan besar, fitur baru, dan perbaikan, langsung saat kami merilisnya.',
+    live: {
+      title: "Versi terbaru",
+      sub: "SpySocial terbaru di setiap platform, dan isi pembaruan terakhirnya.",
+      updated: (day: string) => `Diperbarui ${day}`,
+      web: "Web",
+      latest: "Selalu versi terbaru",
+      later: "Menyusul",
+    },
     releases: [
       {
         tag: "Pembaruan akhir pekan",
@@ -787,6 +795,8 @@ const id: Strings = {
         {
           title: 'Agenmu dan Brankas',
           text: "Buat avatar mata-matamu sendiri dan dapatkan tampilan baru dengan bermain. Brankas hanya menjual keanggotaan: semua paket premium di room yang kamu host dan di mejamu di Main online, pembuat paket, dan memimpin grup. Semuanya opsional, dan tidak ada yang mengubah cara bermain.",
+          titlePurchases: 'Agenmu',
+          textPurchases: "Buat avatar mata-matamu sendiri dan dapatkan tampilan baru dengan bermain.",
         },
         { title: 'Malam Permainan', text: 'Permainan online terjadwal. Ketuk “Ingatkan aku” dan kami akan mengingatkanmu sebelum dimulai.' },
         {

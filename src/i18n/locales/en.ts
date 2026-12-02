@@ -655,6 +655,15 @@ const en = {
   whatsNew: {
     title: "What's New",
     sub: 'Release notes for SpySocial. Major updates, new features, and improvements as we ship them.',
+    /** LIVE-VERSIONS-1202: the Live versions box at the top (src/lib/liveVersions.json holds the versions, days and lines). */
+    live: {
+      title: "Live versions",
+      sub: "The newest SpySocial on each platform, and what its latest update brings.",
+      updated: (day: string) => `Updated ${day}`,
+      web: "Web",
+      latest: "Always the newest version",
+      later: "Coming later",
+    },
     /** The release notes, newest first, in players' words: what changed for a player, never a library, file or error name. Keep every array's length and order. */
     releases: [
       {
@@ -869,6 +878,9 @@ const en = {
         {
           title: 'Your agent and the Vault',
           text: "Build your own spy avatar, and earn new looks by playing. The Vault sells only memberships: every premium pack in rooms you host and at your Play Online table, Pack Creator, and leading a party. All optional, and none of it changes how the game plays.",
+          /** Once memberships are on sale (LIVE.purchases): the card drops the Vault line, so it no longer reads as coming at the full launch. */
+          titlePurchases: 'Your agent',
+          textPurchases: "Build your own spy avatar, and earn new looks by playing.",
         },
         { title: 'Game nights', text: "Scheduled online games. Tap Remind Me and we'll remind you before they start." },
         {

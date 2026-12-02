@@ -30,6 +30,8 @@ export type NewsLang = 'en' | 'es' | 'ru' | 'zh-Hans' | 'hi' | 'ar' | 'fr' | 'bn
 export interface NewsText {
   title: string
   body: string
+  /** Optional short points shown as a list under the body (an update's changes, one line each). */
+  points?: string[]
 }
 
 export interface NewsLink {
@@ -81,6 +83,172 @@ const ALL_ENTRIES: NewsEntry[] = [
       ru: {
         title: 'Тренировочные игры входят в подписку',
         body: 'Тренировочные игры теперь входят в каждую подписку. Оттачивайте навыки когда угодно.',
+      },
+    },
+  },
+  {
+    // Updates this week (phone updates Dec 1-2 + the web). Dated Dec 1 and undated so it sits under Earlier, on top of the
+    // Dec 1 entries, and never takes a Coming up place on Home. Points marked S14 went out with the Dec 2 night update.
+    id: 'updates-this-week-dec-2',
+    date: 'December 1, 2026',
+    undated: true,
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'Updates this week',
+        body: 'Several small app updates arrived this week. They come by themselves: tap Update now when the app asks, or the update bar on Home.',
+        points: [
+          '“Time to Update” now waits until your game, tutorial or Practice Game is over, so an update never cuts into a round.',
+          'When an update is waiting, online play stays locked until you update, and a clear update bar on Home takes you to it.', // S14
+          'The tutorial now says it takes a few minutes, and Back to How to Play on its last card takes you back to How to Play.',
+          'Friendlier messages when something goes wrong, and empty Vault, Trades and Rare Finds pages now show what to do next.',
+          'If Community Packs can’t load, you now get Try Again. In the Black Market, a short line tells you how Offers, Listings and History open when your birth year is missing.',
+          'Better screen-reader support in games, and polished wording in all 10 languages.',
+          'Find Players on Home opens our Discord. On a computer, Home and Create Room fit laptop screens better, and Esc closes pop-ups.',
+          'On a Unique item, the replay button now says Watch Reveal, and after the reset the early-release note goes away by itself.', // S14
+        ],
+      },
+      ru: {
+        title: 'Обновления этой недели',
+        body: 'На этой неделе приложение получило несколько небольших обновлений. Они приходят сами: нажмите «Обновить сейчас», когда приложение предложит, или полосу обновления на главном экране.',
+        points: [
+          'Окно «Пора обновиться» теперь ждёт конца игры, обучения или тренировочной игры, так что обновление не прервёт раунд.',
+          'Пока обновление ждёт установки, онлайн-игра закрыта, а понятная полоса обновления на главном экране ведёт прямо к нему.', // S14
+          'В обучении теперь сказано, что оно займёт несколько минут, а кнопка «Назад к „Как играть“» на последней карточке возвращает в раздел «Как играть».',
+          'Сообщения об ошибках стали понятнее и дружелюбнее, а пустые страницы «Тайника», обменов и «Редких находок» теперь подсказывают, что делать дальше.',
+          'Если «Наборы сообщества» не загрузились, появляется кнопка повтора. На «Чёрном рынке», если год рождения не указан, короткая строка объясняет, как открыть предложения, лоты и историю.',
+          'Программы чтения с экрана лучше работают в игре, а тексты на всех 10 языках стали точнее.',
+          '«Найти игроков» на главном экране открывает наш Discord. На компьютере главный экран и создание комнаты лучше помещаются на экране ноутбука, а Esc закрывает всплывающие окна.',
+          'У уникального предмета кнопка повтора теперь называется «Смотреть превращение», а после сброса пометка о раннем релизе исчезает сама.', // S14
+        ],
+      },
+      es: {
+        title: 'Novedades de esta semana',
+        body: 'Esta semana llegaron varias actualizaciones pequeñas de la app. Llegan solas: toca Actualizar ahora cuando la app te lo pida, o la barra de actualización en Inicio.',
+        points: [
+          '“Hora de actualizar” ahora espera a que termine tu partida, el tutorial o la partida de práctica, así que una actualización nunca corta una ronda.',
+          'Si hay una actualización pendiente, el juego en línea queda bloqueado hasta que actualices, y una barra de actualización clara en Inicio te lleva a ella.', // S14
+          'El tutorial ahora dice que dura unos minutos, y Volver a Cómo jugar en su última tarjeta te devuelve a Cómo jugar.',
+          'Mensajes más amables cuando algo falla, y las páginas vacías de Bóveda, Intercambios y Rarezas ahora te muestran qué hacer después.',
+          'Si los Paquetes de la comunidad no cargan, ahora aparece un botón para reintentar. En el Mercado Negro, si falta tu año de nacimiento, una línea corta explica cómo se abren Ofertas, Anuncios e Historial.',
+          'Mejor soporte para lectores de pantalla en las partidas y textos pulidos en los 10 idiomas.',
+          'Buscar jugadores en Inicio abre nuestro Discord. En la computadora, Inicio y Crear sala caben mejor en pantallas de portátil, y Esc cierra las ventanas emergentes.',
+          'En un objeto Único, el botón para repetir ahora dice Ver revelación, y después del reinicio la nota de lanzamiento anticipado desaparece sola.', // S14
+        ],
+      },
+      fr: {
+        title: 'Les mises à jour de la semaine',
+        body: 'Plusieurs petites mises à jour de l’app sont arrivées cette semaine. Elles arrivent toutes seules : touche Mettre à jour quand l’app te le propose, ou la barre de mise à jour sur l’accueil.',
+        points: [
+          '« Mise à jour nécessaire » attend désormais la fin de ta partie, du tutoriel ou de la partie d’entraînement : une mise à jour ne coupe plus jamais une manche.',
+          'Quand une mise à jour attend, le jeu en ligne reste verrouillé jusqu’à la mise à jour, et une barre claire sur l’accueil t’y mène.', // S14
+          'Le tutoriel indique maintenant qu’il dure quelques minutes, et Retour à Comment jouer, sur sa dernière carte, te ramène à Comment jouer.',
+          'Des messages plus aimables quand quelque chose ne va pas, et les pages vides Coffre, Échanges et Trouvailles rares te montrent maintenant quoi faire ensuite.',
+          'Si les Packs de la communauté ne se chargent pas, un bouton pour réessayer apparaît. Au Marché noir, si ton année de naissance manque, une courte ligne explique comment ouvrir les offres, les annonces et l’historique.',
+          'Meilleure prise en charge des lecteurs d’écran en partie, et textes peaufinés dans les 10 langues.',
+          'Trouver des joueurs, sur l’accueil, ouvre notre Discord. Sur ordinateur, l’accueil et la création de salon tiennent mieux sur un écran de portable, et Échap ferme les fenêtres.',
+          'Sur un objet Unique, le bouton de rediffusion s’appelle maintenant Voir la révélation, et après la réinitialisation la note de sortie anticipée disparaît d’elle-même.', // S14
+        ],
+      },
+      'pt-BR': {
+        title: 'Novidades da semana',
+        body: 'Várias pequenas atualizações do app chegaram nesta semana. Elas chegam sozinhas: toque em Atualizar agora quando o app pedir, ou na barra de atualização no Início.',
+        points: [
+          '“Hora de atualizar” agora espera o fim da sua partida, do tutorial ou da partida de treino, então uma atualização nunca interrompe uma rodada.',
+          'Quando há uma atualização esperando, o jogo online fica bloqueado até você atualizar, e uma barra de atualização clara no Início leva você até ela.', // S14
+          'O tutorial agora diz que leva alguns minutos, e Voltar para Como jogar no último cartão leva você de volta a Como jogar.',
+          'Mensagens mais gentis quando algo dá errado, e as páginas vazias de Cofre, Trocas e Achados raros agora mostram o que fazer em seguida.',
+          'Se os Pacotes da comunidade não carregarem, agora aparece um botão para tentar de novo. No Mercado Negro, se faltar seu ano de nascimento, uma linha curta explica como abrir Ofertas, Anúncios e Histórico.',
+          'Melhor suporte a leitores de tela nas partidas e textos revisados nos 10 idiomas.',
+          'Achar jogadores no Início abre nosso Discord. No computador, o Início e Criar sala cabem melhor em telas de notebook, e Esc fecha as janelas.',
+          'Num item Único, o botão de repetir agora se chama Ver revelação, e depois do reset o aviso de lançamento antecipado some sozinho.', // S14
+        ],
+      },
+      id: {
+        title: 'Pembaruan minggu ini',
+        body: 'Beberapa pembaruan kecil aplikasi datang minggu ini. Semuanya datang sendiri: ketuk Perbarui sekarang saat aplikasi memintanya, atau bilah pembaruan di Beranda.',
+        points: [
+          '“Saatnya memperbarui” sekarang menunggu sampai permainan, tutorial, atau Permainan Latihan selesai, jadi pembaruan tidak pernah memotong ronde.',
+          'Saat ada pembaruan yang menunggu, main online terkunci sampai kamu memperbarui, dan bilah pembaruan yang jelas di Beranda membawamu ke sana.', // S14
+          'Tutorial sekarang menyebut waktunya beberapa menit, dan Kembali ke Cara bermain di kartu terakhirnya membawamu kembali ke Cara bermain.',
+          'Pesan yang lebih ramah saat ada masalah, dan halaman Brankas, Pertukaran, dan Temuan Langka yang kosong sekarang menunjukkan langkah berikutnya.',
+          'Jika Paket Komunitas gagal dimuat, sekarang ada tombol untuk mencoba lagi. Di Pasar Gelap, jika tahun lahirmu belum diisi, satu baris singkat menjelaskan cara membuka Penawaran, Daftar Jual, dan Riwayat.',
+          'Dukungan pembaca layar yang lebih baik dalam permainan, dan teks yang dirapikan di 10 bahasa.',
+          'Cari pemain di Beranda membuka Discord kami. Di komputer, Beranda dan Buat Ruang lebih pas di layar laptop, dan Esc menutup jendela pop-up.',
+          'Pada item Unik, tombol putar ulang sekarang bernama Tonton pengungkapan, dan setelah reset catatan rilis awal hilang dengan sendirinya.', // S14
+        ],
+      },
+      'zh-Hans': {
+        title: '本周更新',
+        body: '本周应用推出了几次小更新。更新会自动到来：应用提示时点按“立即更新”，或点按主页上的更新栏。',
+        points: [
+          '“该更新了”现在会等你的对局、教程或练习赛结束后再出现，更新不会再打断回合。',
+          '有更新等待安装时，在线游戏会先锁定，主页上清晰的更新栏会带你去更新。', // S14
+          '教程现在注明只需几分钟，最后一张卡片上的“返回玩法说明”会带你回到“玩法说明”。',
+          '出错时的提示更友好；宝库、交易和稀有珍品页面为空时，现在会告诉你下一步做什么。',
+          '社区主题包加载失败时，现在会显示重试按钮。在黑市中，如果还没填写出生年份，会有一行简短说明告诉你如何打开“我的报价”“我的在售”和“记录”。',
+          '对局中的读屏支持更好，10 种语言的文字也都经过润色。',
+          '主页上的“找玩家”会打开我们的 Discord。在电脑上，主页和创建房间更适合笔记本屏幕，按 Esc 可关闭弹窗。',
+          '唯一物品的重播按钮现在叫“观看揭晓”；重置之后，抢先发布提示会自动消失。', // S14
+        ],
+      },
+      hi: {
+        title: 'इस हफ़्ते के अपडेट',
+        body: 'इस हफ़्ते ऐप में कई छोटे अपडेट आए। ये अपने आप आते हैं: ऐप के पूछने पर “अभी अपडेट करें” पर टैप करें, या होम पर अपडेट बार पर।',
+        points: [
+          '“अपडेट का समय आ गया” अब आपका गेम, ट्यूटोरियल या प्रैक्टिस गेम खत्म होने तक रुकता है, इसलिए अपडेट कभी राउंड के बीच नहीं आता।',
+          'जब कोई अपडेट इंतज़ार कर रहा हो, तो अपडेट करने तक ऑनलाइन खेल बंद रहता है, और होम पर साफ़ अपडेट बार आपको वहाँ ले जाता है।', // S14
+          'ट्यूटोरियल अब बताता है कि इसमें कुछ मिनट लगते हैं, और आख़िरी कार्ड पर “कैसे खेलें” पर वापस जाएँ बटन आपको “कैसे खेलें” पर ही वापस ले जाता है।',
+          'कुछ गड़बड़ होने पर ज़्यादा दोस्ताना संदेश, और तिजोरी, ट्रेड और दुर्लभ चीज़ों के खाली पेज अब बताते हैं कि आगे क्या करें।',
+          'अगर कम्युनिटी पैक लोड न हों, तो अब दोबारा कोशिश करने का बटन दिखता है। काला बाज़ार में, अगर आपका जन्म का साल नहीं जुड़ा है, तो एक छोटी लाइन बताती है कि ऑफ़र, लिस्टिंग और हिस्ट्री कैसे खुलेंगे।',
+          'गेम में स्क्रीन रीडर का बेहतर साथ, और सभी 10 भाषाओं में बेहतर शब्द।',
+          'होम पर “खिलाड़ी खोजें” हमारा Discord खोलता है। कंप्यूटर पर होम और रूम बनाना लैपटॉप स्क्रीन पर बेहतर फ़िट होते हैं, और Esc पॉप-अप बंद करता है।',
+          'अद्वितीय चीज़ पर दोबारा चलाने वाला बटन अब खुलासा देखें कहलाता है, और रीसेट के बाद अर्ली रिलीज़ वाला नोट अपने आप हट जाता है।', // S14
+        ],
+      },
+      ar: {
+        title: 'تحديثات هذا الأسبوع',
+        body: 'وصلت هذا الأسبوع عدة تحديثات صغيرة للتطبيق. تصل تلقائيًا: اضغطوا «التحديث الآن» عندما يطلب التطبيق ذلك، أو شريط التحديث في الشاشة الرئيسية.',
+        points: [
+          'أصبحت نافذة «حان وقت التحديث» تنتظر انتهاء اللعبة أو الدرس التعليمي أو لعبة التدريب، فلا يقطع التحديث أي جولة.',
+          'عندما يكون هناك تحديث بالانتظار، يبقى اللعب عبر الإنترنت مقفلًا حتى التحديث، ويأخذكم شريط تحديث واضح في الشاشة الرئيسية إليه.', // S14
+          'يذكر الدرس التعليمي الآن أنه يستغرق بضع دقائق، وزر «العودة إلى طريقة اللعب» في بطاقته الأخيرة يعيدكم إلى طريقة اللعب.',
+          'رسائل ألطف عند حدوث خطأ، وصفحات الخزنة والمبادلات والنوادر الفارغة تُظهر الآن ما يمكن فعله بعد ذلك.',
+          'إذا لم تُحمَّل حزم المجتمع، يظهر الآن زر لإعادة المحاولة. وفي السوق السوداء، إذا لم تكن سنة الميلاد مضافة، يشرح سطر قصير كيف تُفتح العروض والقوائم والسجل.',
+          'دعم أفضل لقارئات الشاشة أثناء اللعب، وصياغة محسّنة في اللغات العشر كلها.',
+          'زر «البحث عن لاعبين» في الشاشة الرئيسية يفتح خادمنا على Discord. وعلى الكمبيوتر، تتسع الشاشة الرئيسية وإنشاء الغرفة بشكل أفضل لشاشات الحواسيب المحمولة، ويغلق Esc النوافذ المنبثقة.',
+          'في القطعة الفريدة، أصبح زر الإعادة يحمل اسم «مشاهدة الكشف»، وبعد إعادة التعيين تختفي ملاحظة الإصدار المبكر تلقائيًا.', // S14
+        ],
+      },
+      bn: {
+        title: 'এই সপ্তাহের আপডেট',
+        body: 'এই সপ্তাহে অ্যাপে কয়েকটি ছোট আপডেট এসেছে। এগুলো নিজে থেকেই আসে: অ্যাপ জানতে চাইলে “এখনই আপডেট করুন”-এ ট্যাপ করুন, বা হোমের আপডেট বারে।',
+        points: [
+          '“আপডেটের সময় হয়েছে” এখন আপনার গেম, টিউটোরিয়াল বা প্র্যাকটিস গেম শেষ হওয়া পর্যন্ত অপেক্ষা করে, তাই আপডেট কখনো রাউন্ডের মাঝে আসে না।',
+          'কোনো আপডেট অপেক্ষায় থাকলে, আপডেট না করা পর্যন্ত অনলাইন খেলা বন্ধ থাকে, আর হোমের স্পষ্ট আপডেট বার আপনাকে সেখানে নিয়ে যায়।', // S14
+          'টিউটোরিয়াল এখন জানায় যে এতে কয়েক মিনিট লাগে, আর শেষ কার্ডের “কীভাবে খেলবেন”-এ ফিরে যান বোতাম আপনাকে “কীভাবে খেলবেন”-এই ফিরিয়ে নেয়।',
+          'কিছু ভুল হলে আরও বন্ধুত্বপূর্ণ বার্তা, আর ভল্ট, ট্রেড ও দুর্লভ জিনিসের খালি পেজ এখন জানায় এরপর কী করবেন।',
+          'কমিউনিটি প্যাক লোড না হলে এখন আবার চেষ্টা করার বোতাম দেখা যায়। কালোবাজারে জন্মসাল দেওয়া না থাকলে একটি ছোট লাইন জানায় অফার, লিস্টিং আর হিস্ট্রি কীভাবে খুলবে।',
+          'গেমে স্ক্রিন রিডারের আরও ভালো সাপোর্ট, আর ১০টি ভাষাতেই লেখা আরও মসৃণ।',
+          'হোমের “খেলোয়াড় খুঁজুন” আমাদের Discord খোলে। কম্পিউটারে হোম আর রুম তৈরি ল্যাপটপের স্ক্রিনে আরও ভালোভাবে ধরে, আর Esc পপ-আপ বন্ধ করে।',
+          'অনন্য জিনিসে আবার চালানোর বোতামের নাম এখন প্রকাশ দেখুন, আর রিসেটের পর আর্লি রিলিজের নোট নিজে থেকেই সরে যায়।', // S14
+        ],
       },
     },
   },
@@ -175,36 +343,36 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'SpySocial в раннем релизе. Разведданные и предметы обнулятся в четверг, 3 декабря. Остаются: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнуляются: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнуляются вместе с предметами.',
       },
       es: {
-        title: 'El reinicio llega antes del 7 de diciembre',
-        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reinician antes del 7 de diciembre, quizá antes. Conservas tu cuenta, nombre y nivel; XP, logros del juego y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reinician: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos. Los logros de la Bóveda y de intercambio se reinician con los objetos.',
+        title: 'El reinicio es el jueves 3 de diciembre',
+        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reinician el jueves 3 de diciembre. Conservas tu cuenta, nombre y nivel; XP, logros del juego y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reinician: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos. Los logros de la Bóveda y de intercambio se reinician con los objetos.',
       },
       fr: {
-        title: 'La réinitialisation a lieu d’ici le 7 décembre',
-        body: 'SpySocial est en sortie anticipée. L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant. Tu gardes ton compte, ton nom et ton niveau ; ton XP, tes succès de jeu et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours. Les succès du Coffre et d’échange sont réinitialisés avec les objets.',
+        title: 'La réinitialisation a lieu le jeudi 3 décembre',
+        body: 'SpySocial est en sortie anticipée. L’Intel et les objets sont réinitialisés le jeudi 3 décembre. Tu gardes ton compte, ton nom et ton niveau ; ton XP, tes succès de jeu et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours. Les succès du Coffre et d’échange sont réinitialisés avec les objets.',
       },
       'pt-BR': {
-        title: 'O reset acontece até 7 de dezembro',
-        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens são zerados até 7 de dezembro, talvez antes. Você mantém sua conta, nome e nível; XP, conquistas do jogo e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. São zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos. As conquistas do Cofre e de troca são zeradas com os itens.',
+        title: 'O reset acontece na quinta-feira, 3 de dezembro',
+        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens são zerados na quinta-feira, 3 de dezembro. Você mantém sua conta, nome e nível; XP, conquistas do jogo e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. São zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos. As conquistas do Cofre e de troca são zeradas com os itens.',
       },
       id: {
-        title: 'Reset terjadi paling lambat 7 Desember',
-        body: 'SpySocial sedang dalam rilis awal. Intel dan item direset paling lambat 7 Desember, mungkin lebih cepat. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item.',
+        title: 'Reset terjadi pada Kamis, 3 Desember',
+        body: 'SpySocial sedang dalam rilis awal. Intel dan item direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item.',
       },
       'zh-Hans': {
-        title: '重置将在12月7日前进行',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品将在12月7日前重置，可能更早。你保留：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就会随物品一起重置。',
+        title: '重置将于12 月 3 日（星期四）进行',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品将于12 月 3 日（星期四）重置。你保留：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就会随物品一起重置。',
       },
       hi: {
-        title: 'रीसेट 7 दिसंबर तक होगा',
-        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम 7 दिसंबर तक रीसेट होंगे, शायद उससे पहले। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट होंगी।',
+        title: 'रीसेट गुरुवार, 3 दिसंबर को होगा',
+        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम गुरुवार, 3 दिसंबर को रीसेट होंगे। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट होंगी।',
       },
       ar: {
-        title: 'إعادة الضبط تتم قبل 7 ديسمبر',
-        body: 'SpySocial في إصدار مبكر. يُعاد ضبط الإنتل والعناصر قبل 7 ديسمبر، وربما أبكر. تحتفظ بحسابك واسمك ومستواك؛ ونقاط الخبرة وإنجازات اللعبة والإحصاءات؛ وعضويتك المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبته. يُعاد ضبط: كل الإنتل الآخر، والملفات والعناصر، وسلسلتك اليومية، والمبادلات والعروض المفتوحة. وتُعاد إنجازات الخزنة والتبادل مع العناصر.',
+        title: 'إعادة الضبط يوم الخميس 3 ديسمبر',
+        body: 'SpySocial في إصدار مبكر. يُعاد ضبط الإنتل والعناصر يوم الخميس 3 ديسمبر. تحتفظ بحسابك واسمك ومستواك؛ ونقاط الخبرة وإنجازات اللعبة والإحصاءات؛ وعضويتك المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبته. يُعاد ضبط: كل الإنتل الآخر، والملفات والعناصر، وسلسلتك اليومية، والمبادلات والعروض المفتوحة. وتُعاد إنجازات الخزنة والتبادل مع العناصر.',
       },
       bn: {
-        title: 'রিসেট হবে ৭ ডিসেম্বরের মধ্যে',
-        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম ৭ ডিসেম্বরের মধ্যে রিসেট হবে, হয়তো আরও আগে। আপনার থাকবে: অ্যাকাউন্ট, নাম ও লেভেল; XP, গেমের অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হবে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং। ভল্ট ও ট্রেডিংয়ের অর্জন আইটেমের সাথে রিসেট হবে।',
+        title: 'রিসেট হবে বৃহস্পতিবার, ৩ ডিসেম্বর',
+        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম বৃহস্পতিবার, ৩ ডিসেম্বর রিসেট হবে। আপনার থাকবে: অ্যাকাউন্ট, নাম ও লেভেল; XP, গেমের অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হবে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং। ভল্ট ও ট্রেডিংয়ের অর্জন আইটেমের সাথে রিসেট হবে।',
       },
     },
     // reset-done-1128: past tense once the reset has run (swapped in at RESET_DONE = LIVE.resetDone, flipped after RESET GREEN Thu Dec 3).
@@ -234,8 +402,8 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'SpySocial sedang dalam rilis awal. Intel dan item sudah direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item. Gelar ★ Malam Permainan dan gelar dari kode tetap ada, dan penguji tetap memiliki Pin Beta. Pembeku rentetan juga direset, dan nomor koleksi dimulai lagi.',
       },
       'zh-Hans': {
-        title: '重置已于12月3日（星期四）完成',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于12月3日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。游戏之夜 ★ 称号和兑换码获得的称号都保留了，测试者也保留了内测徽章。连续保护也已清零，收藏品编号重新开始。',
+        title: '重置已于12 月 3 日（星期四）完成',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于12 月 3 日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。游戏之夜 ★ 称号和兑换码获得的称号都保留了，测试者也保留了内测徽章。连续保护也已清零，收藏品编号重新开始。',
       },
       hi: {
         title: 'रीसेट गुरुवार, 3 दिसंबर को हो गया',

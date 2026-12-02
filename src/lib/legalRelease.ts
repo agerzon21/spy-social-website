@@ -356,7 +356,7 @@ export const LIVE = {
    * send the model, locales and storefront. The text names "an ID linked to your account", which stays true
    * if RevenueCat's app user id becomes a random per-account id (SEC-08).
    */
-  purchases: false,
+  purchases: true,
   /**
    * Deleting an account also deletes the player's RevenueCat customer record within 30 days (a server-side
    * call to RevenueCat's DELETE /v1/subscribers in the delete flow). Built and live since 2026-10-04: migration
@@ -2811,7 +2811,10 @@ export const BROWSER_LIST_1123_DAY = 'November 23, 2026'
 /** auto-suspend-1128: LIVE.autoSuspend1128's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). Before step B goes live. */
 export const AUTO_SUSPEND_1128_DAY = 'November 30, 2026'
 
-export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
+/** SITE-PURCHASES-FLIP-1202 (MEMBERSHIP-COPY-AUDIT-1201 MUST 3): the day memberships go on sale (LIVE.purchases on, right after buying-on call 2); Terms' Last Updated. Privacy unchanged (PRIVACY.purchases already on). */
+export const PURCHASES_ON_DAY = 'December 2, 2026'
+
+export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.purchases ? PURCHASES_ON_DAY : null, sinceLlc(
   LIVE.tournaments
   ? 'December 4, 2026' // tournaments' Terms section: set to the day the site goes up with it on
   : LIVE.intelZero1117
@@ -2909,7 +2912,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
     : LIVE.passwordless
     ? 'December 7, 2026' // sign-in codes instead of passwords (Terms 2): set to the day the site goes up with it on
     : LIVE.membershipsOnly && LIVE.purchases
-      ? 'December 7, 2026' // memberships only (Terms 3, 9; Safety; membershipsOnly on since October 30, 2026), visible once LIVE.purchases is on: set to the day purchases goes on
+      ? PURCHASES_ON_DAY // memberships only (Terms 3, 9; Safety; membershipsOnly on since October 30, 2026), visible once LIVE.purchases is on: set to the day purchases goes on
       : LIVE.blackMarket
       ? 'November 1, 2026' // Terms 9: the Black Market H3, the virtual-items and Intel lines (20261205100000): the site went up with it on
       : LIVE.messagesOnDeviceOnly && LIVE.microsoftOff

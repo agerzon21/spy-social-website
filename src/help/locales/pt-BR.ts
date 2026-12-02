@@ -46,7 +46,7 @@ const ptBR: HelpText = {
           q: 'O SpySocial é grátis?',
           a: [
             'Sim. Os dois jogos, o Jogar online, as salas privadas e a Noite de Jogos são grátis e sem anúncios.',
-            `Ser membro é opcional e libera os pacotes premium e alguns visuais para o seu agente. Nada que você compra ajuda a ganhar.${o.purchases ? '' : ' O plano de membro começa a ser vendido no lançamento oficial.'}`,
+            `Ser membro é opcional e libera os pacotes premium e alguns visuais para o seu agente. Nada que você compra ajuda a ganhar.${o.purchases ? ' Para assinar, abra o <b>Cofre</b>, depois <b>Plano</b>, e veja as opções em <b>Escolha um plano</b>.' : ' O plano de membro começa a ser vendido no lançamento oficial.'}`,
           ],
         },
         {
@@ -489,7 +489,7 @@ const ptBR: HelpText = {
           a: [
             'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
-            ...(o.resetDone ? [] : ['As trocas ficam desativadas até o reset (até 7 de dezembro, talvez antes).']),
+            ...(o.resetDone ? [] : ['As trocas ficam desativadas até o reset de quinta-feira, 3 de dezembro.']),
             ...(o.resetDone ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
             'Cada lado oferece até 10 itens, e os dois confirmam antes da troca. Trocas grandes pedem um código que mandamos por e-mail.',
             ...(o.interceptsInTrades ? ['Adultos também podem colocar Interceptações fechadas numa troca: escolha quantas de cada nível. Cada uma conta como um dos 10 itens.'] : []),
@@ -738,7 +738,7 @@ const ptBR: HelpText = {
               q: 'Por que as lojas estão fechadas?',
               a: [
                 'Pouco antes do lançamento, as lojas fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
-                'Elas reabrem logo depois do reset, cerca de uma hora mais tarde.',
+                'Elas reabrem assim que o reset termina, cerca de 2 horas depois de fechar.',
               ],
             },
             ]),
@@ -808,10 +808,10 @@ const ptBR: HelpText = {
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
                 "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. No reset do lançamento a economia recomeça do zero: o Intel vai a 0 e sua sequência recomeça, todas as interceptações e os itens delas são apagados (as de presente e de códigos também), trocas abertas e anúncios do Mercado Negro são cancelados, e os números de colecionável recomeçam.",
-                "<b>Quando?</b> Intel e itens são reiniciados até 7 de dezembro, talvez antes.",
+                "<b>Quando?</b> Intel e itens são reiniciados na quinta-feira, 3 de dezembro.",
                 "Você mantém sua conta, seus amigos e seus pacotes, seu XP e seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, tudo o que comprou numa loja (planos e compras incluídos) e os presentes e títulos de criadores. Quem testou mantém o <b>Pin beta</b> e os títulos de testador.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
-                "O tempo de plano dado para o teste termina no reset. Os planos de membro abrem para venda no lançamento completo. Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
+                "O tempo de plano dado para o teste termina no reset." + (o.purchases ? "" : " Os planos de membro abrem para venda no lançamento completo.") + " Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
                 "Acha que algo deu errado? Escreva para <email/> com seu nome de usuário.",
                 "O aviso aparece no Cofre, no Mercado Negro e nas telas de trocas. Toque nele para ler mais, ou no X para escondê-lo naquele celular.",
               ],
@@ -1159,6 +1159,14 @@ const ptBR: HelpText = {
       id: 'troubleshooting',
       title: 'Solução de problemas',
       items: [
+        {
+          id: 'which-version',
+          q: "Qual versão eu devo ter?",
+          a: [
+            "O quadro <whatsnew>Versões atuais</whatsnew> em Novidades mostra o SpySocial mais novo para iPhone, Android e web, o dia da última atualização e o que ela traz.",
+            "Para conferir seu app, abra <b>Configurações</b>: lá embaixo aparece <b>Você está com a versão mais recente</b> quando você tem a atualização mais nova.",
+          ],
+        },
         {
           id: 'update-not-showing',
           q: 'A atualização nova não aparece',

@@ -589,6 +589,14 @@ const es: Strings = {
   whatsNew: {
     title: 'Novedades',
     sub: 'Notas de versión de SpySocial. Grandes actualizaciones, nuevas funciones y mejoras, a medida que las lanzamos.',
+    live: {
+      title: "Versiones actuales",
+      sub: "El SpySocial más nuevo en cada plataforma y lo que trae su última actualización.",
+      updated: (day: string) => `Actualizado el ${day}`,
+      web: "Web",
+      latest: "Siempre la versión más nueva",
+      later: "Más adelante",
+    },
     releases: [
       {
         tag: "Actualización de fin de semana",
@@ -784,6 +792,8 @@ const es: Strings = {
         {
           title: 'Tu agente y la Bóveda',
           text: "Crea tu propio avatar de espía y gana estilos nuevos jugando. La Bóveda solo vende membresías: todos los paquetes premium en las salas que organizas y en tu mesa de Jugar en línea, el creador de paquetes y dirigir un grupo. Todo es opcional y nada cambia cómo se juega.",
+          titlePurchases: 'Tu agente',
+          textPurchases: "Crea tu propio avatar de espía y gana estilos nuevos jugando.",
         },
         { title: 'Noches de Juegos', text: 'Partidas en línea programadas. Toca «Recordarme» y te avisaremos antes de que empiecen.' },
         {

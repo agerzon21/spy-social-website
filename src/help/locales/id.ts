@@ -46,7 +46,7 @@ const id: HelpText = {
           q: 'Apakah SpySocial gratis?',
           a: [
             'Ya. Kedua game, Main online, room privat, dan Malam Permainan gratis, tanpa iklan.',
-            `Keanggotaan opsional membuka paket premium dan beberapa tampilan untuk agenmu. Tidak ada yang kamu beli yang membantumu menang.${o.purchases ? '' : ' Keanggotaan mulai dijual saat peluncuran resmi.'}`,
+            `Keanggotaan opsional membuka paket premium dan beberapa tampilan untuk agenmu. Tidak ada yang kamu beli yang membantumu menang.${o.purchases ? ' Untuk berlangganan, buka <b>Brankas</b>, lalu <b>Keanggotaan</b>, dan pilih di <b>Pilih keanggotaan</b>.' : ' Keanggotaan mulai dijual saat peluncuran resmi.'}`,
           ],
         },
         {
@@ -489,7 +489,7 @@ const id: HelpText = {
           a: [
             'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
-            ...(o.resetDone ? [] : ['Pertukaran nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
+            ...(o.resetDone ? [] : ['Pertukaran nonaktif sampai reset pada Kamis, 3 Desember.']),
             ...(o.resetDone ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
             'Tiap pihak menawarkan sampai 10 item, dan keduanya mengonfirmasi sebelum pertukaran terjadi. Pertukaran besar meminta kode yang kami kirim lewat email.',
             ...(o.interceptsInTrades ? ['Orang dewasa juga bisa memasukkan sadapan yang belum dibuka ke pertukaran: pilih berapa dari tiap tingkat. Masing-masing dihitung sebagai satu dari 10 item.'] : []),
@@ -738,7 +738,7 @@ const id: HelpText = {
               q: 'Kenapa toko tutup?',
               a: [
                 'Tepat sebelum peluncuran, toko-toko tutup. Aplikasi menulis <b>Toko dibuka kembali saat peluncuran</b>.',
-                'Toko dibuka lagi tepat setelah reset, sekitar satu jam kemudian.',
+                'Toko dibuka lagi begitu reset selesai, sekitar 2 jam setelah tutup.',
               ],
             },
             ]),
@@ -808,10 +808,10 @@ const id: HelpText = {
               q: "Aplikasi bilang semuanya direset sebelum peluncuran. Apa artinya?",
               a: [
                 "Kamu bermain di akses awal, selagi SpySocial masih disempurnakan. Pada reset peluncuran, ekonomi mulai dari nol: Intel jadi 0 dan rentetan hariannya mulai lagi, semua sadapan beserta item-nya dihapus (termasuk yang dari hadiah dan kode), pertukaran yang terbuka dan listing Pasar Gelap dibatalkan, dan nomor koleksi mulai lagi.",
-                "<b>Kapan?</b> Intel dan item direset paling lambat 7 Desember, mungkin lebih awal.",
+                "<b>Kapan?</b> Intel dan item direset pada Kamis, 3 Desember.",
                 "Yang tetap ada: akun, teman, dan paketmu, XP dan level, pencapaian, statistik, nilai permainan latihan, semua yang kamu beli di toko aplikasi (termasuk keanggotaan dan pembelian), serta hadiah dan gelar dari kreator. Para penguji tetap punya <b>Pin Beta</b> dan gelar penguji.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
-                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. Keanggotaan dibuka untuk dijual saat peluncuran penuh. Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
+                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset." + (o.purchases ? "" : " Keanggotaan dibuka untuk dijual saat peluncuran penuh.") + " Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
                 "Merasa ada yang salah? Kirim email ke <email/> dengan username-mu.",
                 "Pemberitahuan ini muncul di Brankas, Pasar Gelap, dan layar pertukaran. Ketuk untuk membaca lebih lanjut, atau ketuk X untuk menyembunyikannya di ponsel itu.",
               ],
@@ -1159,6 +1159,14 @@ const id: HelpText = {
       id: 'troubleshooting',
       title: 'Mengatasi masalah',
       items: [
+        {
+          id: 'which-version',
+          q: "Versi mana yang seharusnya saya punya?",
+          a: [
+            "Kotak <whatsnew>Versi terbaru</whatsnew> di halaman Yang baru menunjukkan SpySocial terbaru untuk iPhone, Android, dan web, tanggal pembaruan terakhirnya, dan isinya.",
+            "Untuk mengecek aplikasimu, buka <b>Pengaturan</b>: di bagian bawah tertulis <b>Aplikasimu sudah versi terbaru</b> kalau kamu sudah punya pembaruan terbaru.",
+          ],
+        },
         {
           id: 'update-not-showing',
           q: 'Pembaruan baru tidak muncul',

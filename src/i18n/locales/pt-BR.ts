@@ -440,10 +440,10 @@ const ptBR: Strings = {
         '<b>Salas públicas</b> com jogadores que seu filho ou sua filha não conhece: as mesas do Jogar online, onde o app distribui os jogadores automaticamente e todos jogam com as mesmas regras padrão, e as noites de jogos que organizamos com hora marcada. Os jogadores não podem criar salas públicas, e nenhum jogador é anfitrião de uma.',
       public: (playOnline: boolean) =>
         `<b>Salas públicas e Noites de Jogos</b> com jogadores que seu filho ou sua filha não conhece${playOnline ? ', inclusive o Jogar online, que coloca os jogadores numa mesa automaticamente' : ''}.`,
-      buy: '<b>Itens para comprar:</b> pacotes e planos de membro, pela App Store ou pelo Google Play.',
+      buy: '<b>O que dá para comprar:</b> pacotes e planos de membro, pela App Store ou pelo Google Play.',
       /** `buy` once only memberships are sold (LIVE.membershipsOnly). */
       buyMembers:
-        '<b>Itens para comprar:</b> só planos de membro (o plano mensal ou anual, e o plano Vitalício), pela App Store ou pelo Google Play. Ser membro libera os pacotes que não são grátis; nada mais é vendido.',
+        '<b>O que dá para comprar:</b> só planos de membro (o plano mensal ou anual, e o plano Vitalício), pela App Store ou pelo Google Play. Ser membro libera os pacotes que não são grátis; nada mais é vendido.',
       /** Once Intercepts are live (LIVE.intercepts). Use the app's own word for Intercepts. */
       intercepts:
         '<b>Interceptações:</b> recompensas ganhas jogando, cada uma com um item aleatório, como um visual novo para o agente. Não podem ser compradas, nem com dinheiro nem com a moeda ganha no jogo, e o app mostra as chances antes de alguém abrir uma.',
@@ -589,6 +589,14 @@ const ptBR: Strings = {
   whatsNew: {
     title: 'Novidades',
     sub: 'Notas de versão do SpySocial. Grandes atualizações, recursos novos e melhorias, conforme lançamos.',
+    live: {
+      title: "Versões atuais",
+      sub: "O SpySocial mais novo em cada plataforma e o que a última atualização traz.",
+      updated: (day: string) => `Atualizado em ${day}`,
+      web: "Web",
+      latest: "Sempre a versão mais nova",
+      later: "Mais tarde",
+    },
     releases: [
       {
         tag: "Atualização de fim de semana",
@@ -787,6 +795,8 @@ const ptBR: Strings = {
         {
           title: 'Seu agente e o Cofre',
           text: "Crie seu próprio avatar de espião e ganhe visuais novos jogando. O Cofre vende só planos de membro: todos os pacotes premium nas salas que você comanda e na sua mesa no Jogar online, o criador de pacotes e liderar um grupo. Tudo opcional, e nada disso muda o jeito de jogar.",
+          titlePurchases: 'Seu agente',
+          textPurchases: "Crie seu próprio avatar de espião e ganhe visuais novos jogando.",
         },
         { title: 'Noites de jogos', text: 'Partidas online com hora marcada. Toque em “Me avise” e a gente avisa antes de começar.' },
         {

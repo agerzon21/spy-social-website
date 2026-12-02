@@ -1,0 +1,218 @@
+{
+  "_doc": "LIVE-VERSIONS-1202: the Live versions box on /whats-new. Edit with scripts/set-live-versions.mjs on every release (store version, phone update players can see, web deploy).",
+  "platforms": {
+    "ios": {
+      "version": "2.2.0",
+      "updated": "December 2, 2026",
+      "notes": {
+        "en": [
+          "A new loading screen: a yellow bar fills while the game starts.",
+          "Clearer colors make text easier to read.",
+          "The early-access note now lists exactly what resets.",
+          "Safer sign-in with Discord and other accounts."
+        ],
+        "es": [
+          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
+          "Colores más claros hacen el texto más fácil de leer.",
+          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
+          "Inicio de sesión más seguro con Discord y otras cuentas."
+        ],
+        "fr": [
+          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
+          "Des couleurs plus nettes rendent le texte plus lisible.",
+          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
+          "Connexion plus sûre avec Discord et d'autres comptes."
+        ],
+        "pt-BR": [
+          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
+          "Cores mais nítidas deixam o texto mais fácil de ler.",
+          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
+          "Login mais seguro com o Discord e outras contas."
+        ],
+        "id": [
+          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
+          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
+          "Catatan akses awal kini menyebut persis apa yang direset.",
+          "Masuk lebih aman dengan Discord dan akun lain."
+        ],
+        "zh-Hans": [
+          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
+          "更清晰的配色让文字更易读。",
+          "抢先体验说明现在会准确列出哪些内容会被重置。",
+          "使用 Discord 等账号登录更安全。"
+        ],
+        "ar": [
+          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
+          "ألوان أوضح تجعل النص أسهل في القراءة.",
+          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
+          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
+        ],
+        "ru": [
+          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
+          "Более чёткие цвета сделали текст проще для чтения.",
+          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
+          "Вход через Discord и другие аккаунты стал безопаснее."
+        ],
+        "hi": [
+          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
+          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
+          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
+          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
+        ],
+        "bn": [
+          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
+          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
+          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
+          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
+        ]
+      }
+    },
+    "android": {
+      "version": "2.2.0",
+      "updated": "December 2, 2026",
+      "notes": {
+        "en": [
+          "A new loading screen: a yellow bar fills while the game starts.",
+          "Clearer colors make text easier to read.",
+          "The early-access note now lists exactly what resets.",
+          "Safer sign-in with Discord and other accounts."
+        ],
+        "es": [
+          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
+          "Colores más claros hacen el texto más fácil de leer.",
+          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
+          "Inicio de sesión más seguro con Discord y otras cuentas."
+        ],
+        "fr": [
+          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
+          "Des couleurs plus nettes rendent le texte plus lisible.",
+          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
+          "Connexion plus sûre avec Discord et d'autres comptes."
+        ],
+        "pt-BR": [
+          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
+          "Cores mais nítidas deixam o texto mais fácil de ler.",
+          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
+          "Login mais seguro com o Discord e outras contas."
+        ],
+        "id": [
+          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
+          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
+          "Catatan akses awal kini menyebut persis apa yang direset.",
+          "Masuk lebih aman dengan Discord dan akun lain."
+        ],
+        "zh-Hans": [
+          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
+          "更清晰的配色让文字更易读。",
+          "抢先体验说明现在会准确列出哪些内容会被重置。",
+          "使用 Discord 等账号登录更安全。"
+        ],
+        "ar": [
+          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
+          "ألوان أوضح تجعل النص أسهل في القراءة.",
+          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
+          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
+        ],
+        "ru": [
+          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
+          "Более чёткие цвета сделали текст проще для чтения.",
+          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
+          "Вход через Discord и другие аккаунты стал безопаснее."
+        ],
+        "hi": [
+          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
+          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
+          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
+          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
+        ],
+        "bn": [
+          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
+          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
+          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
+          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
+        ]
+      }
+    },
+    "web": {
+      "version": null,
+      "updated": "December 2, 2026",
+      "notes": {
+        "en": [
+          "Error messages now say what to do next.",
+          "Empty Trades, Vault and Rare Finds screens show you how to get started.",
+          "Short tips explain Compete and the Black Market.",
+          "A loading bar on the start screen, and text that is easier to read.",
+          "Tutorials now work properly in Arabic, and Esc goes back on more pages."
+        ],
+        "es": [
+          "Los mensajes de error ahora te dicen qué hacer.",
+          "Las pantallas vacías de Intercambios, Bóveda y Rarezas te muestran cómo empezar.",
+          "Consejos breves explican Competir y el Mercado Negro.",
+          "Una barra de carga en la pantalla de inicio y texto más fácil de leer.",
+          "Los tutoriales funcionan bien en árabe y Esc vuelve atrás en más páginas."
+        ],
+        "fr": [
+          "Les messages d’erreur disent maintenant quoi faire ensuite.",
+          "Les écrans vides Échanges, Coffre et Trouvailles rares te montrent comment commencer.",
+          "De courts conseils expliquent Compétition et le Marché noir.",
+          "Une barre de chargement à l'écran de démarrage et un texte plus facile à lire.",
+          "Les tutoriels fonctionnent bien en arabe, et Échap revient en arrière sur plus de pages."
+        ],
+        "pt-BR": [
+          "As mensagens de erro agora dizem o que fazer em seguida.",
+          "As telas vazias de Trocas, Cofre e Achados raros mostram como começar.",
+          "Dicas curtas explicam o Competir e o Mercado Negro.",
+          "Uma barra de carregamento na tela inicial e textos mais fáceis de ler.",
+          "Os tutoriais agora funcionam bem em árabe e Esc volta em mais páginas."
+        ],
+        "id": [
+          "Pesan error kini memberi tahu langkah selanjutnya.",
+          "Layar Pertukaran, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
+          "Tips singkat menjelaskan Kompetisi dan Pasar Gelap.",
+          "Bilah pemuatan di layar awal, dan teks yang lebih mudah dibaca.",
+          "Tutorial kini berfungsi baik dalam bahasa Arab, dan Esc kembali di lebih banyak halaman."
+        ],
+        "zh-Hans": [
+          "出错提示现在会告诉你下一步怎么做。",
+          "交易、宝库和稀有珍品页面为空时，会告诉你如何开始。",
+          "简短提示为你介绍竞技和黑市。",
+          "启动画面新增加载进度条，文字也更容易阅读。",
+          "阿拉伯语的教程现在可以正常使用，更多页面按 Esc 可以返回。"
+        ],
+        "ar": [
+          "رسائل الخطأ تخبرك الآن بما عليك فعله بعد ذلك.",
+          "شاشات المبادلات والخزنة والنوادر الفارغة تُريك الآن كيف تبدأ.",
+          "نصائح قصيرة تشرح المنافسة والسوق السوداء.",
+          "شريط تحميل في شاشة البداية ونصوص أسهل في القراءة.",
+          "أصبحت الدروس التعليمية تعمل بشكل صحيح بالعربية، ويعود Esc إلى الخلف في صفحات أكثر."
+        ],
+        "ru": [
+          "Сообщения об ошибках теперь подсказывают, что делать дальше.",
+          "Пустые экраны обменов, «Тайника» и «Редких находок» подсказывают, с чего начать.",
+          "Короткие подсказки объясняют «Соревнования» и «Чёрный рынок».",
+          "На стартовом экране появилась полоса загрузки, а текст стало легче читать.",
+          "Обучение теперь работает правильно на арабском, а Esc возвращает назад на большем числе страниц."
+        ],
+        "hi": [
+          "गड़बड़ी के मैसेज अब बताते हैं कि आगे क्या करना है।",
+          "ट्रेड, तिजोरी और दुर्लभ चीज़ों की खाली स्क्रीन अब बताती हैं कि शुरुआत कैसे करें।",
+          "छोटे टिप्स मुकाबला और काला बाज़ार समझाते हैं।",
+          "शुरुआती स्क्रीन पर लोडिंग बार, और पढ़ने में आसान टेक्स्ट।",
+          "ट्यूटोरियल अब अरबी में ठीक से काम करते हैं, और Esc अब ज़्यादा पन्नों पर पीछे ले जाता है।"
+        ],
+        "bn": [
+          "ভুলের মেসেজ এখন বলে দেয় এরপর কী করতে হবে।",
+          "ট্রেড, ভল্ট আর দুর্লভ জিনিসের খালি স্ক্রিন এখন দেখায় কীভাবে শুরু করবেন।",
+          "ছোট টিপস প্রতিযোগিতা আর কালোবাজার বুঝিয়ে দেয়।",
+          "শুরুর স্ক্রিনে লোডিং বার, আর লেখা পড়া আরও সহজ।",
+          "আরবিতে টিউটোরিয়াল এখন ঠিকভাবে কাজ করে, আর আরও পাতায় Esc চাপলে পিছনে যাওয়া যায়।"
+        ]
+      }
+    },
+    "steam": {
+      "version": null,
+      "updated": null,
+      "notes": null
+    }
+  }
+}

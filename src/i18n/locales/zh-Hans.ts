@@ -587,6 +587,14 @@ const zhHans: Strings = {
   whatsNew: {
     title: '更新内容',
     sub: 'SpySocial 的版本说明。每次发布的重大更新、新功能和改进。',
+    live: {
+      title: "当前版本",
+      sub: "各平台上最新的 SpySocial，以及最近一次更新带来的内容。",
+      updated: (day: string) => `更新于 ${day}`,
+      web: "网页版",
+      latest: "始终是最新版本",
+      later: "稍后推出",
+    },
     releases: [
       {
         tag: "周末更新",
@@ -776,6 +784,8 @@ const zhHans: Strings = {
         {
           title: '你的特工和宝库',
           text: "打造你自己的特工头像，并通过游戏赢得新造型。宝库只出售会员：你当房主的房间里和你的“在线游戏”游戏桌上可玩全部高级主题包，能用制作器做主题包，还能带领小队。全部可选，也都不会改变游戏玩法。",
+          titlePurchases: '你的特工',
+          textPurchases: "打造你自己的特工头像，并通过游戏赢得新造型。",
         },
         { title: '游戏之夜', text: '定时举办的在线游戏。点击“提醒我”，开始前我们会提醒你。' },
         {
