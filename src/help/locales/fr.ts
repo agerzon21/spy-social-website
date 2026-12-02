@@ -42,7 +42,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'SpySocial est-il gratuit ?',
         a: [
           'Oui. Les deux jeux, Jouer en ligne, les salons privés et la soirée jeux sont gratuits, sans publicité.',
-          `Devenir membre, c'est facultatif : ça débloque les packs premium et quelques looks pour ton agent. Rien de ce que tu achètes ne t'aide à gagner.${o.purchases ? '' : " Le statut de membre sera en vente au lancement officiel."}`,
+          `Devenir membre, c'est facultatif : ça débloque les packs premium et quelques looks pour ton agent. Rien de ce que tu achètes ne t'aide à gagner.${o.purchases ? " Pour devenir membre, ouvre le <b>Coffre</b>, puis <b>Formules</b>, et choisis sous <b>Choisis ta formule</b>." : " Le statut de membre sera en vente au lancement officiel."}`,
         ],
       },
       {
@@ -485,7 +485,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
-            ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation (d’ici le 7 décembre, peut-être avant).']),
+            ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation du jeudi 3 décembre.']),
           ...(o.launch ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
           "Chaque côté propose jusqu'à 10 objets, et les deux confirment avant l'échange. Les gros échanges demandent un code envoyé par e-mail.",
           ...(o.interceptsInTrades ? ['Les adultes peuvent aussi mettre des interceptions non ouvertes dans un échange : choisis combien de chaque niveau. Chacune compte pour un des 10 objets.'] : []),
@@ -804,7 +804,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             q: "L'appli dit que tout sera réinitialisé avant le lancement. Ça veut dire quoi ?",
             a: [
               "Tu joues en accès anticipé, pendant que SpySocial est encore en cours de finalisation. Lors de la réinitialisation du lancement, l'économie repart de zéro : l'Intel passe à 0 et ta série repart, toutes les interceptions et leurs objets sont effacés (ceux offerts ou obtenus par code aussi), les échanges en cours et les annonces du Marché noir sont annulés, et les numéros de collection repartent de zéro.",
-              "<b>Quand ?</b> L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant.",
+              "<b>Quand ?</b> L’Intel et les objets sont réinitialisés le jeudi 3 décembre.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               "Le temps de membre offert pour le test prend fin à la réinitialisation. Les formules membre ouvrent à la vente au lancement complet. Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
