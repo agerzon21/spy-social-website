@@ -792,6 +792,8 @@ const es: Strings = {
         {
           title: 'Tu agente y la Bóveda',
           text: "Crea tu propio avatar de espía y gana estilos nuevos jugando. La Bóveda solo vende membresías: todos los paquetes premium en las salas que organizas y en tu mesa de Jugar en línea, el creador de paquetes y dirigir un grupo. Todo es opcional y nada cambia cómo se juega.",
+          titlePurchases: 'Tu agente',
+          textPurchases: "Crea tu propio avatar de espía y gana estilos nuevos jugando.",
         },
         { title: 'Noches de Juegos', text: 'Partidas en línea programadas. Toca «Recordarme» y te avisaremos antes de que empiecen.' },
         {

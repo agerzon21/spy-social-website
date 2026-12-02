@@ -27,6 +27,8 @@ import s from './Roadmap.module.css'
 const FEATURE_ICONS: IconType[] = [FaGlobe, FaPencil, FaLanguage, FaUserSecret, FaMoon, FaPalette, FaTicket, FaMusic, FaStopwatch, FaShieldHalved]
 /** The Game nights card's position: it names the launch Game Nights (Opening Night, the first Fri + Sat after the full launch) once LIVE.launchGameNights is on (roadmap.now.launchWeek). */
 const GAME_NIGHTS_CARD = 4
+/** The "Your agent and the Vault" card's position: once memberships are on sale (LIVE.purchases) it shows titlePurchases/textPurchases, without the Vault line. */
+const AGENT_CARD = 3
 const PLAN_ICONS: IconType[] = [FaRankingStar, FaMedal, FaTrophy]
 
 /**
@@ -70,13 +72,17 @@ const Roadmap = () => {
               <ul className={s.features}>
                 {r.now.features.map((feature, i) => {
                   const Icon = FEATURE_ICONS[i] ?? FaGlobe
-                  const text =
-                    i === GAME_NIGHTS_CARD && LIVE.launchGameNights ? `${feature.text} ${r.now.launchWeek}` : feature.text
+                  const bought = i === AGENT_CARD && LIVE.purchases && feature.textPurchases ? feature : null
+                  const text = bought
+                    ? bought.textPurchases
+                    : i === GAME_NIGHTS_CARD && LIVE.launchGameNights
+                      ? `${feature.text} ${r.now.launchWeek}`
+                      : feature.text
                   return (
                     <li key={feature.title} className={s.feature}>
                       <DisplayHeading as="h3" size={4} className={s.featureTitle}>
                         <Icon className={s.icon} aria-hidden focusable={false} />
-                        <span>{feature.title}</span>
+                        <span>{bought?.titlePurchases ?? feature.title}</span>
                       </DisplayHeading>
                       <p className={s.text}>{text}</p>
                     </li>
