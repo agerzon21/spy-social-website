@@ -46,7 +46,7 @@ const es: HelpText = {
           q: '¿SpySocial es gratis?',
           a: [
             'Sí. Los dos juegos, Jugar en línea, las salas privadas y la Noche de Juegos son gratis y sin anuncios.',
-            `La membresía, opcional, desbloquea los paquetes premium y algunos estilos para tu agente. Nada de lo que compres te ayuda a ganar.${o.purchases ? '' : ' La membresía sale a la venta con el lanzamiento oficial.'}`,
+            `La membresía, opcional, desbloquea los paquetes premium y algunos estilos para tu agente. Nada de lo que compres te ayuda a ganar.${o.purchases ? ' Para conseguirla, abre la <b>Bóveda</b>, luego <b>Membresía</b>, y elige un plan en <b>Elige un plan</b>.' : ' La membresía sale a la venta con el lanzamiento oficial.'}`,
           ],
         },
         {
@@ -489,7 +489,7 @@ const es: HelpText = {
           a: [
             'Intercambias con amigos, en la app o en play.spysocial.app con tu sesión iniciada. Necesitas una cuenta de al menos 7 días, el correo confirmado y 3 partidas que cuenten (partidas terminadas que suman a tus estadísticas, con al menos otras 2 cuentas guardadas en otros teléfonos).',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
-            ...(o.launch ? [] : ['Los intercambios están desactivados hasta el reinicio (a más tardar el 7 de diciembre, quizá antes).']),
+            ...(o.launch ? [] : ['Los intercambios están desactivados hasta el reinicio del jueves 3 de diciembre.']),
             ...(o.launch ? ["Los testers que jugaron 3 partidas que cuentan durante la prueba beta no necesitan otras 3."] : ["Los testers que jueguen 3 partidas que cuenten durante la prueba beta no necesitarán otras 3 después del lanzamiento."]),
             'Cada lado ofrece hasta 10 objetos, y los dos confirman antes de que se haga. Los intercambios grandes piden un código que te enviamos por correo.',
             ...(o.interceptsInTrades ? ['Los adultos también pueden poner intercepciones sin abrir en un intercambio: eligen cuántas de cada nivel. Cada una cuenta como uno de los 10.'] : []),
@@ -808,7 +808,7 @@ const es: HelpText = {
               q: "La app dice que todo se reinicia antes del lanzamiento. ¿Qué significa?",
               a: [
                 "Estás en acceso anticipado, mientras SpySocial se sigue terminando. En el reinicio del lanzamiento la economía empieza de cero: el Intel pasa a 0 y tu racha vuelve a empezar, se borran todas las intercepciones y los objetos que salieron de ellas (también las de regalo y de códigos), se cancelan los intercambios abiertos y las ofertas del Mercado Negro, y los números de coleccionista empiezan de nuevo.",
-                "<b>¿Cuándo?</b> Los Intel y objetos se reinician a más tardar el 7 de diciembre, quizá antes.",
+                "<b>¿Cuándo?</b> Los Intel y objetos se reinician el jueves 3 de diciembre.",
                 "Conservas tu cuenta, tus amigos y tus paquetes, tu XP y tu nivel, tus logros, tus estadísticas, las notas de las partidas de práctica, todo lo que compraste en una tienda (membresías y compras incluidas) y los regalos y títulos de creadores. Los testers conservan el <b>Pin beta</b> y sus títulos de tester.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
                 "El tiempo de membresía dado para la prueba termina en el reinicio." + (o.purchases ? "" : " Las membresías salen a la venta en el lanzamiento completo.") + " Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».",
