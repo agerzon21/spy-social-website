@@ -856,7 +856,7 @@ const en: HelpText = {
                 "<b>When?</b> Intel and items reset on Thursday, Dec 3.",
                 "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
-                `Membership time given for the test ends at the reset." + (o.purchases ? "" : " ${o.purchases ? '' : 'Memberships open for sale at full launch.") + " '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
+                `Membership time given for the test ends at the reset. ${o.purchases ? '' : 'Memberships open for sale at full launch. '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
 
                 "Think something went wrong? Email <email/> with your username.",
                 "The note shows in the Vault, the Black Market and the trading screens. Tap it to read more, or tap X to hide it on that phone.",
