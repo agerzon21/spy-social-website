@@ -21,6 +21,8 @@ export interface HelpOpts {
   browserPlay: boolean
   /** The 2.2 launch has happened (LIVE.launchSite): Intel moves between players, gift Intercepts stay with you, odds before buying an Intercept. */
   launch: boolean
+  /** The reset at the store release has run (LIVE.resetDone, or the launch): the reset lines are told in the past tense (RESET_DONE, src/lib/legalRelease.ts). */
+  resetDone: boolean
   /** Memberships are on sale in the released app (LIVE.purchases). */
   purchases: boolean
   /** Saved accounts sign in with an emailed code, not a password (LIVE.passwordless). */

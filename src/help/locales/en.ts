@@ -298,7 +298,7 @@ const en: HelpText = {
                 'Game Night Intel and the ★ titles are yours alone: they can’t be traded, and a membership adds nothing to them. Spend the Intel on Game Night Intercepts.',
                 ...(o.launch
                   ? []
-                  : ['Titles from the beta Game Nights became counts on these titles. At the reset before launch, the Game Night Intel you earned comes back in full, even if you spent it, and your ★ titles stay. Game Night Intercepts and their items are reset like everything else.']),
+                  : o.resetDone ? ["Titles from the beta Game Nights became counts on these titles. At the reset, the Game Night Intel you earned came back in full, even if you spent it, and your ★ titles stayed. Game Night Intercepts and their items were reset like everything else."] : ['Titles from the beta Game Nights became counts on these titles. At the reset before launch, the Game Night Intel you earned comes back in full, even if you spent it, and your ★ titles stay. Game Night Intercepts and their items are reset like everything else.']),
                 "On the <b>Game Night</b> tab, <b>How Game Night Intel Works</b> explains how you earn and spend Intel.",
               ],
             },
@@ -519,8 +519,8 @@ const en: HelpText = {
           a: [
             'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
-            ...(o.launch ? [] : ['Trading is off until the reset (by December 7, maybe earlier).']),
-            ...(o.launch ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
+            ...(o.resetDone ? [] : ['Trading is off until the reset (by December 7, maybe earlier).']),
+            ...(o.resetDone ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
             'Each side offers up to 10 items, and both confirm before the trade happens. Big trades ask for a code we email you.',
             ...(o.interceptsInTrades ? ['Adults can also put unopened Intercepts in a trade: choose how many of each tier. Each one counts as one of the 10.'] : []),
             'What you put in an open trade is held for it: it can’t go into another trade or onto the Black Market at the same time. If Intel in a trade is spent before the trade happens, a warning shows on that side, and the trade can’t go through until the amount is lowered.',
@@ -595,7 +595,7 @@ const en: HelpText = {
             'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games and no trading pause.',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             'Players under 18 can look, but can’t buy, sell or make offers.',
-            ...(o.launch ? [] : ['The Black Market is closed with trading until the reset.']),
+            ...(o.resetDone ? [] : ['The Black Market is closed with trading until the reset.']),
             "Items with a gift mark came from a gift or a code; they stay with your account.",
           ],
         },
@@ -697,10 +697,10 @@ const en: HelpText = {
             '<b>Wins:</b> every 10 Play Online wins give you 5 Intercepts, one of them Secret or better.',
             "<b>Daily:</b> your first Play Online game of the day gives you one. Every 7th day in a row adds one Secret or better, and every 30th day an Enigma.",
             ...(o.gnRewards ? ["<b>Game Night:</b> your games there earn Game Night Intel, which gets you Game Night Intercepts (below)."] : o.gnRewardsRules ? [] : ["<b>Game Night:</b> win a game there, as a Local or a Spy, and you get an Enigma, once a night."]),
-            `<b>Codes and gifts:</b> a code from a creator or from us works once per account, and its Intercepts unlock after your first counted Play Online game. We also give some as gifts. Intercepts from a code or a gift, and what they open into, stay with your account: they can’t be traded, sold, used in a Trade Up or given away, however many games you play. You can still open them and wear what comes out.${o.launch ? '' : " (Gift items from before November 26 can still be traded until the pre-launch reset, which removes them.)"}`,
+            `<b>Codes and gifts:</b> a code from a creator or from us works once per account, and its Intercepts unlock after your first counted Play Online game. We also give some as gifts. Intercepts from a code or a gift, and what they open into, stay with your account: they can’t be traded, sold, used in a Trade Up or given away, however many games you play. You can still open them and wear what comes out.${o.resetDone ? '' : " (Gift items from before November 26 can still be traded until the pre-launch reset, which removes them.)"}`,
             "<b>Welcome:</b> a saved account gets a first Intercept, free. Like Intercepts from a code or a gift, it and what comes out of it stay with your account: they can’t be traded or sold.",
             'Private rooms don’t give Intercepts.',
-            ...(o.launch
+            ...(o.resetDone
               ? []
               : ['Before 2.2 opens to everyone, Intercepts start fresh: those earned in test versions are wiped. The Beta Pin and anything bought in a store stay.']),
           ],
@@ -744,7 +744,7 @@ const en: HelpText = {
           a: [
             '<b>Shred</b> a spare copy for Intel, at the amount the app shows.',
             ...(o.gnTiers4 ? [`A spare <b>After Hours</b> item, however you got it, shreds for Game Night Intel instead.`] : []),
-            '<b>Trade Up:</b> 5 spare copies of one rarity give you 1 random item of the next rarity, and 10 spare Legendary copies give you a Unique.' + " Items from a gift or a code can’t go into a Trade Up." + (o.launch ? '' : " (Gift items from before November 26 can still be traded until the pre-launch reset, which removes them.)"),
+            '<b>Trade Up:</b> 5 spare copies of one rarity give you 1 random item of the next rarity, and 10 spare Legendary copies give you a Unique.' + " Items from a gift or a code can’t go into a Trade Up." + (o.resetDone ? '' : " (Gift items from before November 26 can still be traded until the pre-launch reset, which removes them.)"),
             'Only spares count, never your first copy or a Unique.',
             'A copy you bought or got in a trade counts as a spare when you hold another copy of that item. Your only copy always stays.',
           ],
@@ -755,12 +755,12 @@ const en: HelpText = {
           a: [
             'The currency you earn by playing: from your games, your first game of the day and your daily streak, and from shredding spare copies.',
             'Your streak: one Play Online game a day keeps it. A game you start before the new day keeps it too, even if it ends after.',
-            o.launch ? 'Intel is never sold and has no cash value. Adults spend it on the Black Market and can trade it with other adults.' : "Intel is never sold and has no cash value. Trading and the Black Market are off until the reset.",
+            o.resetDone ? 'Intel is never sold and has no cash value. Adults spend it on the Black Market and can trade it with other adults.' : "Intel is never sold and has no cash value. Trading and the Black Market are off until the reset.",
             'Every change to your Intel is a line in your Intel ledger, with its reason. Read yours under <b>Intel History</b> in How Intel Works, on the app’s newest update.',
             'In the <b>Vault</b>, your Intel has its own tile, a stack that grows with the amount. Tap it for what you earned today, earned in all and spent in all. Intel held in an open Black Market offer counts as spent until it comes back.',
           ],
         },
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {
@@ -788,7 +788,7 @@ const en: HelpText = {
             'You may have shredded it or used it in a Trade Up.',
             'A reversed trade sends it back to the player who gave it.',
             'When a membership ends or is refunded, what came with it isn’t available.',
-            ...(o.launch ? [] : ['Intercepts earned in test versions, and their items, are wiped before 2.2 opens to everyone.']),
+            ...(o.resetDone ? [] : ['Intercepts earned in test versions, and their items, are wiped before 2.2 opens to everyone.']),
             'None of these? Email <email/> with your username, the item’s name and when you last saw it.',
           ],
         },
@@ -798,39 +798,39 @@ const en: HelpText = {
           a: [
             ...(o.testerGiftGame
               ? [
-                o.launch
-                  ? 'They were added at the 2.2 launch and are yours to keep. Everyone on the tester list got the <b>Beta Pin</b> and the <b>Beta Tester</b> title. A thank-you card shows when you first open the app after launch.'
+                o.resetDone
+                  ? 'They were added when 2.2 came out and are yours to keep. Everyone on the tester list got the <b>Beta Pin</b> and the <b>Beta Tester</b> title. A thank-you card shows when you first open the app after updating.'
                   : 'They arrive when 2.2 releases on the stores, on a thank-you card when you open the app, and they’re yours to keep. Everyone on the tester list gets the <b>Beta Pin</b> and the <b>Beta Tester</b> title.',
-                o.launch
-                  ? "Testers who finished at least one game with other players before the pre-launch reset (played to the end, in any room, so it shows in their Stats; Practice Games don’t count) also got the <b>Field Tester</b> title, 10 Intercepts of each tier and 1 month of membership."
+                o.resetDone
+                  ? "Testers who finished at least one game with other players before the reset (played to the end, in any room, so it shows in their Stats; Practice Games don’t count) also got the <b>Field Tester</b> title, 10 Intercepts of each tier and 1 month of membership."
                   : "Finish at least one game with other players before the pre-launch reset (played to the end, in any room, so it shows in your Stats; Practice Games don’t count) and you also get the <b>Field Tester</b> title, 10 Intercepts of each tier and 1 month of membership.",
                 o.testerInterceptsTradable
                   ? 'The <b>Beta Pin</b>, the <b>Field Tester</b> title and the thank-you Intercepts trade like anything you earn.'
                   : 'The <b>Beta Pin</b> and the <b>Field Tester</b> title trade like anything you earn; like other gifts, the thank-you Intercepts stay with your account.',
               ]
               : [
-                o.launch
-                  ? 'They were added at the 2.2 launch and are yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership. A thank-you card shows when you first open the app after launch.'
+                o.resetDone
+                  ? 'They were added when 2.2 came out and are yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership. A thank-you card shows when you first open the app after updating.'
                   : 'They arrive when 2.2 releases on the stores, on a thank-you card when you open the app, and they’re yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership.',
               ]),
-            ...(o.launch ? [] : ['What you hold in a test version now is for testing and is wiped before launch. Your rewards don’t depend on it, as long as you keep the same saved account.']),
+            ...(o.resetDone ? [] : ['What you hold in a test version now is for testing and is wiped before launch. Your rewards don’t depend on it, as long as you keep the same saved account.']),
             'To wear the pin: <b>Account</b>, <b>Edit Agent</b>, <b>Accessories</b>, <b>Beta Pin</b>, <b>Save</b>.',
             'Something missing? Email <email/> with your username and the email you signed in with during the test. A guest account isn’t on the list, so a different account is the usual reason.',
-            ...(o.launch ? [] : ["Beta 3 is on Tuesday, November 24, 8 to 9 PM Eastern (join from 7:30). If your seat email mentions the $10 thank-you: play at least one game that night and send the survey by Friday, November 27, 11:59 PM Eastern, and the $10 comes by PayPal by December 1. Beta 3 is open to everyone. The $50 goes to the most useful report or idea from someone who played that night and sent the survey, chosen by us. Payouts ($10 and $50) are for players 18 or older only."]),
+            ...(o.resetDone ? [] : ["Beta 3 is on Tuesday, November 24, 8 to 9 PM Eastern (join from 7:30). If your seat email mentions the $10 thank-you: play at least one game that night and send the survey by Friday, November 27, 11:59 PM Eastern, and the $10 comes by PayPal by December 1. Beta 3 is open to everyone. The $50 goes to the most useful report or idea from someone who played that night and sent the survey, chosen by us. Payouts ($10 and $50) are for players 18 or older only."]),
           ],
         },
-        ...(o.launch ? [
+        ...(o.resetDone ? [
           {
             id: 'after-launch-reset',
             q: "Where did my beta Intel and items go?",
             a: [
-              "Before launch, everything from the test versions was reset: Intel, Intercepts, items, Black Market deals, trades and test memberships. Everyone started launch from scratch.",
-              "Your account, friends, packs, XP, level, achievements, stats, titles from codes and anything you bought in a store stayed. Testers kept the <b>Beta Pin</b> and got their thank-you rewards (see the tester thank-you question).",
+              "At the reset, everything from the test versions was wiped: Intel, Intercepts, items, Black Market deals, trades and test memberships. Everyone started from scratch. Daily streaks restarted at day 0." + (o.gnRewards ? " The Game Night Intel you earned came back in full, even if you spent it, and your ★ titles stayed." : ''),
+              "Your account, friends, packs, XP, level, achievements, stats, titles from codes and anything you bought in a store stayed. If you were on the tester list, your <b>Beta Pin</b> and <b>Beta Tester</b> title were re-granted (<b>Field Tester</b> too, if you played a counted game before the reset), and you got your thank-you rewards.",
               "Think something is wrong? Email <email/> with your username.",
             ],
           },
         ] : []),
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {

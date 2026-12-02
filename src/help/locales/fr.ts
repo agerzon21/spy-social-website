@@ -264,7 +264,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               "L'Intel de soirée jeux et les titres ★ sont à toi seul : ils ne s'échangent pas, et le statut de membre n'y ajoute rien. Dépense l'Intel en interceptions de soirée jeux.",
               ...(o.launch
                 ? []
-                : ["Les titres des soirées jeux de la bêta se sont ajoutés au compteur de ces titres. À la remise à zéro avant le lancement, l'Intel de soirée jeux que tu as gagné revient en entier, même si tu l'as dépensé, et tes titres ★ restent. Les interceptions de soirée jeux et leurs objets repartent de zéro comme tout le reste."]),
+                : o.resetDone ? ["Les titres des soirées jeux de la bêta se sont ajoutés au compteur de ces titres. À la remise à zéro, l'Intel de soirée jeux que tu as gagné est revenu en entier, même si tu l'avais dépensé, et tes titres ★ sont restés. Les interceptions de soirée jeux et leurs objets ont été remis à zéro comme tout le reste."] : ["Les titres des soirées jeux de la bêta se sont ajoutés au compteur de ces titres. À la remise à zéro avant le lancement, l'Intel de soirée jeux que tu as gagné revient en entier, même si tu l'as dépensé, et tes titres ★ restent. Les interceptions de soirée jeux et leurs objets repartent de zéro comme tout le reste."]),
               "Dans l’onglet <b>Soirée jeux</b>, <b>Comment fonctionne l’Intel de Soirée jeux</b> explique comment gagner et dépenser l’Intel.",
             ],
           },
@@ -485,8 +485,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
-            ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation (d’ici le 7 décembre, peut-être avant).']),
-          ...(o.launch ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
+            ...(o.resetDone ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation (d’ici le 7 décembre, peut-être avant).']),
+          ...(o.resetDone ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
           "Chaque côté propose jusqu'à 10 objets, et les deux confirment avant l'échange. Les gros échanges demandent un code envoyé par e-mail.",
           ...(o.interceptsInTrades ? ['Les adultes peuvent aussi mettre des interceptions non ouvertes dans un échange : choisis combien de chaque niveau. Chacune compte pour un des 10 objets.'] : []),
           "Ce que tu mets dans un échange ouvert lui est réservé : ça ne peut pas aller dans un autre échange ou sur le Marché noir en même temps. Si l'Intel d'un échange est dépensé avant qu'il se fasse, un avertissement s'affiche de ce côté, et l'échange ne peut pas se faire tant que le montant n'est pas baissé.",
@@ -561,7 +561,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Les adultes qui peuvent échanger : un compte d'au moins 7 jours, un e-mail confirmé, 3 parties comptées et pas de pause des échanges.",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
           "Les moins de 18 ans peuvent regarder, mais ni acheter, ni vendre, ni faire d'offres.",
-          ...(o.launch ? [] : ['Le Marché noir est fermé avec les échanges jusqu’à la réinitialisation.']),
+          ...(o.resetDone ? [] : ['Le Marché noir est fermé avec les échanges jusqu’à la réinitialisation.']),
           "Les objets avec une marque cadeau viennent d’un cadeau ou d’un code : ils restent sur ton compte.",
         ],
       },
@@ -663,10 +663,10 @@ const sections = (o: HelpOpts): HelpSection[] => [
           '<b>Victoires :</b> toutes les 10 victoires à Jouer en ligne, tu reçois 5 interceptions, dont une de niveau Secret ou mieux.',
           "<b>Chaque jour :</b> ta première partie du jour à Jouer en ligne t'en donne une. Chaque 7e jour d'affilée en ajoute une Secret ou mieux, et chaque 30e jour, une Enigma.",
           ...(o.gnRewards ? ["<b>Soirée jeux :</b> tes parties y rapportent de l'Intel de soirée jeux, qui te permet d'obtenir des interceptions de soirée jeux (plus bas)."] : o.gnRewardsRules ? [] : ["<b>Soirée jeux :</b> gagne une partie, en local ou en espion, et tu reçois une Enigma, une par soirée."]),
-          `<b>Codes et cadeaux :</b> un code d'un créateur ou de nous marche une fois par compte, et ses interceptions se débloquent après ta première partie comptée à Jouer en ligne. Nous en offrons aussi. Les interceptions d'un code ou d'un cadeau et ce qu'elles contiennent sont pour toi seul : ils ne s'échangent pas, ne se vendent pas, ne vont pas dans un Échange et ne s'offrent pas, quel que soit ton nombre de parties. Tu peux toujours les ouvrir et porter ce qui en sort. Ils restent sur ton compte.${o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"}`,
+          `<b>Codes et cadeaux :</b> un code d'un créateur ou de nous marche une fois par compte, et ses interceptions se débloquent après ta première partie comptée à Jouer en ligne. Nous en offrons aussi. Les interceptions d'un code ou d'un cadeau et ce qu'elles contiennent sont pour toi seul : ils ne s'échangent pas, ne se vendent pas, ne vont pas dans un Échange et ne s'offrent pas, quel que soit ton nombre de parties. Tu peux toujours les ouvrir et porter ce qui en sort. Ils restent sur ton compte.${o.resetDone ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"}`,
           "<b>Bienvenue :</b> un compte sauvegardé reçoit une première interception gratuite. Comme celles d’un code ou d’un cadeau, elle et ce qu’elle contient restent sur ton compte : ils ne s’échangent pas et ne se vendent pas.",
           'Les salons privés ne donnent pas d\'interceptions.',
-          ...(o.launch
+          ...(o.resetDone
             ? []
             : ["Avant l'ouverture de la 2.2 à tous, les interceptions repartent de zéro : celles gagnées dans les versions de test sont effacées. Le Pin bêta et ce qui a été acheté dans un store restent."]),
         ],
@@ -710,7 +710,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "<b>Déchiquette</b> un doublon contre de l'Intel, au montant affiché par l'appli.",
           ...(o.gnTiers4 ? [`Un doublon de n'importe quel objet <b>After Hours</b>, quelle que soit la façon dont tu l'as obtenu, se déchiquette plutôt contre de l'Intel de soirée jeux.`] : []),
-          "<b>Échange :</b> 5 doublons d'une rareté te donnent 1 objet au hasard de la rareté suivante, et 10 doublons Légendaires te donnent un Unique." + " Les objets d’un cadeau ou d’un code ne peuvent pas entrer dans un Échange." + (o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"),
+          "<b>Échange :</b> 5 doublons d'une rareté te donnent 1 objet au hasard de la rareté suivante, et 10 doublons Légendaires te donnent un Unique." + " Les objets d’un cadeau ou d’un code ne peuvent pas entrer dans un Échange." + (o.resetDone ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"),
           'Seuls les doublons comptent, jamais ton premier exemplaire ni un Unique.',
           'Un exemplaire acheté ou reçu dans un échange compte comme doublon si tu as un autre exemplaire de cet objet. Ton seul exemplaire reste toujours.',
         ],
@@ -721,12 +721,12 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           'La monnaie que tu gagnes en jouant : avec tes parties, ta première partie du jour et ta série quotidienne, et en déchiquetant des doublons.',
           'Ta série : une partie de Jouer en ligne par jour la garde. Une partie lancée avant le nouveau jour la garde aussi, même si elle finit après.',
-          o.launch ? "L'Intel n'est jamais vendu et n'a aucune valeur en argent. Les adultes le dépensent au Marché noir et peuvent l'échanger avec d'autres adultes." : "L’Intel n’est jamais vendu et n’a aucune valeur en argent. Les échanges et le Marché noir sont désactivés jusqu’à la réinitialisation.",
+          o.resetDone ? "L'Intel n'est jamais vendu et n'a aucune valeur en argent. Les adultes le dépensent au Marché noir et peuvent l'échanger avec d'autres adultes." : "L’Intel n’est jamais vendu et n’a aucune valeur en argent. Les échanges et le Marché noir sont désactivés jusqu’à la réinitialisation.",
           "Chaque changement de ton Intel est une ligne de ton registre Intel, avec son motif. Consulte le tien dans <b>Historique d'Intel</b>, depuis « Comment fonctionne l'Intel », sur la dernière mise à jour de l'appli.",
           "Dans le <b>Coffre</b>, ton Intel a sa propre tuile, une pile qui grandit avec le montant. Touche-la pour voir ce que tu as gagné aujourd'hui, gagné en tout et dépensé en tout. L'Intel bloqué dans une offre ouverte du Marché noir compte comme dépensé jusqu'à son retour.",
         ],
       },
-      ...(o.launch
+      ...(o.resetDone
         ? []
         : [
           {
@@ -754,7 +754,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Tu l'as peut-être déchiqueté ou utilisé dans un Échange.",
           "Un échange annulé le renvoie au joueur qui l'a donné.",
           "Quand une formule membre se termine ou est remboursée, ce qui allait avec n'est plus disponible.",
-          ...(o.launch ? [] : ['Les interceptions des versions de test et leurs objets sont effacés avant que la 2.2 ouvre à tout le monde.']),
+          ...(o.resetDone ? [] : ['Les interceptions des versions de test et leurs objets sont effacés avant que la 2.2 ouvre à tout le monde.']),
           "Rien de tout ça ? Écris à <email/> avec ton nom d'utilisateur, le nom de l'objet et quand tu l'as vu pour la dernière fois.",
         ],
       },
@@ -764,39 +764,39 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           ...(o.testerGiftGame
             ? [
-              o.launch
-                ? "Elles ont été ajoutées au lancement de la 2.2 et restent à toi. Tous les testeurs de la liste ont reçu le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>. Une carte de remerciement s'affiche à ta première ouverture de l'appli après le lancement."
+              o.resetDone
+                ? "Elles ont été ajoutées à la sortie de la 2.2 et restent à toi. Tous les testeurs de la liste ont reçu le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la mise à jour."
                 : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi. Tous les testeurs de la liste reçoivent le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>.",
-              o.launch
-                ? "Les testeurs qui ont terminé au moins une partie avec d'autres joueurs d’ici la réinitialisation d’avant le lancement (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans leurs Stats ; les parties d'entraînement ne comptent pas) ont aussi reçu le titre <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre."
+              o.resetDone
+                ? "Les testeurs qui ont terminé au moins une partie avec d'autres joueurs d’ici la réinitialisation (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans leurs Stats ; les parties d'entraînement ne comptent pas) ont aussi reçu le titre <b>« Testeur de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre."
                 : "Termine au moins une partie avec d'autres joueurs d’ici la réinitialisation d’avant le lancement (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans tes Stats ; les parties d'entraînement ne comptent pas) et tu reçois aussi le titre <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
               o.testerInterceptsTradable
                 ? "Le <b>Pin bêta</b>, le titre <b>« Test de terrain »</b> et les interceptions de remerciement s'échangent comme tout ce que tu gagnes."
                 : "Le <b>Pin bêta</b> et le titre <b>« Test de terrain »</b> s'échangent comme tout ce que tu gagnes ; comme les autres cadeaux, les interceptions de remerciement restent sur ton compte.",
             ]
             : [
-              o.launch
-                ? "Elles ont été ajoutées au lancement de la 2.2 et restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre. Une carte de remerciement s'affiche à ta première ouverture de l'appli après le lancement."
+              o.resetDone
+                ? "Elles ont été ajoutées à la sortie de la 2.2 et restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Testeur de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la mise à jour."
                 : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
             ]),
-          ...(o.launch ? [] : ["Ce que tu as maintenant dans une version de test sert à tester et sera effacé avant le lancement. Tes récompenses n'en dépendent pas, tant que tu gardes le même compte sauvegardé."]),
+          ...(o.resetDone ? [] : ["Ce que tu as maintenant dans une version de test sert à tester et sera effacé avant le lancement. Tes récompenses n'en dépendent pas, tant que tu gardes le même compte sauvegardé."]),
           "Pour porter le pin : <b>Compte</b>, <b>Modifier l'agent</b>, <b>Accessoires</b>, <b>Pin bêta</b>, <b>Enregistrer</b>.",
           "Il manque quelque chose ? Écris à <email/> avec ton nom d'utilisateur et l'e-mail utilisé pendant le test. Un compte invité n'est pas sur la liste : c'est souvent une question de compte différent.",
-          ...(o.launch ? [] : ["La Bêta 3 a lieu le mardi 24 novembre, de 20 h à 21 h, heure de l’Est des États-Unis (on peut rejoindre dès 19 h 30). Si l’e-mail de ta place parle du remerciement de 10 $ : joue au moins une partie ce soir-là et envoie le questionnaire avant le vendredi 27 novembre, 23 h 59 heure de l’Est, et les 10 $ arrivent par PayPal avant le 1er décembre. La Bêta 3 est ouverte à tous. Les 50 $ vont au rapport ou à l’idée la plus utile d’une personne qui a joué ce soir-là et envoyé le questionnaire, choisi par nous. Les paiements (10 $ et 50 $) sont réservés aux personnes de 18 ans ou plus."]),
+          ...(o.resetDone ? [] : ["La Bêta 3 a lieu le mardi 24 novembre, de 20 h à 21 h, heure de l’Est des États-Unis (on peut rejoindre dès 19 h 30). Si l’e-mail de ta place parle du remerciement de 10 $ : joue au moins une partie ce soir-là et envoie le questionnaire avant le vendredi 27 novembre, 23 h 59 heure de l’Est, et les 10 $ arrivent par PayPal avant le 1er décembre. La Bêta 3 est ouverte à tous. Les 50 $ vont au rapport ou à l’idée la plus utile d’une personne qui a joué ce soir-là et envoyé le questionnaire, choisi par nous. Les paiements (10 $ et 50 $) sont réservés aux personnes de 18 ans ou plus."]),
         ],
       },
-      ...(o.launch ? [
+      ...(o.resetDone ? [
         {
           id: 'after-launch-reset',
           q: "Où sont passés mes Intel et objets de la bêta ?",
           a: [
-            "Avant le lancement, tout ce qui venait des versions de test a été réinitialisé : Intel, interceptions, objets, offres du Marché noir, échanges et abonnements de test. Tout le monde est reparti de zéro au lancement.",
-            "Tu gardes ton compte, tes amis, tes packs, ton XP, ton niveau, tes succès, tes stats, les titres obtenus par code et ce que tu as acheté en boutique. Les testeurs ont gardé le <b>Beta Pin</b> et reçu leurs récompenses de remerciement (voir « Où sont mes récompenses de la bêta ? »).",
+            "À la réinitialisation, tout ce qui venait des versions de test a été effacé : Intel, interceptions, objets, offres du Marché noir, échanges et abonnements de test. Tout le monde est reparti de zéro. Les séries quotidiennes sont reparties du jour 0." + (o.gnRewards ? " L'Intel de soirée jeux que tu as gagné est revenu en entier, même si tu l'avais dépensé, et tes titres ★ sont restés." : ''),
+            "Tu gardes ton compte, tes amis, tes packs, ton XP, ton niveau, tes succès, tes stats, les titres obtenus par code et ce que tu as acheté en boutique. Si tu étais sur la liste des testeurs, ton <b>Pin bêta</b> et ton titre <b>Équipe bêta</b> t'ont été attribués de nouveau (le titre <b>Testeur de terrain</b> aussi, si tu as joué une partie comptée avant la réinitialisation), et tu as reçu tes récompenses de remerciement.",
             "Un problème ? Écris à <email/> avec ton nom d'utilisateur.",
           ],
         },
       ] : []),
-      ...(o.launch
+      ...(o.resetDone
         ? []
         : [
           {

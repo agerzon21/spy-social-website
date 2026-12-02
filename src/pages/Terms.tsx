@@ -11,6 +11,7 @@ import {
   LLC_STORE_NOTE,
   ONLINE_SAFETY_TEXT,
   OPERATOR,
+  RESET_DONE,
   TERMS_EFFECTIVE_FOR_EXISTING,
   TERMS_PREVIOUS,
   TERMS_PUBLISHED,
@@ -647,12 +648,12 @@ const Terms: React.FC = () => {
                   ? 'Adults can spend it on the Black Market (see below); we may add other uses for it later, and the app will say what they are.'
                   : "For now there's nothing to spend it on; we may add uses for it later, and the app will say what they are."}
                 {LIVE.coverage1110 &&
-                  (LIVE.launchSite
+                  (RESET_DONE
                     ? ' While SpySocial was being tested, we also gave test Intel to testers and to our own accounts (incident I-2 on our transparency page); all of it was taken back at the pre-launch reset.'
                     : " While SpySocial is being tested, we also give test Intel: 50,000 once to each tester who signs in to a test version before November 13, 2026, and what we choose to our own accounts (incident I-2 on our transparency page). It can be spent and traded like earned Intel, and all of it is taken back at the pre-launch reset, never below 0; nothing it paid for stays.")}
                 {/* LIVE.intelZero1117: the owner's reset answer D1 = zero (app server B1 prelaunch_intel_zero, 09:50 ET Dec 8; Game Night Intel back by GNIR v3). */}
                 {LIVE.intelZero1117 &&
-                  (LIVE.launchSite
+                  (RESET_DONE
                     ? ' Right before SpySocial 2.2 opened to everyone, Intel started fresh too: every account\'s Intel was set to 0, including the Intel earned by playing a test version (games, daily rewards and streaks), streaks started again from day 0 and streak milestones can be earned again. Game Night Intel was not part of this: each player got back all the Game Night Intel they had earned. We published this as an incident on our transparency page.'
                     : ' Right before SpySocial 2.2 opens to everyone, Intel starts fresh too: every account\'s Intel goes to 0, including the Intel earned by playing a test version (games, daily rewards and streaks), streaks start again from day 0 and streak milestones can be earned again. Game Night Intel is not part of this: each player gets back all the Game Night Intel they earned. We publish this as an incident on our transparency page.')}
                 {LIVE.intelLedger ? (
@@ -757,13 +758,16 @@ const Terms: React.FC = () => {
             can't be shredded or traded up).{LIVE.oddsPublic1120 ? ` Its colour and the other details its certificate lists come from a number drawn at random when it's made, by the same rule for every copy of that item, and nothing you do or buy changes them${LIVE.gnRewardsRules ? ' (the Game Night Rules give the chances for a Unique from a Game Night Intercept)' : ''}.` : ''} Like every virtual item, Intercepts and what's in them have no cash value
             and can't be sold for money{LIVE.trading ? (LIVE.interceptsMarket ? (LIVE.interceptsInTrades ? '; an Intercept, unopened, and an item from an opened one can be traded or sold for Intel only as Trades and Black Market below describe' : '; an unopened Intercept can be sold for Intel only on the Black Market, and an item from an opened one can be traded or sold only as Trades and Black Market below describe') : `, or traded or moved to another account unopened; an item from an opened Intercept can be traded only as Trades below describes${LIVE.blackMarket ? ', and sold for Intel only on the Black Market' : ''}`) : ', traded or moved to another account, unopened or opened'}.
             {/* LIVE.launchSite: 2.2 is out, so the reset before it is told in the past (site-launch-walk). */}
-            {LIVE.launchSite ? (
+            {RESET_DONE ? (
               <>
                 {' '}Before SpySocial 2.2 opened to everyone, Intercepts started fresh: every Intercept earned before then
                 (for example while trying a test version of the app), with the copies, Uniques and trade-ups that came from
                 them{LIVE.trading ? ' (including copies received in trades)' : ''}, was wiped, and every item that from then on
                 comes only from Intercepts was taken back from the accounts that had it, except the Beta Pin and anything
-                bought in a store, so that everyone gets these items the same way.
+                bought in a store, so that everyone gets these items the same way. In the same reset, items we had given as
+                gifts and items from codes were wiped, and trades and Black Market listings still open at that moment
+                were cancelled. Your account, name, level, XP and any membership you bought in a store stayed, and so did
+                the Beta Pin, your tester titles and your titles from codes.
               </>
             ) : (
               <>
@@ -775,7 +779,7 @@ const Terms: React.FC = () => {
               </>
             )}
             {LIVE.intelLedger
-              ? LIVE.launchSite
+              ? RESET_DONE
                 ? LIVE.intelZero1117
                   ? " The items a membership includes stayed. The Intel got by shredding copies from before then was taken back (never below 0), and the items bought with Intel before then were taken back, with the Intel spent on them refunded, before every account's Intel was set to 0 (see Intel above); we published this as incident I-1 on our transparency page."
                   : " The items a membership includes stayed, and so did the Intel players got from games, daily claims and streaks. The Intel got by shredding copies from before then was taken back (never below 0), and the items bought with Intel before then were taken back, with the Intel spent on them refunded; we published this as incident I-1 on our transparency page."
@@ -807,7 +811,7 @@ const Terms: React.FC = () => {
             they aren't minted collectibles. We may change how much Game Night Intel a game gives and what Game Night
             Intercepts cost; a change counts from then on. If Game Night Intel or a ★&nbsp;title was given by mistake or
             earned against our rules or the Game Night Rules, we may take it back.
-            {LIVE.launchSite
+            {RESET_DONE
               ? " The titles from the beta's Game Nights became counts on the ★\u00a0titles. Before SpySocial 2.2 opened to everyone, Game Night Intercepts and their items were wiped with every other Intercept, each account got back all the Game Night Intel it had earned from games before then, even Intel it had spent" + (LIVE.gnTiers4_1120 ? ' (not what it had got by shredding)' : '') + ", and the ★\u00a0titles stayed."
               : " The titles from the beta's Game Nights have become counts on the ★\u00a0titles. Before SpySocial 2.2 opens to everyone, Game Night Intercepts and their items are wiped with every other Intercept (above), each account gets back all the Game Night Intel it earned from games before then, even Intel it spent" + (LIVE.gnTiers4_1120 ? ' (not what it got by shredding)' : '') + ", and the ★\u00a0titles stay."}
           </li>
@@ -853,12 +857,12 @@ const Terms: React.FC = () => {
               </>
             )}
             {/* LIVE.launchSite: the beta test chain and Beta 2's market undo are over (site-launch-walk). */}
-            {LIVE.launchSite ? (
+            {RESET_DONE ? (
               <>
                 {' '}Before the launch the ledger was a beta test chain: its copies, numbers, trades and fingerprints were
                 for testing and were wiped, and the real ledger started again from its first entry. Black Market sales
-                made while SpySocial was being tested were undone before the launch: buyers got back the Intel they paid,
-                and sellers gave back what they received.
+                made while SpySocial was being tested were undone before the launch, and then the reset set every account's
+                Intel to 0 and wiped all items, so nobody kept Intel or items from those sales.
               </>
             ) : (
               <>
@@ -919,7 +923,7 @@ const Terms: React.FC = () => {
             </li>
             {/* The test phase (app server trade_test_phase, trade_intel_test_phase, Window W's WT and WQ): ends by itself on December 7, 2026. */}
             <li>
-              {LIVE.launchSite
+              {RESET_DONE
                 ? LIVE.intelZero1117
                   ? "While SpySocial was being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in were off for trades and the Black Market, and adults could trade Intel. At that reset every amount of Intel traded went back: whoever gave it got it back, never below 0, and right before launch every account's Intel was set to 0 (see Intel above). We published both as incidents on our transparency page."
                   : "While SpySocial was being tested, until the pre-launch reset, the rules on account age, counted games, a new device and a change of sign-in were off for trades and the Black Market, and adults could trade Intel. At that reset every amount of Intel traded went back: whoever gave it got it back, and everyone kept only the Intel they earned, never below 0. We published this as an incident on our transparency page."
@@ -943,7 +947,7 @@ const Terms: React.FC = () => {
                 <>
                   {' '}
                   {/* LIVE.testerIntercepts: the 2.2 testers' thank-you (owner Nov 11; server app_config tester_gift.intercepts_tradable). */}
-                  {LIVE.launchSite
+                  {RESET_DONE
                     ? 'Our thank-you to the testers of version 2.2, given at its launch: every account on our tester list got the Beta Pin and the Beta Tester title, and an account that finished at least one game (played to the end, in any room, so that it shows in its Stats) before the pre-launch reset also got the Field Tester title, 10 Intercepts of each tier and 1 month of membership.'
                     : 'Our thank-you to the testers of version 2.2, given at its launch: every account on our tester list gets the Beta Pin and the Beta Tester title, and an account that finishes at least one game (played to the end, in any room, so that it shows in its Stats) before the pre-launch reset also gets the Field Tester title, 10 Intercepts of each tier and 1 month of membership.'}{' '}
                   {LIVE.testerIntercepts === 'tradable'
@@ -1001,7 +1005,7 @@ const Terms: React.FC = () => {
               {LIVE.tradeGatesNov2 ? 'an account at least 7 days old that has played 3 counted games' : 'level 20, an account at least 14 days old'}, a
               confirmed email, no trading pause)
               {/* LIVE.launchSite: Intel moves on it from the launch, so the condition goes (site-launch-walk). LIVE.testerMarket: Beta 2's open market from Nov 9 (server opened it Nov 9, 12:23 UTC) (its sales undone before the launch, Collectibles bullet above). */}
-              {LIVE.launchSite
+              {RESET_DONE
                 ? '.'
                 : ", and it is closed, with trading, until the reset."}{' '}
               Players under 18 can look but can't buy, sell or make offers. No emailed code is needed on the Black Market;

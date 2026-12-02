@@ -268,7 +268,7 @@ const id: HelpText = {
                 'Intel Malam Permainan dan gelar ★ hanya milikmu: tidak bisa ditukar, dan keanggotaan tidak menambahkan apa pun. Pakai Intel-nya untuk sadapan Malam Permainan.',
                 ...(o.launch
                   ? []
-                  : ['Gelar dari Malam Permainan beta sudah diubah jadi hitungan di gelar-gelar ini. Saat reset sebelum peluncuran, Intel Malam Permainan yang kamu dapat kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada. Sadapan Malam Permainan dan item-nya di-reset seperti yang lain.']),
+                  : o.resetDone ? ["Gelar dari Malam Permainan beta sudah diubah jadi hitungan di gelar-gelar ini. Saat reset, Intel Malam Permainan yang kamu dapat sudah kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada. Sadapan Malam Permainan dan item-nya sudah di-reset seperti yang lain."] : ['Gelar dari Malam Permainan beta sudah diubah jadi hitungan di gelar-gelar ini. Saat reset sebelum peluncuran, Intel Malam Permainan yang kamu dapat kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada. Sadapan Malam Permainan dan item-nya di-reset seperti yang lain.']),
                 "Di tab <b>Malam Permainan</b>, <b>Cara Kerja Intel Malam Permainan</b> menjelaskan cara mendapat dan memakai Intel.",
               ],
             },
@@ -489,8 +489,8 @@ const id: HelpText = {
           a: [
             'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
-            ...(o.launch ? [] : ['Pertukaran nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
-            ...(o.launch ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
+            ...(o.resetDone ? [] : ['Pertukaran nonaktif sampai reset (paling lambat 7 Desember, mungkin lebih awal).']),
+            ...(o.resetDone ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
             'Tiap pihak menawarkan sampai 10 item, dan keduanya mengonfirmasi sebelum pertukaran terjadi. Pertukaran besar meminta kode yang kami kirim lewat email.',
             ...(o.interceptsInTrades ? ['Orang dewasa juga bisa memasukkan sadapan yang belum dibuka ke pertukaran: pilih berapa dari tiap tingkat. Masing-masing dihitung sebagai satu dari 10 item.'] : []),
             'Yang kamu masukkan ke pertukaran yang masih terbuka disimpan untuknya: tidak bisa masuk ke pertukaran lain atau ke Pasar Gelap pada saat yang sama. Jika Intel dalam pertukaran terpakai sebelum pertukaran terjadi, muncul peringatan di sisi itu, dan pertukaran tidak bisa terjadi sampai jumlahnya diturunkan.',
@@ -565,7 +565,7 @@ const id: HelpText = {
             'Orang dewasa yang bisa bertukar: akun minimal 7 hari, email terkonfirmasi, 3 permainan yang dihitung, dan pertukaran tidak sedang dijeda.',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
             'Pemain di bawah 18 tahun bisa melihat, tapi tidak bisa membeli, menjual, atau menawar.',
-            ...(o.launch ? [] : ['Pasar Gelap ditutup bersama pertukaran sampai reset.']),
+            ...(o.resetDone ? [] : ['Pasar Gelap ditutup bersama pertukaran sampai reset.']),
             "Item dengan tanda hadiah berasal dari hadiah atau kode: tetap di akunmu.",
           ],
         },
@@ -667,10 +667,10 @@ const id: HelpText = {
             '<b>Kemenangan:</b> setiap 10 kemenangan di Main online memberimu 5 sadapan, salah satunya tingkat Rahasia atau lebih.',
             "<b>Harian:</b> permainan Main online pertamamu tiap hari memberi satu. Tiap hari ke-7 berturut-turut menambah satu Rahasia atau lebih tinggi, dan tiap hari ke-30, satu Enigma.",
             ...(o.gnRewards ? ["<b>Malam Permainan:</b> permainanmu di sana memberi Intel Malam Permainan, yang bisa kamu pakai untuk mendapatkan sadapan Malam Permainan (di bawah)."] : o.gnRewardsRules ? [] : ["<b>Malam Permainan:</b> menangkan satu permainan di sana, sebagai warga atau mata-mata, dan kamu dapat satu Enigma, sekali per malam."]),
-            `<b>Kode dan hadiah:</b> kode dari kreator atau dari kami berlaku sekali per akun, dan sadapannya terbuka setelah permainan Main online pertamamu yang dihitung. Kami juga memberi sebagian sebagai hadiah. Sadapan dari kode atau hadiah dan isinya hanya untukmu: tidak bisa ditukar, dijual, dipakai di Tukar Tambah, atau diberikan, berapa pun permainan yang kamu mainkan. Kamu tetap bisa membukanya dan memakai isinya. Semuanya tetap di akunmu.${o.launch ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"}`,
+            `<b>Kode dan hadiah:</b> kode dari kreator atau dari kami berlaku sekali per akun, dan sadapannya terbuka setelah permainan Main online pertamamu yang dihitung. Kami juga memberi sebagian sebagai hadiah. Sadapan dari kode atau hadiah dan isinya hanya untukmu: tidak bisa ditukar, dijual, dipakai di Tukar Tambah, atau diberikan, berapa pun permainan yang kamu mainkan. Kamu tetap bisa membukanya dan memakai isinya. Semuanya tetap di akunmu.${o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"}`,
             "<b>Sambutan:</b> akun tersimpan mendapat sadapan pertama gratis. Seperti sadapan dari kode atau hadiah, sadapan itu dan isinya tetap di akunmu: tidak bisa ditukar atau dijual.",
             'Room privat tidak memberi sadapan.',
-            ...(o.launch
+            ...(o.resetDone
               ? []
               : ['Sebelum 2.2 terbuka untuk semua orang, sadapan dimulai dari awal: yang didapat di versi uji coba dihapus. Pin Beta dan apa pun yang dibeli di toko tetap ada.']),
           ],
@@ -714,7 +714,7 @@ const id: HelpText = {
           a: [
             '<b>Hancurkan</b> salinan duplikat untuk mendapat Intel, sebanyak yang ditampilkan aplikasi.',
             ...(o.gnTiers4 ? [`Salinan duplikat item <b>After Hours</b> apa pun, bagaimanapun kamu mendapatkannya, dihancurkan menjadi Intel Malam Permainan.`] : []),
-            '<b>Tukar Tambah:</b> 5 duplikat dari satu kelangkaan memberimu 1 item acak dari kelangkaan berikutnya, dan 10 duplikat Legendaris memberimu satu item Unik.' + " Item dari hadiah atau kode tidak bisa dipakai di Tukar Tambah." + (o.launch ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"),
+            '<b>Tukar Tambah:</b> 5 duplikat dari satu kelangkaan memberimu 1 item acak dari kelangkaan berikutnya, dan 10 duplikat Legendaris memberimu satu item Unik.' + " Item dari hadiah atau kode tidak bisa dipakai di Tukar Tambah." + (o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"),
             'Hanya duplikat yang dihitung, bukan salinan pertamamu atau item Unik.',
             'Salinan yang kamu beli atau dapat dari pertukaran dihitung sebagai duplikat jika kamu punya salinan lain dari item itu. Satu-satunya salinanmu selalu tetap ada.',
           ],
@@ -725,12 +725,12 @@ const id: HelpText = {
           a: [
             'Mata uang yang kamu dapat dengan bermain: dari permainanmu, permainan pertama tiap hari dan rentetan harian, serta dari menghancurkan duplikat.',
             'Rentetan harianmu: satu permainan Main online sehari menjaganya. Permainan yang kamu mulai sebelum hari baru juga menjaganya, walau selesai setelahnya.',
-            o.launch ? 'Intel tidak pernah dijual dan tidak bernilai uang. Orang dewasa memakainya di Pasar Gelap dan bisa menukarnya dengan orang dewasa lain.' : "Intel tidak pernah dijual dan tidak bernilai uang. Pertukaran dan Pasar Gelap nonaktif sampai reset.",
+            o.resetDone ? 'Intel tidak pernah dijual dan tidak bernilai uang. Orang dewasa memakainya di Pasar Gelap dan bisa menukarnya dengan orang dewasa lain.' : "Intel tidak pernah dijual dan tidak bernilai uang. Pertukaran dan Pasar Gelap nonaktif sampai reset.",
             'Setiap perubahan Intel-mu tercatat sebagai satu baris di catatan Intel-mu, beserta alasannya. Lihat milikmu di <b>Riwayat Intel</b>, di dalam “Cara Kerja Intel”, pada pembaruan terbaru aplikasi.',
             'Di <b>Brankas</b>, Intel-mu punya ubin sendiri, tumpukan yang tumbuh sesuai jumlahnya. Ketuk untuk melihat yang didapat hari ini, didapat seluruhnya, dan dipakai seluruhnya. Intel yang tertahan di penawaran Pasar Gelap yang masih terbuka dihitung terpakai sampai kembali.',
           ],
         },
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {
@@ -758,7 +758,7 @@ const id: HelpText = {
             'Mungkin sudah kamu hancurkan atau pakai untuk Tukar Tambah.',
             'Pertukaran yang dibatalkan mengembalikannya ke pemain yang memberikannya.',
             'Saat keanggotaan berakhir atau dananya dikembalikan, yang datang bersamanya tidak lagi tersedia.',
-            ...(o.launch ? [] : ['Sadapan dari versi uji dan item-itemnya dihapus sebelum 2.2 dibuka untuk semua.']),
+            ...(o.resetDone ? [] : ['Sadapan dari versi uji dan item-itemnya dihapus sebelum 2.2 dibuka untuk semua.']),
             'Bukan semua itu? Email ke <email/> dengan nama penggunamu, nama itemnya, dan kapan terakhir kamu melihatnya.',
           ],
         },
@@ -768,39 +768,39 @@ const id: HelpText = {
           a: [
             ...(o.testerGiftGame
               ? [
-                o.launch
-                  ? 'Hadiahnya sudah ditambahkan saat peluncuran 2.2 dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah peluncuran.'
+                o.resetDone
+                  ? 'Hadiahnya sudah ditambahkan saat 2.2 dirilis dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah memperbarui.'
                   : 'Hadiahnya datang saat 2.2 dirilis di toko aplikasi, di kartu terima kasih saat kamu membuka aplikasi, dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>.',
-                o.launch
-                  ? "Penguji yang menyelesaikan setidaknya satu game dengan pemain lain sampai reset sebelum peluncuran (dimainkan sampai selesai, di room mana pun, sehingga muncul di Statistik mereka; permainan latihan tidak dihitung) juga mendapat gelar <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan."
+                o.resetDone
+                  ? "Penguji yang menyelesaikan setidaknya satu game dengan pemain lain sampai reset (dimainkan sampai selesai, di room mana pun, sehingga muncul di Statistik mereka; permainan latihan tidak dihitung) juga mendapat gelar <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan."
                   : "Selesaikan setidaknya satu game dengan pemain lain sampai reset sebelum peluncuran (dimainkan sampai selesai, di room mana pun, sehingga muncul di Statistikmu; permainan latihan tidak dihitung), dan kamu juga mendapat gelar <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan.",
                 o.testerInterceptsTradable
                   ? '<b>Pin Beta</b>, gelar <b>Penguji Lapangan</b>, dan sadapan terima kasih bisa ditukar seperti apa pun yang kamu dapatkan sendiri.'
                   : '<b>Pin Beta</b> dan gelar <b>Penguji Lapangan</b> bisa ditukar seperti apa pun yang kamu dapatkan sendiri; seperti hadiah lain, sadapan terima kasih tetap di akunmu.',
               ]
               : [
-                o.launch
-                  ? 'Hadiahnya sudah ditambahkan saat peluncuran 2.2 dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah peluncuran.'
+                o.resetDone
+                  ? 'Hadiahnya sudah ditambahkan saat 2.2 dirilis dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah memperbarui.'
                   : 'Hadiahnya datang saat 2.2 dirilis di toko aplikasi, di kartu terima kasih saat kamu membuka aplikasi, dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan.',
               ]),
-            ...(o.launch ? [] : ['Yang kamu punya sekarang di versi uji hanya untuk pengujian dan dihapus sebelum peluncuran. Hadiahmu tidak bergantung padanya, selama kamu tetap memakai akun tersimpan yang sama.']),
+            ...(o.resetDone ? [] : ['Yang kamu punya sekarang di versi uji hanya untuk pengujian dan dihapus sebelum peluncuran. Hadiahmu tidak bergantung padanya, selama kamu tetap memakai akun tersimpan yang sama.']),
             'Cara memakai pin: <b>Akun</b>, <b>Ubah agen</b>, <b>Aksesori</b>, <b>Pin Beta</b>, <b>Simpan</b>.',
             'Ada yang kurang? Email ke <email/> dengan nama penggunamu dan email yang kamu pakai selama pengujian. Akun tamu tidak ada di daftar, jadi biasanya penyebabnya akun yang berbeda.',
-            ...(o.launch ? [] : ["Beta 3 diadakan Selasa, 24 November, pukul 20.00–21.00 waktu bagian timur AS (bisa masuk mulai 19.30). Jika email kursimu menyebut ucapan terima kasih $10: mainkan setidaknya satu permainan malam itu dan kirim survei sebelum Jumat, 27 November, pukul 23.59 waktu bagian timur, lalu $10 dikirim lewat PayPal paling lambat 1 Desember. Beta 3 terbuka untuk semua orang. $50 diberikan untuk laporan atau ide paling berguna dari orang yang bermain malam itu dan mengirim survei, kami yang memilih. Pembayaran ($10 dan $50) hanya untuk pemain berusia 18 tahun ke atas."]),
+            ...(o.resetDone ? [] : ["Beta 3 diadakan Selasa, 24 November, pukul 20.00–21.00 waktu bagian timur AS (bisa masuk mulai 19.30). Jika email kursimu menyebut ucapan terima kasih $10: mainkan setidaknya satu permainan malam itu dan kirim survei sebelum Jumat, 27 November, pukul 23.59 waktu bagian timur, lalu $10 dikirim lewat PayPal paling lambat 1 Desember. Beta 3 terbuka untuk semua orang. $50 diberikan untuk laporan atau ide paling berguna dari orang yang bermain malam itu dan mengirim survei, kami yang memilih. Pembayaran ($10 dan $50) hanya untuk pemain berusia 18 tahun ke atas."]),
           ],
         },
-        ...(o.launch ? [
+        ...(o.resetDone ? [
           {
             id: 'after-launch-reset',
             q: "Ke mana Intel dan item beta saya?",
             a: [
-              "Sebelum peluncuran, semua dari versi uji coba direset: Intel, sadapan, item, penawaran Pasar Gelap, pertukaran, dan keanggotaan uji coba. Semua orang memulai peluncuran dari nol.",
-              "Akun, teman, paket, XP, level, pencapaian, statistik, gelar dari kode, dan apa pun yang kamu beli di toko tetap ada. Para penguji tetap memiliki <b>Beta Pin</b> dan menerima hadiah terima kasih (lihat «Di mana hadiah penguji betaku?»).",
+              "Saat reset, semua dari versi uji coba dihapus: Intel, sadapan, item, penawaran Pasar Gelap, pertukaran, dan keanggotaan uji coba. Semua orang memulai dari nol. Rentetan harian dimulai lagi dari hari 0." + (o.gnRewards ? " Intel Malam Permainan yang kamu dapat sudah kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada." : ''),
+              "Akun, teman, paket, XP, level, pencapaian, statistik, gelar dari kode, dan apa pun yang kamu beli di toko tetap ada. Jika kamu ada di daftar penguji, <b>Pin Beta</b> dan gelar <b>Penguji Beta</b> diberikan kembali (gelar <b>Penguji Lapangan</b> juga, jika kamu memainkan satu game yang dihitung sebelum reset), dan kamu menerima hadiah terima kasih.",
               "Merasa ada yang salah? Kirim email ke <email/> dengan nama penggunamu.",
             ],
           },
         ] : []),
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {

@@ -12,6 +12,7 @@ import {
   OPERATOR,
   PRIVACY,
   PRIVACY_LAST_UPDATED,
+  RESET_DONE,
   avatarsLive,
   creatorShortLive,
   photosInUse,
@@ -235,7 +236,7 @@ const Privacy: React.FC = () => {
             became counts on the ★&nbsp;titles. All of this is kept with your account and deleted with it, and apart from
             the ★&nbsp;counts it doesn't leave our servers and isn't shared with anyone. The ★&nbsp;titles aren't minted and
             aren't on the public ledger.
-            {PRIVACY.launchSite
+            {RESET_DONE
               ? ' Before version 2.2 opened to everyone, each account\'s Game Night Intel was set back to all the Game Night Intel it had earned before then, as one more line in its history.'
               : ' Before version 2.2 opens to everyone, each account\'s Game Night Intel is set back to all the Game Night Intel it earned before then, as one more line in its history.'}
           </Item>
@@ -264,7 +265,7 @@ const Privacy: React.FC = () => {
           <Item label="Intel and Daily Streak">
             Intel is SpySocial's in-app currency. It's earned only by playing: it can't be bought.
             {PRIVACY.coverage1110 &&
-              (PRIVACY.launchSite
+              (RESET_DONE
                 ? ' While SpySocial was being tested, we also gave test Intel to testers and to our own accounts under a published incident (I-2), and took all of it back at the pre-launch reset.'
                 : " While SpySocial is being tested, we also give test Intel under a published incident (I-2): 50,000 once to each saved account that signs in to a test version before November 13, 2026, and what we choose to our own accounts. It's a line in your Intel history like any other, can be spent and traded, and is all taken back at the pre-launch reset (see our Terms, section 9).")}
             {PRIVACY.intercepts ? ` You also get it by shredding spare copies of items. ${PRIVACY.blackMarket ? (PRIVACY.launchSite ? 'Adults can spend it on the Black Market (see below) and trade it with other adults (see Trades).' : 'Trading and the Black Market are off until the reset; after it, adults can trade it with other adults (see Trades) and spend it on the Black Market (see below).') : 'For now there\'s nothing to spend it on.'} The Intel for your first game of the day and your streak waits until you claim it in the app; we keep each day's reward, and when you claimed it, with your account.` : ''} When a game you
@@ -295,7 +296,7 @@ const Privacy: React.FC = () => {
             players{PRIVACY.intercepts ? '' : ' (for example to set prices)'}.
             {/* LIVE.intelZero1117 (owner's reset answer D1 = zero, Nov 17; app server B1 prelaunch_intel_zero, 09:50 ET Dec 8). */}
             {PRIVACY.intelZero1117 &&
-              (PRIVACY.launchSite
+              (RESET_DONE
                 ? " Right before version 2.2 opened to everyone, every account's Intel was set to 0 (the Intel earned in test versions included) and every streak started again from day 0, each as a line in the account's Intel ledger under an incident we published on our transparency page; Game Night Intel was not part of this."
                 : " Right before version 2.2 opens to everyone, every account's Intel is set to 0 (the Intel earned in test versions included) and every streak starts again from day 0, each as a line in the account's Intel ledger under an incident we publish on our transparency page; Game Night Intel is not part of this.")}
             {PRIVACY.intelLedger
@@ -343,8 +344,8 @@ const Privacy: React.FC = () => {
             the codes you enter: private-room games, and games that give no Intel (for example a game you left or one
             our fair-play checks flag), don't count.{' '}
             {/* LIVE.launchSite: 2.2 is out, so the reset before it is told in the past (site-launch-walk). */}
-            {PRIVACY.launchSite
-              ? 'Before version 2.2 opened to everyone, Intercepts started fresh: the Intercepts, copies and trade-ups from before then (for example from testing) were wiped, and the items that from then on come only from Intercepts were taken back from every account (the Beta Pin and anything bought in a store excepted).'
+            {RESET_DONE
+              ? 'Before version 2.2 opened to everyone, Intercepts started fresh: the Intercepts, copies and trade-ups from before then (for example from testing) were wiped, and the items that from then on come only from Intercepts were taken back from every account (the Beta Pin and anything bought in a store excepted). In the same reset, items we had given as gifts and items from codes were wiped, and trades and Black Market listings still open at that moment were cancelled. Your account, name, level, XP and any membership you bought in a store stayed.'
               : 'Before version 2.2 opens to everyone, Intercepts start fresh: the Intercepts, copies and trade-ups from before then (for example from testing) are wiped, and the items that from then on come only from Intercepts are taken back from every account (the Beta Pin and anything bought in a store excepted).'}{' '}
             We keep a record of what was wiped and taken back from yours, and of the look or title
             it replaced, so that we can put it back if we have to. We use all
@@ -400,7 +401,7 @@ const Privacy: React.FC = () => {
             fingerprint is sent to the Internet Archive and to OpenTimestamps, which records it in the Bitcoin
             blockchain.{' '}
             {/* LIVE.launchSite: the beta test chain is over (site-launch-walk). */}
-            {PRIVACY.launchSite
+            {RESET_DONE
               ? "Before the launch, the ledger was a beta test chain: every copy, number, trade and day's fingerprint on it was for testing and was wiped, and the real ledger started again from its first entry."
               : "Until the launch, the ledger is a beta test chain: every copy, number, trade and day's fingerprint on it is for testing and is wiped before the launch, when the real ledger starts again from its first entry."}
           </Item>
@@ -531,7 +532,7 @@ const Privacy: React.FC = () => {
                 ? " Whether you can trade is decided from your account's age, whether its email is confirmed and how many counted games you've played (finished games that count toward your stats and that our fair-play checks don't flag); we use the game records we already keep for this, and nothing new is collected."
                 : ''}
             {/* The test phase (app server trade_test_phase, trade_intel_test_phase): ends by itself on December 7, 2026. */}
-            {PRIVACY.launchSite
+            {RESET_DONE
               ? " While SpySocial was being tested, until the pre-launch reset, the account-age, counted-games, new-device and sign-in-change rules were off, and adults could trade Intel. At that reset every amount of Intel traded went back: we worked out each account's total from its trades, added the matching lines to its Intel ledger under a published incident, and kept each account's total with our records of the reset."
               : " Trading is off until the pre-launch reset. At that reset every amount of Intel traded goes back: we work out each account's total from its trades, add the matching lines to its Intel ledger under a published incident, and keep each account's total with our records of the reset."}
           </Item>
@@ -547,7 +548,7 @@ const Privacy: React.FC = () => {
             at what price and fee, and when), the protection and any reversal of a Rare Finds sale, and the matching
             lines in your Intel ledger. The Black Market emails no codes.{PRIVACY.marketWatch1122 ? " You can also star up to 50 items to watch on the Black Market: we keep which items you starred and when, until you unstar them or delete your account. Only you see your stars; we never count them per item or show them to anyone." : ''}{PRIVACY.rarefindsOffers ? " We count how many of your recent offers on Rare Finds were declined and how many accepted, to pause offers from an account that keeps making offers that get declined (for up to 3 days); the count is worked out from the offers above and kept nowhere else." : ''}
             {PRIVACY.audit1103 ? ` When a lock lands on an account, whatever the reason (a pause we set because it may have been taken or while we look into fraud or farming, your own lock, the pause after a reversal, a ban, a suspension, a fair-play hold, ${PRIVACY.reputationBanMarket ? 'a reputation that becomes Banned, ' : ''}and from the pre-launch reset a new device or a change of sign-in), or when we change its email address or correct its birth year to under 18, its open offers and listings close, and we keep that as we keep a stopped offer.` : ''}{' '}
-            {PRIVACY.launchSite
+            {RESET_DONE
               ? "Sales made while SpySocial was being tested were undone before the launch, with matching lines in the Intel ledger of everyone they touched, and we keep the record of each undo like the sale. "
               : "The market is closed until the reset. Any sale made before then is undone at the reset, with matching lines in the Intel ledger of everyone they touch, and we keep the record of each undo like the sale. "}
             Other players see the market without names: an item's prices and quantities on offer, the prices and times

@@ -3,7 +3,7 @@
 // database's row once it's published there, and never changes after (the database refuses to). Add a new one the day
 // it's published in the Owner Console.
 
-import { ECONOMY_VALUES_L_DAY, GN_TIERS4_1120_DAY, INTERCEPTS_IN_TRADES_DAY, LIVE } from './legalRelease'
+import { ECONOMY_VALUES_L_DAY, GN_TIERS4_1120_DAY, INTERCEPTS_IN_TRADES_DAY, LIVE, RESET_DONE } from './legalRelease'
 
 export type PublishedIncident = {
   id: string
@@ -51,7 +51,8 @@ const I2: PublishedIncident = {
 
 /**
  * I-3, Beta Black Market sales undone (app server market_beta_players_unwind, WP Mon Nov 16; published 2026-11-16 14:00:21
- * UTC): word for word the economy_incidents row (title, summary, rule_text). Shown always (published).
+ * UTC): word for word the economy_incidents row (title, summary, rule_text). Shown always (published). reset-done-1128: once RESET_DONE
+ * (LIVE.resetDone, flipped when the reset has run), the summary tells the pre-launch reset in the past tense.
  */
 const I3: PublishedIncident = {
   id: 'I-3',
@@ -59,7 +60,9 @@ const I3: PublishedIncident = {
   title: 'Beta Black Market sales undone',
   published: 'November 16, 2026',
   summary:
-    'While SpySocial was being tested, every adult tester could buy and sell on the Black Market, on the understanding that it would all be reset before launch. Every one of those sales was undone: buyers got back everything they paid, sellers gave back what they received, and items went back to their sellers or were wiped with the pre-launch reset. No Intel was earned or lost through them.',
+    RESET_DONE
+      ? 'While SpySocial was being tested, every adult tester could buy and sell on the Black Market, on the understanding that it would all be reset before launch. Every one of those sales was undone, and then the pre-launch reset set every account’s Intel to 0 and wiped all items, so nobody kept Intel or items from them. No Intel was earned or lost through them.'
+      : 'While SpySocial was being tested, every adult tester could buy and sell on the Black Market, on the understanding that it would all be reset before launch. Every one of those sales was undone: buyers got back everything they paid, sellers gave back what they received, and items went back to their sellers or were wiped with the pre-launch reset. No Intel was earned or lost through them.',
   rule: 'Per account: the sum of its Black Market Intel rows is reversed, so its wallet stands as if it had never used the market; never below 0. What a wallet could not pay at once is taken after the pre-launch refunds.',
 }
 

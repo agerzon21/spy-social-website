@@ -1,6 +1,6 @@
 import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, P, PageLink, SupportEmail } from '../components/legal/LegalText'
-import { GN_REWARDS_RULES_DAY, GN_TIERS4_1120_DAY, LIVE, ODDS_PUBLIC_1120_DAY } from '../lib/legalRelease'
+import { GN_REWARDS_RULES_DAY, GN_TIERS4_1120_DAY, LIVE, ODDS_PUBLIC_1120_DAY, RESET_DONE, RESET_DONE_DAY } from '../lib/legalRelease'
 
 // The Game Night rules (www.spysocial.app/game-night-rules): the Game Night's official rules, in English
 // like the other legal pages. The route, the footer's link and the sitemap entry exist only while
@@ -24,7 +24,9 @@ const UPDATED_BEFORE_ODDS = LIVE.gnRewardsRules && LIVE.gnTiers4_1120 ? GN_TIERS
 const UPDATED_BEFORE_1126 = LIVE.gnRewardsRules && LIVE.oddsPublic1120 && Date.parse(ODDS_PUBLIC_1120_DAY) > Date.parse(UPDATED_BEFORE_ODDS) ? ODDS_PUBLIC_1120_DAY : UPDATED_BEFORE_ODDS
 // November 26, 2026 (846d50a5): Saturday nights run from 2 to 4 PM; the After Hours sentence reads "Game Night Intel, not Intel". The page's last text change, when later (ru-legal-1201).
 const TEXT_1126_DAY = 'November 26, 2026'
-const UPDATED = Date.parse(TEXT_1126_DAY) > Date.parse(UPDATED_BEFORE_1126) ? TEXT_1126_DAY : UPDATED_BEFORE_1126
+const UPDATED_BEFORE_RESET = Date.parse(TEXT_1126_DAY) > Date.parse(UPDATED_BEFORE_1126) ? TEXT_1126_DAY : UPDATED_BEFORE_1126
+// reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later.
+const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(UPDATED_BEFORE_RESET) ? RESET_DONE_DAY : UPDATED_BEFORE_RESET
 
 const GameNightRules: React.FC = () => (
   <LegalPage english title="Game Night Rules" updated={<>Last Updated: {UPDATED}</>}>
@@ -110,7 +112,7 @@ const GameNightRules: React.FC = () => (
         <P>
           Game Night Intel is earned only by playing at Game Night{LIVE.gnTiers4_1120 ? ' and by shredding a spare After Hours item (see Game Night Intercepts below)' : ''}. It can't be bought, traded, sold or given to anyone,
           a membership adds nothing to it, and it has <B>no cash value</B>. It's spent only on Game Night Intercepts.
-          {LIVE.launchSite
+          {RESET_DONE
             ? ''
             : ' Before SpySocial 2.2 opens to everyone, Game Night Intercepts and their items are reset with everything else, and each account gets back all the Game Night Intel it earned from games before the reset, even Intel it spent.'}
         </P>
@@ -121,7 +123,7 @@ const GameNightRules: React.FC = () => (
           <B>★ Local Hero</B> for each win as a Local, <B>★ Master Spy</B> for each win as a spy, and{' '}
           <B>★ Double Agent</B> for each night you win at least once on each side. You wear one with its count, like
           ★ Operative ×12. They stay with the account that earned them: they can't be traded, sold or given to anyone.
-          Titles from the beta's Game Nights became counts on these titles.{LIVE.launchSite ? '' : ' The ★ titles stay through the reset before launch.'}
+          Titles from the beta's Game Nights became counts on these titles.{RESET_DONE ? '' : ' The ★ titles stay through the reset before launch.'}
         </P>
 
         <H2>Game Night Intercepts</H2>

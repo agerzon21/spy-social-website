@@ -1644,6 +1644,13 @@ export const LIVE = {
    */
   storesLive: true,
   /**
+   * reset-done-1128 (ported onto main, thu-site-resetdone-1202): the economy reset has run (Thursday, December 3, 2026, after RESET GREEN): the Help questions,
+   * the Game Night Rules, Terms, Privacy, Transparency I-3 and the News reset entry tell the reset in the past tense now, not at the full launch
+   * (LIVE.launchSite still does it too: RESET_DONE below). Legal text, so RESET_DONE_DAY moves both Last Updated dates. OFF until the reset is green;
+   * then node scripts/flip-switch.mjs resetDone --day "December 3, 2026". Off again the same way if the reset is rolled back.
+   */
+  resetDone: false,
+  /**
    * The launch reminder form on /hello (RPC launch_reminder_signup, owner Nov 7): Privacy's Launch Reminder section, Resend's item, a Data
    * Retention sentence and Consent. Stays on until the launch email is sent and the addresses are deleted; then off with its own Last Updated.
    */
@@ -2499,6 +2506,8 @@ export const HEAVY_READS_DAY = 'November 18, 2026'
 export const COMMUNITY_SEARCH_DAY = 'November 18, 2026'
 /** intel-zero-1117: LIVE.intelZero1117's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). Before December 7, 2026. */
 export const INTEL_ZERO_1117_DAY = 'November 30, 2026'
+/** reset-done-1128: LIVE.resetDone's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (the day the reset ran and the site went up with the past tense; set by flip-switch --day). */
+export const RESET_DONE_DAY = 'December 3, 2026'
 /** howto-truth-1117: LIVE.gnRewardsRules's day, the Game Night Rules' Last Updated (row 83's apply day; set by flip-switch --day). Never earlier than November 20, 2026. legal-gn-1117: also in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED. */
 export const GN_REWARDS_RULES_DAY = 'November 18, 2026'
 /** legal-gn-1117: LIVE.tutorialGate1117's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (the publish day; set by flip-switch --day). Never earlier than November 18, 2026. */
@@ -2923,7 +2932,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
       : LIVE.intelLedger
       ? 'October 30, 2026' // Terms 9: no Intel by hand, the ledger kept whole, the launch reset's Intel (E0, WI): set to the day the site goes up with it on
       : 'October 28, 2026' // Intercepts on (Terms 9; Safety; Game Night rules) and Terms 6's Post Anonymously / Show My Name (20261201680000) and Packs Studio wording; the Community Rules' swearing line (section 5: fine in private packs, censored in Community, 20261201790000), Terms 6's reviewer edits to a Community submission (a mild swear hidden, an entry taken out, the theme changed; told to the creator; 20261201860000); before it, October 27, 2026 (Custom, Community and featured Packs), October 25 (section 5: no votes at Play Online tables), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null, LIVE.resetDone ? RESET_DONE_DAY : null)
 
 /**
  * "Last Updated" on the Privacy Policy and Delete Account, which can run ahead of the Terms (PRIVACY_AHEAD): the
@@ -3126,7 +3135,7 @@ export const PRIVACY_LAST_UPDATED: string = latestOf(sinceLlc(
       : LIVE.intelLedger
       ? 'October 30, 2026' // the Intel ledger kept for good without the account, its client part 2 years (E0): set to the day the site goes up with it on
       : 'October 28, 2026' // the Intercepts item, AI Players (spybots), Test Versions, the packs' Post Anonymously / Show My Name and Studio facts, the pack review notices' push, child-safety preservation, every pack translated by OpenAI (Microsoft only as the fallback: translate-pack v4), the AI pre-review of Community submissions and the reviewer's edits told to the creator (app server 20261201860000; policy first, the same day); before it, October 27, 2026 (Custom, Community and featured Packs, pack auto-translate), October 25 (owner live moderation), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY, LIVE.resetDone ? RESET_DONE_DAY : null)
 
 /**
  * The launch text that no feature switch covers: the UK online safety text (Terms section 7's line on suicide,
@@ -3146,6 +3155,9 @@ export const ONLINE_SAFETY_TEXT: boolean = LIVE.launchSite
  * It follows LIVE.launchSite: the launch flip brings every store button and line back, with nothing else to change.
  */
 export const STORES_OPEN: boolean = LIVE.launchSite || LIVE.storesLive
+
+/** The reset at the store release has run, or the launch has (reset-done-1128): the reset text is told in the past tense. */
+export const RESET_DONE: boolean = LIVE.launchSite || LIVE.resetDone
 
 /**
  * The May 1, 2026 Terms promised at least 30 days' notice before material new terms take effect.

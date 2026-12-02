@@ -268,7 +268,7 @@ const ptBR: HelpText = {
                 'O Intel da Noite de Jogos e os títulos ★ são só seus: não podem ser trocados, e o plano de membro não acrescenta nada a eles. Gaste o Intel em interceptações da Noite de Jogos.',
                 ...(o.launch
                   ? []
-                  : ['Os títulos das Noites de Jogos do beta viraram contagens nesses títulos. No reset antes do lançamento, o Intel da Noite de Jogos que você ganhou volta inteiro, mesmo que tenha gastado, e seus títulos ★ continuam. As interceptações da Noite de Jogos e os itens delas são apagados como todo o resto.']),
+                  : o.resetDone ? ["Os títulos das Noites de Jogos do beta viraram contagens nesses títulos. No reset, o Intel da Noite de Jogos que você ganhou voltou inteiro, mesmo que tenha gastado, e seus títulos ★ ficaram. As interceptações da Noite de Jogos e os itens delas foram apagados como todo o resto."] : ['Os títulos das Noites de Jogos do beta viraram contagens nesses títulos. No reset antes do lançamento, o Intel da Noite de Jogos que você ganhou volta inteiro, mesmo que tenha gastado, e seus títulos ★ continuam. As interceptações da Noite de Jogos e os itens delas são apagados como todo o resto.']),
                 "Na aba <b>Noite de Jogos</b>, <b>Como o Intel da Noite de Jogos funciona</b> explica como ganhar e gastar Intel.",
               ],
             },
@@ -489,8 +489,8 @@ const ptBR: HelpText = {
           a: [
             'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
-            ...(o.launch ? [] : ['As trocas ficam desativadas até o reset (até 7 de dezembro, talvez antes).']),
-            ...(o.launch ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
+            ...(o.resetDone ? [] : ['As trocas ficam desativadas até o reset (até 7 de dezembro, talvez antes).']),
+            ...(o.resetDone ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
             'Cada lado oferece até 10 itens, e os dois confirmam antes da troca. Trocas grandes pedem um código que mandamos por e-mail.',
             ...(o.interceptsInTrades ? ['Adultos também podem colocar Interceptações fechadas numa troca: escolha quantas de cada nível. Cada uma conta como um dos 10 itens.'] : []),
             'O que você coloca numa troca aberta fica reservado para ela: não pode ir para outra troca nem para o Mercado Negro ao mesmo tempo. Se o Intel de uma troca for gasto antes de a troca acontecer, aparece um aviso naquele lado, e a troca não pode acontecer até a quantia ser reduzida.',
@@ -565,7 +565,7 @@ const ptBR: HelpText = {
             'Adultos que podem trocar: conta com pelo menos 7 dias, e-mail confirmado, 3 partidas contadas e trocas sem pausa.',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
             'Menores de 18 podem olhar, mas não podem comprar, vender nem fazer ofertas.',
-            ...(o.launch ? [] : ['O Mercado Negro fica fechado junto com as trocas até o reset.']),
+            ...(o.resetDone ? [] : ['O Mercado Negro fica fechado junto com as trocas até o reset.']),
             "Os itens com a marca de presente vieram de um presente ou de um código: ficam na sua conta.",
           ],
         },
@@ -667,10 +667,10 @@ const ptBR: HelpText = {
             '<b>Vitórias:</b> a cada 10 vitórias no Jogar online, você ganha 5 interceptações, uma delas de nível Secreto ou melhor.',
             "<b>Diária:</b> sua primeira partida do dia no Jogar online dá uma. A cada 7 dias seguidos vem mais uma Secreto ou melhor, e a cada 30 dias, uma Enigma.",
             ...(o.gnRewards ? ["<b>Noite de Jogos:</b> suas partidas lá dão Intel da Noite de Jogos, que você usa para pegar interceptações da Noite de Jogos (abaixo)."] : o.gnRewardsRules ? [] : ["<b>Noite de Jogos:</b> ganhe uma partida lá, como local ou espião, e você recebe uma Enigma, uma por noite."]),
-            `<b>Códigos e presentes:</b> um código de um criador ou nosso vale uma vez por conta, e as interceptações dele são liberadas depois da sua primeira partida contada no Jogar online. Também damos algumas de presente. Interceptações de código ou de presente e o que sai delas são só seus: não podem ser trocados, vendidos, usados na Fusão nem dados, não importa quantas partidas você jogue. Você ainda pode abri-las e usar o que sair. Elas ficam na sua conta.${o.launch ? '' : " (Itens de presente de antes de 26 de novembro ainda podem ser trocados até o reset pré-lançamento, que os remove.)"}`,
+            `<b>Códigos e presentes:</b> um código de um criador ou nosso vale uma vez por conta, e as interceptações dele são liberadas depois da sua primeira partida contada no Jogar online. Também damos algumas de presente. Interceptações de código ou de presente e o que sai delas são só seus: não podem ser trocados, vendidos, usados na Fusão nem dados, não importa quantas partidas você jogue. Você ainda pode abri-las e usar o que sair. Elas ficam na sua conta.${o.resetDone ? '' : " (Itens de presente de antes de 26 de novembro ainda podem ser trocados até o reset pré-lançamento, que os remove.)"}`,
             "<b>Boas-vindas:</b> uma conta salva ganha uma primeira interceptação de graça. Como as de código ou de presente, ela e o que sai dela ficam na sua conta: não podem ser trocadas nem vendidas.",
             'Salas privadas não dão interceptações.',
-            ...(o.launch
+            ...(o.resetDone
               ? []
               : ['Antes de a 2.2 abrir para todos, as interceptações recomeçam do zero: as ganhas em versões de teste são apagadas. O Pin beta e o que foi comprado numa loja continuam.']),
           ],
@@ -714,7 +714,7 @@ const ptBR: HelpText = {
           a: [
             '<b>Triture</b> uma cópia repetida por Intel, no valor que o app mostra.',
             ...(o.gnTiers4 ? [`Uma cópia repetida de qualquer item do <b>After Hours</b>, não importa como você o conseguiu, é triturada por Intel da Noite de Jogos.`] : []),
-            '<b>Fusão:</b> 5 cópias repetidas de uma raridade dão 1 item aleatório da raridade seguinte, e 10 cópias Lendárias repetidas dão um Único.' + " Itens de um presente ou de um código não podem entrar numa Fusão." + (o.launch ? '' : " (Itens de presente de antes de 26 de novembro ainda podem ser trocados até o reset pré-lançamento, que os remove.)"),
+            '<b>Fusão:</b> 5 cópias repetidas de uma raridade dão 1 item aleatório da raridade seguinte, e 10 cópias Lendárias repetidas dão um Único.' + " Itens de um presente ou de um código não podem entrar numa Fusão." + (o.resetDone ? '' : " (Itens de presente de antes de 26 de novembro ainda podem ser trocados até o reset pré-lançamento, que os remove.)"),
             'Só contam os repetidos, nunca sua primeira cópia nem um Único.',
             'Uma cópia que você comprou ou recebeu numa troca conta como repetida se você tem outra cópia desse item. Sua única cópia sempre fica.',
           ],
@@ -725,12 +725,12 @@ const ptBR: HelpText = {
           a: [
             'A moeda que você ganha jogando: com suas partidas, sua primeira partida do dia e sua sequência diária, e triturando cópias repetidas.',
             'Sua sequência: uma partida de Jogar online por dia a mantém. Uma partida que você começa antes do novo dia também a mantém, mesmo se terminar depois.',
-            o.launch ? 'O Intel nunca é vendido e não vale dinheiro. Adultos gastam no Mercado Negro e podem trocá-lo com outros adultos.' : "O Intel nunca é vendido e não vale dinheiro. As trocas e o Mercado Negro ficam desativados até o reset.",
+            o.resetDone ? 'O Intel nunca é vendido e não vale dinheiro. Adultos gastam no Mercado Negro e podem trocá-lo com outros adultos.' : "O Intel nunca é vendido e não vale dinheiro. As trocas e o Mercado Negro ficam desativados até o reset.",
             'Cada mudança no seu Intel é uma linha no seu registro de Intel, com o motivo. Veja o seu em <b>Histórico de Intel</b>, em “Como o Intel funciona”, na atualização mais recente do app.',
             'No <b>Cofre</b>, seu Intel tem um bloco próprio, uma pilha que cresce com o valor. Toque nele para ver o ganho hoje, o ganho no total e o gasto no total. O Intel preso numa oferta aberta do Mercado Negro conta como gasto até voltar.',
           ],
         },
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {
@@ -758,7 +758,7 @@ const ptBR: HelpText = {
             'Talvez você o tenha triturado ou usado numa Fusão.',
             'Uma troca revertida o devolve ao jogador que o deu.',
             'Quando um plano de membro termina ou é reembolsado, o que vinha com ele deixa de estar disponível.',
-            ...(o.launch ? [] : ['As interceptações de versões de teste e seus itens são apagados antes de a 2.2 abrir para todos.']),
+            ...(o.resetDone ? [] : ['As interceptações de versões de teste e seus itens são apagados antes de a 2.2 abrir para todos.']),
             'Nada disso? Escreva para <email/> com seu nome de usuário, o nome do item e quando você o viu pela última vez.',
           ],
         },
@@ -768,39 +768,39 @@ const ptBR: HelpText = {
           a: [
             ...(o.testerGiftGame
               ? [
-                o.launch
-                  ? 'Elas foram adicionadas no lançamento da 2.2 e são suas. Todos da lista de testadores ganharam o <b>Pin beta</b> e o título <b>Beta tester</b>. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o lançamento.'
+                o.resetDone
+                  ? 'Elas foram adicionadas quando a 2.2 saiu e são suas. Todos da lista de testadores ganharam o <b>Pin beta</b> e o título <b>Beta tester</b>. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após atualizar.'
                   : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas. Todos da lista de testadores ganham o <b>Pin beta</b> e o título <b>Beta tester</b>.',
-                o.launch
-                  ? "Quem terminou pelo menos uma partida com outros jogadores até o reset pré-lançamento (jogada até o fim, em qualquer sala, então aparece nas Estatísticas; partidas de treino não contam) também ganhou o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro."
+                o.resetDone
+                  ? "Quem terminou pelo menos uma partida com outros jogadores até o reset (jogada até o fim, em qualquer sala, então aparece nas Estatísticas; partidas de treino não contam) também ganhou o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro."
                   : "Termine pelo menos uma partida com outros jogadores até o reset pré-lançamento (jogada até o fim, em qualquer sala, então aparece nas suas Estatísticas; partidas de treino não contam) e você também ganha o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.",
                 o.testerInterceptsTradable
                   ? 'O <b>Pin beta</b>, o título <b>Tester de campo</b> e as interceptações de agradecimento podem ser trocados como tudo o que você ganha.'
                   : 'O <b>Pin beta</b> e o título <b>Tester de campo</b> podem ser trocados como tudo o que você ganha; como outros presentes, as interceptações de agradecimento ficam na sua conta.',
               ]
               : [
-                o.launch
-                  ? 'Elas foram adicionadas no lançamento da 2.2 e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o lançamento.'
+                o.resetDone
+                  ? 'Elas foram adicionadas quando a 2.2 saiu e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após atualizar.'
                   : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.',
               ]),
-            ...(o.launch ? [] : ['O que você tem agora numa versão de teste é para testar e será apagado antes do lançamento. Suas recompensas não dependem disso, desde que você continue na mesma conta salva.']),
+            ...(o.resetDone ? [] : ['O que você tem agora numa versão de teste é para testar e será apagado antes do lançamento. Suas recompensas não dependem disso, desde que você continue na mesma conta salva.']),
             'Para usar o pin: <b>Conta</b>, <b>Editar agente</b>, <b>Acessórios</b>, <b>Pin beta</b>, <b>Salvar</b>.',
             'Faltou algo? Escreva para <email/> com seu nome de usuário e o e-mail que você usou durante o teste. Uma conta de visitante não está na lista, então o mais comum é ser outra conta.',
-            ...(o.launch ? [] : ["O Beta 3 é na terça-feira, 24 de novembro, das 20h às 21h no horário do leste dos EUA (dá para entrar a partir das 19h30). Se o e-mail da sua vaga fala do agradecimento de US$ 10: jogue pelo menos uma partida naquela noite e envie a pesquisa até sexta-feira, 27 de novembro, às 23h59 no horário do leste, e os US$ 10 chegam por PayPal até 1º de dezembro. O Beta 3 é aberto a todos. Os US$ 50 vão para o relato ou a ideia mais útil de alguém que jogou naquela noite e enviou a pesquisa; a escolha é nossa. Os pagamentos (US$ 10 e US$ 50) são só para maiores de 18 anos."]),
+            ...(o.resetDone ? [] : ["O Beta 3 é na terça-feira, 24 de novembro, das 20h às 21h no horário do leste dos EUA (dá para entrar a partir das 19h30). Se o e-mail da sua vaga fala do agradecimento de US$ 10: jogue pelo menos uma partida naquela noite e envie a pesquisa até sexta-feira, 27 de novembro, às 23h59 no horário do leste, e os US$ 10 chegam por PayPal até 1º de dezembro. O Beta 3 é aberto a todos. Os US$ 50 vão para o relato ou a ideia mais útil de alguém que jogou naquela noite e enviou a pesquisa; a escolha é nossa. Os pagamentos (US$ 10 e US$ 50) são só para maiores de 18 anos."]),
           ],
         },
-        ...(o.launch ? [
+        ...(o.resetDone ? [
           {
             id: 'after-launch-reset',
             q: "Para onde foram meu Intel e meus itens da beta?",
             a: [
-              "Antes do lançamento, tudo das versões de teste foi zerado: Intel, interceptações, itens, ofertas do Mercado Negro, trocas e assinaturas de teste. Todo mundo começou do zero no lançamento.",
-              "Continuam com você sua conta, seus amigos, seus pacotes, XP, nível, conquistas, estatísticas, títulos ganhos com códigos e o que você comprou na loja. Os testadores mantiveram o <b>Beta Pin</b> e receberam as recompensas de agradecimento (veja «Onde estão minhas recompensas do beta?»).",
+              "No reset, tudo das versões de teste foi apagado: Intel, interceptações, itens, ofertas do Mercado Negro, trocas e assinaturas de teste. Todo mundo começou do zero. As sequências diárias recomeçaram do dia 0." + (o.gnRewards ? " O Intel da Noite de Jogos que você ganhou voltou inteiro, mesmo que tenha gastado, e seus títulos ★ ficaram." : ''),
+              "Continuam com você sua conta, seus amigos, seus pacotes, XP, nível, conquistas, estatísticas, títulos ganhos com códigos e o que você comprou na loja. Se você estava na lista de testadores, o <b>Pin beta</b> e o título <b>Beta tester</b> foram concedidos de novo (o de <b>Tester de campo</b> também, se você jogou uma partida contada antes do reset), e você recebeu as recompensas de agradecimento.",
               "Acha que algo está errado? Escreva para <email/> com seu nome de usuário.",
             ],
           },
         ] : []),
-        ...(o.launch
+        ...(o.resetDone
           ? []
           : [
             {

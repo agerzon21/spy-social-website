@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { addTableLoader, useLang, type LangCode } from '../i18n'
 import { rich, type Parts } from '../i18n/rich'
-import { LIVE, ONLINE_SAFETY_TEXT } from '../lib/legalRelease'
+import { LIVE, ONLINE_SAFETY_TEXT, RESET_DONE } from '../lib/legalRelease'
 import { DISCORD_URL } from '../lib/social'
 import SocialLinks from '../components/SocialLinks'
 import { SearchField } from '../components/SearchField'
@@ -22,6 +22,7 @@ const EMAIL = 'support@spysocial.app'
 
 const OPTS: HelpOpts = {
   launch: LIVE.launchSite,
+  resetDone: RESET_DONE,
   browserPlay: false, // site-fresh-1130: no web play at launch; LIVE.browserLinks stays on for the sign-in links
   purchases: LIVE.purchases,
   passwordless: LIVE.passwordless,
