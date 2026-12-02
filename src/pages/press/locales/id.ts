@@ -20,7 +20,7 @@ const id: PressStrings = {
       },
       {
         title: 'Cara bermain',
-        text: 'Room pribadi menampung sampai 21 orang dengan aturan dan paket sendiri, dan teman bisa masuk lewat kode QR, link undangan, atau kode room. Main online mendudukkanmu di meja berisi 4 atau 8 orang, di mana orang asing saling melihat sebagai warna Agen, seperti Agen Toska, bukan nama. Malam Permainan adalah acara online terjadwal dengan gelar yang hanya bisa didapat malam itu. Pemain baru mulai dengan tutorial terpandu beberapa menit, lalu permainan latihan melawan agen AI, dengan nilai A sampai F.',
+        text: 'Room privat menampung sampai 21 orang dengan aturan dan paket sendiri, dan teman bisa masuk lewat kode QR, link undangan, atau kode room. Main online mendudukkanmu di meja berisi 4 atau 8 orang, di mana orang asing saling melihat sebagai warna Agen, seperti Agen Toska, bukan nama. Malam Permainan adalah acara online terjadwal dengan gelar yang hanya bisa didapat malam itu. Pemain baru mulai dengan tutorial terpandu beberapa menit, lalu permainan latihan melawan agen AI, dengan nilai A sampai F.',
       },
       {
         title: '10 bahasa',
@@ -58,7 +58,7 @@ const id: PressStrings = {
     developer: 'SpySocial LLC, Pennsylvania, AS',
     genre: 'Game pesta deduksi sosial',
     platforms: 'iPhone, iPad, serta ponsel dan tablet Android. Pemain iPhone dan Android bisa main bersama.',
-    players: '3 sampai 21 di room pribadi. Main online: meja berisi 4 atau 8.',
+    players: '3 sampai 21 di room privat. Main online: meja berisi 4 atau 8.',
     release: (out) =>
       out
         ? `Versi 2.2 sudah hadir, sebagai update gratis di App Store dan Google Play.`

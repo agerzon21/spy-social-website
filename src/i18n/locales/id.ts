@@ -1055,7 +1055,7 @@ const id: Strings = {
     allNotes: "Semua yang baru di 2.2",
     community: {
       title: "Temukan mejamu",
-      text: "Malam permainan, kabar terbaru, dan pemain yang sedang cari teman main: gabung ke Discord SpySocial.",
+      text: "Malam Permainan, kabar terbaru, dan pemain yang sedang cari teman main: gabung ke Discord SpySocial.",
       discord: "Gabung ke Discord",
       pressTitle: "Pers dan kreator",
       press: "Mau menulis tentang SpySocial, atau memainkannya di kanalmu? Kirim email ke <email/> dengan “Press” di subjek.",
