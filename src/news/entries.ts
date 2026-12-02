@@ -52,6 +52,67 @@ const DISCORD = 'https://discord.gg/B8MG3xrV6f'
 
 export const NEWS: NewsEntry[] = [
   {
+    // REL221-CHECK-1201: 2.2.1 store release. Push ONLY after both stores show 2.2.1 (APPROVAL-221-RUNBOOK-1201 section 9).
+    // Body = only what the store build itself carries (iOS 41 / Android 24, 5de4fcaca5), so it is true before the catch-up update.
+    // Labels are the app's own words (store What's New, WHATSNEW-221-1201). Links: the two store pages, not '/download'
+    // ('/download' is a Vercel redirect, not a page of this site: a router link to it shows Not Found).
+    id: 'update-2-2-1',
+    gate: 'stores',
+    date: 'December 3, 2026', // REPLACE with the real post day, Eastern Time
+    links: [
+      {
+        to: 'https://apps.apple.com/us/app/spysocial-a-party-game/id6746734390',
+        label: { en: 'App Store', ru: 'App Store', es: 'App Store', fr: 'App Store', 'pt-BR': 'App Store', id: 'App Store', 'zh-Hans': 'App Store', hi: 'App Store', ar: 'App Store', bn: 'App Store' },
+      },
+      {
+        to: 'https://play.google.com/store/apps/details?id=com.gerz.spysocial',
+        label: { en: 'Google Play', ru: 'Google Play', es: 'Google Play', fr: 'Google Play', 'pt-BR': 'Google Play', id: 'Google Play', 'zh-Hans': 'Google Play', hi: 'Google Play', ar: 'Google Play', bn: 'Google Play' },
+      },
+    ],
+    text: {
+      en: {
+        title: 'SpySocial 2.2.1 is out',
+        body: 'Update in the App Store or Google Play. New: free chat translation on your phone, marked “Translated by your phone”, with Show original; Performance settings, with Big moments as its own switch; a tidier Home; Match Found on top wherever you are; optional Quick Open for Intercepts; one Sort & Filter sheet for item lists; and hold a player’s card to Report or Block. Plus translation fixes and other bug fixes.',
+      },
+      ru: {
+        title: 'Вышло обновление SpySocial 2.2.1',
+        body: 'Обновитесь в App Store или Google Play. Новое: бесплатный перевод чата прямо на телефоне с пометкой «Перевёл телефон» и ссылкой «Показать оригинал»; настройки «Производительность», где «Яркие моменты» включаются отдельно; более аккуратный главный экран; «Игра найдена» поверх всего; необязательное «Быстрое открытие» перехватов; единое окно «Сортировка и фильтр» для списков предметов. Пожаловаться на игрока или заблокировать его можно, удерживая его карточку. Исправлены переводы и другие ошибки.',
+      },
+      es: {
+        title: 'Ya salió SpySocial 2.2.1',
+        body: 'Actualiza en la App Store o Google Play. Novedades: traducción gratuita del chat en tu teléfono, marcada «Traducido por tu teléfono», con «Ver original»; ajustes de Rendimiento, con Grandes momentos aparte; un Inicio más ordenado; «Partida encontrada» encima de todo; Apertura rápida opcional para Intercepciones; una sola hoja de Ordenar y filtrar para las listas de objetos; y mantén pulsada la tarjeta de un jugador para Denunciar o Bloquear. Además, arreglos de traducción y otros fallos.',
+      },
+      fr: {
+        title: 'SpySocial 2.2.1 est disponible',
+        body: 'Mettez à jour depuis l’App Store ou Google Play. Nouveautés : traduction gratuite du chat sur votre téléphone, marquée « Traduit par ton téléphone », avec « Voir l\'original » ; réglages Performances, avec Grands moments à part ; un Accueil mieux organisé ; « Partie trouvée » au premier plan ; Ouverture rapide facultative des Interceptions ; une seule fenêtre Trier et filtrer pour les listes d’objets ; et un appui long sur la carte d’un joueur pour le signaler ou le bloquer. Plus des traductions et des bugs corrigés.',
+      },
+      'pt-BR': {
+        title: 'Saiu o SpySocial 2.2.1',
+        body: 'Atualize na App Store ou no Google Play. Novidades: tradução gratuita do chat no seu celular, marcada “Traduzido pelo seu celular”, com “Ver original”; configurações de Desempenho, com Grandes momentos à parte; Início mais organizado; “Partida encontrada” por cima de tudo; Abertura rápida opcional de Interceptações; uma só tela de Ordenar e filtrar para as listas de itens; e segure o cartão de um jogador para Denunciar ou Bloquear. Além de correções de tradução e outros bugs.',
+      },
+      id: {
+        title: 'SpySocial 2.2.1 sudah rilis',
+        body: 'Perbarui di App Store atau Google Play. Yang baru: terjemahan chat gratis di ponselmu, bertanda “Diterjemahkan oleh ponselmu”, dengan “Lihat aslinya”; pengaturan Performa, dengan Momen besar terpisah; Beranda lebih rapi; “Permainan ditemukan” selalu di atas; Buka Cepat opsional untuk Sadapan; satu lembar Urutkan & filter untuk daftar item; dan tekan lama kartu pemain untuk Laporkan atau Blokir. Juga perbaikan terjemahan dan bug lainnya.',
+      },
+      'zh-Hans': {
+        title: 'SpySocial 2.2.1 已发布',
+        body: '请在 App Store 或 Google Play 更新。新内容：聊天翻译现可直接在手机上免费完成，标有“由你的手机翻译”，并可“查看原文”；“性能”设置，“重要时刻”可单独设置；首页布局更舒适；“找到对局”提醒始终显示在最上层；设置中可选“快速开启”密函；物品列表统一使用“排序和筛选”面板；长按玩家卡片即可举报或拉黑。另有翻译修复及其他问题修复。',
+      },
+      hi: {
+        title: 'SpySocial 2.2.1 आ गया है',
+        body: 'App Store या Google Play में अपडेट करें। नया क्या है: चैट का मुफ़्त अनुवाद अब आपके फ़ोन पर, “आपके फ़ोन द्वारा अनुवादित” चिह्न और “मूल देखें” के साथ; परफ़ॉर्मेंस सेटिंग्स, “बड़े पल” अलग से; होम का लेआउट बेहतर; “मैच मिल गया” सबसे ऊपर; इंटरसेप्ट के लिए वैकल्पिक “क्विक ओपन”; आइटम की सूचियों के लिए एक ही “क्रम और फ़िल्टर” शीट; और खिलाड़ी के कार्ड को देर तक दबाकर रिपोर्ट या ब्लॉक करें। साथ ही अनुवाद सुधार और अन्य गड़बड़ियाँ ठीक कीं।',
+      },
+      ar: {
+        title: 'صدر SpySocial 2.2.1',
+        body: 'حدّثوا التطبيق من App Store أو Google Play. الجديد: ترجمة مجانية للدردشة على هاتفكم مباشرةً، بعلامة «تُرجمت بواسطة هاتفكم»، مع «عرض الأصل»؛ إعدادات الأداء، مع «اللحظات الكبرى» منفصلة؛ تخطيط أفضل للرئيسية؛ «العثور على لعبة» في الأعلى؛ «فتح سريع» اختياري لعمليات الاعتراض؛ نافذة «الترتيب والتصفية» واحدة لقوائم العناصر؛ والضغط مطولًا على بطاقة لاعب للإبلاغ عنه أو حظره. مع إصلاحات للترجمة وأخطاء أخرى.',
+      },
+      bn: {
+        title: 'SpySocial 2.2.1 এসে গেছে',
+        body: 'App Store বা Google Play থেকে আপডেট করুন। নতুন কী: চ্যাটের বিনামূল্যে অনুবাদ এখন আপনার ফোনেই, “আপনার ফোন দিয়ে অনূদিত” চিহ্ন ও “মূল দেখুন” সহ; পারফরম্যান্স সেটিংস, “বড় মুহূর্ত” আলাদা; হোমের লেআউট আরও পরিপাটি; “ম্যাচ পাওয়া গেছে” সবার উপরে; ইন্টারসেপ্টের জন্য ঐচ্ছিক “দ্রুত খোলা”; আইটেমের তালিকার জন্য একটাই “সাজান ও ফিল্টার” শিট; আর খেলোয়াড়ের কার্ড চেপে ধরে রিপোর্ট বা ব্লক করুন। এ ছাড়া অনুবাদের উন্নতি ও অন্যান্য ত্রুটি ঠিক করা হয়েছে।',
+      },
+    },
+  },
+  {
     id: 'update-dec-1',
     date: 'December 1, 2026',
     text: {
