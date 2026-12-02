@@ -831,7 +831,7 @@ const en: HelpText = {
             ...(o.resetDone ? [] : ['What you hold in a test version now is for testing and is wiped before launch. Your rewards don’t depend on it, as long as you keep the same saved account.']),
             'To wear the pin: <b>Account</b>, <b>Edit Agent</b>, <b>Accessories</b>, <b>Beta Pin</b>, <b>Save</b>.',
             'Something missing? Email <email/> with your username and the email you signed in with during the test. A guest account isn’t on the list, so a different account is the usual reason.',
-            ...(o.resetDone ? [] : ["Beta 3 is on Tuesday, November 24, 8 to 9 PM Eastern (join from 7:30). If your seat email mentions the $10 thank-you: play at least one game that night and send the survey by Friday, November 27, 11:59 PM Eastern, and the $10 comes by PayPal by December 1. Beta 3 is open to everyone. The $50 goes to the most useful report or idea from someone who played that night and sent the survey, chosen by us. Payouts ($10 and $50) are for players 18 or older only."]),
+            ...(o.resetDone ? [] : ["Beta 3 was on Tuesday, November 24. The $10 thank-yous went out by PayPal by December 1. Not received? Email support@spysocial.app with your username and PayPal email."]),
           ],
         },
         ...(o.resetDone ? [

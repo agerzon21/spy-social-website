@@ -64,7 +64,7 @@ const en = {
     },
     /** Each page's own description for search results; the home page and the unlisted pages use `description`. */
     descriptions: {
-      beta: 'Beta 2 is done. Thank you to everyone who played. Beta 3, the final playtest before SpySocial launches, is on Tuesday, November 24. Sign-ups open soon: join our Discord to hear first.',
+      beta: 'Beta 3 is done. Thank you to everyone who played. SpySocial is out now on the App Store and Google Play. Join our Discord for Game Nights and news.',
       ledger: "The public record of every minted SpySocial collectible: each copy and its number. Anyone can check it.",
       archive: "Every SpySocial Unique on the record: its picture, number, attributes, how it was minted and every sale, with no player named.",
       market: "What every SpySocial item sells for on the Black Market: prices from players’ trades, the biggest rises and falls and the most traded items, with no player named.",
@@ -1041,11 +1041,11 @@ const en = {
     hold: {
       eyebrow: 'Playtests',
       /** The poster line; the page adds home.hero.titleMark after it. */
-      title: 'Beta 2 is done',
-      lede: 'Thank you to everyone who played Beta 2 and sent us bugs and ideas.',
-      label: 'Next: Beta 3',
-      note: 'The final playtest before launch.',
-      soon: 'Sign-ups open soon. Join our Discord to hear first.',
+      title: 'Beta 3 is done',
+      lede: 'Thank you to everyone who played the betas and sent us bugs and ideas.',
+      label: 'Now: in the stores',
+      note: 'SpySocial is on the App Store and Google Play.',
+      soon: 'Join our Discord for Game Nights and news.',
     },
     eyebrow: 'Beta 2 · Live playtest',
     /** The poster line, set huge: it must fit a 320 px phone. The full stop after it is home.hero.titleMark. */

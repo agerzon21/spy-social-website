@@ -42,7 +42,7 @@ const zhHans: Strings = {
       notFound: '页面不存在',
     },
     descriptions: {
-      beta: '第 2 轮内测已结束，感谢每一位参与的玩家。第 3 轮内测是 SpySocial 上线前的最后一次试玩，时间为 11 月 24 日（星期二）。报名即将开放：加入我们的 Discord，第一时间获知消息。',
+      beta: '第 3 轮内测已结束，感谢每一位参与的玩家。SpySocial 现已上架 App Store 和 Google Play。加入我们的 Discord，了解游戏之夜和最新消息。',
       ledger: "SpySocial 每件收藏品的公开记录：每一份副本及其编号，人人都可核验。",
       archive: "SpySocial 每件唯一物品的公开记录：图片、编号、属性、铸造方式和每笔交易，不显示任何玩家。",
       market: "SpySocial 每件物品在黑市的成交价：根据玩家交易得出的价格、涨跌榜和最常交易的物品，不显示任何玩家。",
@@ -917,11 +917,11 @@ const zhHans: Strings = {
     hold: {
       eyebrow: '试玩测试',
       /** The poster line; the page adds home.hero.titleMark after it. */
-      title: '第 2 轮内测已结束',
-      lede: '感谢每一位参加第 2 轮内测、向我们反馈问题和想法的玩家。',
-      label: '下一轮：第 3 轮内测',
-      note: '上线前的最后一次试玩。',
-      soon: '报名即将开放。加入我们的 Discord，第一时间获知消息。',
+      title: '第 3 轮内测已结束',
+      lede: '感谢每一位参加内测、向我们反馈问题和想法的玩家。',
+      label: '现在：已在应用商店上架',
+      note: 'SpySocial 已在 App Store 和 Google Play 上架。',
+      soon: '加入我们的 Discord，了解游戏之夜和最新消息。',
     },
     eyebrow: '第 2 轮内测 · 线上试玩',
     title: '抢先玩',
