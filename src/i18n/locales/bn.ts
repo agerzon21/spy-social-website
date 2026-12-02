@@ -99,6 +99,7 @@ const bn: Strings = {
     tagline: 'ছলচাতুরীর পার্টি গেম।',
     play: 'খেলুন',
     explore: 'আরও জানুন',
+    discord: 'Discord',
     legal: 'আইনি তথ্য ও নিরাপত্তা',
     browser: 'ব্রাউজারে খেলুন',
     signIn: 'সাইন ইন করুন',

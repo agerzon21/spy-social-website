@@ -99,6 +99,7 @@ const ar: Strings = {
     tagline: 'لعبة الخداع الاجتماعي للسهرات.',
     play: 'اللعب',
     explore: 'استكشف',
+    discord: 'Discord',
     legal: 'القانون والسلامة',
     browser: 'اللعب في المتصفح',
     signIn: 'تسجيل الدخول',

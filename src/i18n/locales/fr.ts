@@ -99,6 +99,7 @@ const fr: Strings = {
     tagline: "Le jeu d'ambiance de bluff et de déduction.",
     play: 'Jouer',
     explore: 'Explorer',
+    discord: 'Discord',
     legal: 'Mentions légales et sécurité',
     browser: 'Jouer dans le navigateur',
     signIn: 'Se connecter',
