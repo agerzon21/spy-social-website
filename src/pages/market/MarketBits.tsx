@@ -26,6 +26,8 @@ import { DisplayCase } from '../archive/DisplayCase'
 import { LiveBackdrop } from '../archive/LiveBackdrop'
 import { lineOf, marketPic, type MarketLines } from '../../lib/marketArt'
 import { MarketCase } from './MarketCase'
+import { InfoTip } from './InfoTip'
+import { LADDER } from './facts'
 import { SceneMotion } from '../archive/SceneMotion'
 import s from './market.module.css'
 
@@ -186,14 +188,28 @@ export function Change({ f, big = false }: { f: number | null | undefined; big?:
 }
 
 /** Its shelf and rarity, in words (only the rarity on a shelf's own page, where the shelf goes without saying). */
-export function ItemMeta({ it, shelf = true }: { it: MarketItem; shelf?: boolean }) {
+export function ItemMeta({ it, shelf = true, tip = false }: { it: MarketItem; shelf?: boolean; /** The rarity says more (market-info-1202): never inside a link. */ tip?: boolean }) {
   const { w } = useMarketWords()
+  const name = w.rarity[it.r] ?? it.r
   return (
     <span className={s.meta}>
       <span className={s.rarDot} style={{ ['--rar' as string]: (RARITY_COLOUR[it.r] ?? RARITY_COLOUR.common).dark, ['--rar-light' as string]: (RARITY_COLOUR[it.r] ?? RARITY_COLOUR.common).light }} aria-hidden />
-      {shelf ? `${w.categories[categoryOf(it)]} · ` : ''}{w.rarity[it.r] ?? it.r}
+      {/* A no-break space: the flex row would drop a plain one before the rarity's note. */}
+      {shelf ? `${w.categories[categoryOf(it)]} ·\u00a0` : ''}
+      {tip ? <RarityTip r={it.r}>{name}</RarityTip> : name}
     </span>
   )
+}
+
+/** A rarity's name that says more: the ladder and Trade Up; an unopened Intercept's tag, what it is (market-info-1202). */
+export function RarityTip({ r, children }: { r: string; children: ReactNode }) {
+  const { w, info } = useMarketWords()
+  return <InfoTip tip={r === 'intercept' ? info.sealed : info.rarity(LADDER.map((x) => w.rarity[x]).join(info.join))}>{children}</InfoTip>
+}
+
+/** A column's or a figure's label that says more (market-info-1202). */
+export function Tip({ tip, children }: { tip: ReactNode; children: ReactNode }) {
+  return <InfoTip tip={tip}>{children}</InfoTip>
 }
 
 /**
@@ -201,10 +217,12 @@ export function ItemMeta({ it, shelf = true }: { it: MarketItem; shelf?: boolean
  * (the change for rises / falls, trades for most traded, Intel for most valuable). Rows are links; the price and the
  * second number keep to the right; on a phone the second number sits under the price.
  */
-export function ItemTable({ items, list = 'traded', win = '30d', start = 1, showRank = true, showShelf = true, lines = null }: { items: MarketItem[]; list?: MoverList; win?: Win; start?: number; showRank?: boolean; showShelf?: boolean; /** Search results: each item's description under its name, one line. */ lines?: MarketLines | null }) {
-  const { w, locale } = useMarketWords()
+export function ItemTable({ items, list = 'traded', win = '30d', start = 1, showRank = true, showShelf = true, lines = null, minTrades = 5 }: { items: MarketItem[]; list?: MoverList; win?: Win; start?: number; showRank?: boolean; showShelf?: boolean; /** Search results and a shelf: each item's description under its name. */ lines?: MarketLines | null; /** The trades a price needs (the Price column's note). */ minTrades?: number }) {
+  const { w, info, locale } = useMarketWords()
   const i = winIndex(win)
   const third = `${list === 'rises' || list === 'falls' ? w.cols.change : list === 'valuable' ? w.cols.value : w.cols.trades} · ${w.windows[win]}`
+  // The number column's note: the list's own, then what its window means (market-info-1202).
+  const thirdTip = `${info.lists[list]} ${info.windows}`
   return (
     <div className={s.tableWrap}>
       <table className={s.table}>
@@ -212,8 +230,8 @@ export function ItemTable({ items, list = 'traded', win = '30d', start = 1, show
           <tr>
             {showRank ? <th scope="col" className={s.colRank}>{w.cols.rank}</th> : null}
             <th scope="col">{w.cols.item}</th>
-            <th scope="col" className={s.colNum}>{w.cols.price}</th>
-            <th scope="col" className={s.colNum}>{third}</th>
+            <th scope="col" className={s.colNum}><InfoTip tip={info.price(minTrades)}>{w.cols.price}</InfoTip></th>
+            <th scope="col" className={s.colNum}><InfoTip tip={thirdTip}>{third}</InfoTip></th>
           </tr>
         </thead>
         <tbody>
@@ -232,7 +250,7 @@ export function ItemTable({ items, list = 'traded', win = '30d', start = 1, show
               </td>
               <td className={s.colNum}>
                 <Price n={it.p} />
-                {it.demo ? <small className={s.sampleTag} title={w.demoNote}>{w.sampleTag}</small> : null}
+                {it.demo ? <small className={s.sampleTag}><InfoTip tip={w.demoNote}>{w.sampleTag}</InfoTip></small> : null}
               </td>
               <td className={s.colNum}>
                 {list === 'rises' || list === 'falls' ? (
@@ -283,9 +301,11 @@ export function MarketSearch({ items, q, onQ, limit, autoFocus = false, showShel
 
 /** The window chips: Today, 7, 30, 90, 180 days. */
 export function WindowChips({ win, onWin, label }: { win: Win; onWin: (w: Win) => void; label: string }) {
-  const { w } = useMarketWords()
+  const { w, info } = useMarketWords()
   return (
     <div className={s.chips} role="group" aria-label={label}>
+      {/* What the windows mean (market-info-1202): the group's own word, before the chips. */}
+      <span className={s.chipsLabel}><InfoTip tip={info.windows}>{info.windowLabel}</InfoTip></span>
       {WINDOWS.map((x) => (
         <button key={x} type="button" className={`${a.chip} ss-hit`} aria-pressed={x === win} onClick={() => onWin(x)}>
           {w.windows[x]}

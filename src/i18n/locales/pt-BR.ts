@@ -81,6 +81,7 @@ const ptBR: Strings = {
     archive: 'Arquivo',
     shop: 'Loja',
     lightMode: 'Modo claro',
+    siteMenu: { menu: 'Menu do SpySocial', game: 'Início do jogo (Jogar)', site: 'Início (spysocial.app)', market: 'Mercado Negro', archive: 'O Arquivo', help: 'Ajuda' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const ptBR: Strings = {
     beta: "Teste Beta 2",
     tagline: 'O jogo de festa da dedução social.',
     play: 'Jogar',
+    explore: 'Explorar',
+    discord: 'Discord',
     legal: 'Legal e segurança',
     browser: 'Jogue no navegador',
     signIn: 'Fazer login',

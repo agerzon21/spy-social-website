@@ -6,8 +6,8 @@ import { sitePath } from '../../lib/siteHost'
 import DisplayHeading from '../../components/ui/DisplayHeading'
 import Eyebrow from '../../components/ui/Eyebrow'
 import { CATEGORIES, categoryOf, itemChange, type Category, type MarketItem } from '../../lib/market'
-import { ItemTable, MarketPage, MarketSearch, MarketState } from './MarketBits'
-import { useMarketList, useMarketWords } from './useMarket'
+import { ItemTable, MarketPage, MarketSearch, MarketState, RarityTip } from './MarketBits'
+import { useMarketLines, useMarketList, useMarketWords } from './useMarket'
 import { CATEGORY_ICON } from './icons'
 import a from '../archive/archive.module.css'
 import s from './market.module.css'
@@ -25,6 +25,7 @@ type Sort = 'traded' | 'price' | 'change' | 'name'
 /** Every shelf with its count (/market/catalogue), or one shelf's items (/market/catalogue/:cat): at most 100 shown. */
 const MarketCatalogue = () => {
   const { w } = useMarketWords()
+  const lines = useMarketLines()
   const { cat } = useParams()
   const { list, state, retry } = useMarketList()
   const items = useMemo(() => list?.items ?? [], [list])
@@ -124,6 +125,8 @@ const MarketCatalogue = () => {
               <div className={s.filterRow}>
                 {rarities.length > 1 ? (
                   <div className={s.chips} role="group" aria-label={w.catalogue.filter}>
+                    {/* What a rarity means (market-info-1202): the group's own word, before the chips. */}
+                    <span className={s.chipsLabel}>{shelf === 'intercepts' ? w.catalogue.filter : <RarityTip r="common">{w.catalogue.filter}</RarityTip>}</span>
                     <button type="button" className={`${a.chip} ss-hit`} aria-pressed={rar === 'all'} onClick={() => setRar('all')}>{w.catalogue.all}</button>
                     {rarities.map((r) => (
                       <button key={r} type="button" className={`${a.chip} ss-hit`} aria-pressed={rar === r} onClick={() => setRar(r)}>{w.rarity[r]}</button>
@@ -143,7 +146,7 @@ const MarketCatalogue = () => {
           </div>
           {q.trim().length < 2 ? (
             <>
-              <ItemTable items={rows.slice(0, SHOWN)} list="traded" win="30d" showShelf={false} />
+              <ItemTable items={rows.slice(0, SHOWN)} list="traded" win="30d" showShelf={false} lines={lines} minTrades={list?.min_trades} />
               {rows.length > SHOWN ? <p className={s.searchCount}>{w.catalogue.showing(SHOWN, rows.length)}</p> : null}
             </>
           ) : null}

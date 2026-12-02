@@ -1763,6 +1763,28 @@ export const LIVE = {
    */
   archiveOrigins: false,
   /**
+   * archive-item-plus-1202 (owner Wed Dec 2): an Intercepted Unique's Vault effect ("the fifth number", app
+   * lib/unique/vaultEffect) on its Archive page: the gold "5" under the hue, the VAULT EFFECT certificate row with its
+   * scale, and the Origin row's words about it (pages/archive/plusRules originMeans.interceptedFx). Owner approved the
+   * effects (Dec 2). OFF until the app's stack-20 (ORIGIN_EFFECTS_ON=true) is published to phones; ON in the first site
+   * push after that: node scripts/flip-switch.mjs archiveVaultEffect. The row also needs the origin read
+   * (unique_origin_public, live after launch_watch) and shows only for an Intercepted copy.
+   */
+  archiveVaultEffect: true,
+  /**
+   * archive-beta-banner-1202 (coordinator Dec 2): the Archive's "Beta test chain" banner (pages/archive/ArchiveBits
+   * BetaNotice: home, all Uniques, a Unique's page). ON until the Dec 3 reset; OFF in Thursday's post-reset site push:
+   * node scripts/flip-switch.mjs archiveBetaBanner.
+   */
+  archiveBetaBanner: true,
+  /**
+   * archive-item-plus-1202 (live QA Dec 2): the Archive's Unique page asks the server for the copy's origin
+   * (unique_origin_public, ARCHIVE-ORIGIN-RPC-1202) for its Origin row and fifth number. OFF until that function is live
+   * (planned Fri Dec 4): before it every page logged a 404. Flip once a POST to it answers {ok:true}:
+   * node scripts/flip-switch.mjs archiveOriginRead.
+   */
+  archiveOriginRead: false,
+  /**
    * ledger-reasons-1111 (owner Nov 11; app repo server file 20261231999988_ledger_reasons_1111): when SpySocial takes a
    * minted copy away for integrity (a bot farm, cheating, a fraud refund, a glitch or duplicate, a correction of ours),
    * the ledger says so plainly: the original lines stay, a new burn line's note reads "burn:<reason> case:<ref>", and the
@@ -2412,6 +2434,13 @@ export const LIVE = {
    * A website fact: set in LIVE, never in PRIVACY_AHEAD. Off again only if step B is rolled back for good.
    */
   autoSuspend1128: true,
+  /**
+   * site-origin-faq-1202, STAGED OFF: every item copy records its origin from Thursday's reset (app stack-19, UNIQUE-ORIGIN-1202):
+   * Intercepted / Forged / Commissioned / Earned, the app's own names in ten languages (localization/translations/uniqueOrigin.ts).
+   * Turns on Help #item-origin (help/types originFaq). Help only: no legal date moves. Flip on Thursday after the reset, once
+   * stack-19 is on phones: node scripts/flip-switch.mjs originFaq.
+   */
+  originFaq: false,
 }
 
 /**

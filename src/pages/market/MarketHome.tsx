@@ -8,6 +8,7 @@ import { CATEGORIES, categoryOf, featuredOf, itemChange, itemPath, movers, MOVER
 import { Change, ItemMeta, ItemThumb, MarketPage, MarketSearch, MarketState, Price, WindowChips } from './MarketBits'
 import { compact, fmt, useMarketList, useMarketWords } from './useMarket'
 import { CATEGORY_ICON, LIST_ICON } from './icons'
+import { InfoTip } from './InfoTip'
 import a from '../archive/archive.module.css'
 import s from './market.module.css'
 
@@ -43,7 +44,7 @@ function MoverRow({ it, n, list, win }: { it: MarketItem; n: number; list: Mover
 
 /** A board: one list's top few, and its Top 100. */
 function MoverBoard({ items, list, win, n, samples }: { items: MarketItem[]; list: MoverList; win: Win; n: number; samples: boolean }) {
-  const { w } = useMarketWords()
+  const { w, info } = useMarketWords()
   const top = useMemo(() => movers(items, list, win, n, samples), [items, list, win, n, samples])
   const Icon = LIST_ICON[list]
   return (
@@ -51,7 +52,7 @@ function MoverBoard({ items, list, win, n, samples }: { items: MarketItem[]; lis
       <header className={s.boardHead}>
         <Icon className={s.boardIcon} aria-hidden focusable={false} />
         <div>
-          <h3 id={`board-${list}`} className={s.boardTitle}>{w.lists[list].title}</h3>
+          <h3 id={`board-${list}`} className={s.boardTitle}><InfoTip tip={`${info.lists[list]} ${info.windows}`}>{w.lists[list].title}</InfoTip></h3>
           <p className={s.boardText}>{w.lists[list].text}</p>
         </div>
       </header>
@@ -72,7 +73,7 @@ function MoverBoard({ items, list, win, n, samples }: { items: MarketItem[]; lis
 }
 
 const MarketHome = () => {
-  const { w, locale } = useMarketWords()
+  const { w, info, locale } = useMarketWords()
   const h = w.home
   const { list, state, retry } = useMarketList()
   const items = useMemo(() => list?.items ?? [], [list])
@@ -141,14 +142,15 @@ const MarketHome = () => {
           <dl className={a.stats}>
             {(
               [
-                [priced, h.stats.priced],
-                [list.totals.trades_1d, h.stats.trades1d],
-                [list.totals.trades_30d, h.stats.trades30d],
-                [list.totals.intel_30d, h.stats.intel30d],
+                [priced, h.stats.priced, info.stats.priced(list.min_trades)],
+                [list.totals.trades_1d, h.stats.trades1d, info.stats.trades1d],
+                [list.totals.trades_30d, h.stats.trades30d, info.stats.trades30d],
+                [list.totals.intel_30d, h.stats.intel30d, info.stats.intel30d],
               ] as const
-            ).map(([n, label]) => (
+            ).map(([n, label, tip]) => (
               <div key={label} className={a.stat}>
-                <dt className={a.statLabel}>{label}</dt>
+                {/* Each figure says what it counts (market-info-1202). */}
+                <dt className={a.statLabel}><InfoTip tip={tip}>{label}</InfoTip></dt>
                 <dd className={a.statValue} title={n != null ? fmt(n, locale) : undefined}>{n == null ? '—' : n >= 100_000 ? compact(n, locale) : fmt(n, locale)}</dd>
               </div>
             ))}

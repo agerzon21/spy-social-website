@@ -14,6 +14,12 @@ const SWITCHES = {
   // name: { live: [[LIVE key, value when flipped]], day: the *_DAY constant (null: no date), step: run sheet row }
   // web-signin-flag-1123: Sign in links (header, footer, Home hero) to the app's /login; no legal text, no day. Dec 8 at the web release.
   webSignIn: { live: [['webSignIn', true]], day: null, step: 'Dec 8 web release (E6b)' },
+  // archive-item-plus-1202: the Archive's Vault effect row, in the first site push after the app's stack-20 (effects on) is on phones.
+  archiveVaultEffect: { live: [['archiveVaultEffect', true]], day: null, step: 'after stack-20 on phones' },
+  // archive-beta-banner-1202: the Archive's beta banner off in the post-reset site push (Thursday, Dec 3).
+  archiveBetaBanner: { live: [['archiveBetaBanner', false]], day: null, step: 'Dec 3 post-reset site push' },
+  // archive-item-plus-1202: the Unique page's origin read, once unique_origin_public answers live (Fri Dec 4).
+  archiveOriginRead: { live: [['archiveOriginRead', true]], day: null, step: 'unique_origin_public live (Fri)' },
   codes: { live: [['membershipCodes', false], ['codesNoMembership', true]], day: 'CODES_NO_MEMBERSHIP_DAY', step: '11S' },
   // guest-save-before-buy-1120: the day round 14 is PUBLISHED (a guest saves before buying a membership); --day = that day.
   // safety-g6g8-1120: the day 20261231999727 cs_auto_preserve_1120 is applied live; --day = that day. Privacy only.
@@ -110,6 +116,8 @@ const SWITCHES = {
   // THU-SITE-TEXT-1202 (M1): the same flip turns on intelZero1117 (Terms/Privacy: Intel from games went to 0 too; INTEL_ZERO_1117_DAY is already December 3, 2026).
   resetDone: { live: [['resetDone', true], ['intelZero1117', true]], day: 'RESET_DONE_DAY', step: 'Thu Dec 3, after RESET GREEN' },
   storesLive: { live: [['storesLive', true]], day: null, step: 'release day, both stores public' },
+  // site-origin-faq-1202: Help #item-origin. Thursday after the reset, once app stack-19 (item origins) is on phones. Help only, no date.
+  originFaq: { live: [['originFaq', true]], day: null, step: 'Thu reset + stack-19' },
 }
 
 const args = process.argv.slice(2)

@@ -81,6 +81,7 @@ const es: Strings = {
     archive: 'Archivo',
     shop: 'Tienda',
     lightMode: 'Modo claro',
+    siteMenu: { menu: 'Menú de SpySocial', game: 'Inicio del juego (Jugar)', site: 'Inicio (spysocial.app)', market: 'Mercado Negro', archive: 'El Archivo', help: 'Ayuda' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const es: Strings = {
     beta: "Prueba Beta 2",
     tagline: 'El juego de fiesta del engaño social.',
     play: 'Jugar',
+    explore: 'Explorar',
+    discord: 'Discord',
     legal: 'Legal y seguridad',
     browser: 'Juega en tu navegador',
     signIn: 'Iniciar sesión',

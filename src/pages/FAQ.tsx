@@ -7,6 +7,7 @@ import { rich, type Parts } from '../i18n/rich'
 import { LIVE, ONLINE_SAFETY_TEXT, RESET_DONE } from '../lib/legalRelease'
 import { DISCORD_URL } from '../lib/social'
 import SocialLinks from '../components/SocialLinks'
+import SiteLink from '../components/SiteLink'
 import { SearchField } from '../components/SearchField'
 import en from '../help/locales/en'
 import type { HelpItem, HelpOpts, HelpSection, HelpText } from '../help/types'
@@ -57,6 +58,7 @@ const OPTS: HelpOpts = {
   gnTiers4: LIVE.gnTiers4_1120 && LIVE.helpGameNightRewards,
   r21: LIVE.helpR21_1123,
   pasteCode: LIVE.helpPasteCode,
+  originFaq: LIVE.originFaq,
 }
 
 // Every language but English, each its own chunk; English is in this page's chunk (the fallback, and no wait).
@@ -104,6 +106,7 @@ const PARTS: Parts = {
   rules: (c) => <Link to="/rules">{c}</Link>,
   gnr: (c) => (LIVE.gameNightRules ? <Link to="/game-night-rules">{c}</Link> : c),
   delete: (c) => <Link to="/delete-account">{c}</Link>,
+  archive: (c) => <SiteLink to="/archive">{c}</SiteLink>, // site-origin-faq-1202: archive.spysocial.app
   safety: (c) => <Link to="/safety">{c}</Link>,
   whatsnew: (c) => <Link to="/whats-new#live-versions">{c}</Link>, // LIVE-VERSIONS-1202: #which-version
   discord: (c) => (

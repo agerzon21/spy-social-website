@@ -40,8 +40,8 @@ const FooterColumn = ({ id, title, links }: { id: string; title: string; links: 
   </nav>
 )
 
-// Logo and tagline, two labelled link columns, then a bottom bar with the copyright and the social icons.
-// Desktop and tablet: the logo left, the columns right. Phones: stacked, the columns two-up. Every link is a
+// Logo and tagline, three labelled link columns, then a bottom bar with the copyright and the social icons.
+// Desktop and tablet: the logo left, the columns right. Phones: stacked, the columns two-up (the third spans both). Every link is a
 // 44 px row.
 const Footer = () => {
   // The browser version, on a computer once it's live (LIVE.browserLinks); phones keep the app.
@@ -52,26 +52,32 @@ const Footer = () => {
 
   const t = useT()
   const f = t.footer
+  // Three columns of about six: Play (the game, its rules and help), Explore (what's happening and where to look
+  // things up), Legal & Safety.
   const play: FooterLinkItem[] = [
     ...(showBrowser ? [{ label: f.browser, href: PLAY_URL }] : []),
     ...(LIVE.webSignIn ? [{ label: f.signIn, href: SIGN_IN_URL }] : []),
+    ...(betaClosed || LIVE.launchSite || LIVE.beta2Off ? [] : [{ label: f.beta, to: '/beta' }]),
+    { label: f.rules, to: '/rules' },
+    // The Game Night rules, once they're live (LIVE.gameNightRules).
+    ...(LIVE.gameNightRules ? [{ label: f.gameNightRules, to: '/game-night-rules' }] : []),
+    { label: t.header.siteMenu.help, to: '/support' },
+    { label: f.contact, to: '/contact-us' },
+  ]
+  const explore: FooterLinkItem[] = [
     // News and announcements (news-1122).
     { label: f.news, to: '/news' },
     { label: f.whatsNew, to: '/whats-new' },
-    ...(betaClosed || LIVE.launchSite || LIVE.beta2Off ? [] : [{ label: f.beta, to: '/beta' }]),
     // The roadmap, once the owner has approved it (LIVE.roadmap).
     ...(LIVE.roadmap ? [{ label: f.roadmap, to: '/roadmap' }] : []),
     // The Black Market's prices (LIVE.marketSite).
     ...(LIVE.marketSite ? [{ label: f.market, to: '/market' }] : []),
     // The Archive (archive.spysocial.app; LIVE.mintedCollectibles and LIVE.uniqueArchive, as its routes).
-    ...(LIVE.mintedCollectibles && LIVE.uniqueArchive ? [{ label: f.archive, to: '/archive' }] : []),
-    { label: f.rules, to: '/rules' },
-    // The Game Night rules, once they're live (LIVE.gameNightRules).
-    ...(LIVE.gameNightRules ? [{ label: f.gameNightRules, to: '/game-night-rules' }] : []),
-    { label: f.support, to: '/support' },
-    { label: f.contact, to: '/contact-us' },
+    ...(LIVE.mintedCollectibles && LIVE.uniqueArchive ? [{ label: t.header.siteMenu.archive, to: '/archive' }] : []),
     // The press kit (press-page-1116).
     { label: f.press, to: '/press' },
+    // The community: the site's own /discord redirect (vercel.json), never the raw invite.
+    { label: f.discord, href: 'https://www.spysocial.app/discord' },
     ...(LIVE.merchShop ? [{ label: f.shop, href: SHOP_URL }] : []),
   ]
   const legal: FooterLinkItem[] = [
@@ -96,6 +102,7 @@ const Footer = () => {
           </div>
           <div className={s.cols}>
             <FooterColumn id="footer-play" title={f.play} links={play} />
+            <FooterColumn id="footer-explore" title={f.explore} links={explore} />
             <FooterColumn id="footer-legal" title={f.legal} links={legal} />
           </div>
         </div>

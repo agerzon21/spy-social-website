@@ -34,7 +34,7 @@ const ITEMS: Record<Section, (lang: LangCode) => { label: string; items: Item[] 
         { to: '/market/movers/rises', label: w.movers, also: ['/market/movers'] },
         // An item's page is the Catalogue's.
         { to: '/market/catalogue', label: w.catalogue, also: ['/market/catalogue', '/market/item/'] },
-        { to: '/archive', label: w.archive },
+        // The Archive (its Uniques) left the row for the logo's menu (components/LogoMenu; owner Dec 2: no link twice).
       ],
     }
   },

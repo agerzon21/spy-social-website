@@ -7,9 +7,14 @@ import { fmt, setBadge, useArchive } from './useArchive'
 import { originsWords, showsOrigins } from './origins'
 import s from './archive.module.css'
 
-/** The beta chain's notice (the server's; the page's words for it). Shown from the first paint until the server names another chain (site-qa-1113). */
+/**
+ * The beta chain's notice (the server's; the page's words for it). Shown from the first paint until the server names
+ * another chain (site-qa-1113), and only while LIVE.archiveBetaBanner is on (sites-after-reset-1202: the server keeps
+ * saying 'beta' after the Dec 3 reset, so the site's switch ends it).
+ */
 export function BetaNotice({ chain }: { chain?: string }) {
   const { w } = useArchive()
+  if (!LIVE.archiveBetaBanner) return null
   if (chain === undefined ? !BETA_UNTIL_TOLD : chain !== 'beta') return null
   return (
     <p className={s.notice} role="note">
@@ -70,19 +75,32 @@ export function OriginsSeal({ page = false }: { page?: boolean }) {
   )
 }
 
-/** The float as the certificate prints it: "0." and sixteen digits, the four that pick its looks marked. */
-export function FloatDigits({ float, marks = true }: { float: string; marks?: boolean }) {
+/**
+ * The float as the certificate prints it: "0." and sixteen digits, the four that pick its looks marked. `fifth`: the
+ * place of an Intercepted copy's Vault effect digit (archive-item-plus-1202), marked with its place in gold; `active`:
+ * the place of the trait whose scale is open, lit.
+ */
+export function FloatDigits({ float, marks = true, fifth = null, active = null }: { float: string; marks?: boolean; fifth?: number | null; active?: number | null }) {
   const digits = (float.split('.')[1] ?? '').padEnd(16, '0').slice(0, 16).split('')
   return (
     <div className={s.floatDigits}>
       {/* A plain <div> can't carry a name (aria-label): screen readers read the float from this text instead. */}
       <span className={s.srOnly}>{float}</span>
       <span className={s.lead} aria-hidden>0.</span>
-      {digits.map((d, i) => (
-        <span key={i} aria-hidden className={`${s.d} ${marks && i < 4 ? s[`d${i + 1}`] : ''}`} data-n={marks && i < 4 ? String(i + 1) : undefined}>
-          {d}
-        </span>
-      ))}
+      {digits.map((d, i) => {
+        const look = marks && i < 4
+        const fx = marks && fifth != null && i + 1 === fifth
+        return (
+          <span
+            key={i}
+            aria-hidden
+            className={`${s.d} ${look ? s[`d${i + 1}`] : ''} ${fx ? s.d5 : ''} ${active != null && active === i + 1 && (look || fx) ? s.dOn : ''}`}
+            data-n={look || fx ? String(i + 1) : undefined}
+          >
+            {d}
+          </span>
+        )
+      })}
     </div>
   )
 }

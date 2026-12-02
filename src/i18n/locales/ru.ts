@@ -81,6 +81,7 @@ const ru: Strings = {
     archive: 'Архив',
     shop: 'Мерч',
     lightMode: 'Светлая тема',
+    siteMenu: { menu: 'Меню SpySocial', game: 'Главная игры (Играть)', site: 'Главная (spysocial.app)', market: 'Чёрный рынок', archive: 'Архив', help: 'Помощь' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const ru: Strings = {
     beta: "Плейтест беты 2",
     tagline: 'Компанейская игра в обман и дедукцию.',
     play: 'Играть',
+    explore: 'Разделы',
+    discord: 'Discord',
     legal: 'Право и безопасность',
     browser: 'Играть в браузере',
     signIn: 'Войти в аккаунт',

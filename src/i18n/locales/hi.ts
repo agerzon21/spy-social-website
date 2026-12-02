@@ -81,6 +81,7 @@ const hi: Strings = {
     archive: 'आर्काइव',
     shop: 'शॉप',
     lightMode: 'लाइट मोड',
+    siteMenu: { menu: 'SpySocial मेनू', game: 'गेम होम (खेलें)', site: 'होम (spysocial.app)', market: 'काला बाज़ार', archive: 'आर्काइव', help: 'मदद' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const hi: Strings = {
     beta: "बीटा 2 प्लेटेस्ट",
     tagline: 'झाँसे और शक का पार्टी गेम।',
     play: 'खेलें',
+    explore: 'एक्सप्लोर करें',
+    discord: 'Discord',
     legal: 'कानूनी और सुरक्षा',
     browser: 'ब्राउज़र में खेलें',
     signIn: 'साइन इन करें',

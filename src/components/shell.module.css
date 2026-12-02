@@ -175,6 +175,8 @@
 .brandLink { display: inline-flex; align-items: center; min-height: 48px; border-radius: 4px; }
 .tagline { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ss-muted); }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+/* Phones: three columns, two-up; the third (Legal & Safety) takes the whole row. */
+.cols > :nth-child(3) { grid-column: 1 / -1; }
 .colTitle {
   margin: 0 0 6px;
   font: 600 14px/1.2 var(--ss-font-body);
@@ -206,7 +208,8 @@
 .copy { margin: 0; font-size: 14px; color: var(--ss-muted); }
 @media (min-width: 760px) {
   .top { grid-template-columns: minmax(0, 1fr) auto; }
-  .cols { gap: 80px; grid-template-columns: repeat(2, minmax(150px, auto)); }
+  .cols { gap: 48px; grid-template-columns: repeat(3, minmax(150px, auto)); }
+  .cols > :nth-child(3) { grid-column: auto; }
   .bottom { flex-direction: row; justify-content: space-between; align-items: center; }
 }
 

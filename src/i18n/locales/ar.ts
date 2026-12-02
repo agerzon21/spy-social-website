@@ -81,6 +81,7 @@ const ar: Strings = {
     archive: 'الأرشيف',
     shop: 'المتجر',
     lightMode: 'الوضع الفاتح',
+    siteMenu: { menu: 'قائمة SpySocial', game: 'الصفحة الرئيسية للعبة (اللعب)', site: 'الرئيسية (spysocial.app)', market: 'السوق السوداء', archive: 'الأرشيف', help: 'المساعدة' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const ar: Strings = {
     beta: "اختبار بيتا 2",
     tagline: 'لعبة الخداع الاجتماعي للسهرات.',
     play: 'اللعب',
+    explore: 'استكشف',
+    discord: 'Discord',
     legal: 'القانون والسلامة',
     browser: 'اللعب في المتصفح',
     signIn: 'تسجيل الدخول',

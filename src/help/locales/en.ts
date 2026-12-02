@@ -59,7 +59,7 @@ const en: HelpText = {
           id: 'from-a-video',
           q: "I came from a video. What is SpySocial?",
           a: [
-            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play comes later with the PC version.",
+            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7; after that it comes with the PC version.",
           ],
         },
         {
@@ -337,7 +337,7 @@ const en: HelpText = {
           q: "Can I play SpySocial on a computer?",
           a: [
             "You can sign in at play.spysocial.app with the account you made in the app. There you see your agent, your Vault, the Black Market and your trades.",
-            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "For now, playing games in the browser is open only to testers and creators we invite. Everyone else can sign in and use their account there (Account, your agent, the Vault, the Black Market, trades, settings, How to Play), and sees <b>Browser Play Coming Soon</b> where a game would start. Browser play opens to everyone later, with the PC version; we will announce it.",
+            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it.",
             "No account yet? Get the app from the App Store or Google Play and make one there.",
           ],
         },
@@ -371,7 +371,7 @@ const en: HelpText = {
                     : 'Tap <b>Translate</b> on a message to read it in your language.',
                 ]
               : ['In a private room, the host picks the game’s language for the secret and the hints.', ...(o.autoTranslation ? ['For members, messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'] : [])]),
-            ...(o.autoTranslation ? ['Chat translation is free for everyone: your phone’s built-in translator does it, and the message is marked <b>Translated by your phone</b>. Members get smarter AI translation that understands the game. Play Online may offer to add your language to your phone’s translator.'] : []),
+            ...(o.autoTranslation ? ['Chat translation is free for everyone: your phone’s built-in translator does it, and the message is marked <b>Translated by your phone</b>. Members get smarter AI translation that understands the game.'] : []),
             ...(o.autoTranslation ? ["Under a translated message, tap <b>Show original</b> to read it as it was written."] : []),
             ...(o.u6153 ? ["When you switch language in <b>Settings</b>, the app shows a loader while it turns to the new language."] : []),
           ],
@@ -517,7 +517,7 @@ const en: HelpText = {
           id: 'who-can-trade',
           q: 'Who can trade, and what?',
           a: [
-            'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
+            'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that lasted at least 2 minutes and count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             ...(o.resetDone ? [] : ['Trading is off until the reset on Thursday, Dec 3.']),
             ...(o.resetDone ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
@@ -530,6 +530,21 @@ const en: HelpText = {
             'Buying or selling items, Intel or accounts for real money is against the rules.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "What does an item’s origin mean?",
+                a: [
+                  "An item’s page shows where that copy came from: <b>Intercepted</b> (pulled from an Intercept, Game Night Intercepts included), <b>Forged</b> (made by a Trade Up), <b>Commissioned</b> (a gift, a giveaway, a code or something we give you) or <b>Earned</b> (Game Night, achievements, levels and membership).",
+                  "Commissioned items can’t be traded: they were given to you and stay on this account. Earned items keep their own trade rules.",
+                  "Only an Intercepted Unique has a fifth number, its <b>Vault Effect</b>: one of ten faint extras on its card and its page.",
+                  "See how each Unique was minted on <archive>The Archive</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: 'What is the 7-day protection? Can I undo a trade?',
@@ -592,7 +607,7 @@ const en: HelpText = {
           id: 'black-market-who',
           q: 'Who can use the Black Market?',
           a: [
-            'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games and no trading pause.',
+            'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games (2 minutes or longer each) and no trading pause.',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             'Players under 18 can look, but can’t buy, sell or make offers.',
             ...(o.resetDone ? [] : ['The Black Market is closed with trading until the reset.']),
@@ -767,7 +782,7 @@ const en: HelpText = {
               id: 'shops-closed',
               q: 'Why are the shops closed?',
               a: [
-                'Just before launch, the shops close. The app says <b>Shops reopen at launch</b>.',
+                'On Thursday, Dec 3 the shops close for the reset. The app says <b>Shops are closed while the economy resets</b>.',
                 'They open again as soon as the reset is done, about 2 hours after they close.',
               ],
             },
@@ -841,7 +856,8 @@ const en: HelpText = {
                 "<b>When?</b> Intel and items reset on Thursday, Dec 3.",
                 "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
-                "Membership time given for the test ends at the reset." + (o.purchases ? "" : " Memberships open for sale at full launch.") + " Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.",
+                `Membership time given for the test ends at the reset." + (o.purchases ? "" : " ${o.purchases ? '' : 'Memberships open for sale at full launch.") + " '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
+
                 "Think something went wrong? Email <email/> with your username.",
                 "The note shows in the Vault, the Black Market and the trading screens. Tap it to read more, or tap X to hide it on that phone.",
               ],
@@ -1283,11 +1299,11 @@ const en: HelpText = {
           id: 'game-not-counted',
           q: 'My game didn’t count',
           a: [
-            'A game counts on your record when it ended and you had a seat, whether you played to the end, left early (a loss) or were away.',
-            'These don’t count: a game the host ended, a game with too few players, a cancelled deal, an abandoned game, being removed from the room, a seat you never came to, or watching. A game with no winner is neither a win nor a loss.',
+            'A game counts on your record when it ended, lasted at least 2 minutes and you had a seat, whether you played to the end, left early (a loss) or were away.',
+            'These don’t count: a game the host ended, a game that lasted less than 2 minutes, a game with too few players, a cancelled deal, an abandoned game, being removed from the room, a seat you never came to, or watching. A game with no winner is neither a win nor a loss.',
             'Your stats show Play Online and private rooms apart, so check the switch at the top.',
             'Private rooms never give Intel or Intercepts, and Play Online games give them only if they earned XP.',
-            'For trading, you need 3 finished games that count and that our fair-play checks didn’t flag, each with at least 2 other saved accounts on other phones. Two phones on one Wi-Fi are fine; another account on your own phone isn’t one of the 2.',
+            'For trading, you need 3 finished games that count (each at least 2 minutes long) and that our fair-play checks didn’t flag, each with at least 2 other saved accounts on other phones. Two phones on one Wi-Fi are fine; another account on your own phone isn’t one of the 2.',
             'If it should have counted, email <email/> with your username, the room code (if you have it) and when you played.',
           ],
         },

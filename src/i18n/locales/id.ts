@@ -81,6 +81,7 @@ const id: Strings = {
     archive: 'Arsip',
     shop: 'Toko',
     lightMode: 'Mode terang',
+    siteMenu: { menu: 'Menu SpySocial', game: 'Beranda permainan (Main)', site: 'Beranda (spysocial.app)', market: 'Pasar Gelap', archive: 'Arsip', help: 'Bantuan' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const id: Strings = {
     beta: "Playtest Beta 2",
     tagline: 'Game pesta tipu-tipuan sosial.',
     play: 'Main',
+    explore: 'Jelajahi',
+    discord: 'Discord',
     legal: 'Hukum & keamanan',
     browser: 'Main di browser',
     signIn: 'Masuk',

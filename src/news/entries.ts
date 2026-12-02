@@ -253,6 +253,267 @@ const ALL_ENTRIES: NewsEntry[] = [
     },
   },
   {
+    // App updates of Dec 2 (stack-17 + stack-18 of the phone line, and the web). Dated the day it goes live: set the date to the push day
+    // (Eastern Time) before pushing. One combined entry per day.
+    id: 'update-dec-2',
+    date: 'December 2, 2026',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'App update: a smoother lobby and small fixes',
+        body: 'Today’s app updates come by themselves: tap Update now when the app asks, or the update bar on Home.',
+        points: [
+          'The tagline on the start screen now sits in the right place.',
+          'On a computer, the lobby bars now run the full width, and the Same Room and Online buttons are the same size on a computer and on the web.',
+          '“Time to Update” now tries again by itself if the check doesn’t go through.',
+          'If a Game Night ends early, you now get a message that says so.',
+          'Spy Sketch’s shape tool now has a short hint.',
+          'On your daily streak, the gift now says “Tap the gift to claim.”',
+        ],
+      },
+      ru: {
+        title: 'Обновление приложения: лобби удобнее и мелкие исправления',
+        body: 'Сегодняшние обновления приложения приходят сами: нажмите «Обновить сейчас», когда приложение предложит, или на полосу обновления на главном экране.',
+        points: [
+          'Слоган на стартовом экране теперь стоит на своём месте.',
+          'На компьютере полосы в лобби теперь занимают всю ширину, а кнопки «В одной комнате» и «Онлайн» одинакового размера и на компьютере, и в вебе.',
+          'Окно «Пора обновиться» теперь само повторяет проверку, если она не прошла.',
+          'Если «Игровой вечер» заканчивается раньше срока, вы теперь увидите сообщение об этом.',
+          'У инструмента «Фигуры» в Spy Sketch появилась короткая подсказка.',
+          'В ежедневной серии у подарка теперь написано «Нажмите на подарок, чтобы забрать».',
+        ],
+      },
+      es: {
+        title: 'Actualización de la app: un lobby más cómodo y pequeños arreglos',
+        body: 'Las actualizaciones de hoy llegan solas: toca Actualizar ahora cuando la app te lo pida, o la barra de actualización en Inicio.',
+        points: [
+          'El lema de la pantalla de inicio ahora está en su sitio.',
+          'En la computadora, las barras del lobby ocupan todo el ancho, y los botones Misma sala y En línea tienen el mismo tamaño en la computadora y en la web.',
+          '“Hora de actualizar” ahora vuelve a intentarlo sola si la comprobación no se completa.',
+          'Si una Noche de Juegos termina antes de tiempo, ahora recibes un mensaje que lo avisa.',
+          'La herramienta de formas de Spy Sketch ahora tiene una breve pista.',
+          'En tu racha diaria, el regalo ahora dice “Toca el regalo para reclamarlo”.',
+        ],
+      },
+      fr: {
+        title: 'Mise à jour de l’app : un salon plus confortable et de petits correctifs',
+        body: 'Les mises à jour d’aujourd’hui arrivent toutes seules : touche Mettre à jour quand l’app te le propose, ou la barre de mise à jour sur l’accueil.',
+        points: [
+          'Le slogan de l’écran de démarrage est maintenant bien placé.',
+          'Sur ordinateur, les barres du salon prennent toute la largeur, et les boutons Même pièce et En ligne ont la même taille sur ordinateur et sur le web.',
+          '« Mise à jour nécessaire » réessaie maintenant toute seule si la vérification n’aboutit pas.',
+          'Si une Soirée jeux se termine plus tôt que prévu, tu reçois maintenant un message qui le dit.',
+          'L’outil de formes de Spy Sketch a maintenant une courte astuce.',
+          'Sur ta série quotidienne, le cadeau indique maintenant « Touche le cadeau pour le récupérer ».',
+        ],
+      },
+      'pt-BR': {
+        title: 'Atualização do app: um lobby mais confortável e pequenos ajustes',
+        body: 'As atualizações de hoje chegam sozinhas: toque em Atualizar agora quando o app pedir, ou na barra de atualização no Início.',
+        points: [
+          'O slogan da tela inicial agora fica no lugar certo.',
+          'No computador, as barras do lobby ocupam toda a largura, e os botões Mesma sala e Online têm o mesmo tamanho no computador e na web.',
+          '“Hora de atualizar” agora tenta de novo sozinho se a verificação não funcionar.',
+          'Se uma Noite de Jogos terminar mais cedo, agora você recebe uma mensagem avisando.',
+          'A ferramenta de formas do Spy Sketch agora tem uma dica curta.',
+          'Na sua sequência diária, o presente agora diz “Toque no presente para resgatar”.',
+        ],
+      },
+      id: {
+        title: 'Pembaruan aplikasi: lobi lebih nyaman dan perbaikan kecil',
+        body: 'Pembaruan aplikasi hari ini datang sendiri: ketuk Perbarui sekarang saat aplikasi memintanya, atau bilah pembaruan di Beranda.',
+        points: [
+          'Slogan di layar awal sekarang berada di tempat yang tepat.',
+          'Di komputer, bilah lobi sekarang selebar layar, dan tombol Satu Ruangan dan Online berukuran sama di komputer maupun di web.',
+          '“Saatnya memperbarui” sekarang mencoba lagi sendiri jika pemeriksaan tidak berhasil.',
+          'Jika Malam Permainan berakhir lebih awal, sekarang kamu mendapat pesan yang memberi tahu.',
+          'Alat bentuk di Spy Sketch sekarang punya petunjuk singkat.',
+          'Di rentetan harianmu, hadiahnya sekarang bertuliskan “Ketuk hadiah untuk mengklaim”.',
+        ],
+      },
+      'zh-Hans': {
+        title: '应用更新：更顺手的大厅和一些小修复',
+        body: '今天的应用更新会自动到来：应用提示时点按“立即更新”，或点按主页上的更新栏。',
+        points: [
+          '启动页上的标语现在位置正确。',
+          '在电脑上，大厅的横栏现在占满整个宽度；“同一房间”和“在线”两个按钮在电脑和网页上大小一致。',
+          '“该更新了”在检查没有成功时，现在会自己重试。',
+          '如果游戏之夜提前结束，现在会收到一条说明。',
+          'Spy Sketch 的形状工具现在有一条简短提示。',
+          '每日连续登录里的礼物现在写着“点按礼物领取”。',
+        ],
+      },
+      hi: {
+        title: 'ऐप अपडेट: ज़्यादा आसान लॉबी और छोटे सुधार',
+        body: 'आज के ऐप अपडेट अपने आप आते हैं: ऐप के पूछने पर “अभी अपडेट करें” पर टैप करें, या होम पर अपडेट बार पर।',
+        points: [
+          'स्टार्ट स्क्रीन की टैगलाइन अब सही जगह पर है।',
+          'कंप्यूटर पर लॉबी की बार अब पूरी चौड़ाई में आती हैं, और “एक ही कमरे में” और “ऑनलाइन” बटन कंप्यूटर और वेब पर एक ही आकार के हैं।',
+          '“अपडेट का समय आ गया” अब जाँच पूरी न हो तो अपने आप दोबारा कोशिश करता है।',
+          'अगर गेम नाइट जल्दी ख़त्म हो जाए, तो अब आपको इसका संदेश मिलता है।',
+          'Spy Sketch के शेप टूल में अब एक छोटा सुझाव है।',
+          'रोज़ की स्ट्रीक में गिफ़्ट पर अब “क्लेम करने के लिए गिफ़्ट पर टैप करें” लिखा है।',
+        ],
+      },
+      ar: {
+        title: 'تحديث التطبيق: ردهة أريح وإصلاحات صغيرة',
+        body: 'تصل تحديثات التطبيق اليوم تلقائيًا: اضغطوا «التحديث الآن» عندما يطلب التطبيق ذلك، أو شريط التحديث في الشاشة الرئيسية.',
+        points: [
+          'الشعار في شاشة البداية أصبح في مكانه الصحيح.',
+          'على الكمبيوتر، تمتد أشرطة الردهة الآن على كامل العرض، وزرّا «في الغرفة نفسها» و«عبر الإنترنت» بالحجم نفسه على الكمبيوتر وعلى الويب.',
+          'نافذة «حان وقت التحديث» تعيد المحاولة الآن بنفسها إذا لم ينجح الفحص.',
+          'إذا انتهت ليلة الألعاب مبكرًا، تصلكم الآن رسالة تخبركم بذلك.',
+          'أداة الأشكال في Spy Sketch صار لها الآن تلميح قصير.',
+          'في سلسلة الأيام اليومية، صار مكتوبًا على الهدية «اضغطوا على الهدية للمطالبة بها».',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপ আপডেট: আরও সহজ লবি আর ছোট ঠিকঠাক',
+        body: 'আজকের অ্যাপ আপডেটগুলো নিজে থেকেই আসে: অ্যাপ জানতে চাইলে “এখনই আপডেট করুন”-এ ট্যাপ করুন, বা হোমের আপডেট বারে।',
+        points: [
+          'স্টার্ট স্ক্রিনের ট্যাগলাইন এখন ঠিক জায়গায় বসে।',
+          'কম্পিউটারে লবির বারগুলো এখন পুরো প্রস্থে আসে, আর “একই ঘরে” ও “অনলাইন” বোতাম কম্পিউটার ও ওয়েবে একই মাপের।',
+          '“আপডেটের সময় হয়েছে” যাচাই না হলে এখন নিজে থেকেই আবার চেষ্টা করে।',
+          'গেম নাইট আগে শেষ হয়ে গেলে এখন আপনি সে বিষয়ে একটি বার্তা পান।',
+          'Spy Sketch-এর আকার টুলে এখন একটি ছোট ইঙ্গিত আছে।',
+          'দৈনিক স্ট্রিকে উপহারে এখন লেখা থাকে “নিতে উপহারে ট্যাপ করুন”।',
+        ],
+      },
+    },
+  },
+  {
+    // DRAFT (stack-19, item origin): publish only after STACK-19 PUBLISHED (MON-LOG-1130.md). Until then this commit stays out of
+    // any push to main. Origin words = the app's (localization/translations/uniqueOrigin.ts). Play Effect is left out: effects ship OFF
+    // until the owner's 'effects ok'.
+    id: 'item-origin-dec-2',
+    date: 'December 2, 2026',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'New in the app: where every item came from',
+        body: 'Every item now shows its origin, so you can see how it came to be. Update when the app asks, or from the update bar on Home.',
+        points: [
+          'Each item shows its origin: Intercepted, Forged, Commissioned or Earned.',
+          'The Vault and Rare Finds have an Origin filter, so you can show only the items that came one way.',
+          'On a Unique item, Watch Reveal replays how it was revealed.',
+        ],
+      },
+      ru: {
+        title: 'Новое в приложении: откуда взялся каждый предмет',
+        body: 'Теперь у каждого предмета указано происхождение, так что видно, как он появился. Обновитесь, когда приложение предложит, или через полосу обновления на главном экране.',
+        points: [
+          'У каждого предмета указано происхождение: Перехвачен, Выкован, Пожалован или Заработан.',
+          'В «Тайнике» и «Редких находках» есть фильтр «Происхождение», чтобы показать только предметы, появившиеся одним путём.',
+          'У уникального предмета кнопка «Смотреть превращение» повторяет его раскрытие.',
+        ],
+      },
+      es: {
+        title: 'Novedad en la app: de dónde salió cada objeto',
+        body: 'Ahora cada objeto muestra su procedencia, así ves cómo llegó a existir. Actualiza cuando la app te lo pida, o desde la barra de actualización en Inicio.',
+        points: [
+          'Cada objeto muestra su procedencia: Interceptado, Forjado, Otorgado o Ganado.',
+          'La Bóveda y Rarezas tienen un filtro de Procedencia, para ver solo los objetos que llegaron de una misma manera.',
+          'En un objeto Único, Ver revelación repite cómo se reveló.',
+        ],
+      },
+      fr: {
+        title: 'Nouveau dans l’app : d’où vient chaque objet',
+        body: 'Chaque objet indique maintenant son origine, pour que tu voies comment il est apparu. Mets à jour quand l’app te le propose, ou depuis la barre de mise à jour sur l’accueil.',
+        points: [
+          'Chaque objet affiche son origine : Intercepté, Forgé, Attribué ou Gagné.',
+          'Le Coffre et les Trouvailles rares ont un filtre Origine, pour n’afficher que les objets arrivés d’une même façon.',
+          'Sur un objet Unique, Voir la révélation rejoue sa révélation.',
+        ],
+      },
+      'pt-BR': {
+        title: 'Novidade no app: de onde veio cada item',
+        body: 'Agora cada item mostra sua procedência, para você ver como ele surgiu. Atualize quando o app pedir, ou pela barra de atualização no Início.',
+        points: [
+          'Cada item mostra sua procedência: Interceptado, Forjado, Concedido ou Conquistado.',
+          'O Cofre e os Achados raros têm um filtro de Procedência, para mostrar só os itens que chegaram de uma mesma forma.',
+          'Num item Único, Ver revelação repete como ele foi revelado.',
+        ],
+      },
+      id: {
+        title: 'Baru di aplikasi: dari mana asal setiap item',
+        body: 'Sekarang setiap item menunjukkan asalnya, jadi kamu bisa lihat bagaimana item itu ada. Perbarui saat aplikasi memintanya, atau lewat bilah pembaruan di Beranda.',
+        points: [
+          'Setiap item menunjukkan asalnya: Disadap, Ditempa, Dianugerahkan, atau Diraih.',
+          'Brankas dan Temuan Langka punya filter Asal, untuk menampilkan hanya item yang datang dengan cara yang sama.',
+          'Pada item Unik, Tonton pengungkapan memutar ulang cara item itu diungkap.',
+        ],
+      },
+      'zh-Hans': {
+        title: '应用新功能：每件物品的来历',
+        body: '现在每件物品都会显示它的来历，你能看到它是怎么来的。应用提示时更新，或从主页上的更新栏更新。',
+        points: [
+          '每件物品都会显示来历：截获、锻造、授予或赢得。',
+          '宝库和稀有珍品新增“来历”筛选，可以只看以同一种方式得到的物品。',
+          '在唯一物品上，“观看揭晓”会重播它的揭晓过程。',
+        ],
+      },
+      hi: {
+        title: 'ऐप में नया: हर चीज़ कहाँ से आई',
+        body: 'अब हर चीज़ अपना मूल दिखाती है, ताकि आप देख सकें कि वह कैसे बनी। ऐप के पूछने पर अपडेट करें, या होम पर अपडेट बार से।',
+        points: [
+          'हर चीज़ अपना मूल दिखाती है: इंटरसेप्टेड, गढ़ा हुआ, प्रदत्त या अर्जित।',
+          'तिजोरी और दुर्लभ चीज़ों में मूल का फ़िल्टर है, ताकि आप सिर्फ़ वही चीज़ें देखें जो एक ही तरह से आईं।',
+          'अद्वितीय चीज़ पर “खुलासा देखें” उसका खुलासा दोबारा चलाता है।',
+        ],
+      },
+      ar: {
+        title: 'جديد في التطبيق: من أين جاءت كل قطعة',
+        body: 'تعرض كل قطعة الآن أصلها، فترون كيف نشأت. حدّثوا عندما يطلب التطبيق ذلك، أو من شريط التحديث في الشاشة الرئيسية.',
+        points: [
+          'تعرض كل قطعة أصلها: مُعترَض أو مُصاغ أو مَمنوح أو مُكتسَب.',
+          'في الخزنة والنوادر مرشّح «الأصل» لإظهار القطع التي جاءت بطريقة واحدة فقط.',
+          'في القطعة الفريدة، يعيد «مشاهدة الكشف» تشغيل كشفها.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপে নতুন: প্রতিটি জিনিস কোথা থেকে এল',
+        body: 'এখন প্রতিটি জিনিস তার উৎস দেখায়, তাই আপনি দেখতে পারেন সেটি কীভাবে এসেছে। অ্যাপ জানতে চাইলে আপডেট করুন, বা হোমের আপডেট বার থেকে।',
+        points: [
+          'প্রতিটি জিনিস তার উৎস দেখায়: ইন্টারসেপ্টেড, গড়া, প্রদত্ত বা অর্জিত।',
+          'ভল্ট আর দুর্লভ জিনিসে উৎসের ফিল্টার আছে, যাতে শুধু একইভাবে আসা জিনিসগুলো দেখা যায়।',
+          'অনন্য জিনিসে “প্রকাশ দেখুন” তার প্রকাশ আবার চালায়।',
+        ],
+      },
+    },
+  },
+  {
     id: 'update-nov-30',
     date: 'November 30, 2026',
     text: {

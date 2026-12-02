@@ -81,6 +81,7 @@ const bn: Strings = {
     archive: 'আর্কাইভ',
     shop: 'শপ',
     lightMode: 'লাইট মোড',
+    siteMenu: { menu: 'SpySocial মেনু', game: 'গেম হোম (খেলুন)', site: 'হোম (spysocial.app)', market: 'কালোবাজার', archive: 'আর্কাইভ', help: 'সাহায্য' },
   },
 
   footer: {
@@ -97,6 +98,8 @@ const bn: Strings = {
     beta: "বিটা 2 প্লেটেস্ট",
     tagline: 'ছলচাতুরীর পার্টি গেম।',
     play: 'খেলুন',
+    explore: 'আরও জানুন',
+    discord: 'Discord',
     legal: 'আইনি তথ্য ও নিরাপত্তা',
     browser: 'ব্রাউজারে খেলুন',
     signIn: 'সাইন ইন করুন',

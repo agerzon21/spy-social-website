@@ -29,7 +29,7 @@ const es: HelpText = {
           id: 'from-a-video',
           q: "Vengo de un vídeo. ¿Qué es SpySocial?",
           a: [
-            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. El juego en el navegador llegará más adelante, con la versión para PC.",
+            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre; después llegará con la versión para PC.",
           ],
         },
         {
@@ -307,7 +307,7 @@ const es: HelpText = {
           q: "¿Puedo jugar a SpySocial en un ordenador?",
           a: [
             "Puedes iniciar sesión en play.spysocial.app con la cuenta que creaste en la app. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
-            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Por ahora, jugar en el navegador solo está abierto a los probadores y creadores que invitamos. Los demás pueden iniciar sesión y usar su cuenta (Cuenta, tu agente, la Bóveda, el Mercado Negro, intercambios, ajustes, Cómo jugar), y ven <b>Jugar en el navegador, muy pronto</b> donde empezaría una partida. El juego en el navegador se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
+            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
             "¿Aún no tienes cuenta? Descarga la app desde la App Store o Google Play y créala allí.",
           ],
         },
@@ -341,7 +341,7 @@ const es: HelpText = {
                     : 'Toca <b>Traducir</b> en un mensaje para leerlo en tu idioma.',
                 ]
               : ['En una sala privada, el anfitrión elige el idioma de la partida para el secreto y las pistas.', ...(o.autoTranslation ? ['Para los miembros, los mensajes en otro idioma se traducen al tuyo automáticamente. Para traducir solo al tocar, desactiva <b>Traducir mensajes automáticamente</b> en Ajustes.'] : [])]),
-            ...(o.autoTranslation ? ['La traducción del chat es gratis para todos: la hace el traductor integrado de tu teléfono y el mensaje lleva la marca <b>Traducido por tu teléfono</b>. Los miembros tienen una traducción con IA más lista, que entiende el juego. Jugar en línea puede ofrecerte añadir tu idioma al traductor del teléfono.'] : []),
+            ...(o.autoTranslation ? ['La traducción del chat es gratis para todos: la hace el traductor integrado de tu teléfono y el mensaje lleva la marca <b>Traducido por tu teléfono</b>. Los miembros tienen una traducción con IA más lista, que entiende el juego.'] : []),
             ...(o.autoTranslation ? ["Debajo de un mensaje traducido, toca <b>Ver original</b> para leerlo como se escribió."] : []),
             ...(o.u6153 ? ["Cuando cambias el idioma en <b>Ajustes</b>, la app muestra un indicador de carga mientras pasa al nuevo idioma."] : []),
           ],
@@ -487,7 +487,7 @@ const es: HelpText = {
           id: 'who-can-trade',
           q: '¿Quién puede intercambiar, y qué?',
           a: [
-            'Intercambias con amigos, en la app o en play.spysocial.app con tu sesión iniciada. Necesitas una cuenta de al menos 7 días, el correo confirmado y 3 partidas que cuenten (partidas terminadas que suman a tus estadísticas, con al menos otras 2 cuentas guardadas en otros teléfonos).',
+            'Intercambias con amigos, en la app o en play.spysocial.app con tu sesión iniciada. Necesitas una cuenta de al menos 7 días, el correo confirmado y 3 partidas que cuenten (partidas terminadas que duraron al menos 2 minutos y suman a tus estadísticas, con al menos otras 2 cuentas guardadas en otros teléfonos).',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
             ...(o.resetDone ? [] : ['Los intercambios están desactivados hasta el reinicio del jueves 3 de diciembre.']),
             ...(o.resetDone ? ["Los testers que jugaron 3 partidas que cuentan durante la prueba beta no necesitan otras 3."] : ["Los testers que jueguen 3 partidas que cuenten durante la prueba beta no necesitarán otras 3 después del lanzamiento."]),
@@ -500,6 +500,21 @@ const es: HelpText = {
             'Comprar o vender objetos, Intel o cuentas por dinero real va contra las reglas.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "¿Qué significa la procedencia de un objeto?",
+                a: [
+                  "La página de un objeto muestra de dónde salió esa copia: <b>Interceptado</b> (sacado de una intercepción, incluidas las de la Noche de Juegos), <b>Forjado</b> (hecho en un Canje), <b>Otorgado</b> (un regalo, un sorteo, un código o algo que te damos nosotros) o <b>Ganado</b> (Noche de Juegos, logros, niveles y membresía).",
+                  "Los objetos otorgados no se pueden intercambiar: te los otorgaron y se quedan en esta cuenta. Los ganados siguen sus propias reglas de intercambio.",
+                  "Solo un Único interceptado tiene un quinto número, su <b>Efecto</b>: uno de diez detalles sutiles en su tarjeta y en su página.",
+                  "Mira cómo se acuñó cada Único en <archive>El Archivo</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: '¿Qué es la protección de 7 días? ¿Puedo deshacer un intercambio?',
@@ -562,7 +577,7 @@ const es: HelpText = {
           id: 'black-market-who',
           q: '¿Quién puede usar el Mercado Negro?',
           a: [
-            'Los adultos que pueden intercambiar: una cuenta de al menos 7 días, el correo confirmado, 3 partidas que cuenten y sin pausa de intercambios.',
+            'Los adultos que pueden intercambiar: una cuenta de al menos 7 días, el correo confirmado, 3 partidas que cuenten (de 2 minutos o más cada una) y sin pausa de intercambios.',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
             'Los menores de 18 pueden mirar, pero no comprar, vender ni hacer ofertas.',
             ...(o.resetDone ? [] : ['El Mercado Negro está cerrado junto con los intercambios hasta el reinicio.']),
@@ -737,7 +752,7 @@ const es: HelpText = {
               id: 'shops-closed',
               q: '¿Por qué están cerradas las tiendas?',
               a: [
-                'Justo antes del lanzamiento se cierran las tiendas. La app dice <b>Las tiendas reabren con el lanzamiento</b>.',
+                'El jueves 3 de diciembre las tiendas cierran por el reinicio. La app dice <b>Las tiendas están cerradas mientras se reinicia la economía</b>.',
                 'Vuelven a abrir en cuanto termina el reinicio, unas 2 horas después de cerrar.',
               ],
             },
@@ -811,7 +826,8 @@ const es: HelpText = {
                 "<b>¿Cuándo?</b> Los Intel y objetos se reinician el jueves 3 de diciembre.",
                 "Conservas tu cuenta, tus amigos y tus paquetes, tu XP y tu nivel, tus logros, tus estadísticas, las notas de las partidas de práctica, todo lo que compraste en una tienda (membresías y compras incluidas) y los regalos y títulos de creadores. Los testers conservan el <b>Pin beta</b> y sus títulos de tester.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
-                "El tiempo de membresía dado para la prueba termina en el reinicio." + (o.purchases ? "" : " Las membresías salen a la venta en el lanzamiento completo.") + " Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».",
+                `El tiempo de membresía dado para la prueba termina en el reinicio." + (o.purchases ? "" : " ${o.purchases ? '' : 'Las membresías salen a la venta en el lanzamiento completo.") + " '}Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».`,
+
                 "¿Crees que algo salió mal? Escríbenos a <email/> con tu nombre de usuario.",
                 "El aviso aparece en la Bóveda, el Mercado Negro y las pantallas de intercambios. Tócalo para leer más, o toca la X para ocultarlo en ese teléfono.",
               ],
@@ -1253,11 +1269,11 @@ const es: HelpText = {
           id: 'game-not-counted',
           q: 'Mi partida no contó',
           a: [
-            'Una partida cuenta en tu historial cuando terminó y tenías un lugar, tanto si jugaste hasta el final como si saliste antes (una derrota) o estabas ausente.',
-            'No cuentan: una partida que terminó el anfitrión, una partida con muy pocos jugadores, un reparto cancelado, una partida abandonada, que te saquen de la sala, un lugar al que nunca llegaste, ni mirar. Una partida sin ganador no es victoria ni derrota.',
+            'Una partida cuenta en tu historial cuando terminó, duró al menos 2 minutos y tenías un lugar, tanto si jugaste hasta el final como si saliste antes (una derrota) o estabas ausente.',
+            'No cuentan: una partida que terminó el anfitrión, una partida de menos de 2 minutos, una partida con muy pocos jugadores, un reparto cancelado, una partida abandonada, que te saquen de la sala, un lugar al que nunca llegaste, ni mirar. Una partida sin ganador no es victoria ni derrota.',
             'Tus estadísticas muestran Jugar en línea y las salas privadas por separado, así que mira el selector de arriba.',
             'Las salas privadas nunca dan Intel ni intercepciones, y las partidas de Jugar en línea solo los dan si ganaron XP.',
-            'Para intercambiar necesitas 3 partidas terminadas que cuenten y que nuestras comprobaciones de juego limpio no hayan marcado, cada una con al menos otras 2 cuentas guardadas en otros teléfonos. Dos teléfonos en el mismo Wi-Fi sí valen; otra cuenta en tu propio teléfono no es una de esas 2.',
+            'Para intercambiar necesitas 3 partidas terminadas que cuenten (cada una de al menos 2 minutos) y que nuestras comprobaciones de juego limpio no hayan marcado, cada una con al menos otras 2 cuentas guardadas en otros teléfonos. Dos teléfonos en el mismo Wi-Fi sí valen; otra cuenta en tu propio teléfono no es una de esas 2.',
             'Si debería haber contado, escribe a <email/> con tu nombre de usuario, el código de la sala (si lo tienes) y cuándo jugaste.',
           ],
         },

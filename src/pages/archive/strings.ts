@@ -57,11 +57,11 @@ const en = {
     recent: 'Newest in the Archive',
     seeAll: 'See all',
     trust: { title: 'Check it yourself', text: 'The ledger is public and chained, and our monthly transparency report covers every item minted, corrected or taken back.' },
-    // The empty Archive before the first mint (pick 10A, archive-empty-1115): {day} is the launch day with its weekday, {n} the Legendaries.
+    // The empty Archive before the first mint (pick 10A, archive-empty-1115; launch-neutral since Dec 2, coordinator: Uniques mint from the Dec 3 reset on, no date): {n} the Legendaries.
     empty: {
       stampTop: 'First mint',
-      stampDay: 'Full launch',
-      caption: 'The first Uniques are minted at the full launch. Each one starts as one of the {n} Legendaries, like these.',
+      stampDay: 'Pending',
+      caption: 'No Uniques yet. They appear here as agents pull them from Intercepts or trade them up. Each one starts as one of the {n} Legendaries, like these.',
       statDay: 'First Uniques minted',
       statSerial: 'First serial of each',
       statOdds: 'Unique odds in an Enigma',
@@ -209,8 +209,8 @@ const ru: ArchiveStrings = {
     trust: { title: 'Проверьте сами', text: 'Реестр публичный и выстроен цепочкой, а ежемесячный отчёт о прозрачности показывает каждый выпущенный, исправленный и изъятый предмет.' },
     empty: {
       stampTop: 'Первый выпуск',
-      stampDay: 'Официальный запуск',
-      caption: 'Первые уникальные предметы выпустят при официальном запуске. Каждый из них — особый экземпляр одного из {n} легендарных предметов, вроде этих.',
+      stampDay: 'Ожидается',
+      caption: 'Уникальных предметов пока нет. Они появляются здесь, когда агенты достают их из перехватов или получают в «Улучшении». Каждый из них — особый экземпляр одного из {n} легендарных предметов, вроде этих.',
       statDay: 'Выпуск первых уникальных',
       statSerial: 'Первый номер каждого',
       statOdds: 'Шанс уникального в «Энигме»',

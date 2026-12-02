@@ -112,6 +112,9 @@ const en = {
     shop: 'Shop',
     /** The header's light / dark switch's one name (a switch: on = the light theme, off = dark; its state is read out separately). */
     lightMode: 'Light mode',
+    /** The logo's menu (components/LogoMenu, site-nav-1202): play.spysocial.app's logo menu's words (the app's
+     * localization/translations/deskLogo1118.ts), the same in every language. `menu` is the logo's name for a screen reader. */
+    siteMenu: { menu: 'SpySocial menu', game: 'Game Home (Play)', site: 'Home (spysocial.app)', market: 'Black Market', archive: 'The Archive', help: 'Help' },
   },
 
   footer: {
@@ -129,6 +132,8 @@ const en = {
     beta: "Beta 2 playtest",
     tagline: 'The party game of social deception.',
     play: 'Play',
+    explore: 'Explore',
+    discord: 'Discord',
     legal: 'Legal & Safety',
     browser: 'Play in Your Browser',
     signIn: 'Sign in',

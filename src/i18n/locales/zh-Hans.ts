@@ -80,6 +80,7 @@ const zhHans: Strings = {
     archive: '档案馆',
     shop: '商店',
     lightMode: '浅色模式',
+    siteMenu: { menu: 'SpySocial 菜单', game: '游戏首页（游玩）', site: '首页（spysocial.app）', market: '黑市', archive: '档案馆', help: '帮助' },
   },
 
   footer: {
@@ -96,6 +97,8 @@ const zhHans: Strings = {
     beta: "第 2 轮内测",
     tagline: '社交推理派对游戏。',
     play: '开玩',
+    explore: '探索',
+    discord: 'Discord',
     legal: '法律与安全',
     browser: '在浏览器中玩',
     signIn: '登录',
