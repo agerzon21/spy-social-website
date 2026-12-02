@@ -94,7 +94,8 @@ const ArchiveHome = () => {
   return (
     <div className={`${s.page} ${s.foil}`}>
       <div className={ui.wrap}>
-        <BetaNotice chain={PREVIEW_EMPTY ? 'launch' : list?.chain} />
+        {/* archive-beta-banner-1202: gone after the Dec 3 reset (LIVE.archiveBetaBanner; BetaNotice checks it too on item-plus). */}
+        {LIVE.archiveBetaBanner ? <BetaNotice chain={PREVIEW_EMPTY ? 'launch' : list?.chain} /> : null}
 
         <section className={s.hero} aria-labelledby="archive-title">
           <div className={s.heroGrid}>

@@ -1764,6 +1764,12 @@ export const LIVE = {
    */
   archiveVaultEffect: false,
   /**
+   * archive-beta-banner-1202 (coordinator Dec 2): the Archive's "Beta test chain" banner (pages/archive/ArchiveBits
+   * BetaNotice: home, all Uniques, a Unique's page). ON until the Dec 3 reset; OFF in Thursday's post-reset site push:
+   * node scripts/flip-switch.mjs archiveBetaBanner.
+   */
+  archiveBetaBanner: true,
+  /**
    * ledger-reasons-1111 (owner Nov 11; app repo server file 20261231999988_ledger_reasons_1111): when SpySocial takes a
    * minted copy away for integrity (a bot farm, cheating, a fraud refund, a glitch or duplicate, a correction of ours),
    * the ledger says so plainly: the original lines stay, a new burn line's note reads "burn:<reason> case:<ref>", and the

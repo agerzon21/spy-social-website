@@ -140,6 +140,7 @@ export function FloatExplainer({ float, label, data }: { float: string; label: R
                 className={`${x.group} ${x[`g_${g}`]}`}
                 aria-label={`${card.n}: ${card.what}`}
                 aria-pressed={pinned === g}
+                aria-describedby={`digit-text-${g}`}
                 {...bind(g, true)}
               >
                 {digits.slice(from - 1, to).map((d, i) => {
@@ -182,6 +183,8 @@ export function FloatExplainer({ float, label, data }: { float: string; label: R
             className={`${s.digitCard} ${x.card} ${x[`c_${c.g}`]} ${active === c.g ? x.cardOn : ''}`}
             // A card answers the keyboard too: focusing it lights its digits (archive-home-explainer-1202).
             tabIndex={0}
+            role="group"
+            aria-label={`${c.n}: ${c.what}`}
             {...bind(c.g, false)}
           >
             <div className={x.cardHead}>
@@ -190,7 +193,7 @@ export function FloatExplainer({ float, label, data }: { float: string; label: R
             </div>
             <div className={s.digitWhat}>{c.what}</div>
             {c.tag ? <span className={x.tag}>{c.tag}</span> : null}
-            <p>{c.text}</p>
+            <p id={`digit-text-${c.g}`}>{c.text}</p>
           </li>
         ))}
       </ul>

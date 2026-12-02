@@ -20,6 +20,17 @@ export function Tip({ label, text, className }: { label: string; text: string; c
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null)
+  // A mouse leaving the button closes the card after a moment, so the pointer can move onto it (WCAG 1.4.13).
+  const leaveTimer = useRef<number | null>(null)
+  const stopLeave = () => {
+    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current)
+    leaveTimer.current = null
+  }
+  const leaveSoon = () => {
+    stopLeave()
+    leaveTimer.current = window.setTimeout(() => setOpen(false), 140)
+  }
+  useEffect(() => stopLeave, [])
 
   const close = useCallback(() => {
     setOpen(false)
@@ -74,11 +85,15 @@ export function Tip({ label, text, className }: { label: string; text: string; c
         aria-label={label}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
+        aria-describedby={open ? id : undefined}
         onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') setOpen(true)
+          if (e.pointerType === 'mouse') {
+            stopLeave()
+            setOpen(true)
+          }
         }}
         onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse' && !pinned) setOpen(false)
+          if (e.pointerType === 'mouse' && !pinned) leaveSoon()
         }}
         onFocus={() => setOpen(true)}
         onBlur={(e) => {
@@ -101,7 +116,12 @@ export function Tip({ label, text, className }: { label: string; text: string; c
             <div
               ref={card}
               id={id}
+              role="tooltip"
               className={x.tipCard}
+              onPointerEnter={stopLeave}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse' && !pinned) leaveSoon()
+              }}
               // Hidden for the first frame, until it is measured and placed.
               style={pos ? { top: pos.top, left: pos.left, width: pos.width } : { top: 0, left: 0, visibility: 'hidden' }}
             >
