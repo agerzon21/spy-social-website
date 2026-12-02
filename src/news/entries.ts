@@ -371,43 +371,43 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'Full launch',
-        body: 'The new SpySocial (version 2.2) is coming to iPhone and Android: Play Online, Spy Sketch, your own agent and more.',
+        body: 'The new SpySocial (version 2.2) is out on iPhone and Android: Play Online, Spy Sketch, your own agent and more.',
       },
       ru: {
         title: 'Официальный запуск',
-        body: 'Новый SpySocial (версия 2.2) скоро выйдет на iPhone и Android: «Играть онлайн», Spy Sketch, собственный агент и многое другое.',
+        body: 'Новый SpySocial (версия 2.2) вышел на iPhone и Android: «Играть онлайн», Spy Sketch, собственный агент и многое другое.',
       },
       es: {
         title: 'Lanzamiento completo',
-        body: 'El nuevo SpySocial (versión 2.2) llega a iPhone y Android: Jugar en línea, Spy Sketch, tu propio agente y más.',
+        body: 'El nuevo SpySocial (versión 2.2) ya está en iPhone y Android: Jugar en línea, Spy Sketch, tu propio agente y más.',
       },
       fr: {
         title: 'Lancement complet',
-        body: 'Le nouveau SpySocial (version 2.2) arrive sur iPhone et Android : Jouer en ligne, Spy Sketch, ton propre agent et plus encore.',
+        body: 'Le nouveau SpySocial (version 2.2) est disponible sur iPhone et Android : Jouer en ligne, Spy Sketch, ton propre agent et plus encore.',
       },
       'pt-BR': {
         title: 'Lançamento completo',
-        body: 'O novo SpySocial (versão 2.2) chega ao iPhone e ao Android: Jogar online, Spy Sketch, seu próprio agente e mais.',
+        body: 'O novo SpySocial (versão 2.2) já está no iPhone e no Android: Jogar online, Spy Sketch, seu próprio agente e mais.',
       },
       id: {
         title: 'Peluncuran penuh',
-        body: 'SpySocial baru (versi 2.2) hadir di iPhone dan Android: Main online, Spy Sketch, agenmu sendiri, dan lainnya.',
+        body: 'SpySocial baru (versi 2.2) kini hadir di iPhone dan Android: Main online, Spy Sketch, agenmu sendiri, dan lainnya.',
       },
       'zh-Hans': {
         title: '正式上线',
-        body: '全新 SpySocial（2.2 版）即将在 iPhone 和 Android 上推出：在线游戏、Spy Sketch、属于你自己的特工，还有更多。',
+        body: '全新 SpySocial（2.2 版）已在 iPhone 和 Android 上推出：在线游戏、Spy Sketch、属于你自己的特工，还有更多。',
       },
       hi: {
         title: 'पूर्ण लॉन्च',
-        body: 'नया SpySocial (वर्ज़न 2.2) iPhone और Android पर आ रहा है: ऑनलाइन खेलें, Spy Sketch, आपका अपना एजेंट और भी बहुत कुछ।',
+        body: 'नया SpySocial (वर्ज़न 2.2) iPhone और Android पर आ गया है: ऑनलाइन खेलें, Spy Sketch, आपका अपना एजेंट और भी बहुत कुछ।',
       },
       ar: {
         title: 'الإطلاق الكامل',
-        body: 'النسخة الجديدة من SpySocial (الإصدار 2.2) قادمة إلى iPhone وAndroid: اللعب عبر الإنترنت وSpy Sketch وعميلك الخاص والمزيد.',
+        body: 'النسخة الجديدة من SpySocial (الإصدار 2.2) متاحة الآن على iPhone وAndroid: اللعب عبر الإنترنت وSpy Sketch وعميلك الخاص والمزيد.',
       },
       bn: {
         title: 'অফিশিয়াল লঞ্চ',
-        body: 'নতুন SpySocial (ভার্সন 2.2) আসছে iPhone ও Android-এ: অনলাইনে খেলা, Spy Sketch, আপনার নিজের এজেন্ট এবং আরও অনেক কিছু।',
+        body: 'নতুন SpySocial (ভার্সন 2.2) এখন iPhone ও Android-এ: অনলাইনে খেলা, Spy Sketch, আপনার নিজের এজেন্ট এবং আরও অনেক কিছু।',
       },
     },
   },
