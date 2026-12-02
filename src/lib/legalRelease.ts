@@ -2349,7 +2349,7 @@ export const LIVE = {
    * #code-not-arriving's "Tap Paste Code" line in ten languages (help/types pasteCode). Help only: no legal date moves. Flip
    * when 2.2.1 with the button is public.
    */
-  helpPasteCode: false,
+  helpPasteCode: true,
   /**
    * policy-sync-1122, STAGED OFF, OWNER DECIDES: the playtest's one $50 bonus is sent by PayPal (the Beta 3 form and day
    * card say PayPal) instead of "a gift card" (Privacy's playtest paragraph). ON only if the owner picks PayPal; then
