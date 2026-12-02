@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { FaCircleInfo } from 'react-icons/fa6'
 import s from './market.module.css'
 
@@ -18,6 +19,10 @@ export function InfoTip({ children, tip, className = '' }: { children: ReactNode
   const [pinned, setPinned] = useState(false)
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null)
   const timer = useRef<number | undefined>(undefined)
+  // The note lives in <body> (a11y review 1202): inside a <th>, <dt> or <h2> its words would join that label's name.
+  // Drawn after the first paint, so the prerender (no document) leaves it out.
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useEffect(() => setHost(document.body), [])
 
   const close = useCallback(() => {
     window.clearTimeout(timer.current)
@@ -87,6 +92,21 @@ export function InfoTip({ children, tip, className = '' }: { children: ReactNode
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  const note = (
+    <span
+      ref={pop}
+      id={id}
+      role="tooltip"
+      className={s.tipPop}
+      hidden={!open}
+      style={pos ? { left: pos.left, top: pos.top } : { visibility: 'hidden', left: 0, top: 0 }}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && later()}
+    >
+      {tip}
+    </span>
+  )
+
   return (
     <span className={`${s.tipWrap} ${className}`}>
       <button
@@ -98,7 +118,12 @@ export function InfoTip({ children, tip, className = '' }: { children: ReactNode
         onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
         onPointerLeave={(e) => e.pointerType === 'mouse' && later()}
         onFocus={(e) => e.currentTarget.matches(':focus-visible') && show()}
-        onBlur={() => !pinned && setOpen(false)}
+        onBlur={(e) => {
+          // Focus leaving the word (and its note) closes it, pinned or not (a11y review 1202).
+          const to = e.relatedTarget as Node | null
+          if (to && pop.current?.contains(to)) return
+          close()
+        }}
         onClick={() => {
           if (pinned) close()
           else {
@@ -110,18 +135,7 @@ export function InfoTip({ children, tip, className = '' }: { children: ReactNode
         <span className={s.tipLabel}>{children}</span>
         <FaCircleInfo className={s.tipIcon} aria-hidden focusable={false} />
       </button>
-      <span
-        ref={pop}
-        id={id}
-        role="tooltip"
-        className={s.tipPop}
-        hidden={!open}
-        style={pos ? { left: pos.left, top: pos.top } : { visibility: 'hidden', left: 0, top: 0 }}
-        onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
-        onPointerLeave={(e) => e.pointerType === 'mouse' && later()}
-      >
-        {tip}
-      </span>
+      {host ? createPortal(note, host) : null}
     </span>
   )
 }

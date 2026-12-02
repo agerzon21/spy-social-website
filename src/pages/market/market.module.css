@@ -319,11 +319,13 @@
 /* ---- a word that says more (market-info-1202: InfoTip) ---- */
 /* The label is the button: its own type, a dotted underline and a small (i); nothing that looks like a button. */
 .tipWrap { display: inline; }
-.tipBtn { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: help; }
+.tipBtn { position: relative; display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: help; }
 .tipLabel { text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .tipIcon { display: inline-block; width: 0.78em; height: 0.78em; margin-inline-start: 0.32em; vertical-align: -0.02em; opacity: 0.6; }
 .tipBtn:hover .tipIcon, .tipBtn[aria-expanded='true'] .tipIcon { opacity: 1; color: var(--ss-highlight); }
 .tipBtn:hover .tipLabel, .tipBtn[aria-expanded='true'] .tipLabel { text-decoration-color: var(--ss-highlight); }
+/* A 24 px tap target at least (WCAG 2.5.8) around a 14 px word, with no change to the line. */
+.tipBtn::after { content: ''; position: absolute; inset: -6px -4px; min-height: 24px; }
 .tipBtn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
 .tipPop {
   position: fixed;
