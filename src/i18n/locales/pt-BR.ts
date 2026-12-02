@@ -589,6 +589,14 @@ const ptBR: Strings = {
   whatsNew: {
     title: 'Novidades',
     sub: 'Notas de versão do SpySocial. Grandes atualizações, recursos novos e melhorias, conforme lançamos.',
+    live: {
+      title: "Versões atuais",
+      sub: "O SpySocial mais novo em cada plataforma e o que a última atualização traz.",
+      updated: (day: string) => `Atualizado em ${day}`,
+      web: "Web",
+      latest: "Sempre a versão mais nova",
+      later: "Mais tarde",
+    },
     releases: [
       {
         tag: "Atualização de fim de semana",

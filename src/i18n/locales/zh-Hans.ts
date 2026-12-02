@@ -587,6 +587,14 @@ const zhHans: Strings = {
   whatsNew: {
     title: '更新内容',
     sub: 'SpySocial 的版本说明。每次发布的重大更新、新功能和改进。',
+    live: {
+      title: "当前版本",
+      sub: "各平台上最新的 SpySocial，以及最近一次更新带来的内容。",
+      updated: (day: string) => `更新于 ${day}`,
+      web: "网页版",
+      latest: "始终是最新版本",
+      later: "稍后推出",
+    },
     releases: [
       {
         tag: "周末更新",

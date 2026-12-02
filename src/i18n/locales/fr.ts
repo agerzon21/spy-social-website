@@ -588,6 +588,14 @@ const fr: Strings = {
   whatsNew: {
     title: 'Nouveautés',
     sub: 'Les notes de version de SpySocial\u00A0: grandes mises à jour, nouvelles fonctions et améliorations, au fil des sorties.',
+    live: {
+      title: "Versions actuelles",
+      sub: "Le SpySocial le plus récent sur chaque plateforme, et ce qu’apporte sa dernière mise à jour.",
+      updated: (day: string) => `Mis à jour le ${day}`,
+      web: "Web",
+      latest: "Toujours la dernière version",
+      later: "Plus tard",
+    },
     releases: [
       {
         tag: "Mise à jour du week-end",

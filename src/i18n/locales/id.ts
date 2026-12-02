@@ -589,6 +589,14 @@ const id: Strings = {
   whatsNew: {
     title: 'Yang baru',
     sub: 'Catatan rilis SpySocial. Pembaruan besar, fitur baru, dan perbaikan, langsung saat kami merilisnya.',
+    live: {
+      title: "Versi terbaru",
+      sub: "SpySocial terbaru di setiap platform, dan isi pembaruan terakhirnya.",
+      updated: (day: string) => `Diperbarui ${day}`,
+      web: "Web",
+      latest: "Selalu versi terbaru",
+      later: "Menyusul",
+    },
     releases: [
       {
         tag: "Pembaruan akhir pekan",

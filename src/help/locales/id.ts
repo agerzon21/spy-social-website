@@ -1160,6 +1160,14 @@ const id: HelpText = {
       title: 'Mengatasi masalah',
       items: [
         {
+          id: 'which-version',
+          q: "Versi mana yang seharusnya saya punya?",
+          a: [
+            "Kotak <whatsnew>Versi terbaru</whatsnew> di halaman Yang baru menunjukkan SpySocial terbaru untuk iPhone, Android, dan web, tanggal pembaruan terakhirnya, dan isinya.",
+            "Untuk mengecek aplikasimu, buka <b>Pengaturan</b>: di bagian bawah tertulis <b>Aplikasimu sudah versi terbaru</b> kalau kamu sudah punya pembaruan terbaru.",
+          ],
+        },
+        {
           id: 'update-not-showing',
           q: 'Pembaruan baru tidak muncul',
           a: [

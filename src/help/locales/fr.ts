@@ -1156,6 +1156,14 @@ const sections = (o: HelpOpts): HelpSection[] => [
     title: 'Dépannage',
     items: [
       {
+        id: 'which-version',
+        q: "Quelle version dois-je avoir ?",
+        a: [
+          "L’encadré <whatsnew>Versions actuelles</whatsnew> de la page Nouveautés montre le SpySocial le plus récent sur iPhone, Android et le web, le jour de sa dernière mise à jour et ce qu’elle apporte.",
+          "Pour vérifier ton appli, ouvre <b>Réglages</b> : en bas, il est écrit <b>Ton appli est à jour</b> quand tu as la dernière mise à jour.",
+        ],
+      },
+      {
         id: 'update-not-showing',
         q: "La nouvelle mise à jour n'apparaît pas",
         a: [

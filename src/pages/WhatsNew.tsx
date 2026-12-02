@@ -1,11 +1,14 @@
-import { Box, Container, Heading, Text, VStack, HStack, Badge, Stack, Icon } from '@chakra-ui/react'
-import { FaWandSparkles, FaPalette, FaWrench, FaBug, FaRocket, FaAndroid } from 'react-icons/fa6'
+import { Box, Container, Heading, Text, VStack, HStack, Badge, Stack, Icon, SimpleGrid, Link } from '@chakra-ui/react'
+import { FaWandSparkles, FaPalette, FaWrench, FaBug, FaRocket, FaAndroid, FaApple, FaGlobe, FaSteam } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import { keyframes } from '@emotion/react'
 import { useLang, useT, type Strings } from '../i18n'
 import { formatDate } from '../i18n/rich'
 import { LIVE, STORES_OPEN } from '../lib/legalRelease'
 import { LaunchLine } from '../components/ui/LaunchReminder'
+import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
+import { PLAY_URL } from '../lib/playUrl'
+import LIVE_VERSIONS from '../lib/liveVersions.json'
 
 /*
  * Each release rises into place as the page opens (it was Framer Motion's y 20 -> 0, opacity 0 -> 1, 0.5 s, easeOut):
@@ -211,6 +214,107 @@ const ReleaseBlock = ({ release, isFirst }: { release: Release; isFirst: boolean
   </Box>
 )
 
+/**
+ * LIVE-VERSIONS-1202 (owner, Dec 2): the box at the top of the page that says what is live right now on each platform,
+ * so players know what they should have. Its versions, days and lines are src/lib/liveVersions.json, updated on every
+ * release by scripts/set-live-versions.mjs (a store version, a phone update players can see, a web deploy). Help's
+ * #which-version links here (#live-versions).
+ */
+type LivePlatform = 'ios' | 'android' | 'web' | 'steam'
+interface LiveRow {
+  version: string | null
+  updated: string | null
+  notes: Record<string, string[]> | null
+}
+const LIVE_ROWS = LIVE_VERSIONS.platforms as Record<LivePlatform, LiveRow>
+const LIVE_CARDS: { key: LivePlatform; icon: IconType; name: (t: Strings['whatsNew']['live']) => string; where: string; href?: string }[] = [
+  { key: 'ios', icon: FaApple, name: () => 'iPhone', where: 'App Store', href: APP_STORE_URL },
+  { key: 'android', icon: FaAndroid, name: () => 'Android', where: 'Google Play', href: PLAY_STORE_URL },
+  { key: 'web', icon: FaGlobe, name: (t) => t.web, where: PLAY_URL.replace(/^https:\/\//, ''), href: PLAY_URL },
+  { key: 'steam', icon: FaSteam, name: () => 'Steam', where: 'Steam' },
+]
+
+const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lang: string; locale: string }) => (
+  <Box
+    id="live-versions"
+    scrollMarginTop="96px"
+    bg="ss.surface"
+    borderRadius="var(--ss-radius-card)"
+    border="var(--ss-card-border) solid"
+    borderColor="ss.lineStrong"
+    borderTop="3px solid"
+    borderTopColor="ss.highlight"
+    boxShadow="var(--ss-shadow-card)"
+    p={{ base: 5, md: 8 }}
+  >
+    <Heading as="h2" size="lg" mb={2}>
+      {t.title}
+    </Heading>
+    <Text fontSize="16px" color="ss.muted" lineHeight="1.6" mb={6}>
+      {t.sub}
+    </Text>
+    <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+      {LIVE_CARDS.map((card) => {
+        const row = LIVE_ROWS[card.key]
+        const later = !row.updated
+        const lines = row.notes ? row.notes[lang] ?? row.notes.en ?? [] : []
+        return (
+          <Box
+            key={card.key}
+            bg="ss.surfaceStrong"
+            borderRadius="var(--ss-radius-control)"
+            p={4}
+            opacity={later ? 0.75 : 1}
+            gridColumn={later ? { md: 'span 2' } : undefined}
+          >
+            <HStack spacing={3} align="center" mb={later ? 0 : 1} flexWrap="wrap">
+              <Icon as={card.icon} color="ss.highlight" boxSize={5} aria-hidden />
+              <Text as="h3" fontSize="18px" fontWeight="700" color="ss.text">
+                {card.name(t)}
+              </Text>
+              {row.version && (
+                <Badge bg="ss.accent" color="ss.onAccent" fontSize="14px" px={2} py={0.5} borderRadius="var(--ss-radius-control)" fontWeight="700" dir="ltr">
+                  v{row.version}
+                </Badge>
+              )}
+              {later && (
+                <Text as="span" textStyle="meta">
+                  {t.later}
+                </Text>
+              )}
+            </HStack>
+            {!later && (
+              <>
+                <Text textStyle="meta" mb={3} suppressHydrationWarning>
+                  {card.href ? (
+                    <Link href={card.href} isExternal color="ss.highlight" dir="ltr">
+                      {card.where}
+                    </Link>
+                  ) : (
+                    card.where
+                  )}
+                  {' · '}
+                  {row.version ? t.updated(formatDate(row.updated ?? '', locale, { year: false })) : `${t.latest} · ${t.updated(formatDate(row.updated ?? '', locale, { year: false }))}`}
+                </Text>
+                <Stack spacing={2}>
+                  {lines.map((line, idx) => (
+                    <HStack key={idx} align="flex-start" spacing={3}>
+                      <Box w="6px" h="6px" mt="9px" bg="ss.accent" transform="rotate(45deg)" flexShrink={0} aria-hidden />
+                      <Text fontSize="15px" color="ss.body" lineHeight="1.6" overflowWrap="anywhere">
+                        {line}
+                      </Text>
+                    </HStack>
+                  ))}
+                </Stack>
+              </>
+            )}
+          </Box>
+        )
+      })}
+    </SimpleGrid>
+  </Box>
+)
+
 const WhatsNew = () => {
   const strings = useT()
   const t = strings.whatsNew
@@ -232,6 +336,8 @@ const WhatsNew = () => {
             </Text>
             {!STORES_OPEN && <LaunchLine />}
           </VStack>
+
+          <LiveVersions t={t.live} lang={language.code} locale={language.locale} />
 
           <VStack spacing={6} align="stretch">
             {releases.map((release, idx) => (

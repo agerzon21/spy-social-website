@@ -655,6 +655,15 @@ const en = {
   whatsNew: {
     title: "What's New",
     sub: 'Release notes for SpySocial. Major updates, new features, and improvements as we ship them.',
+    /** LIVE-VERSIONS-1202: the Live versions box at the top (src/lib/liveVersions.json holds the versions, days and lines). */
+    live: {
+      title: "Live versions",
+      sub: "The newest SpySocial on each platform, and what its latest update brings.",
+      updated: (day: string) => `Updated ${day}`,
+      web: "Web",
+      latest: "Always the newest version",
+      later: "Coming later",
+    },
     /** The release notes, newest first, in players' words: what changed for a player, never a library, file or error name. Keep every array's length and order. */
     releases: [
       {

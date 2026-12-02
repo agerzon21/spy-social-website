@@ -104,6 +104,7 @@ const PARTS: Parts = {
   gnr: (c) => (LIVE.gameNightRules ? <Link to="/game-night-rules">{c}</Link> : c),
   delete: (c) => <Link to="/delete-account">{c}</Link>,
   safety: (c) => <Link to="/safety">{c}</Link>,
+  whatsnew: (c) => <Link to="/whats-new#live-versions">{c}</Link>, // LIVE-VERSIONS-1202: #which-version
   discord: (c) => (
     <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
       {c}

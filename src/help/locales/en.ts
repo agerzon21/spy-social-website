@@ -1190,6 +1190,14 @@ const en: HelpText = {
       title: 'Troubleshooting',
       items: [
         {
+          id: 'which-version',
+          q: "Which version should I have?",
+          a: [
+            "The <whatsnew>Live versions</whatsnew> box on What’s New shows the newest SpySocial for iPhone, Android and the web, the day of its last update and what it brings.",
+            "To check your app, open <b>Settings</b>: at the bottom it says <b>You're up to date</b> when you have the newest update.",
+          ],
+        },
+        {
           id: 'update-not-showing',
           q: 'The new update isn’t showing',
           a: [
