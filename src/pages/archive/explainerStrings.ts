@@ -149,7 +149,7 @@ const fr: ExplainerStrings = {
   fifth: {
     n: '5e chiffre',
     what: 'Effet du Coffre',
-    text: 'Seulement sur un Unique tiré directement d’une interception. Il choisit un effet parmi dix, une touche dans la couleur propre de l’Unique autour de sa carte dans le Coffre et sur sa page. Un Unique obtenu par fusion n’en a pas.',
+    text: 'Seulement sur un Unique tiré directement d’une interception. Il choisit un effet parmi dix, une touche dans la couleur propre de l’Unique autour de sa carte dans le Coffre et sur sa page. Un Unique obtenu par un Échange n’en a pas.',
     tag: 'Intercepté seulement',
   },
   fxExample: 'Effet du Coffre, s’il est Intercepté',
@@ -162,13 +162,13 @@ const fr: ExplainerStrings = {
   effects: { halo: 'Halo', edge: 'Liseré', sheen: 'Reflet', corners: 'Coins photo', seal: 'Sceau', vignette: 'Vignette', spotlight: 'Projecteur', deco: 'Déco', ticks: 'Repères', glint: 'Étincelle' },
   tips: {
     hue: 'Le serveur tire la teinte une seule fois, quand l’Unique est frappé, et elle ne change jamais. La même teinte donne le même look sur chaque téléphone, chaque ordinateur et cette page.',
-    minted: 'Il y a deux voies : une interception Enigma, qui contient un Unique 0,5 % du temps, ou une fusion de dix exemplaires Légendaires. L’appli indique laquelle : Intercepté ou Forgé.',
+    minted: 'Il y a deux voies : une interception Enigma, qui contient un Unique 0,5 % du temps, ou un Échange de dix exemplaires Légendaires. L’appli indique laquelle : Intercepté ou Forgé.',
     numbered: 'Les numéros de chaque objet partent de #00001. Chaque objet a 128 noms de code, attribués par numéro dans un ordre fixe. L’exemplaire #00129 reprend la liste, avec un II après son nom.',
     ledger: 'Chaque ligne se termine par l’empreinte (SHA-256) de la ligne précédente : modifier une ancienne ligne casserait toutes les suivantes. Chaque jour à 00:00 UTC, les lignes du jour sont publiées et horodatées dans la blockchain Bitcoin. Les détenteurs n’apparaissent que sous forme d’étiquettes, jamais par leur nom.',
     rest: 'Seize décimales donnent {n} teintes possibles pour chaque objet : que deux exemplaires tombent sur la même est pratiquement impossible.',
     fifth: 'L’effet prend le premier chiffre que le look n’utilise pas : le 5e sur la plupart des objets. Sur un objet dont la couleur utilise déjà le 5e et le 6e, c’est le 7e.',
     intercept: 'Un Unique tiré directement d’une interception est marqué Intercepté, et son 5e chiffre lui donne un effet du Coffre.',
-    tradeUp: 'Un Unique obtenu par fusion est marqué Forgé. Il n’a pas d’effet du Coffre.',
+    tradeUp: 'Un Unique obtenu par un Échange est marqué Forgé. Il n’a pas d’effet du Coffre.',
   },
 }
 
