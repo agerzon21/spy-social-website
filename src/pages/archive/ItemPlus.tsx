@@ -241,6 +241,13 @@ export function AnimButtons({ item, serial, lang, title }: { item: string; seria
   const [kinds, setKinds] = useState<AnimKind[]>([])
   const [playing, setPlaying] = useState<AnimKind | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
+  // Focus goes back to the button that opened the dialog once it is gone (the page is inert until then).
+  const refocus = useRef(false)
+  useEffect(() => {
+    if (playing || !refocus.current) return
+    refocus.current = false
+    opener.current?.focus()
+  }, [playing])
   useEffect(() => {
     let live = true
     loadAnimList().then((l) => live && setKinds(animsOf(l, item)))
@@ -277,8 +284,8 @@ export function AnimButtons({ item, serial, lang, title }: { item: string; seria
           label={`${pw.anims[playing]} · ${title}`}
           lang={lang}
           onClose={() => {
+            refocus.current = true
             setPlaying(null)
-            opener.current?.focus()
           }}
         />
       ) : null}

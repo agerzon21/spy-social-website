@@ -18,6 +18,7 @@
  */
 import type { LangCode } from '../../i18n'
 import type { AttrSpec, ArchiveData } from '../../lib/archive'
+import { LIVE } from '../../lib/legalRelease'
 
 // ------------------------------------------------------------------ origin
 
@@ -43,6 +44,8 @@ export function parseOrigin(body: unknown): OriginRead | null {
 
 const originCache = new Map<string, Promise<OriginRead | null>>()
 export function fetchOrigin(item: string, serial: number, kind?: 'avatar' | 'title'): Promise<OriginRead | null> {
+  // Not asked before the server has it (a 404 on every page otherwise; LIVE.archiveOriginRead, live QA Dec 2).
+  if (!LIVE.archiveOriginRead) return Promise.resolve(null)
   const key = `${item}/${serial}`
   const kept = originCache.get(key)
   if (kept) return kept

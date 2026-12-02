@@ -1770,6 +1770,13 @@ export const LIVE = {
    */
   archiveBetaBanner: true,
   /**
+   * archive-item-plus-1202 (live QA Dec 2): the Archive's Unique page asks the server for the copy's origin
+   * (unique_origin_public, ARCHIVE-ORIGIN-RPC-1202) for its Origin row and fifth number. OFF until that function is live
+   * (planned Fri Dec 4): before it every page logged a 404. Flip once a POST to it answers {ok:true}:
+   * node scripts/flip-switch.mjs archiveOriginRead.
+   */
+  archiveOriginRead: false,
+  /**
    * ledger-reasons-1111 (owner Nov 11; app repo server file 20261231999988_ledger_reasons_1111): when SpySocial takes a
    * minted copy away for integrity (a bot farm, cheating, a fraud refund, a glitch or duplicate, a correction of ours),
    * the ledger says so plainly: the original lines stay, a new burn line's note reads "burn:<reason> case:<ref>", and the
