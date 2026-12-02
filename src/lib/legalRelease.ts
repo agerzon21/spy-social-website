@@ -356,7 +356,7 @@ export const LIVE = {
    * send the model, locales and storefront. The text names "an ID linked to your account", which stays true
    * if RevenueCat's app user id becomes a random per-account id (SEC-08).
    */
-  purchases: false,
+  purchases: true,
   /**
    * Deleting an account also deletes the player's RevenueCat customer record within 30 days (a server-side
    * call to RevenueCat's DELETE /v1/subscribers in the delete flow). Built and live since 2026-10-04: migration
