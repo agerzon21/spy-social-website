@@ -23,7 +23,7 @@ const fr: PressStrings = {
       },
       {
         title: 'Façons de jouer',
-        text: "Les salons privés accueillent jusqu'à 21\u00A0personnes, avec leurs propres règles et packs\u00A0; les amis entrent avec un QR code, un lien d'invitation ou le code du salon. Jouer en ligne t'installe à une table de 4 ou 8, où les inconnus se voient en couleurs d'agent, comme Agent Turquoise, et pas par leur nom. La soirée jeux est un événement en ligne programmé, avec des titres qu'on ne gagne que ce soir-là. Les nouveaux joueurs commencent par un tutoriel guidé d'environ trois minutes, puis des parties d'entraînement contre des agents IA, notées de A à F.",
+        text: "Les salons privés accueillent jusqu'à 21\u00A0personnes, avec leurs propres règles et packs\u00A0; les amis entrent avec un QR code, un lien d'invitation ou le code du salon. Jouer en ligne t'installe à une table de 4 ou 8, où les inconnus se voient en couleurs d'agent, comme Agent Turquoise, et pas par leur nom. La soirée jeux est un événement en ligne programmé, avec des titres qu'on ne gagne que ce soir-là. Les nouveaux joueurs commencent par un tutoriel guidé de quelques minutes, puis des parties d'entraînement contre des agents IA, notées de A à F.",
       },
       {
         title: '10\u00A0langues',

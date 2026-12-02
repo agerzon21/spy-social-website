@@ -48,7 +48,7 @@ export interface NewsEntry {
   text: { en: NewsText } & Partial<Record<NewsLang, NewsText>>
 }
 
-const DISCORD = 'https://discord.gg/B8MG3xrV6f'
+const DISCORD = 'https://www.spysocial.app/discord'
 
 export const NEWS: NewsEntry[] = [
   {

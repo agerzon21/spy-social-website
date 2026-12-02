@@ -13,7 +13,7 @@ import s from './Beta.module.css'
  * git history (before this commit). The launch version still sends /beta home (LIVE.launchSite, App.tsx).
  */
 
-const DISCORD_URL = 'https://discord.gg/B8MG3xrV6f'
+const DISCORD_URL = 'https://www.spysocial.app/discord'
 const SUPPORT_EMAIL = 'support@spysocial.app'
 
 /** Beta 3: Tuesday, November 24, 2026 (the day only, in Eastern time; its hours come with the sign-ups). */

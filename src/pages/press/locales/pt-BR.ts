@@ -20,7 +20,7 @@ const ptBR: PressStrings = {
       },
       {
         title: 'Jeitos de jogar',
-        text: 'As salas privadas recebem até 21 pessoas, com regras e pacotes próprios, e os amigos entram por QR code, link de convite ou código da sala. O Jogar online coloca você numa mesa de 4 ou 8, onde estranhos se veem como cores de agente, como Agente Turquesa, e não pelo nome. A Noite de Jogos é um evento online com data marcada e títulos que só dá para ganhar naquela noite. Quem é novo começa com um tutorial guiado de uns três minutos e depois joga partidas de treino contra agentes de IA, com nota de A a F.',
+        text: 'As salas privadas recebem até 21 pessoas, com regras e pacotes próprios, e os amigos entram por QR code, link de convite ou código da sala. O Jogar online coloca você numa mesa de 4 ou 8, onde estranhos se veem como cores de agente, como Agente Turquesa, e não pelo nome. A Noite de Jogos é um evento online com data marcada e títulos que só dá para ganhar naquela noite. Quem é novo começa com um tutorial guiado de poucos minutos e depois joga partidas de treino contra agentes de IA, com nota de A a F.',
       },
       {
         title: '10 idiomas',
