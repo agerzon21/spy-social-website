@@ -51,7 +51,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           '<b>Entre amis :</b> touche <b>Salon privé</b>, puis <b>Créer un salon</b>, et partage le code du salon, le QR code ou le lien d\'invitation. Il faut au moins 3 joueurs.',
           '<b>Avec n\'importe qui :</b> touche <b>Jouer en ligne</b>, puis <b>Trouver une partie</b>.',
-          o.practiceMembers ? "<b>Tu débutes ?</b> <b>Comment jouer</b>, sur l'accueil, propose un tutoriel gratuit de 3 minutes pour chaque jeu, puis, pour les membres, des parties d'entraînement contre des agents IA. Le glossaire est là aussi." : "<b>Tu débutes ?</b> <b>Comment jouer</b>, sur l'accueil, propose un tutoriel de 3 minutes pour chaque jeu, puis des parties d'entraînement contre des agents IA. Le glossaire est là aussi.",
+          o.practiceMembers ? "<b>Tu débutes ?</b> <b>Comment jouer</b>, sur l'accueil, propose un tutoriel gratuit de quelques minutes pour chaque jeu, puis, pour les membres, des parties d'entraînement contre des agents IA. Le glossaire est là aussi." : "<b>Tu débutes ?</b> <b>Comment jouer</b>, sur l'accueil, propose un tutoriel de quelques minutes pour chaque jeu, puis des parties d'entraînement contre des agents IA. Le glossaire est là aussi.",
         ],
       },
     ],
@@ -274,7 +274,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'practice-game',
         q: "C'est quoi, le tutoriel et les parties d'entraînement ?",
         a: [
-          "Dans <b>Comment jouer</b>, choisis Spy Talk ou Spy Sketch. <b>Étape 1, Tutoriel :</b> une partie guidée de 3 minutes contre des agents IA. Joue-la côté local ou côté espion : réussir l'un ou l'autre suffit.",
+          "Dans <b>Comment jouer</b>, choisis Spy Talk ou Spy Sketch. <b>Étape 1, Tutoriel :</b> une partie guidée de quelques minutes contre des agents IA. Joue-la côté local ou côté espion : réussir l'un ou l'autre suffit.",
           o.practiceMembers ? "<b>Étape 2, Parties d'entraînement</b> (pour les membres) : des parties complètes de 5 à 9 minutes contre des agents IA, notées de A à F. Elles se débloquent quand tu réussis le tutoriel de ce jeu, et tu peux reprendre là où tu t'es arrêté." : "<b>Étape 2, Parties d'entraînement :</b> des parties complètes de 5 à 9 minutes contre des agents IA, notées de A à F. Elles se débloquent quand tu réussis le tutoriel de ce jeu, et tu peux reprendre là où tu t'es arrêté.",
           "Chaque étape d'un tutoriel ou d'une partie d'entraînement a une carte de coach qui explique quoi faire. Une fois son bouton principal touché, la commande à utiliser reste éclairée jusqu'à ce qu'elle serve, et on peut quitter depuis n'importe quelle carte.",
           "Chaque jeu en a quatre : côté local ou côté espion, à une table de 4 ou de 8. Un A dans les huit te vaut le titre <b>Sans-faute</b> (comptes sauvegardés seulement).",

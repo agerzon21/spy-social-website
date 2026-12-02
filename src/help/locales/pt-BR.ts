@@ -55,7 +55,7 @@ const ptBR: HelpText = {
           a: [
             '<b>Com amigos:</b> toque em <b>Sala privada</b> e depois em <b>Criar sala</b>, e compartilhe o código da sala, o QR code ou o link de convite. Precisa de pelo menos 3 jogadores.',
             '<b>Com qualquer pessoa:</b> toque em <b>Jogar online</b> e depois em <b>Buscar partida</b>.',
-            o.practiceMembers ? "<b>É novo?</b> <b>Como jogar</b>, no início, tem um tutorial grátis de 3 minutos para cada jogo e depois, para membros, partidas de treino contra agentes de IA. O glossário também fica lá." : "<b>É novo?</b> <b>Como jogar</b>, no início, tem um tutorial de 3 minutos para cada jogo e depois partidas de treino contra agentes de IA. O glossário também fica lá.",
+            o.practiceMembers ? "<b>É novo?</b> <b>Como jogar</b>, no início, tem um tutorial grátis de poucos minutos para cada jogo e depois, para membros, partidas de treino contra agentes de IA. O glossário também fica lá." : "<b>É novo?</b> <b>Como jogar</b>, no início, tem um tutorial de poucos minutos para cada jogo e depois partidas de treino contra agentes de IA. O glossário também fica lá.",
           ],
         },
       ],
@@ -278,7 +278,7 @@ const ptBR: HelpText = {
           id: 'practice-game',
           q: "O que são o tutorial e as partidas de treino?",
           a: [
-            "Em <b>Como jogar</b>, escolha Spy Talk ou Spy Sketch. <b>Passo 1, Tutorial:</b> uma partida guiada de 3 minutos contra agentes de IA. Jogue como local ou como espião: concluir qualquer um dos dois vale.",
+            "Em <b>Como jogar</b>, escolha Spy Talk ou Spy Sketch. <b>Passo 1, Tutorial:</b> uma partida guiada de poucos minutos contra agentes de IA. Jogue como local ou como espião: concluir qualquer um dos dois vale.",
             o.practiceMembers ? "<b>Passo 2, Partidas de treino</b> (para membros): partidas completas de 5 a 9 minutos contra agentes de IA, com nota de A a F. Elas são liberadas quando você conclui o tutorial daquele jogo, e dá para continuar de onde parou." : "<b>Passo 2, Partidas de treino:</b> partidas completas de 5 a 9 minutos contra agentes de IA, com nota de A a F. Elas são liberadas quando você conclui o tutorial daquele jogo, e dá para continuar de onde parou.",
             'Cada passo de um tutorial ou de uma partida de treino tem um cartão de guia que diz o que fazer. Depois de tocar no botão principal dele, o controle a usar continua iluminado até ser usado, e dá para sair de qualquer cartão.',
             "Cada jogo tem quatro: como local ou como espião, numa mesa de 4 ou de 8. Tirar A nas oito dá o título <b>Nota dez</b> (só contas salvas).",

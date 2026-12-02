@@ -85,7 +85,7 @@ const en: HelpText = {
           a: [
             '<b>With friends:</b> tap <b>Private Room</b>, then <b>Create Room</b>, and share the room code, the QR code or the invite link. You need at least 3 players.',
             '<b>With anyone:</b> tap <b>Play Online</b>, then <b>Find a Game</b>.',
-            o.practiceMembers ? "<b>New to it?</b> <b>How to Play</b> on Home has a free 3-minute tutorial for each game, then, for members, Practice Games against AI agents. The glossary is there too." : "<b>New to it?</b> <b>How to Play</b> on Home has a 3-minute tutorial for each game, then Practice Games against AI agents. The glossary is there too.",
+            o.practiceMembers ? "<b>New to it?</b> <b>How to Play</b> on Home has a free tutorial of a few minutes for each game, then, for members, Practice Games against AI agents. The glossary is there too." : "<b>New to it?</b> <b>How to Play</b> on Home has a tutorial of a few minutes for each game, then Practice Games against AI agents. The glossary is there too.",
           ],
         },
       ],
@@ -308,7 +308,7 @@ const en: HelpText = {
           id: 'practice-game',
           q: "What are the Tutorial and the Practice Games?",
           a: [
-            "In <b>How to Play</b>, pick Spy Talk or Spy Sketch. <b>Step 1, Tutorial:</b> a guided 3-minute game with AI agents. Play it as a Local or as the Spy: passing either one counts.",
+            "In <b>How to Play</b>, pick Spy Talk or Spy Sketch. <b>Step 1, Tutorial:</b> a guided game of a few minutes with AI agents. Play it as a Local or as the Spy: passing either one counts.",
             o.practiceMembers ? "<b>Step 2, Practice Games</b> (for members): full games of 5 to 9 minutes against AI agents, graded A to F. They unlock when you pass that game’s tutorial, and you can pick up where you left off." : "<b>Step 2, Practice Games:</b> full games of 5 to 9 minutes against AI agents, graded A to F. They unlock when you pass that game’s tutorial, and you can pick up where you left off.",
             'Each step of a tutorial or Practice Game has a coach card that says what to do. Tap its main button and the control to use stays lit until you do it, and you can leave from any card.',
             "Each game has four: as a Local or as the Spy, at a table of 4 or of 8. An A in all eight earns the <b>Straight A’s</b> title (saved accounts only).",

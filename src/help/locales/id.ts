@@ -55,7 +55,7 @@ const id: HelpText = {
           a: [
             '<b>Dengan teman:</b> ketuk <b>Room privat</b>, lalu <b>Buat room</b>, dan bagikan kode room, kode QR, atau link undangan. Butuh minimal 3 pemain.',
             '<b>Dengan siapa saja:</b> ketuk <b>Main online</b>, lalu <b>Cari permainan</b>.',
-            o.practiceMembers ? "<b>Baru pertama kali?</b> <b>Cara bermain</b> di Beranda punya tutorial gratis 3 menit untuk tiap game, lalu permainan latihan melawan agen AI untuk anggota. Glosariumnya juga ada di sana." : "<b>Baru pertama kali?</b> <b>Cara bermain</b> di Beranda punya tutorial 3 menit untuk tiap game, lalu permainan latihan melawan agen AI. Glosariumnya juga ada di sana.",
+            o.practiceMembers ? "<b>Baru pertama kali?</b> <b>Cara bermain</b> di Beranda punya tutorial gratis beberapa menit untuk tiap game, lalu permainan latihan melawan agen AI untuk anggota. Glosariumnya juga ada di sana." : "<b>Baru pertama kali?</b> <b>Cara bermain</b> di Beranda punya tutorial beberapa menit untuk tiap game, lalu permainan latihan melawan agen AI. Glosariumnya juga ada di sana.",
           ],
         },
       ],
@@ -278,7 +278,7 @@ const id: HelpText = {
           id: 'practice-game',
           q: "Apa itu tutorial dan permainan latihan?",
           a: [
-            "Di <b>Cara bermain</b>, pilih Spy Talk atau Spy Sketch. <b>Langkah 1, Tutorial:</b> permainan berpemandu 3 menit melawan agen AI. Mainkan sebagai warga atau mata-mata: lulus salah satunya sudah cukup.",
+            "Di <b>Cara bermain</b>, pilih Spy Talk atau Spy Sketch. <b>Langkah 1, Tutorial:</b> permainan berpemandu beberapa menit melawan agen AI. Mainkan sebagai warga atau mata-mata: lulus salah satunya sudah cukup.",
             o.practiceMembers ? "<b>Langkah 2, Permainan latihan</b> (khusus anggota): permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir." : "<b>Langkah 2, Permainan latihan:</b> permainan penuh 5 sampai 9 menit melawan agen AI, dinilai A sampai F. Terbuka setelah kamu lulus tutorial game itu, dan kamu bisa melanjutkan dari tempat terakhir.",
             'Setiap langkah tutorial atau permainan latihan punya kartu pelatih yang menjelaskan apa yang harus dilakukan. Setelah tombol utamanya diketuk, kontrol yang perlu dipakai tetap menyala sampai dipakai, dan kamu bisa keluar dari kartu mana pun.',
             "Tiap game punya empat: sebagai warga atau mata-mata, di meja 4 atau 8 pemain. Nilai A di kedelapannya memberimu gelar <b>Nilai Sempurna</b> (khusus akun tersimpan).",

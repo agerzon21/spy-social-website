@@ -55,7 +55,7 @@ const es: HelpText = {
           a: [
             '<b>Con amigos:</b> toca <b>Sala privada</b> y luego <b>Crear sala</b>, y comparte el código de la sala, el código QR o el enlace de invitación. Hacen falta al menos 3 jugadores.',
             '<b>Con cualquiera:</b> toca <b>Jugar en línea</b> y luego <b>Buscar partida</b>.',
-            o.practiceMembers ? "<b>¿Eres nuevo?</b> <b>Cómo jugar</b>, en el inicio, tiene un tutorial gratis de 3 minutos para cada juego y después, para miembros, partidas de práctica contra agentes de IA. El glosario también está ahí." : "<b>¿Eres nuevo?</b> <b>Cómo jugar</b>, en el inicio, tiene un tutorial de 3 minutos para cada juego y después partidas de práctica contra agentes de IA. El glosario también está ahí.",
+            o.practiceMembers ? "<b>¿Eres nuevo?</b> <b>Cómo jugar</b>, en el inicio, tiene un tutorial gratis de pocos minutos para cada juego y después, para miembros, partidas de práctica contra agentes de IA. El glosario también está ahí." : "<b>¿Eres nuevo?</b> <b>Cómo jugar</b>, en el inicio, tiene un tutorial de pocos minutos para cada juego y después partidas de práctica contra agentes de IA. El glosario también está ahí.",
           ],
         },
       ],
@@ -278,7 +278,7 @@ const es: HelpText = {
           id: 'practice-game',
           q: "¿Qué son el tutorial y las partidas de práctica?",
           a: [
-            "En <b>Cómo jugar</b>, elige Spy Talk o Spy Sketch. <b>Paso 1, Tutorial:</b> una partida guiada de 3 minutos contra agentes de IA. Juégala como local o como espía: superar cualquiera de las dos cuenta.",
+            "En <b>Cómo jugar</b>, elige Spy Talk o Spy Sketch. <b>Paso 1, Tutorial:</b> una partida guiada de pocos minutos contra agentes de IA. Juégala como local o como espía: superar cualquiera de las dos cuenta.",
             o.practiceMembers ? "<b>Paso 2, Partidas de práctica</b> (para miembros): partidas completas de 5 a 9 minutos contra agentes de IA, con nota de la A a la F. Se desbloquean al superar el tutorial de ese juego, y puedes seguir donde la dejaste." : "<b>Paso 2, Partidas de práctica:</b> partidas completas de 5 a 9 minutos contra agentes de IA, con nota de la A a la F. Se desbloquean al superar el tutorial de ese juego, y puedes seguir donde la dejaste.",
             'Cada paso de un tutorial o de una partida de práctica tiene una tarjeta de guía que dice qué hacer. Al tocar su botón principal, el control que hay que usar sigue iluminado hasta que se use, y se puede salir desde cualquier tarjeta.',
             "Cada juego tiene cuatro: como local o como espía, en una mesa de 4 o de 8. Una A en las ocho te da el título <b>Puras A</b> (solo cuentas guardadas).",
