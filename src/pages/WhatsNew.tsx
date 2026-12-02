@@ -273,7 +273,7 @@ const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lan
                 {card.name(t)}
               </Text>
               {row.version && (
-                <Badge bg="ss.accent" color="ss.onAccent" fontSize="14px" px={2} py={0.5} borderRadius="var(--ss-radius-control)" fontWeight="700" dir="ltr">
+                <Badge bg="ss.accent" color="ss.onAccent" fontSize="14px" px={2} py={0.5} borderRadius="var(--ss-radius-control)" fontWeight="700" textTransform="none" dir="ltr">
                   v{row.version}
                 </Badge>
               )}
