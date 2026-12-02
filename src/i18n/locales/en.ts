@@ -133,6 +133,7 @@ const en = {
     tagline: 'The party game of social deception.',
     play: 'Play',
     explore: 'Explore',
+    discord: 'Discord',
     legal: 'Legal & Safety',
     browser: 'Play in Your Browser',
     signIn: 'Sign in',

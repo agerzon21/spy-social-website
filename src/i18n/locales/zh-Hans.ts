@@ -98,6 +98,7 @@ const zhHans: Strings = {
     tagline: '社交推理派对游戏。',
     play: '开玩',
     explore: '探索',
+    discord: 'Discord',
     legal: '法律与安全',
     browser: '在浏览器中玩',
     signIn: '登录',

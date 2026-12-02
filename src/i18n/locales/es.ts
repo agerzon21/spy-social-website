@@ -99,6 +99,7 @@ const es: Strings = {
     tagline: 'El juego de fiesta del engaño social.',
     play: 'Jugar',
     explore: 'Explorar',
+    discord: 'Discord',
     legal: 'Legal y seguridad',
     browser: 'Juega en tu navegador',
     signIn: 'Iniciar sesión',

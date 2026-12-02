@@ -99,6 +99,7 @@ const hi: Strings = {
     tagline: 'झाँसे और शक का पार्टी गेम।',
     play: 'खेलें',
     explore: 'एक्सप्लोर करें',
+    discord: 'Discord',
     legal: 'कानूनी और सुरक्षा',
     browser: 'ब्राउज़र में खेलें',
     signIn: 'साइन इन करें',

@@ -99,6 +99,7 @@ const ptBR: Strings = {
     tagline: 'O jogo de festa da dedução social.',
     play: 'Jogar',
     explore: 'Explorar',
+    discord: 'Discord',
     legal: 'Legal e segurança',
     browser: 'Jogue no navegador',
     signIn: 'Fazer login',

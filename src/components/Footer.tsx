@@ -61,7 +61,7 @@ const Footer = () => {
     { label: f.rules, to: '/rules' },
     // The Game Night rules, once they're live (LIVE.gameNightRules).
     ...(LIVE.gameNightRules ? [{ label: f.gameNightRules, to: '/game-night-rules' }] : []),
-    { label: f.support, to: '/support' },
+    { label: t.header.siteMenu.help, to: '/support' },
     { label: f.contact, to: '/contact-us' },
   ]
   const explore: FooterLinkItem[] = [
@@ -73,9 +73,11 @@ const Footer = () => {
     // The Black Market's prices (LIVE.marketSite).
     ...(LIVE.marketSite ? [{ label: f.market, to: '/market' }] : []),
     // The Archive (archive.spysocial.app; LIVE.mintedCollectibles and LIVE.uniqueArchive, as its routes).
-    ...(LIVE.mintedCollectibles && LIVE.uniqueArchive ? [{ label: f.archive, to: '/archive' }] : []),
+    ...(LIVE.mintedCollectibles && LIVE.uniqueArchive ? [{ label: t.header.siteMenu.archive, to: '/archive' }] : []),
     // The press kit (press-page-1116).
     { label: f.press, to: '/press' },
+    // The community: the site's own /discord redirect (vercel.json), never the raw invite.
+    { label: f.discord, href: 'https://www.spysocial.app/discord' },
     ...(LIVE.merchShop ? [{ label: f.shop, href: SHOP_URL }] : []),
   ]
   const legal: FooterLinkItem[] = [

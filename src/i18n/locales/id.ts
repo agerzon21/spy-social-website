@@ -99,6 +99,7 @@ const id: Strings = {
     tagline: 'Game pesta tipu-tipuan sosial.',
     play: 'Main',
     explore: 'Jelajahi',
+    discord: 'Discord',
     legal: 'Hukum & keamanan',
     browser: 'Main di browser',
     signIn: 'Masuk',
