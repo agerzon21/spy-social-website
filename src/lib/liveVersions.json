@@ -141,61 +141,71 @@
           "Error messages now say what to do next.",
           "Empty Trades, Vault and Rare Finds screens show you how to get started.",
           "Short tips explain Compete and the Black Market.",
-          "Press Esc to close any window."
+          "A loading bar on the start screen, and text that is easier to read.",
+          "Tutorials now work properly in Arabic, and Esc goes back on more pages."
         ],
         "es": [
           "Los mensajes de error ahora te dicen qué hacer.",
           "Las pantallas vacías de Intercambios, Bóveda y Rarezas te muestran cómo empezar.",
           "Consejos breves explican Competir y el Mercado Negro.",
-          "Pulsa Esc para cerrar cualquier ventana."
+          "Una barra de carga en la pantalla de inicio y texto más fácil de leer.",
+          "Los tutoriales funcionan bien en árabe y Esc vuelve atrás en más páginas."
         ],
         "fr": [
           "Les messages d’erreur disent maintenant quoi faire ensuite.",
           "Les écrans vides Échanges, Coffre et Trouvailles rares te montrent comment commencer.",
           "De courts conseils expliquent Compétition et le Marché noir.",
-          "Appuie sur Échap pour fermer n’importe quelle fenêtre."
+          "Une barre de chargement à l'écran de démarrage et un texte plus facile à lire.",
+          "Les tutoriels fonctionnent bien en arabe, et Échap revient en arrière sur plus de pages."
         ],
         "pt-BR": [
           "As mensagens de erro agora dizem o que fazer em seguida.",
           "As telas vazias de Trocas, Cofre e Achados raros mostram como começar.",
           "Dicas curtas explicam o Competir e o Mercado Negro.",
-          "Aperte Esc para fechar qualquer janela."
+          "Uma barra de carregamento na tela inicial e textos mais fáceis de ler.",
+          "Os tutoriais agora funcionam bem em árabe e Esc volta em mais páginas."
         ],
         "id": [
           "Pesan error kini memberi tahu langkah selanjutnya.",
           "Layar Pertukaran, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
           "Tips singkat menjelaskan Kompetisi dan Pasar Gelap.",
-          "Tekan Esc untuk menutup jendela apa pun."
+          "Bilah pemuatan di layar awal, dan teks yang lebih mudah dibaca.",
+          "Tutorial kini berfungsi baik dalam bahasa Arab, dan Esc kembali di lebih banyak halaman."
         ],
         "zh-Hans": [
           "出错提示现在会告诉你下一步怎么做。",
           "交易、宝库和稀有珍品页面为空时，会告诉你如何开始。",
           "简短提示为你介绍竞技和黑市。",
-          "按 Esc 即可关闭任何窗口。"
+          "启动画面新增加载进度条，文字也更容易阅读。",
+          "阿拉伯语的教程现在可以正常使用，更多页面按 Esc 可以返回。"
         ],
         "ar": [
           "رسائل الخطأ تخبرك الآن بما عليك فعله بعد ذلك.",
           "شاشات المبادلات والخزنة والنوادر الفارغة تُريك الآن كيف تبدأ.",
           "نصائح قصيرة تشرح المنافسة والسوق السوداء.",
-          "اضغط Esc لإغلاق أي نافذة."
+          "شريط تحميل في شاشة البداية ونصوص أسهل في القراءة.",
+          "أصبحت الدروس التعليمية تعمل بشكل صحيح بالعربية، ويعود Esc إلى الخلف في صفحات أكثر."
         ],
         "ru": [
           "Сообщения об ошибках теперь подсказывают, что делать дальше.",
           "Пустые экраны обменов, «Тайника» и «Редких находок» подсказывают, с чего начать.",
           "Короткие подсказки объясняют «Соревнования» и «Чёрный рынок».",
-          "Клавиша Esc закрывает любое окно."
+          "На стартовом экране появилась полоса загрузки, а текст стало легче читать.",
+          "Обучение теперь работает правильно на арабском, а Esc возвращает назад на большем числе страниц."
         ],
         "hi": [
           "गड़बड़ी के मैसेज अब बताते हैं कि आगे क्या करना है।",
           "ट्रेड, तिजोरी और दुर्लभ चीज़ों की खाली स्क्रीन अब बताती हैं कि शुरुआत कैसे करें।",
           "छोटे टिप्स मुकाबला और काला बाज़ार समझाते हैं।",
-          "कोई भी विंडो बंद करने के लिए Esc दबाएँ।"
+          "शुरुआती स्क्रीन पर लोडिंग बार, और पढ़ने में आसान टेक्स्ट।",
+          "ट्यूटोरियल अब अरबी में ठीक से काम करते हैं, और Esc अब ज़्यादा पन्नों पर पीछे ले जाता है।"
         ],
         "bn": [
           "ভুলের মেসেজ এখন বলে দেয় এরপর কী করতে হবে।",
           "ট্রেড, ভল্ট আর দুর্লভ জিনিসের খালি স্ক্রিন এখন দেখায় কীভাবে শুরু করবেন।",
           "ছোট টিপস প্রতিযোগিতা আর কালোবাজার বুঝিয়ে দেয়।",
-          "যেকোনো উইন্ডো বন্ধ করতে Esc চাপুন।"
+          "শুরুর স্ক্রিনে লোডিং বার, আর লেখা পড়া আরও সহজ।",
+          "আরবিতে টিউটোরিয়াল এখন ঠিকভাবে কাজ করে, আর আরও পাতায় Esc চাপলে পিছনে যাওয়া যায়।"
         ]
       }
     },
