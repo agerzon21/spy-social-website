@@ -226,7 +226,7 @@ const ptBR: HelpText = {
               : o.gnRewardsRules
                 ? 'Cada noite tem seus pacotes e ajustes: o (i) ao lado da noite mostra tudo.'
                 : 'Cada noite tem seus pacotes, ajustes e títulos. O (i) ao lado da noite mostra os pacotes e ajustes, e <b>Prêmios</b>, no cartão, mostra os títulos.',
-            'É grátis, e nada que você compra melhora suas chances. As regras completas: <gnr>regras da Noite de Jogos</gnr> (em inglês).',
+            'É grátis, e nada que você compra melhora suas chances. As regras completas: <gnr>regras da Noite de Jogos</gnr>.',
           ],
         },
         ...(o.launch
