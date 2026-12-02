@@ -394,6 +394,122 @@ export const NEWS: NewsEntry[] = [
     },
   },
   {
+    // DRAFT (stack-19, item origin): publish only after STACK-19 PUBLISHED (MON-LOG-1130.md). Until then this commit stays out of
+    // any push to main. Origin words = the app's (localization/translations/uniqueOrigin.ts). Play Effect is left out: effects ship OFF
+    // until the owner's 'effects ok'.
+    id: 'item-origin-dec-2',
+    date: 'December 2, 2026',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'New in the app: where every item came from',
+        body: 'Every item now shows its origin, so you can see how it came to be. Update when the app asks, or from the update bar on Home.',
+        points: [
+          'Each item shows its origin: Intercepted, Forged, Commissioned or Earned.',
+          'The Vault and Rare Finds have an Origin filter, so you can show only the items that came one way.',
+          'On a Unique item, Watch Reveal replays how it was revealed.',
+        ],
+      },
+      ru: {
+        title: 'Новое в приложении: откуда взялся каждый предмет',
+        body: 'Теперь у каждого предмета указано происхождение, так что видно, как он появился. Обновитесь, когда приложение предложит, или через полосу обновления на главном экране.',
+        points: [
+          'У каждого предмета указано происхождение: Перехвачен, Выкован, Пожалован или Заработан.',
+          'В «Тайнике» и «Редких находках» есть фильтр «Происхождение», чтобы показать только предметы, появившиеся одним путём.',
+          'У уникального предмета кнопка «Смотреть превращение» повторяет его раскрытие.',
+        ],
+      },
+      es: {
+        title: 'Novedad en la app: de dónde salió cada objeto',
+        body: 'Ahora cada objeto muestra su procedencia, así ves cómo llegó a existir. Actualiza cuando la app te lo pida, o desde la barra de actualización en Inicio.',
+        points: [
+          'Cada objeto muestra su procedencia: Interceptado, Forjado, Otorgado o Ganado.',
+          'La Bóveda y Rarezas tienen un filtro de Procedencia, para ver solo los objetos que llegaron de una misma manera.',
+          'En un objeto Único, Ver revelación repite cómo se reveló.',
+        ],
+      },
+      fr: {
+        title: 'Nouveau dans l’app : d’où vient chaque objet',
+        body: 'Chaque objet indique maintenant son origine, pour que tu voies comment il est apparu. Mets à jour quand l’app te le propose, ou depuis la barre de mise à jour sur l’accueil.',
+        points: [
+          'Chaque objet affiche son origine : Intercepté, Forgé, Attribué ou Gagné.',
+          'Le Coffre et les Trouvailles rares ont un filtre Origine, pour n’afficher que les objets arrivés d’une même façon.',
+          'Sur un objet Unique, Voir la révélation rejoue sa révélation.',
+        ],
+      },
+      'pt-BR': {
+        title: 'Novidade no app: de onde veio cada item',
+        body: 'Agora cada item mostra sua procedência, para você ver como ele surgiu. Atualize quando o app pedir, ou pela barra de atualização no Início.',
+        points: [
+          'Cada item mostra sua procedência: Interceptado, Forjado, Concedido ou Conquistado.',
+          'O Cofre e os Achados raros têm um filtro de Procedência, para mostrar só os itens que chegaram de uma mesma forma.',
+          'Num item Único, Ver revelação repete como ele foi revelado.',
+        ],
+      },
+      id: {
+        title: 'Baru di aplikasi: dari mana asal setiap item',
+        body: 'Sekarang setiap item menunjukkan asalnya, jadi kamu bisa lihat bagaimana item itu ada. Perbarui saat aplikasi memintanya, atau lewat bilah pembaruan di Beranda.',
+        points: [
+          'Setiap item menunjukkan asalnya: Disadap, Ditempa, Dianugerahkan, atau Diraih.',
+          'Brankas dan Temuan Langka punya filter Asal, untuk menampilkan hanya item yang datang dengan cara yang sama.',
+          'Pada item Unik, Tonton pengungkapan memutar ulang cara item itu diungkap.',
+        ],
+      },
+      'zh-Hans': {
+        title: '应用新功能：每件物品的来历',
+        body: '现在每件物品都会显示它的来历，你能看到它是怎么来的。应用提示时更新，或从主页上的更新栏更新。',
+        points: [
+          '每件物品都会显示来历：截获、锻造、授予或赢得。',
+          '宝库和稀有珍品新增“来历”筛选，可以只看以同一种方式得到的物品。',
+          '在唯一物品上，“观看揭晓”会重播它的揭晓过程。',
+        ],
+      },
+      hi: {
+        title: 'ऐप में नया: हर चीज़ कहाँ से आई',
+        body: 'अब हर चीज़ अपना मूल दिखाती है, ताकि आप देख सकें कि वह कैसे बनी। ऐप के पूछने पर अपडेट करें, या होम पर अपडेट बार से।',
+        points: [
+          'हर चीज़ अपना मूल दिखाती है: इंटरसेप्टेड, गढ़ा हुआ, प्रदत्त या अर्जित।',
+          'तिजोरी और दुर्लभ चीज़ों में मूल का फ़िल्टर है, ताकि आप सिर्फ़ वही चीज़ें देखें जो एक ही तरह से आईं।',
+          'अद्वितीय चीज़ पर “खुलासा देखें” उसका खुलासा दोबारा चलाता है।',
+        ],
+      },
+      ar: {
+        title: 'جديد في التطبيق: من أين جاءت كل قطعة',
+        body: 'تعرض كل قطعة الآن أصلها، فترون كيف نشأت. حدّثوا عندما يطلب التطبيق ذلك، أو من شريط التحديث في الشاشة الرئيسية.',
+        points: [
+          'تعرض كل قطعة أصلها: مُعترَض أو مُصاغ أو مَمنوح أو مُكتسَب.',
+          'في الخزنة والنوادر مرشّح «الأصل» لإظهار القطع التي جاءت بطريقة واحدة فقط.',
+          'في القطعة الفريدة، يعيد «مشاهدة الكشف» تشغيل كشفها.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপে নতুন: প্রতিটি জিনিস কোথা থেকে এল',
+        body: 'এখন প্রতিটি জিনিস তার উৎস দেখায়, তাই আপনি দেখতে পারেন সেটি কীভাবে এসেছে। অ্যাপ জানতে চাইলে আপডেট করুন, বা হোমের আপডেট বার থেকে।',
+        points: [
+          'প্রতিটি জিনিস তার উৎস দেখায়: ইন্টারসেপ্টেড, গড়া, প্রদত্ত বা অর্জিত।',
+          'ভল্ট আর দুর্লভ জিনিসে উৎসের ফিল্টার আছে, যাতে শুধু একইভাবে আসা জিনিসগুলো দেখা যায়।',
+          'অনন্য জিনিসে “প্রকাশ দেখুন” তার প্রকাশ আবার চালায়।',
+        ],
+      },
+    },
+  },
+  {
     id: 'update-nov-30',
     date: 'November 30, 2026',
     text: {
