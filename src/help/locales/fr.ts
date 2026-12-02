@@ -303,7 +303,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Puis-je jouer à SpySocial sur ordinateur ?",
         a: [
           "Tu peux te connecter sur play.spysocial.app avec le compte que tu as créé dans l'appli. Tu y retrouves ton agent, ton Coffre, le Marché noir et tes échanges.",
-          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : "Pour l'instant, jouer dans le navigateur n'est ouvert qu'aux testeurs et aux créateurs que nous invitons. Les autres peuvent se connecter et utiliser leur compte (Compte, ton agent, le Coffre, le Marché noir, les échanges, réglages, Comment jouer), et voient <b>Le jeu dans le navigateur arrive bientôt</b> là où une partie commencerait. Le jeu dans le navigateur s'ouvrira à tous plus tard, avec la version PC ; nous l'annoncerons.",
+          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre à 00 h 00 (heure de l'Est). Ensuite, il ne sera ouvert qu'aux testeurs et aux créateurs que nous invitons, puis à tous plus tard, avec la version PC ; nous l'annoncerons.",
           "Pas encore de compte ? Télécharge l'appli sur l'App Store ou Google Play et crée-le là.",
         ],
       },
@@ -807,7 +807,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               "<b>Quand ?</b> L’Intel et les objets sont réinitialisés le jeudi 3 décembre.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
-              "Le temps de membre offert pour le test prend fin à la réinitialisation. Les formules membre ouvrent à la vente au lancement complet. Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
+              `Le temps de membre offert pour le test prend fin à la réinitialisation. ${o.purchases ? '' : 'Les formules membre ouvrent à la vente au lancement complet. '}Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».`,
               "Tu penses qu'il y a un souci ? Écris à <email/> avec ton nom d'utilisateur.",
               "Le message s'affiche dans le Coffre, le Marché noir et les écrans d'échanges. Touche-le pour en savoir plus, ou touche X pour le masquer sur ce téléphone.",
             ],

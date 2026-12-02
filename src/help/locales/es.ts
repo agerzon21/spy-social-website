@@ -307,7 +307,7 @@ const es: HelpText = {
           q: "¿Puedo jugar a SpySocial en un ordenador?",
           a: [
             "Puedes iniciar sesión en play.spysocial.app con la cuenta que creaste en la app. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
-            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Por ahora, jugar en el navegador solo está abierto a los probadores y creadores que invitamos. Los demás pueden iniciar sesión y usar su cuenta (Cuenta, tu agente, la Bóveda, el Mercado Negro, intercambios, ajustes, Cómo jugar), y ven <b>Jugar en el navegador, muy pronto</b> donde empezaría una partida. El juego en el navegador se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
+            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
             "¿Aún no tienes cuenta? Descarga la app desde la App Store o Google Play y créala allí.",
           ],
         },
@@ -811,7 +811,7 @@ const es: HelpText = {
                 "<b>¿Cuándo?</b> Los Intel y objetos se reinician el jueves 3 de diciembre.",
                 "Conservas tu cuenta, tus amigos y tus paquetes, tu XP y tu nivel, tus logros, tus estadísticas, las notas de las partidas de práctica, todo lo que compraste en una tienda (membresías y compras incluidas) y los regalos y títulos de creadores. Los testers conservan el <b>Pin beta</b> y sus títulos de tester.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
-                "El tiempo de membresía dado para la prueba termina en el reinicio. Las membresías salen a la venta en el lanzamiento completo. Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».",
+                `El tiempo de membresía dado para la prueba termina en el reinicio. ${o.purchases ? '' : 'Las membresías salen a la venta en el lanzamiento completo. '}Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».`,
                 "¿Crees que algo salió mal? Escríbenos a <email/> con tu nombre de usuario.",
                 "El aviso aparece en la Bóveda, el Mercado Negro y las pantallas de intercambios. Tócalo para leer más, o toca la X para ocultarlo en ese teléfono.",
               ],
