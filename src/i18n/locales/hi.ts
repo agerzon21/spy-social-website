@@ -81,6 +81,7 @@ const hi: Strings = {
     archive: 'आर्काइव',
     shop: 'शॉप',
     lightMode: 'लाइट मोड',
+    siteMenu: { menu: 'SpySocial मेनू', game: 'गेम होम (खेलें)', site: 'होम (spysocial.app)', market: 'काला बाज़ार', archive: 'आर्काइव', help: 'मदद' },
   },
 
   footer: {

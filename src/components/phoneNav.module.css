@@ -90,6 +90,8 @@
 }
 .panel[data-open] { visibility: visible; clip-path: inset(0 0 -60px 0); transition-delay: 0s; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* An odd count (the Market's three places): the last one takes the whole row. */
+.grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tile {
   display: flex;
   flex-direction: column;
