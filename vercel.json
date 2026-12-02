@@ -313,6 +313,11 @@
       "permanent": false
     },
     {
+      "source": "/discord{/}?",
+      "destination": "https://discord.gg/B8MG3xrV6f",
+      "permanent": false
+    },
+    {
       "source": "/help{/}?",
       "destination": "/support",
       "permanent": true
