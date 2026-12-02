@@ -22,6 +22,7 @@ import { compact, fmt, pctText, useMarketLines, useMarketWords, type LoadState }
 import { CATEGORY_ICON } from './icons'
 import a from '../archive/archive.module.css'
 import { BETA_UNTIL_TOLD, lookOf } from '../../lib/archive'
+import { LIVE } from '../../lib/legalRelease'
 import { DisplayCase } from '../archive/DisplayCase'
 import { LiveBackdrop } from '../archive/LiveBackdrop'
 import { lineOf, marketPic, type MarketLines } from '../../lib/marketArt'
@@ -36,7 +37,9 @@ export function MarketPage({ head, children, movers = false }: { head?: MarketHe
   const { w } = useMarketWords()
   // From the first paint (site-qa-1113): the beta notice, with its sample-items line, until the server's answer says
   // otherwise; it used to arrive with the data and push the whole page down.
-  const beta = head ? head.phase === 'beta' : BETA_UNTIL_TOLD
+  // After the Dec 3 reset the server still says 'beta' (pinned until Dec 9): the site's post-reset switch ends the notice
+  // (LIVE.archiveBetaBanner, the Archive's and the Market's one beta-notice switch; THU-SITE-TIPS-QA-1202).
+  const beta = LIVE.archiveBetaBanner && (head ? head.phase === 'beta' : BETA_UNTIL_TOLD)
   const demo = head ? samplesShown(head) : BETA_UNTIL_TOLD
   return (
     <div className={`${a.page} ${s.page}`}>
