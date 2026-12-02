@@ -42,7 +42,7 @@ const ptBR: Strings = {
       notFound: 'Página não encontrada',
     },
     descriptions: {
-      beta: 'O Beta 2 terminou. Obrigado a todo mundo que jogou! O Beta 3, o último teste de jogo antes do lançamento do SpySocial, é na terça-feira, 24 de novembro. As inscrições abrem em breve: entre no nosso Discord para saber primeiro.',
+      beta: 'O Beta 3 terminou. Obrigado a todo mundo que jogou. O SpySocial já está na App Store e no Google Play. Entre no nosso Discord para as Noites de Jogo e as novidades.',
       ledger: "O registro público de cada colecionável do SpySocial: cada cópia e seu número. Qualquer pessoa pode conferir.",
       archive: "Cada Único do SpySocial registrado: imagem, número, atributos, como foi cunhado e cada venda, sem nomear nenhum jogador.",
       market: "Quanto vale cada item do SpySocial no Mercado Negro: preços a partir das trocas dos jogadores, o que mais sobe e cai e o mais negociado, sem nomear nenhum jogador.",
@@ -940,11 +940,11 @@ const ptBR: Strings = {
     hold: {
       eyebrow: 'Testes de jogo',
       /** The poster line; the page adds home.hero.titleMark after it. */
-      title: 'O Beta 2 terminou',
-      lede: 'Obrigado a todo mundo que jogou o Beta 2 e nos mandou bugs e ideias.',
-      label: 'Próximo: Beta 3',
-      note: 'O último teste de jogo antes do lançamento.',
-      soon: 'As inscrições abrem em breve. Entre no nosso Discord para saber primeiro.',
+      title: 'O Beta 3 terminou',
+      lede: 'Obrigado a todo mundo que jogou os betas e nos mandou bugs e ideias.',
+      label: 'Agora: nas lojas',
+      note: 'O SpySocial está na App Store e no Google Play.',
+      soon: 'Entre no nosso Discord para as Noites de Jogo e as novidades.',
     },
     eyebrow: 'Beta 2 · Teste ao vivo',
     title: 'Jogue primeiro',

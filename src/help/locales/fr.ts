@@ -801,7 +801,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           ...(o.resetDone ? [] : ["Ce que tu as maintenant dans une version de test sert à tester et sera effacé avant le lancement. Tes récompenses n'en dépendent pas, tant que tu gardes le même compte sauvegardé."]),
           "Pour porter le pin : <b>Compte</b>, <b>Modifier l'agent</b>, <b>Accessoires</b>, <b>Pin bêta</b>, <b>Enregistrer</b>.",
           "Il manque quelque chose ? Écris à <email/> avec ton nom d'utilisateur et l'e-mail utilisé pendant le test. Un compte invité n'est pas sur la liste : c'est souvent une question de compte différent.",
-          ...(o.resetDone ? [] : ["La Bêta 3 a lieu le mardi 24 novembre, de 20 h à 21 h, heure de l’Est des États-Unis (on peut rejoindre dès 19 h 30). Si l’e-mail de ta place parle du remerciement de 10 $ : joue au moins une partie ce soir-là et envoie le questionnaire avant le vendredi 27 novembre, 23 h 59 heure de l’Est, et les 10 $ arrivent par PayPal avant le 1er décembre. La Bêta 3 est ouverte à tous. Les 50 $ vont au rapport ou à l’idée la plus utile d’une personne qui a joué ce soir-là et envoyé le questionnaire, choisi par nous. Les paiements (10 $ et 50 $) sont réservés aux personnes de 18 ans ou plus."]),
+          ...(o.resetDone ? [] : ["La bêta 3 a eu lieu le mardi 24 novembre. Les $10 de remerciement ont été envoyés par PayPal avant le 1er décembre. Tu ne les as pas reçus ? Écris à support@spysocial.app avec ton pseudo et ton e-mail PayPal."]),
         ],
       },
       ...(o.resetDone ? [
