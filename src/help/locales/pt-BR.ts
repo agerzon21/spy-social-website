@@ -738,7 +738,7 @@ const ptBR: HelpText = {
               q: 'Por que as lojas estão fechadas?',
               a: [
                 'Pouco antes do lançamento, as lojas fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
-                'Elas reabrem logo depois do reset, cerca de uma hora mais tarde.',
+                'Elas reabrem assim que o reset termina, cerca de 2 horas depois de fechar.',
               ],
             },
             ]),

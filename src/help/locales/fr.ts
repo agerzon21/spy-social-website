@@ -734,7 +734,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             q: 'Pourquoi les boutiques sont-elles fermées ?',
             a: [
               "Juste avant le lancement, les boutiques ferment. L'appli affiche <b>Les boutiques rouvrent au lancement</b>.",
-              'Elles rouvrent juste après la réinitialisation, environ une heure plus tard.',
+              'Elles rouvrent dès la fin de la réinitialisation, environ 2 heures après leur fermeture.',
             ],
           },
           ]),
