@@ -1175,7 +1175,7 @@ export const LIVE = {
    * (its summary is the database's economy_incidents row I-1, copied in src/lib/transparency.ts). Turns on I-1 in the
    * transparency page's incidents. Set the day WI runs.
    */
-  launchResetIncident: false,
+  launchResetIncident: true, // THU-SITE-TEXT-1202 M2 (a): on with resetDone, after the post-GREEN economy_incidents read shows I-1
   /**
    * The transparency page (/transparency): what the monthly report covers and when the first one comes, the incidents
    * published so far, the rule changes. A skeleton until the first report (owner 2026-10-30: the first one on the 1st

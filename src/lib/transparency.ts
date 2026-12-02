@@ -24,7 +24,7 @@ const I1: PublishedIncident = {
   id: 'I-1',
   kind: 'reset',
   title: 'Pre-launch Intercept Intel',
-  published: 'the day of the reset',
+  published: 'December 3, 2026', // THU-SITE-TEXT-1202: the row's published_at day (UTC); summary and rule below = the row word for word (check on Thursday)
   summary:
     'Before launch, every Intercept opened while SpySocial was being tested was wiped, together with the copies it gave. The Intel those pre-launch copies were shredded for goes with them, and the Intel spent before launch on items the wipe took back is refunded. Intel from games, daily claims and streaks stays.',
   rule: 'Per account, from its Intel rows before the wipe: Intel spent on items and requisitions comes back; Intel made by shredding pre-launch copies is taken back, never below 0.',
@@ -64,10 +64,25 @@ const I3: PublishedIncident = {
   rule: 'Per account: the sum of its Black Market Intel rows is reversed, so its wallet stands as if it had never used the market; never below 0. What a wallet could not pay at once is taken after the pre-launch refunds.',
 }
 
+/**
+ * B1's incident "Launch fresh start" (app server 20261201958100_prelaunch_intel_zero, D1 zero; its id is the next
+ * economy_incident_no, so I-4 if nothing else was published first): word for word the economy_incidents row. Shown with I-1
+ * (LIVE.launchResetIncident). THU-SITE-TEXT-1202: on Thursday set id and published from the row; drop it if B1 wrote no row.
+ */
+const LAUNCH_FRESH_START: PublishedIncident = {
+  id: 'I-4',
+  kind: 'reset',
+  title: 'Launch fresh start',
+  published: 'December 3, 2026',
+  summary:
+    'Right before launch, every account\'s Intel was set to 0, so that testers and new players start launch day equal. This includes the Intel earned by playing while SpySocial was being tested (games, daily rewards and streaks). Streaks start again from day 0, and streak milestones can be earned again. Intel was never sold.',
+  rule: 'Per account: one reset row takes its Intel to 0 (never below); the streak goes back to day 0 (the best streak is kept); streak milestone claims are archived; unclaimed daily rewards from before launch pay no Intel.',
+}
+
 /** Newest first. */
 export const PUBLISHED_INCIDENTS: PublishedIncident[] = [
+  ...(LIVE.launchResetIncident ? [LAUNCH_FRESH_START, I1] : []),
   I3,
-  ...(LIVE.launchResetIncident ? [I1] : []),
   ...(LIVE.coverage1110 ? [I2] : []),
 ]
 
