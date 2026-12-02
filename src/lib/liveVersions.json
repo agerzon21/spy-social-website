@@ -6,64 +6,64 @@
       "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "The tutorial now takes just a few minutes, and Back to How to Play takes you right there.",
-          "Screen readers work better during games.",
-          "The Black Market tells you how to open Offers and Listings if your birth year is missing.",
-          "Friendlier messages for trades, codes and busy moments."
+          "A new loading screen: a yellow bar fills while the game starts.",
+          "Clearer colors make text easier to read.",
+          "The early-access note now lists exactly what resets.",
+          "Safer sign-in with Discord and other accounts."
         ],
         "es": [
-          "El tutorial ahora dura solo unos minutos, y Volver a Cómo jugar te lleva directo ahí.",
-          "Los lectores de pantalla funcionan mejor durante las partidas.",
-          "El Mercado Negro te explica cómo abrir Ofertas y Anuncios si falta tu año de nacimiento.",
-          "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
+          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
+          "Colores más claros hacen el texto más fácil de leer.",
+          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
+          "Inicio de sesión más seguro con Discord y otras cuentas."
         ],
         "fr": [
-          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t’y ramène directement.",
-          "Les lecteurs d’écran fonctionnent mieux pendant les parties.",
-          "Le Marché noir t’explique comment ouvrir Offres et Ventes s’il manque ton année de naissance.",
-          "Des messages plus clairs pour les échanges, les codes et les moments chargés."
+          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
+          "Des couleurs plus nettes rendent le texte plus lisible.",
+          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
+          "Connexion plus sûre avec Discord et d'autres comptes."
         ],
         "pt-BR": [
-          "O tutorial agora leva só alguns minutos, e Voltar para Como jogar leva você direto para lá.",
-          "Leitores de tela funcionam melhor durante as partidas.",
-          "O Mercado Negro explica como abrir Ofertas e Anúncios se faltar seu ano de nascimento.",
-          "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
+          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
+          "Cores mais nítidas deixam o texto mais fácil de ler.",
+          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
+          "Login mais seguro com o Discord e outras contas."
         ],
         "id": [
-          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara bermain langsung membawamu ke sana.",
-          "Pembaca layar bekerja lebih baik selama permainan.",
-          "Pasar Gelap menjelaskan cara membuka Penawaran dan Jualan jika tahun lahirmu belum diisi.",
-          "Pesan yang lebih ramah untuk pertukaran, kode, dan saat server sibuk."
+          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
+          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
+          "Catatan akses awal kini menyebut persis apa yang direset.",
+          "Masuk lebih aman dengan Discord dan akun lain."
         ],
         "zh-Hans": [
-          "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
-          "对局中的读屏功能更好用了。",
-          "如果缺少出生年份，黑市会告诉你如何打开“我的报价”和“我的在售”。",
-          "交易、兑换码和繁忙时段的提示更友好。"
+          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
+          "更清晰的配色让文字更易读。",
+          "抢先体验说明现在会准确列出哪些内容会被重置。",
+          "使用 Discord 等账号登录更安全。"
         ],
         "ar": [
-          "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
-          "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
-          "السوق السوداء تشرح لك كيف تفتح «عروضي» و«معروضاتي» إن لم تُدخل سنة ميلادك.",
-          "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
+          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
+          "ألوان أوضح تجعل النص أسهل في القراءة.",
+          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
+          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
         ],
         "ru": [
-          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к „Как играть“» сразу ведёт туда.",
-          "Программы чтения с экрана стали лучше работать во время игры.",
-          "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
-          "Сообщения об обменах, кодах и перегрузке стали понятнее."
+          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
+          "Более чёткие цвета сделали текст проще для чтения.",
+          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
+          "Вход через Discord и другие аккаунты стал безопаснее."
         ],
         "hi": [
-          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें” पर वापस जाएँ बटन सीधे वहीं ले जाता है।",
-          "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
-          "जन्म का साल न होने पर काला बाज़ार बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
-          "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
+          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
+          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
+          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
+          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন”-এ ফিরে যান বোতাম সোজা সেখানে নিয়ে যায়।",
-          "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
-          "জন্মসাল না থাকলে কালোবাজার জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
-          "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
+          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
+          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
+          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
+          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
         ]
       }
     },
@@ -72,64 +72,64 @@
       "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "The tutorial now takes just a few minutes, and Back to How to Play takes you right there.",
-          "Screen readers work better during games.",
-          "The Black Market tells you how to open Offers and Listings if your birth year is missing.",
-          "Friendlier messages for trades, codes and busy moments."
+          "A new loading screen: a yellow bar fills while the game starts.",
+          "Clearer colors make text easier to read.",
+          "The early-access note now lists exactly what resets.",
+          "Safer sign-in with Discord and other accounts."
         ],
         "es": [
-          "El tutorial ahora dura solo unos minutos, y Volver a Cómo jugar te lleva directo ahí.",
-          "Los lectores de pantalla funcionan mejor durante las partidas.",
-          "El Mercado Negro te explica cómo abrir Ofertas y Anuncios si falta tu año de nacimiento.",
-          "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
+          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
+          "Colores más claros hacen el texto más fácil de leer.",
+          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
+          "Inicio de sesión más seguro con Discord y otras cuentas."
         ],
         "fr": [
-          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t’y ramène directement.",
-          "Les lecteurs d’écran fonctionnent mieux pendant les parties.",
-          "Le Marché noir t’explique comment ouvrir Offres et Ventes s’il manque ton année de naissance.",
-          "Des messages plus clairs pour les échanges, les codes et les moments chargés."
+          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
+          "Des couleurs plus nettes rendent le texte plus lisible.",
+          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
+          "Connexion plus sûre avec Discord et d'autres comptes."
         ],
         "pt-BR": [
-          "O tutorial agora leva só alguns minutos, e Voltar para Como jogar leva você direto para lá.",
-          "Leitores de tela funcionam melhor durante as partidas.",
-          "O Mercado Negro explica como abrir Ofertas e Anúncios se faltar seu ano de nascimento.",
-          "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
+          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
+          "Cores mais nítidas deixam o texto mais fácil de ler.",
+          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
+          "Login mais seguro com o Discord e outras contas."
         ],
         "id": [
-          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara bermain langsung membawamu ke sana.",
-          "Pembaca layar bekerja lebih baik selama permainan.",
-          "Pasar Gelap menjelaskan cara membuka Penawaran dan Jualan jika tahun lahirmu belum diisi.",
-          "Pesan yang lebih ramah untuk pertukaran, kode, dan saat server sibuk."
+          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
+          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
+          "Catatan akses awal kini menyebut persis apa yang direset.",
+          "Masuk lebih aman dengan Discord dan akun lain."
         ],
         "zh-Hans": [
-          "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
-          "对局中的读屏功能更好用了。",
-          "如果缺少出生年份，黑市会告诉你如何打开“我的报价”和“我的在售”。",
-          "交易、兑换码和繁忙时段的提示更友好。"
+          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
+          "更清晰的配色让文字更易读。",
+          "抢先体验说明现在会准确列出哪些内容会被重置。",
+          "使用 Discord 等账号登录更安全。"
         ],
         "ar": [
-          "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
-          "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
-          "السوق السوداء تشرح لك كيف تفتح «عروضي» و«معروضاتي» إن لم تُدخل سنة ميلادك.",
-          "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
+          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
+          "ألوان أوضح تجعل النص أسهل في القراءة.",
+          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
+          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
         ],
         "ru": [
-          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к „Как играть“» сразу ведёт туда.",
-          "Программы чтения с экрана стали лучше работать во время игры.",
-          "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
-          "Сообщения об обменах, кодах и перегрузке стали понятнее."
+          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
+          "Более чёткие цвета сделали текст проще для чтения.",
+          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
+          "Вход через Discord и другие аккаунты стал безопаснее."
         ],
         "hi": [
-          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें” पर वापस जाएँ बटन सीधे वहीं ले जाता है।",
-          "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
-          "जन्म का साल न होने पर काला बाज़ार बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
-          "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
+          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
+          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
+          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
+          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন”-এ ফিরে যান বোতাম সোজা সেখানে নিয়ে যায়।",
-          "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
-          "জন্মসাল না থাকলে কালোবাজার জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
-          "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
+          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
+          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
+          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
+          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
         ]
       }
     },
