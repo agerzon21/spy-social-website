@@ -137,6 +137,7 @@ export function TraitList({ traits, lang, onActive, children }: { traits: Trait[
                 className={p.traitBtn}
                 aria-expanded={open?.key === t.key && !open.all}
                 aria-controls={open?.key === t.key ? popId : undefined}
+                aria-describedby={open?.key === t.key && !open.all ? popId : undefined}
                 aria-label={t.descs ? `${t.label}: ${t.value}` : `${pw.seeAll(t.label)}. ${t.value}`}
                 onFocus={(e) => e.currentTarget.matches(':focus-visible') && place(t.key, false)}
                 onBlur={closeSoon}
@@ -150,6 +151,7 @@ export function TraitList({ traits, lang, onActive, children }: { traits: Trait[
                   className={p.allBtn}
                   aria-expanded={open?.key === t.key && open.all}
                   aria-controls={open?.key === t.key ? popId : undefined}
+                  aria-describedby={open?.key === t.key && open.all ? popId : undefined}
                   onClick={() => (open?.key === t.key && open.all ? close() : place(t.key, true, true))}
                 >
                   {t.allLabel}
@@ -170,7 +172,7 @@ export function TraitList({ traits, lang, onActive, children }: { traits: Trait[
       {active && open ? (
         <div
           id={popId}
-          role="region"
+          role="tooltip"
           aria-label={active.descs ? (open.all && active.allLabel ? active.allLabel : `${active.label}: ${active.value}`) : pw.seeAll(active.label)}
           className={p.pop}
           style={{ top: open.top - 1, '--caret': `${open.x}px` } as React.CSSProperties}
@@ -291,19 +293,23 @@ function AnimModal({ src, label, lang, onClose }: { src: string; label: string; 
   const frame = useRef<HTMLIFrameElement>(null)
   const box = useRef<HTMLDivElement>(null)
 
+  // The page behind is inert while the dialog is open (no focus, no reading), and doesn't scroll.
   useLayoutEffect(() => {
     closeBtn.current?.focus()
     const was = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const root = document.getElementById('root')
+    root?.setAttribute('inert', '')
     return () => {
       document.body.style.overflow = was
+      root?.removeAttribute('inert')
     }
   }, [])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
-      // Focus stays in the dialog: its close button and the frame.
-      if (e.key === 'Tab' && box.current && !box.current.contains(document.activeElement)) {
+      // Focus stays in the dialog: its close button is its one stop (the frame is out of the tab order).
+      if (e.key === 'Tab') {
         e.preventDefault()
         closeBtn.current?.focus()
       }
@@ -314,6 +320,8 @@ function AnimModal({ src, label, lang, onClose }: { src: string; label: string; 
       if (!d || d.type !== 'spysocial-embed') return
       if (d.event === 'ready' || d.event === 'started') setState('ready')
       else if (d.event === 'error') setState('error')
+      // Escape pressed inside the frame (its focus is its own): the embed asks to close.
+      else if (d.event === 'close') onClose()
     }
     window.addEventListener('keydown', key)
     window.addEventListener('message', msg)
@@ -336,7 +344,7 @@ function AnimModal({ src, label, lang, onClose }: { src: string; label: string; 
           </button>
         </div>
         <div className={p.frameBox}>
-          {state !== 'error' ? <iframe ref={frame} src={src} title={label} allow="autoplay" loading="eager" className={p.frame} /> : null}
+          {state !== 'error' ? <iframe ref={frame} src={src} title={label} allow="autoplay" loading="eager" tabIndex={-1} className={p.frame} /> : null}
           {state === 'loading' ? <span className={p.spinner} aria-hidden /> : null}
           {state === 'error' ? (
             <p className={p.frameError} role="status">

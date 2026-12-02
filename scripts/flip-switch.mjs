@@ -16,6 +16,8 @@ const SWITCHES = {
   webSignIn: { live: [['webSignIn', true]], day: null, step: 'Dec 8 web release (E6b)' },
   // archive-item-plus-1202: the Archive's Vault effect row, in the first site push after the app's stack-20 (effects on) is on phones.
   archiveVaultEffect: { live: [['archiveVaultEffect', true]], day: null, step: 'after stack-20 on phones' },
+  // archive-beta-banner-1202: the Archive's beta banner off in the post-reset site push (Thursday, Dec 3).
+  archiveBetaBanner: { live: [['archiveBetaBanner', false]], day: null, step: 'Dec 3 post-reset site push' },
   codes: { live: [['membershipCodes', false], ['codesNoMembership', true]], day: 'CODES_NO_MEMBERSHIP_DAY', step: '11S' },
   // guest-save-before-buy-1120: the day round 14 is PUBLISHED (a guest saves before buying a membership); --day = that day.
   // safety-g6g8-1120: the day 20261231999727 cs_auto_preserve_1120 is applied live; --day = that day. Privacy only.

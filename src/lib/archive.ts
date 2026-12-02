@@ -237,14 +237,42 @@ export function loadArchiveData(code: LangCode | string): Promise<ArchiveData | 
  * (/archive/art/..., a committed file first) and /archive/live/index.json lists them. Merged into the indexes below;
  * slow or missing (a local build, Storage down): nothing extra, the committed pictures and "Picture coming soon".
  */
-export type LiveCopy = { f?: string; art?: 1; scene?: 1; item?: 1; worn?: 1; motion?: string[]; og?: string }
+export type LiveCopy = { f?: string; art?: 1; scene?: 1; item?: 1; worn?: 1; motion?: string[]; og?: string; t?: string }
 const LIVE_WAIT_MS = 3000
+
+/**
+ * The Dec 3 reset (sites-after-reset-1202, coordinator: RESET_AT 2026-12-03T15:00:00Z): the beta chain is archived and
+ * serials restart at #1, so a beta copy's picture (u-<item>-<serial>) would stand in for a new copy with the same item
+ * and number. From the reset on, every copy the Archive lists was minted after it, so no beta picture is used: the
+ * committed u-* pictures (all beta's; scripts/archive-autorender/drop-beta.py removes them in the post-reset push) and
+ * the job's entries drawn before it (live index `t`) are left out, and a key the committed files still hold is left
+ * out even when the job drew it again (the committed file would be served at that address). Until its new picture is
+ * drawn, a copy shows its own name and colour on the plain card (ownArtOf).
+ */
+export const ARCHIVE_RESET_AT = '2026-12-03T15:00:00Z'
+const afterReset = () => Date.now() >= Date.parse(ARCHIVE_RESET_AT)
+const isCopyKey = (k: string) => /^u-[a-z0-9_]+-\d+(-[mf])?$/.test(k)
+/** A committed file's key, kept unless the reset has passed (a copy's key: u-<item>-<serial>, worn -m / -f). */
+const keepCommitted = (k: string) => !(afterReset() && isCopyKey(k))
+/** The committed copies' keys (u-<item>-<serial>) of every picture kind, as loaded (the live index's guard). */
+const committedCopies = new Set<string>()
+const noteCommitted = (keys: Iterable<string>) => {
+  for (const k of keys) if (isCopyKey(k)) committedCopies.add(k.replace(/-[mf]$/, ''))
+}
 let liveCache: Promise<Record<string, LiveCopy>> | null = null
 export function loadLiveIndex(): Promise<Record<string, LiveCopy>> {
   if (!liveCache) {
     const read = early('/archive/live/index.json')
       .then((r) => (r.ok ? (r.json() as Promise<{ copies?: Record<string, LiveCopy> }>) : null))
       .then((j) => (j && typeof j.copies === 'object' && j.copies ? j.copies : {}))
+      .then((copies) => {
+        if (!afterReset()) return copies
+        // After the reset: only pictures drawn since (t), never a key the committed (beta) files still serve.
+        const at = Date.parse(ARCHIVE_RESET_AT)
+        const kept: Record<string, LiveCopy> = {}
+        for (const [k, c] of Object.entries(copies)) if (c && typeof c.t === 'string' && Date.parse(c.t) >= at && !committedCopies.has(k)) kept[k] = c
+        return kept
+      })
       .catch(() => ({}))
     liveCache = Promise.race([read, new Promise<Record<string, LiveCopy>>((ok) => setTimeout(() => ok({}), LIVE_WAIT_MS))])
   }
@@ -259,7 +287,12 @@ export function loadArtIndex(): Promise<Set<string>> {
     const committed = early('/archive/art/index.json')
       .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
       .catch(() => [] as string[])
-    artCache = Promise.all([committed, loadLiveIndex()])
+      .then((keys) => {
+        noteCommitted(keys)
+        return keys.filter(keepCommitted)
+      })
+    artCache = committed
+      .then((keys) => Promise.all([keys, loadLiveIndex()]))
       .then(([keys, live]) => new Set([...keys, ...liveKeys(live, (c) => c.art)]))
       .catch(() => new Set<string>())
   }
@@ -291,12 +324,21 @@ export function loadLookIndex(): Promise<Looks> {
     const keys = (path: string) =>
       early(path)
         .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
-        .then((k) => new Set(k))
+        .then((k) => {
+          noteCommitted(k)
+          return new Set(k.filter(keepCommitted))
+        })
         .catch(() => new Set<string>())
     const motion = early('/archive/motion/index.json')
       .then((r) => (r.ok ? (r.json() as Promise<Record<string, string[]>>) : {}))
+      .then((m) => {
+        noteCommitted(Object.keys(m))
+        return Object.fromEntries(Object.entries(m).filter(([k]) => keepCommitted(k))) as Record<string, string[]>
+      })
       .catch(() => ({}))
-    lookCache = Promise.all([keys('/archive/item/index.json'), keys('/archive/worn/index.json'), keys('/archive/scene/index.json'), motion, loadLiveIndex()]).then(
+    const files = Promise.all([keys('/archive/item/index.json'), keys('/archive/worn/index.json'), keys('/archive/scene/index.json'), motion])
+    // The committed keys are noted before the live index is read (its guard).
+    lookCache = files.then(([item, worn, scene, motion]) => Promise.all([item, worn, scene, motion, loadArtIndex().then(() => loadLiveIndex())])).then(
       ([item, worn, scene, motion, live]) => {
         // The job's pictures join the committed ones (a committed key keeps its own entry).
         for (const k of liveKeys(live, (c) => c.item)) item.add(k)

@@ -7,9 +7,14 @@ import { fmt, setBadge, useArchive } from './useArchive'
 import { originsWords, showsOrigins } from './origins'
 import s from './archive.module.css'
 
-/** The beta chain's notice (the server's; the page's words for it). Shown from the first paint until the server names another chain (site-qa-1113). */
+/**
+ * The beta chain's notice (the server's; the page's words for it). Shown from the first paint until the server names
+ * another chain (site-qa-1113), and only while LIVE.archiveBetaBanner is on (sites-after-reset-1202: the server keeps
+ * saying 'beta' after the Dec 3 reset, so the site's switch ends it).
+ */
 export function BetaNotice({ chain }: { chain?: string }) {
   const { w } = useArchive()
+  if (!LIVE.archiveBetaBanner) return null
   if (chain === undefined ? !BETA_UNTIL_TOLD : chain !== 'beta') return null
   return (
     <p className={s.notice} role="note">
