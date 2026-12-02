@@ -769,7 +769,7 @@ const ptBR: HelpText = {
             ...(o.testerGiftGame
               ? [
                 o.resetDone
-                  ? 'Elas foram adicionadas quando a 2.2 saiu e são suas. Todos da lista de testadores ganharam o <b>Pin beta</b> e o título <b>Beta tester</b>. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após atualizar.'
+                  ? 'Elas foram adicionadas no reset e são suas. Todos da lista de testadores ganharam o <b>Pin beta</b> e o título <b>Beta tester</b>. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o reset.'
                   : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas. Todos da lista de testadores ganham o <b>Pin beta</b> e o título <b>Beta tester</b>.',
                 o.resetDone
                   ? "Quem terminou pelo menos uma partida com outros jogadores até o reset (jogada até o fim, em qualquer sala, então aparece nas Estatísticas; partidas de treino não contam) também ganhou o título <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro."
@@ -780,7 +780,7 @@ const ptBR: HelpText = {
               ]
               : [
                 o.resetDone
-                  ? 'Elas foram adicionadas quando a 2.2 saiu e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após atualizar.'
+                  ? 'Elas foram adicionadas no reset e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro. Um cartão de agradecimento aparece quando você abre o app pela primeira vez após o reset.'
                   : 'Elas chegam quando a 2.2 sair nas lojas, num cartão de agradecimento quando você abre o app, e são suas: o <b>Pin beta</b>, os títulos <b>Beta tester</b> e <b>Tester de campo</b>, 10 interceptações de cada nível e 1 mês como membro.',
               ]),
             ...(o.resetDone ? [] : ['O que você tem agora numa versão de teste é para testar e será apagado antes do lançamento. Suas recompensas não dependem disso, desde que você continue na mesma conta salva.']),
@@ -794,8 +794,8 @@ const ptBR: HelpText = {
             id: 'after-launch-reset',
             q: "Para onde foram meu Intel e meus itens da beta?",
             a: [
-              "No reset, tudo das versões de teste foi apagado: Intel, interceptações, itens, ofertas do Mercado Negro, trocas e assinaturas de teste. Todo mundo começou do zero. As sequências diárias recomeçaram do dia 0." + (o.gnRewards ? " O Intel da Noite de Jogos que você ganhou voltou inteiro, mesmo que tenha gastado, e seus títulos ★ ficaram." : ''),
-              "Continuam com você sua conta, seus amigos, seus pacotes, XP, nível, conquistas, estatísticas, títulos ganhos com códigos e o que você comprou na loja. Se você estava na lista de testadores, o <b>Pin beta</b> e o título <b>Beta tester</b> foram concedidos de novo (o de <b>Tester de campo</b> também, se você jogou uma partida contada antes do reset), e você recebeu as recompensas de agradecimento.",
+              "No reset, tudo das versões de teste foi apagado: Intel, interceptações, itens, ofertas do Mercado Negro, trocas e assinaturas de teste. Todo mundo começou do zero. As sequências diárias recomeçaram do dia 0, os protetores de sequência foram zerados e a numeração dos colecionáveis recomeçou do nº 1." + (o.gnRewards ? " O Intel da Noite de Jogos que você ganhou voltou inteiro, mesmo que tenha gastado, e seus títulos ★ ficaram." : ''),
+              "Continuam com você sua conta, seus amigos, seus pacotes, XP, nível, conquistas do jogo, estatísticas, títulos ganhos com códigos e o que você comprou na loja. Se você estava na lista de testadores, o <b>Pin beta</b> e o título <b>Beta tester</b> foram concedidos de novo (o de <b>Tester de campo</b> também, se você jogou uma partida contada antes do reset), e você recebeu as recompensas de agradecimento.",
               "Acha que algo está errado? Escreva para <email/> com seu nome de usuário.",
             ],
           },

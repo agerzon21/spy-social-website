@@ -765,7 +765,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           ...(o.testerGiftGame
             ? [
               o.resetDone
-                ? "Elles ont été ajoutées à la sortie de la 2.2 et restent à toi. Tous les testeurs de la liste ont reçu le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la mise à jour."
+                ? "Elles ont été ajoutées lors de la réinitialisation et restent à toi. Tous les testeurs de la liste ont reçu le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la réinitialisation."
                 : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi. Tous les testeurs de la liste reçoivent le <b>Pin bêta</b> et le titre <b>« Équipe bêta »</b>.",
               o.resetDone
                 ? "Les testeurs qui ont terminé au moins une partie avec d'autres joueurs d’ici la réinitialisation (jouée jusqu'au bout, dans n'importe quel salon, donc visible dans leurs Stats ; les parties d'entraînement ne comptent pas) ont aussi reçu le titre <b>« Testeur de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre."
@@ -776,7 +776,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             ]
             : [
               o.resetDone
-                ? "Elles ont été ajoutées à la sortie de la 2.2 et restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Testeur de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la mise à jour."
+                ? "Elles ont été ajoutées lors de la réinitialisation et restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Testeur de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre. Une carte de remerciement s'affiche à ta première ouverture de l'appli après la réinitialisation."
                 : "Elles arrivent à la sortie de la 2.2 sur les stores, sur une carte de remerciement à l'ouverture de l'appli, et elles restent à toi : le <b>Pin bêta</b>, les titres <b>« Équipe bêta »</b> et <b>« Test de terrain »</b>, 10 interceptions de chaque niveau et 1 mois en tant que membre.",
             ]),
           ...(o.resetDone ? [] : ["Ce que tu as maintenant dans une version de test sert à tester et sera effacé avant le lancement. Tes récompenses n'en dépendent pas, tant que tu gardes le même compte sauvegardé."]),
@@ -790,8 +790,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
           id: 'after-launch-reset',
           q: "Où sont passés mes Intel et objets de la bêta ?",
           a: [
-            "À la réinitialisation, tout ce qui venait des versions de test a été effacé : Intel, interceptions, objets, offres du Marché noir, échanges et abonnements de test. Tout le monde est reparti de zéro. Les séries quotidiennes sont reparties du jour 0." + (o.gnRewards ? " L'Intel de soirée jeux que tu as gagné est revenu en entier, même si tu l'avais dépensé, et tes titres ★ sont restés." : ''),
-            "Tu gardes ton compte, tes amis, tes packs, ton XP, ton niveau, tes succès, tes stats, les titres obtenus par code et ce que tu as acheté en boutique. Si tu étais sur la liste des testeurs, ton <b>Pin bêta</b> et ton titre <b>Équipe bêta</b> t'ont été attribués de nouveau (le titre <b>Testeur de terrain</b> aussi, si tu as joué une partie comptée avant la réinitialisation), et tu as reçu tes récompenses de remerciement.",
+            "À la réinitialisation, tout ce qui venait des versions de test a été effacé : Intel, interceptions, objets, offres du Marché noir, échanges et abonnements de test. Tout le monde est reparti de zéro. Les séries quotidiennes sont reparties du jour 0, les gels de série ont été remis à zéro et la numérotation des objets de collection est repartie du n° 1." + (o.gnRewards ? " L'Intel de soirée jeux que tu as gagné est revenu en entier, même si tu l'avais dépensé, et tes titres ★ sont restés." : ''),
+            "Tu gardes ton compte, tes amis, tes packs, ton XP, ton niveau, tes succès de jeu, tes stats, les titres obtenus par code et ce que tu as acheté en boutique. Si tu étais sur la liste des testeurs, ton <b>Pin bêta</b> et ton titre <b>Équipe bêta</b> t'ont été attribués de nouveau (le titre <b>Testeur de terrain</b> aussi, si tu as joué une partie comptée avant la réinitialisation), et tu as reçu tes récompenses de remerciement.",
             "Un problème ? Écris à <email/> avec ton nom d'utilisateur.",
           ],
         },

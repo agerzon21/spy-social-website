@@ -799,7 +799,7 @@ const en: HelpText = {
             ...(o.testerGiftGame
               ? [
                 o.resetDone
-                  ? 'They were added when 2.2 came out and are yours to keep. Everyone on the tester list got the <b>Beta Pin</b> and the <b>Beta Tester</b> title. A thank-you card shows when you first open the app after updating.'
+                  ? 'They were added at the reset and are yours to keep. Everyone on the tester list got the <b>Beta Pin</b> and the <b>Beta Tester</b> title. A thank-you card shows the first time you open the app after the reset.'
                   : 'They arrive when 2.2 releases on the stores, on a thank-you card when you open the app, and they’re yours to keep. Everyone on the tester list gets the <b>Beta Pin</b> and the <b>Beta Tester</b> title.',
                 o.resetDone
                   ? "Testers who finished at least one game with other players before the reset (played to the end, in any room, so it shows in their Stats; Practice Games don’t count) also got the <b>Field Tester</b> title, 10 Intercepts of each tier and 1 month of membership."
@@ -810,7 +810,7 @@ const en: HelpText = {
               ]
               : [
                 o.resetDone
-                  ? 'They were added when 2.2 came out and are yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership. A thank-you card shows when you first open the app after updating.'
+                  ? 'They were added at the reset and are yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership. A thank-you card shows the first time you open the app after the reset.'
                   : 'They arrive when 2.2 releases on the stores, on a thank-you card when you open the app, and they’re yours to keep: the <b>Beta Pin</b>, the <b>Beta Tester</b> and <b>Field Tester</b> titles, 10 Intercepts of each tier and 1 month of membership.',
               ]),
             ...(o.resetDone ? [] : ['What you hold in a test version now is for testing and is wiped before launch. Your rewards don’t depend on it, as long as you keep the same saved account.']),
@@ -824,8 +824,8 @@ const en: HelpText = {
             id: 'after-launch-reset',
             q: "Where did my beta Intel and items go?",
             a: [
-              "At the reset, everything from the test versions was wiped: Intel, Intercepts, items, Black Market deals, trades and test memberships. Everyone started from scratch. Daily streaks restarted at day 0." + (o.gnRewards ? " The Game Night Intel you earned came back in full, even if you spent it, and your ★ titles stayed." : ''),
-              "Your account, friends, packs, XP, level, achievements, stats, titles from codes and anything you bought in a store stayed. If you were on the tester list, your <b>Beta Pin</b> and <b>Beta Tester</b> title were re-granted (<b>Field Tester</b> too, if you played a counted game before the reset), and you got your thank-you rewards.",
+              "At the reset, everything from the test versions was wiped: Intel, Intercepts, items, Black Market deals, trades and test memberships. Everyone started from scratch. Daily streaks restarted at day 0, streak freezes were reset, and collectible numbers started again from #1." + (o.gnRewards ? " The Game Night Intel you earned came back in full, even if you spent it, and your ★ titles stayed." : ''),
+              "Your account, friends, packs, XP, level, game achievements, stats, titles from codes and anything you bought in a store stayed. If you were on the tester list, your <b>Beta Pin</b> and <b>Beta Tester</b> title were re-granted (<b>Field Tester</b> too, if you played a counted game before the reset), and you got your thank-you rewards.",
               "Think something is wrong? Email <email/> with your username.",
             ],
           },

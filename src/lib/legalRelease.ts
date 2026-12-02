@@ -1648,6 +1648,7 @@ export const LIVE = {
    * the Game Night Rules, Terms, Privacy, Transparency I-3 and the News reset entry tell the reset in the past tense now, not at the full launch
    * (LIVE.launchSite still does it too: RESET_DONE below). Legal text, so RESET_DONE_DAY moves both Last Updated dates. OFF until the reset is green;
    * then node scripts/flip-switch.mjs resetDone --day "December 3, 2026". Off again the same way if the reset is rolled back.
+   * THU-SITE-TEXT-1202 (M1): that flip (and its --undo) also sets intelZero1117, so Terms and Privacy say Intel from games went to 0.
    */
   resetDone: false,
   /**
@@ -2505,7 +2506,7 @@ export const COVERAGE_1116_DAY = 'November 16, 2026'
 export const HEAVY_READS_DAY = 'November 18, 2026'
 export const COMMUNITY_SEARCH_DAY = 'November 18, 2026'
 /** intel-zero-1117: LIVE.intelZero1117's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). Before December 7, 2026. */
-export const INTEL_ZERO_1117_DAY = 'November 30, 2026'
+export const INTEL_ZERO_1117_DAY = 'December 3, 2026' // THU-SITE-TEXT-1202: goes on with resetDone (flip-switch resetDone sets both)
 /** reset-done-1128: LIVE.resetDone's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (the day the reset ran and the site went up with the past tense; set by flip-switch --day). */
 export const RESET_DONE_DAY = 'December 3, 2026'
 /** howto-truth-1117: LIVE.gnRewardsRules's day, the Game Night Rules' Last Updated (row 83's apply day; set by flip-switch --day). Never earlier than November 20, 2026. legal-gn-1117: also in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED. */

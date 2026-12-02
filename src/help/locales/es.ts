@@ -769,7 +769,7 @@ const es: HelpText = {
             ...(o.testerGiftGame
               ? [
                 o.resetDone
-                  ? 'Se añadieron cuando salió la 2.2 y son tuyas. Todos los de la lista de testers recibieron el <b>Pin beta</b> y el título <b>Tester beta</b>. La primera vez que abres la app tras actualizar aparece una tarjeta de agradecimiento.'
+                  ? 'Se añadieron en el reinicio y son tuyas. Todos los de la lista de testers recibieron el <b>Pin beta</b> y el título <b>Tester beta</b>. La primera vez que abres la app tras el reinicio aparece una tarjeta de agradecimiento.'
                   : 'Llegan cuando la 2.2 sale en las tiendas, en una tarjeta de agradecimiento al abrir la app, y son tuyas. Todos los de la lista de testers reciben el <b>Pin beta</b> y el título <b>Tester beta</b>.',
                 o.resetDone
                   ? "Quienes terminaron al menos una partida con otros jugadores a más tardar en el reinicio (jugada hasta el final, en cualquier sala, así que aparece en sus Estadísticas; las partidas de práctica no cuentan) recibieron además el título <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía."
@@ -780,7 +780,7 @@ const es: HelpText = {
               ]
               : [
                 o.resetDone
-                  ? 'Se añadieron cuando salió la 2.2 y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía. La primera vez que abres la app tras actualizar aparece una tarjeta de agradecimiento.'
+                  ? 'Se añadieron en el reinicio y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía. La primera vez que abres la app tras el reinicio aparece una tarjeta de agradecimiento.'
                   : 'Llegan cuando la 2.2 sale en las tiendas, en una tarjeta de agradecimiento al abrir la app, y son tuyas: el <b>Pin beta</b>, los títulos <b>Tester beta</b> y <b>Tester de campo</b>, 10 intercepciones de cada nivel y 1 mes de membresía.',
               ]),
             ...(o.resetDone ? [] : ['Lo que tienes ahora en una versión de prueba es para probar y se borra antes del lanzamiento. Tus recompensas no dependen de eso, siempre que sigas con la misma cuenta guardada.']),
@@ -794,8 +794,8 @@ const es: HelpText = {
             id: 'after-launch-reset',
             q: "¿Adónde fueron mi Intel y mis objetos de la beta?",
             a: [
-              "En el reinicio se borró todo lo de las versiones de prueba: Intel, intercepciones, objetos, ofertas del Mercado Negro, intercambios y membresías de prueba. Todos empezaron de cero. Las rachas diarias volvieron al día 0." + (o.gnRewards ? " El Intel de Noche de Juegos que ganaste volvió completo, aunque lo hubieras gastado, y tus títulos ★ se quedaron." : ''),
-              "Se conservan tu cuenta, tus amigos, tus paquetes, tu XP, tu nivel, tus logros, tus estadísticas, los títulos que ganaste con códigos y lo que compraste en la tienda. Si estabas en la lista de testers, tu <b>Pin beta</b> y el título <b>Tester beta</b> se volvieron a otorgar (el de <b>Tester de campo</b> también, si jugaste una partida que cuenta antes del reinicio), y recibiste las recompensas de agradecimiento.",
+              "En el reinicio se borró todo lo de las versiones de prueba: Intel, intercepciones, objetos, ofertas del Mercado Negro, intercambios y membresías de prueba. Todos empezaron de cero. Las rachas diarias volvieron al día 0, los protectores de racha se reiniciaron y la numeración de los coleccionables empezó de nuevo desde el n.º 1." + (o.gnRewards ? " El Intel de Noche de Juegos que ganaste volvió completo, aunque lo hubieras gastado, y tus títulos ★ se quedaron." : ''),
+              "Se conservan tu cuenta, tus amigos, tus paquetes, tu XP, tu nivel, tus logros del juego, tus estadísticas, los títulos que ganaste con códigos y lo que compraste en la tienda. Si estabas en la lista de testers, tu <b>Pin beta</b> y el título <b>Tester beta</b> se volvieron a otorgar (el de <b>Tester de campo</b> también, si jugaste una partida que cuenta antes del reinicio), y recibiste las recompensas de agradecimiento.",
               "¿Crees que algo falla? Escribe a <email/> con tu nombre de usuario.",
             ],
           },

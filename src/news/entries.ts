@@ -211,43 +211,43 @@ const ALL_ENTRIES: NewsEntry[] = [
     textDone: {
       en: {
         title: 'The reset happened on Thursday, Dec 3',
-        body: 'SpySocial is in early release. Intel and items were reset on Thursday, Dec 3. You kept your account, name and level; XP, game achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and items, your daily streak, and open trades and listings. Vault and trading achievements were reset with the items.',
+        body: 'SpySocial is in early release. Intel and items were reset on Thursday, Dec 3. You kept your account, name and level; XP, game achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and their items, your daily streak, and open trades and listings. Vault and trading achievements were reset with the items. Game Night ★ titles and titles from codes stayed, and testers kept the Beta Pin. Streak freezes were reset too, and collectible numbers started over.',
       },
       ru: {
         title: 'Сброс прошёл в четверг, 3 декабря',
-        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулились в четверг, 3 декабря. Остались: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнулены: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнулены вместе с предметами.',
+        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулились в четверг, 3 декабря. Остались: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнулены: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнулены вместе с предметами. Титулы ★ игрового вечера и титулы за коды остались, а тестеры сохранили бета-значок. Заморозки серии тоже обнулены, а нумерация коллекционных предметов началась заново.',
       },
       es: {
         title: 'El reinicio se hizo el jueves 3 de diciembre',
-        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reiniciaron el jueves 3 de diciembre. Conservaste tu cuenta, nombre y nivel; XP, logros del juego y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reiniciaron: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos. Los logros de la Bóveda y de intercambio se reiniciaron con los objetos.',
+        body: 'SpySocial está en lanzamiento anticipado. El Intel y los objetos se reiniciaron el jueves 3 de diciembre. Conservaste tu cuenta, nombre y nivel; XP, logros del juego y estadísticas; la membresía comprada en la tienda; y el Intel de Noche de Juegos que ganaste. Se reiniciaron: todo el demás Intel, las intercepciones y los objetos, tu racha diaria, y los intercambios y anuncios abiertos. Los logros de la Bóveda y de intercambio se reiniciaron con los objetos. Los títulos ★ de Noche de Juegos y los títulos de códigos se quedaron, y los testers conservaron el Pin beta. Los protectores de racha también se reiniciaron, y la numeración de los coleccionables empezó de nuevo.',
       },
       fr: {
         title: 'La réinitialisation a eu lieu le jeudi 3 décembre',
-        body: 'SpySocial est en sortie anticipée. L’Intel et les objets ont été réinitialisés le jeudi 3 décembre. Tu as gardé ton compte, ton nom et ton niveau ; ton XP, tes succès de jeu et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours. Les succès du Coffre et d’échange ont été réinitialisés avec les objets.',
+        body: 'SpySocial est en sortie anticipée. L’Intel et les objets ont été réinitialisés le jeudi 3 décembre. Tu as gardé ton compte, ton nom et ton niveau ; ton XP, tes succès de jeu et tes statistiques ; ton statut de membre acheté en boutique ; et l’Intel de Soirée jeux que tu as gagné. Réinitialisés : tout le reste de l’Intel, les interceptions et les objets, ta série quotidienne, et les échanges et annonces en cours. Les succès du Coffre et d’échange ont été réinitialisés avec les objets. Les titres ★ de Soirée jeux et les titres obtenus par code sont restés, et les testeurs ont gardé le Pin bêta. Les gels de série ont aussi été remis à zéro, et la numérotation des objets de collection a recommencé.',
       },
       'pt-BR': {
         title: 'O reset aconteceu na quinta-feira, 3 de dezembro',
-        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens foram zerados na quinta-feira, 3 de dezembro. Você manteve sua conta, nome e nível; XP, conquistas do jogo e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. Foram zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos. As conquistas do Cofre e de troca foram zeradas com os itens.',
+        body: 'O SpySocial está em lançamento antecipado. O Intel e os itens foram zerados na quinta-feira, 3 de dezembro. Você manteve sua conta, nome e nível; XP, conquistas do jogo e estatísticas; o plano de membro comprado na loja; e o Intel da Noite de Jogos que você ganhou. Foram zerados: todo o outro Intel, interceptações e itens, sua sequência diária, e trocas e anúncios abertos. As conquistas do Cofre e de troca foram zeradas com os itens. Os títulos ★ da Noite de Jogos e os títulos de códigos ficaram, e os testadores mantiveram o Pin beta. Os protetores de sequência também foram zerados, e a numeração dos colecionáveis recomeçou.',
       },
       id: {
         title: 'Reset sudah terjadi pada Kamis, 3 Desember',
-        body: 'SpySocial sedang dalam rilis awal. Intel dan item sudah direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item.',
+        body: 'SpySocial sedang dalam rilis awal. Intel dan item sudah direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item. Gelar ★ Malam Permainan dan gelar dari kode tetap ada, dan penguji tetap memiliki Pin Beta. Pembeku rentetan juga direset, dan nomor koleksi dimulai lagi.',
       },
       'zh-Hans': {
         title: '重置已于12月3日（星期四）完成',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于12月3日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于12月3日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。游戏之夜 ★ 称号和兑换码获得的称号都保留了，测试者也保留了内测徽章。连续保护也已清零，收藏品编号重新开始。',
       },
       hi: {
         title: 'रीसेट गुरुवार, 3 दिसंबर को हो गया',
-        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम गुरुवार, 3 दिसंबर को रीसेट हो गए। आपके पास रहे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट हुए: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट हो गईं।',
+        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम गुरुवार, 3 दिसंबर को रीसेट हो गए। आपके पास रहे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट हुए: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट हो गईं। गेम नाइट ★ टाइटल और कोड से मिले टाइटल बने रहे, और टेस्टर्स के पास बीटा पिन रहा। स्ट्रीक फ़्रीज़ भी रीसेट हो गए, और कलेक्टिबल आइटम के नंबर फिर से शुरू हुए।',
       },
       ar: {
         title: 'تمت إعادة الضبط يوم الخميس 3 ديسمبر',
-        body: 'SpySocial في إصدار مبكر. أُعيد ضبط الإنتل والعناصر يوم الخميس 3 ديسمبر. احتفظتم بحساباتكم وأسمائكم ومستوياتكم؛ ونقاط الخبرة وإنجازات اللعبة والإحصاءات؛ والعضوية المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبتموه. أُعيد ضبط: كل الإنتل الآخر، والملفات والعناصر، والسلسلة اليومية، والمبادلات والعروض المفتوحة. وأُعيدت إنجازات الخزنة والتبادل مع العناصر.',
+        body: 'SpySocial في إصدار مبكر. أُعيد ضبط الإنتل والعناصر يوم الخميس 3 ديسمبر. احتفظتم بحساباتكم وأسمائكم ومستوياتكم؛ ونقاط الخبرة وإنجازات اللعبة والإحصاءات؛ والعضوية المشتراة من المتجر؛ وإنتل ليلة الألعاب الذي كسبتموه. أُعيد ضبط: كل الإنتل الآخر، والملفات والعناصر، والسلسلة اليومية، والمبادلات والعروض المفتوحة. وأُعيدت إنجازات الخزنة والتبادل مع العناصر. وبقيت ألقاب ★ ليلة الألعاب والألقاب التي حصلتم عليها بالرموز، واحتفظ المختبرون بدبوس بيتا. وأُعيد ضبط تجميدات السلسلة أيضًا، وبدأ ترقيم المقتنيات من جديد.',
       },
       bn: {
         title: 'রিসেট হয়ে গেছে বৃহস্পতিবার, ৩ ডিসেম্বর',
-        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম বৃহস্পতিবার, ৩ ডিসেম্বর রিসেট হয়েছে। আপনার থেকে গেছে: অ্যাকাউন্ট, নাম ও লেভেল; XP, গেমের অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হয়েছে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং। ভল্ট ও ট্রেডিংয়ের অর্জন আইটেমের সাথে রিসেট হয়েছে।',
+        body: 'SpySocial এখন আর্লি রিলিজে আছে। ইন্টেল ও আইটেম বৃহস্পতিবার, ৩ ডিসেম্বর রিসেট হয়েছে। আপনার থেকে গেছে: অ্যাকাউন্ট, নাম ও লেভেল; XP, গেমের অর্জন ও পরিসংখ্যান; স্টোর থেকে কেনা সদস্যপদ; এবং আপনার অর্জিত গেম নাইট ইন্টেল। রিসেট হয়েছে: বাকি সব ইন্টেল, ইন্টারসেপ্ট ও আইটেম, দৈনিক স্ট্রিক, এবং খোলা ট্রেড ও লিস্টিং। ভল্ট ও ট্রেডিংয়ের অর্জন আইটেমের সাথে রিসেট হয়েছে। গেম নাইট ★ খেতাব আর কোড থেকে পাওয়া খেতাব থেকে গেছে, আর টেস্টাররা বিটা পিন রেখেছেন। টানা-রক্ষাও রিসেট হয়েছে, আর সংগ্রহযোগ্য আইটেমের নম্বর আবার নতুন করে শুরু হয়েছে।',
       },
     },
   },

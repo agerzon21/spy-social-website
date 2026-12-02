@@ -769,7 +769,7 @@ const id: HelpText = {
             ...(o.testerGiftGame
               ? [
                 o.resetDone
-                  ? 'Hadiahnya sudah ditambahkan saat 2.2 dirilis dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah memperbarui.'
+                  ? 'Hadiahnya sudah ditambahkan saat reset dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah reset.'
                   : 'Hadiahnya datang saat 2.2 dirilis di toko aplikasi, di kartu terima kasih saat kamu membuka aplikasi, dan jadi milikmu. Semua yang ada di daftar penguji mendapat <b>Pin Beta</b> dan gelar <b>Penguji Beta</b>.',
                 o.resetDone
                   ? "Penguji yang menyelesaikan setidaknya satu game dengan pemain lain sampai reset (dimainkan sampai selesai, di room mana pun, sehingga muncul di Statistik mereka; permainan latihan tidak dihitung) juga mendapat gelar <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan."
@@ -780,7 +780,7 @@ const id: HelpText = {
               ]
               : [
                 o.resetDone
-                  ? 'Hadiahnya sudah ditambahkan saat 2.2 dirilis dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah memperbarui.'
+                  ? 'Hadiahnya sudah ditambahkan saat reset dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan. Kartu terima kasih muncul saat kamu pertama kali membuka aplikasi setelah reset.'
                   : 'Hadiahnya datang saat 2.2 dirilis di toko aplikasi, di kartu terima kasih saat kamu membuka aplikasi, dan jadi milikmu: <b>Pin Beta</b>, gelar <b>Penguji Beta</b> dan <b>Penguji Lapangan</b>, 10 sadapan dari setiap tingkat, dan keanggotaan 1 bulan.',
               ]),
             ...(o.resetDone ? [] : ['Yang kamu punya sekarang di versi uji hanya untuk pengujian dan dihapus sebelum peluncuran. Hadiahmu tidak bergantung padanya, selama kamu tetap memakai akun tersimpan yang sama.']),
@@ -794,8 +794,8 @@ const id: HelpText = {
             id: 'after-launch-reset',
             q: "Ke mana Intel dan item beta saya?",
             a: [
-              "Saat reset, semua dari versi uji coba dihapus: Intel, sadapan, item, penawaran Pasar Gelap, pertukaran, dan keanggotaan uji coba. Semua orang memulai dari nol. Rentetan harian dimulai lagi dari hari 0." + (o.gnRewards ? " Intel Malam Permainan yang kamu dapat sudah kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada." : ''),
-              "Akun, teman, paket, XP, level, pencapaian, statistik, gelar dari kode, dan apa pun yang kamu beli di toko tetap ada. Jika kamu ada di daftar penguji, <b>Pin Beta</b> dan gelar <b>Penguji Beta</b> diberikan kembali (gelar <b>Penguji Lapangan</b> juga, jika kamu memainkan satu game yang dihitung sebelum reset), dan kamu menerima hadiah terima kasih.",
+              "Saat reset, semua dari versi uji coba dihapus: Intel, sadapan, item, penawaran Pasar Gelap, pertukaran, dan keanggotaan uji coba. Semua orang memulai dari nol. Rentetan harian dimulai lagi dari hari 0, pembeku rentetan direset, dan nomor koleksi dimulai lagi dari #1." + (o.gnRewards ? " Intel Malam Permainan yang kamu dapat sudah kembali utuh, meski sudah kamu pakai, dan gelar ★-mu tetap ada." : ''),
+              "Akun, teman, paket, XP, level, pencapaian permainan, statistik, gelar dari kode, dan apa pun yang kamu beli di toko tetap ada. Jika kamu ada di daftar penguji, <b>Pin Beta</b> dan gelar <b>Penguji Beta</b> diberikan kembali (gelar <b>Penguji Lapangan</b> juga, jika kamu memainkan satu game yang dihitung sebelum reset), dan kamu menerima hadiah terima kasih.",
               "Merasa ada yang salah? Kirim email ke <email/> dengan nama penggunamu.",
             ],
           },

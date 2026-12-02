@@ -107,7 +107,8 @@ const SWITCHES = {
   // site-storeswitch-1126: release day, after BOTH stores show the app publicly (STORES_OPEN: store buttons on, /hello goes home).
   // Website only, no legal text, no date. --undo if a store pulls the app.
   // reset-done-1128: Thursday's site push after RESET GREEN (the reset ran). Legal text (Terms, Privacy, Game Night Rules, Help): --day = that day.
-  resetDone: { live: [['resetDone', true]], day: 'RESET_DONE_DAY', step: 'Thu Dec 3, after RESET GREEN' },
+  // THU-SITE-TEXT-1202 (M1): the same flip turns on intelZero1117 (Terms/Privacy: Intel from games went to 0 too; INTEL_ZERO_1117_DAY is already December 3, 2026).
+  resetDone: { live: [['resetDone', true], ['intelZero1117', true]], day: 'RESET_DONE_DAY', step: 'Thu Dec 3, after RESET GREEN' },
   storesLive: { live: [['storesLive', true]], day: null, step: 'release day, both stores public' },
 }
 

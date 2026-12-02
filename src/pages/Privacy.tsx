@@ -237,7 +237,7 @@ const Privacy: React.FC = () => {
             the ★&nbsp;counts it doesn't leave our servers and isn't shared with anyone. The ★&nbsp;titles aren't minted and
             aren't on the public ledger.
             {RESET_DONE
-              ? ' Before version 2.2 opened to everyone, each account\'s Game Night Intel was set back to all the Game Night Intel it had earned before then, as one more line in its history.'
+              ? ' At the pre-launch reset, each account\'s Game Night Intel was set back to all the Game Night Intel it had earned before then, as one more line in its history.'
               : ' Before version 2.2 opens to everyone, each account\'s Game Night Intel is set back to all the Game Night Intel it earned before then, as one more line in its history.'}
           </Item>
         )}
@@ -297,7 +297,7 @@ const Privacy: React.FC = () => {
             {/* LIVE.intelZero1117 (owner's reset answer D1 = zero, Nov 17; app server B1 prelaunch_intel_zero, 09:50 ET Dec 8). */}
             {PRIVACY.intelZero1117 &&
               (RESET_DONE
-                ? " Right before version 2.2 opened to everyone, every account's Intel was set to 0 (the Intel earned in test versions included) and every streak started again from day 0, each as a line in the account's Intel ledger under an incident we published on our transparency page; Game Night Intel was not part of this."
+                ? " At the pre-launch reset, every account's Intel was set to 0 (the Intel earned in test versions included) and every streak started again from day 0, each as a line in the account's Intel ledger under an incident we published on our transparency page; Game Night Intel was not part of this."
                 : " Right before version 2.2 opens to everyone, every account's Intel is set to 0 (the Intel earned in test versions included) and every streak starts again from day 0, each as a line in the account's Intel ledger under an incident we publish on our transparency page; Game Night Intel is not part of this.")}
             {PRIVACY.intelLedger
               ? " Your balance and streak are deleted with your account. The lines of your Intel ledger are kept for good, so that the totals stay right and can be checked: when you delete your account, we remove who they belonged to, and we drop the app version and platform from lines more than 2 years old. None of it leaves our servers."
@@ -345,7 +345,7 @@ const Privacy: React.FC = () => {
             our fair-play checks flag), don't count.{' '}
             {/* LIVE.launchSite: 2.2 is out, so the reset before it is told in the past (site-launch-walk). */}
             {RESET_DONE
-              ? 'Before version 2.2 opened to everyone, Intercepts started fresh: the Intercepts, copies and trade-ups from before then (for example from testing) were wiped, and the items that from then on come only from Intercepts were taken back from every account (the Beta Pin and anything bought in a store excepted). In the same reset, items we had given as gifts and items from codes were wiped, and trades and Black Market listings still open at that moment were cancelled. Your account, name, level, XP and any membership you bought in a store stayed.'
+              ? 'At the pre-launch reset, Intercepts started fresh: the Intercepts, copies and trade-ups from before then (for example from testing) were wiped, and the items that from then on come only from Intercepts were taken back from every account (the Beta Pin and anything bought in a store excepted). In the same reset, items we had given as gifts and items from codes were wiped, and trades and Black Market listings still open at that moment were cancelled. Your account, name, level, XP and any membership you bought in a store stayed.'
               : 'Before version 2.2 opens to everyone, Intercepts start fresh: the Intercepts, copies and trade-ups from before then (for example from testing) are wiped, and the items that from then on come only from Intercepts are taken back from every account (the Beta Pin and anything bought in a store excepted).'}{' '}
             We keep a record of what was wiped and taken back from yours, and of the look or title
             it replaced, so that we can put it back if we have to. We use all
