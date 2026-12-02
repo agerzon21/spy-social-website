@@ -1776,7 +1776,7 @@ export const LIVE = {
    * BetaNotice: home, all Uniques, a Unique's page). ON until the Dec 3 reset; OFF in Thursday's post-reset site push:
    * node scripts/flip-switch.mjs archiveBetaBanner.
    */
-  archiveBetaBanner: true,
+  archiveBetaBanner: false,
   /**
    * archive-item-plus-1202 (live QA Dec 2): the Archive's Unique page asks the server for the copy's origin
    * (unique_origin_public, ARCHIVE-ORIGIN-RPC-1202) for its Origin row and fifth number. OFF until that function is live
@@ -2440,7 +2440,7 @@ export const LIVE = {
    * Turns on Help #item-origin (help/types originFaq). Help only: no legal date moves. Flip on Thursday after the reset, once
    * stack-19 is on phones: node scripts/flip-switch.mjs originFaq.
    */
-  originFaq: false,
+  originFaq: true,
 }
 
 /**
