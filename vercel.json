@@ -331,7 +331,7 @@
     },
     {
       "source": "/(download|app|get){/}?",
-      "destination": "/",
+      "destination": "/#final-title",
       "permanent": false
     },
     {
