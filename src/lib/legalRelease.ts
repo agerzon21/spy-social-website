@@ -2404,6 +2404,13 @@ export const LIVE = {
    * A website fact: set in LIVE, never in PRIVACY_AHEAD. Off again only if step B is rolled back for good.
    */
   autoSuspend1128: true,
+  /**
+   * site-origin-faq-1202, STAGED OFF: every item copy records its origin from Thursday's reset (app stack-19, UNIQUE-ORIGIN-1202):
+   * Intercepted / Forged / Commissioned / Earned, the app's own names in ten languages (localization/translations/uniqueOrigin.ts).
+   * Turns on Help #item-origin (help/types originFaq). Help only: no legal date moves. Flip on Thursday after the reset, once
+   * stack-19 is on phones: node scripts/flip-switch.mjs originFaq.
+   */
+  originFaq: false,
 }
 
 /**

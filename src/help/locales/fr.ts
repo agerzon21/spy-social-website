@@ -496,6 +496,21 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Acheter ou vendre des objets, de l'Intel ou des comptes contre de l'argent réel est interdit.",
         ],
       },
+      // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+      ...(o.originFaq
+        ? [
+            {
+              id: 'item-origin',
+              q: "Que veut dire l’origine d’un objet ?",
+              a: [
+                "La page d’un objet indique d’où vient cet exemplaire : <b>Intercepté</b> (tiré d’une interception, celles de la soirée jeux comprises), <b>Forgé</b> (fait par une Fusion), <b>Attribué</b> (un cadeau, un concours, un code ou un don de notre part) ou <b>Gagné</b> (soirée jeux, succès, niveaux et statut de membre).",
+                "Les objets attribués ne peuvent pas être échangés : ils t’ont été offerts et restent sur ce compte. Les objets gagnés gardent leurs propres règles d’échange.",
+                "Seul un Unique intercepté a un cinquième chiffre, son <b>Effet du Coffre</b> : l’une de dix touches discrètes sur sa carte et sa page.",
+                "Découvre comment chaque Unique a été frappé dans <archive>les Archives</archive>.",
+              ],
+            },
+          ]
+        : []),
       {
         id: 'trade-protection',
         q: "C'est quoi, la protection de 7 jours ? Puis-je annuler un échange ?",

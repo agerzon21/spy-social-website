@@ -4,7 +4,7 @@
  *
  * For translators (as src/i18n/locales/en.ts):
  * - Tags: <b>a button's or screen's name</b>; links <terms>, <privacy>, <drawchecks> (Privacy's #drawing-checks), <rules>, <gnr> (the Game Night rules),
- *   <delete> (the Delete Account page), <whatsnew> (What's New's Live versions box), <safety> (the Safety page, plain text while it isn't published), <discord>;
+ *   <delete> (the Delete Account page), <archive> (The Archive, archive.spysocial.app), <whatsnew> (What's New's Live versions box), <safety> (the Safety page, plain text while it isn't published), <discord>;
  *   <email/> is replaced whole by the support address. Keep every tag, translate the words inside it.
  * - Every section and question keeps its `id` (the page's #anchors) and its place; the same questions in every
  *   language. Answers are short: one bullet per point.
@@ -134,6 +134,11 @@ export interface HelpOpts {
   r21: boolean
   /** The app's PASTE CODE button on the sign-in code step is on phones (LIVE.helpPasteCode, otp-easy-1122; 2.2.1): #code-not-arriving's Paste Code line. TRANSLATIONS UNREVIEWED: agent's, in the app's own button words (emailCode.ts pasteCode). */
   pasteCode: boolean
+  /**
+   * Every item copy shows its origin (LIVE.originFaq, site-origin-faq-1202; app stack-19): #item-origin, with the app's four names
+   * (uniqueOrigin.ts) and a link to The Archive. TRANSLATIONS UNREVIEWED: every language but English is an agent's, in the app's words.
+   */
+  originFaq: boolean
 }
 
 export interface HelpItem {
