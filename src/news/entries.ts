@@ -95,7 +95,7 @@ export const NEWS: NewsEntry[] = [
           en: 'Questions? Ask on Discord',
           ru: 'Вопросы? Спросите в Discord',
           es: '¿Dudas? Pregunta en Discord',
-          fr: 'Des questions ? Sur Discord',
+          fr: 'Des questions ? Sur Discord',
           'pt-BR': 'Dúvidas? Pergunte no Discord',
           id: 'Ada pertanyaan? Tanya di Discord',
           'zh-Hans': '有问题？到 Discord 提问',
@@ -127,8 +127,8 @@ export const NEWS: NewsEntry[] = [
           'Окно «Пора обновиться» теперь ждёт конца игры, обучения или тренировочной игры, так что обновление не прервёт раунд.',
           'Пока обновление ждёт установки, онлайн-игра закрыта, а понятная полоса обновления на главном экране ведёт прямо к нему.', // S14
           'В обучении теперь сказано, что оно займёт несколько минут, а кнопка «Назад к „Как играть“» на последней карточке возвращает в раздел «Как играть».',
-          'Сообщения об ошибках стали понятнее и дружелюбнее, а пустые страницы теперь подсказывают, что делать дальше.',
-          'Если «Наборы сообщества» не загрузились, появляется кнопка повтора. На Чёрном рынке, если год рождения не указан, короткая строка объясняет, как открыть предложения, лоты и историю.',
+          'Сообщения об ошибках стали понятнее и дружелюбнее, а пустые страницы «Тайника», обменов и «Редких находок» теперь подсказывают, что делать дальше.',
+          'Если «Наборы сообщества» не загрузились, появляется кнопка повтора. На «Чёрном рынке», если год рождения не указан, короткая строка объясняет, как открыть предложения, лоты и историю.',
           'Программы чтения с экрана лучше работают в игре, а тексты на всех 10 языках стали точнее.',
           '«Найти игроков» на главном экране открывает наш Discord. На компьютере главный экран и создание комнаты лучше помещаются на экране ноутбука, а Esc закрывает всплывающие окна.',
           'У уникального предмета кнопка повтора теперь называется «Смотреть превращение», а после сброса пометка о раннем релизе исчезает сама.', // S14
@@ -141,7 +141,7 @@ export const NEWS: NewsEntry[] = [
           '“Hora de actualizar” ahora espera a que termine tu partida, el tutorial o la partida de práctica, así que una actualización nunca corta una ronda.',
           'Si hay una actualización pendiente, el juego en línea queda bloqueado hasta que actualices, y una barra de actualización clara en Inicio te lleva a ella.', // S14
           'El tutorial ahora dice que dura unos minutos, y Volver a Cómo jugar en su última tarjeta te devuelve a Cómo jugar.',
-          'Mensajes más amables cuando algo falla, y las páginas vacías ahora te muestran qué hacer después.',
+          'Mensajes más amables cuando algo falla, y las páginas vacías de Bóveda, Intercambios y Rarezas ahora te muestran qué hacer después.',
           'Si los Paquetes de la comunidad no cargan, ahora aparece un botón para reintentar. En el Mercado Negro, si falta tu año de nacimiento, una línea corta explica cómo se abren Ofertas, Anuncios e Historial.',
           'Mejor soporte para lectores de pantalla en las partidas y textos pulidos en los 10 idiomas.',
           'Buscar jugadores en Inicio abre nuestro Discord. En la computadora, Inicio y Crear sala caben mejor en pantallas de portátil, y Esc cierra las ventanas emergentes.',
@@ -150,13 +150,13 @@ export const NEWS: NewsEntry[] = [
       },
       fr: {
         title: 'Les mises à jour de la semaine',
-        body: 'Plusieurs petites mises à jour de l’app sont arrivées cette semaine. Elles arrivent toutes seules : fermez puis rouvrez l’app pour avoir la dernière.',
+        body: 'Plusieurs petites mises à jour de l’app sont arrivées cette semaine. Elles arrivent toutes seules : ferme puis rouvre l’app pour avoir la dernière.',
         points: [
-          '« Mise à jour nécessaire » attend désormais la fin de votre partie, du tutoriel ou de la partie d’entraînement : une mise à jour ne coupe plus jamais une manche.',
-          'Quand une mise à jour attend, le jeu en ligne reste verrouillé jusqu’à la mise à jour, et une barre claire sur l’accueil vous y mène.', // S14
-          'Le tutoriel indique maintenant qu’il dure quelques minutes, et Retour à Comment jouer, sur sa dernière carte, vous ramène à Comment jouer.',
-          'Des messages plus aimables quand quelque chose ne va pas, et les pages vides vous montrent maintenant quoi faire ensuite.',
-          'Si les Packs de la communauté ne se chargent pas, un bouton pour réessayer apparaît. Au Marché noir, si votre année de naissance manque, une courte ligne explique comment ouvrir les offres, les annonces et l’historique.',
+          '« Mise à jour nécessaire » attend désormais la fin de ta partie, du tutoriel ou de la partie d’entraînement : une mise à jour ne coupe plus jamais une manche.',
+          'Quand une mise à jour attend, le jeu en ligne reste verrouillé jusqu’à la mise à jour, et une barre claire sur l’accueil t’y mène.', // S14
+          'Le tutoriel indique maintenant qu’il dure quelques minutes, et Retour à Comment jouer, sur sa dernière carte, te ramène à Comment jouer.',
+          'Des messages plus aimables quand quelque chose ne va pas, et les pages vides Coffre, Échanges et Trouvailles rares te montrent maintenant quoi faire ensuite.',
+          'Si les Packs de la communauté ne se chargent pas, un bouton pour réessayer apparaît. Au Marché noir, si ton année de naissance manque, une courte ligne explique comment ouvrir les offres, les annonces et l’historique.',
           'Meilleure prise en charge des lecteurs d’écran en partie, et textes peaufinés dans les 10 langues.',
           'Trouver des joueurs, sur l’accueil, ouvre notre Discord. Sur ordinateur, l’accueil et la création de salon tiennent mieux sur un écran de portable, et Échap ferme les fenêtres.',
           'Sur un objet Unique, le bouton de rediffusion s’appelle maintenant Voir la révélation, et après la réinitialisation la note de sortie anticipée disparaît d’elle-même.', // S14
@@ -169,7 +169,7 @@ export const NEWS: NewsEntry[] = [
           '“Hora de atualizar” agora espera o fim da sua partida, do tutorial ou da partida de treino, então uma atualização nunca interrompe uma rodada.',
           'Quando há uma atualização esperando, o jogo online fica bloqueado até você atualizar, e uma barra de atualização clara no Início leva você até ela.', // S14
           'O tutorial agora diz que leva alguns minutos, e Voltar para Como jogar no último cartão leva você de volta a Como jogar.',
-          'Mensagens mais gentis quando algo dá errado, e as páginas vazias agora mostram o que fazer em seguida.',
+          'Mensagens mais gentis quando algo dá errado, e as páginas vazias de Cofre, Trocas e Achados raros agora mostram o que fazer em seguida.',
           'Se os Pacotes da comunidade não carregarem, agora aparece um botão para tentar de novo. No Mercado Negro, se faltar seu ano de nascimento, uma linha curta explica como abrir Ofertas, Anúncios e Histórico.',
           'Melhor suporte a leitores de tela nas partidas e textos revisados nos 10 idiomas.',
           'Achar jogadores no Início abre nosso Discord. No computador, o Início e Criar sala cabem melhor em telas de notebook, e Esc fecha as janelas.',
@@ -183,7 +183,7 @@ export const NEWS: NewsEntry[] = [
           '“Saatnya memperbarui” sekarang menunggu sampai permainan, tutorial, atau Permainan Latihan selesai, jadi pembaruan tidak pernah memotong ronde.',
           'Saat ada pembaruan yang menunggu, main online terkunci sampai kamu memperbarui, dan bilah pembaruan yang jelas di Beranda membawamu ke sana.', // S14
           'Tutorial sekarang menyebut waktunya beberapa menit, dan Kembali ke Cara bermain di kartu terakhirnya membawamu kembali ke Cara bermain.',
-          'Pesan yang lebih ramah saat ada masalah, dan halaman kosong sekarang menunjukkan langkah berikutnya.',
+          'Pesan yang lebih ramah saat ada masalah, dan halaman Brankas, Pertukaran, dan Temuan Langka yang kosong sekarang menunjukkan langkah berikutnya.',
           'Jika Paket Komunitas gagal dimuat, sekarang ada tombol untuk mencoba lagi. Di Pasar Gelap, jika tahun lahirmu belum diisi, satu baris singkat menjelaskan cara membuka Penawaran, Daftar Jual, dan Riwayat.',
           'Dukungan pembaca layar yang lebih baik dalam permainan, dan teks yang dirapikan di 10 bahasa.',
           'Cari pemain di Beranda membuka Discord kami. Di komputer, Beranda dan Buat Ruang lebih pas di layar laptop, dan Esc menutup jendela pop-up.',
@@ -197,8 +197,8 @@ export const NEWS: NewsEntry[] = [
           '“该更新了”现在会等你的对局、教程或练习赛结束后再出现，更新不会再打断回合。',
           '有更新等待安装时，在线游戏会先锁定，主页上清晰的更新栏会带你去更新。', // S14
           '教程现在注明只需几分钟，最后一张卡片上的“返回玩法说明”会带你回到“玩法说明”。',
-          '出错时的提示更友好，空白页面现在会告诉你下一步做什么。',
-          '社区主题包加载失败时，现在会显示重试按钮。在黑市中，如果还没填写出生年份，会有一行简短说明告诉你如何开放报价、上架和记录。',
+          '出错时的提示更友好；宝库、交易和稀有珍品页面为空时，现在会告诉你下一步做什么。',
+          '社区主题包加载失败时，现在会显示重试按钮。在黑市中，如果还没填写出生年份，会有一行简短说明告诉你如何打开“我的报价”“我的在售”和“记录”。',
           '对局中的读屏支持更好，10 种语言的文字也都经过润色。',
           '主页上的“找玩家”会打开我们的 Discord。在电脑上，主页和创建房间更适合笔记本屏幕，按 Esc 可关闭弹窗。',
           '唯一物品的重播按钮现在叫“观看揭晓”；重置之后，抢先发布提示会自动消失。', // S14
@@ -210,11 +210,11 @@ export const NEWS: NewsEntry[] = [
         points: [
           '“अपडेट का समय आ गया” अब आपका गेम, ट्यूटोरियल या प्रैक्टिस गेम खत्म होने तक रुकता है, इसलिए अपडेट कभी राउंड के बीच नहीं आता।',
           'जब कोई अपडेट इंतज़ार कर रहा हो, तो अपडेट करने तक ऑनलाइन खेल बंद रहता है, और होम पर साफ़ अपडेट बार आपको वहाँ ले जाता है।', // S14
-          'ट्यूटोरियल अब बताता है कि इसमें कुछ मिनट लगते हैं, और आखिरी कार्ड पर “कैसे खेलें” पर वापस जाएँ आपको “कैसे खेलें” पर ही वापस ले जाता है।',
-          'कुछ गड़बड़ होने पर ज़्यादा दोस्ताना संदेश, और खाली पेज अब बताते हैं कि आगे क्या करें।',
+          'ट्यूटोरियल अब बताता है कि इसमें कुछ मिनट लगते हैं, और आख़िरी कार्ड पर “कैसे खेलें” पर वापस जाएँ बटन आपको “कैसे खेलें” पर ही वापस ले जाता है।',
+          'कुछ गड़बड़ होने पर ज़्यादा दोस्ताना संदेश, और तिजोरी, ट्रेड और दुर्लभ चीज़ों के खाली पेज अब बताते हैं कि आगे क्या करें।',
           'अगर कम्युनिटी पैक लोड न हों, तो अब दोबारा कोशिश करने का बटन दिखता है। काला बाज़ार में, अगर आपका जन्म का साल नहीं जुड़ा है, तो एक छोटी लाइन बताती है कि ऑफ़र, लिस्टिंग और हिस्ट्री कैसे खुलेंगे।',
           'गेम में स्क्रीन रीडर का बेहतर साथ, और सभी 10 भाषाओं में बेहतर शब्द।',
-          'होम पर खिलाड़ी खोजें हमारा Discord खोलता है। कंप्यूटर पर होम और रूम बनाना लैपटॉप स्क्रीन पर बेहतर फ़िट होते हैं, और Esc पॉप-अप बंद करता है।',
+          'होम पर “खिलाड़ी खोजें” हमारा Discord खोलता है। कंप्यूटर पर होम और रूम बनाना लैपटॉप स्क्रीन पर बेहतर फ़िट होते हैं, और Esc पॉप-अप बंद करता है।',
           'अद्वितीय चीज़ पर दोबारा चलाने वाला बटन अब खुलासा देखें कहलाता है, और रीसेट के बाद अर्ली रिलीज़ वाला नोट अपने आप हट जाता है।', // S14
         ],
       },
@@ -225,7 +225,7 @@ export const NEWS: NewsEntry[] = [
           'أصبحت نافذة «حان وقت التحديث» تنتظر انتهاء اللعبة أو الدرس التعليمي أو لعبة التدريب، فلا يقطع التحديث أي جولة.',
           'عندما يكون هناك تحديث بالانتظار، يبقى اللعب عبر الإنترنت مقفلًا حتى التحديث، ويأخذكم شريط تحديث واضح في الشاشة الرئيسية إليه.', // S14
           'يذكر الدرس التعليمي الآن أنه يستغرق بضع دقائق، وزر «العودة إلى طريقة اللعب» في بطاقته الأخيرة يعيدكم إلى طريقة اللعب.',
-          'رسائل ألطف عند حدوث خطأ، والصفحات الفارغة تُظهر الآن ما يمكن فعله بعد ذلك.',
+          'رسائل ألطف عند حدوث خطأ، وصفحات الخزنة والمبادلات والنوادر الفارغة تُظهر الآن ما يمكن فعله بعد ذلك.',
           'إذا لم تُحمَّل حزم المجتمع، يظهر الآن زر لإعادة المحاولة. وفي السوق السوداء، إذا لم تكن سنة الميلاد مضافة، يشرح سطر قصير كيف تُفتح العروض والقوائم والسجل.',
           'دعم أفضل لقارئات الشاشة أثناء اللعب، وصياغة محسّنة في اللغات العشر كلها.',
           'زر «البحث عن لاعبين» في الشاشة الرئيسية يفتح خادمنا على Discord. وعلى الكمبيوتر، تتسع الشاشة الرئيسية وإنشاء الغرفة بشكل أفضل لشاشات الحواسيب المحمولة، ويغلق Esc النوافذ المنبثقة.',
@@ -238,11 +238,11 @@ export const NEWS: NewsEntry[] = [
         points: [
           '“আপডেটের সময় হয়েছে” এখন আপনার গেম, টিউটোরিয়াল বা প্র্যাকটিস গেম শেষ হওয়া পর্যন্ত অপেক্ষা করে, তাই আপডেট কখনো রাউন্ডের মাঝে আসে না।',
           'কোনো আপডেট অপেক্ষায় থাকলে, আপডেট না করা পর্যন্ত অনলাইন খেলা বন্ধ থাকে, আর হোমের স্পষ্ট আপডেট বার আপনাকে সেখানে নিয়ে যায়।', // S14
-          'টিউটোরিয়াল এখন জানায় যে এতে কয়েক মিনিট লাগে, আর শেষ কার্ডের “কীভাবে খেলবেন”-এ ফিরে যান আপনাকে “কীভাবে খেলবেন”-এই ফিরিয়ে নেয়।',
-          'কিছু ভুল হলে আরও বন্ধুত্বপূর্ণ বার্তা, আর খালি পেজ এখন জানায় এরপর কী করবেন।',
+          'টিউটোরিয়াল এখন জানায় যে এতে কয়েক মিনিট লাগে, আর শেষ কার্ডের “কীভাবে খেলবেন”-এ ফিরে যান বোতাম আপনাকে “কীভাবে খেলবেন”-এই ফিরিয়ে নেয়।',
+          'কিছু ভুল হলে আরও বন্ধুত্বপূর্ণ বার্তা, আর ভল্ট, ট্রেড ও দুর্লভ জিনিসের খালি পেজ এখন জানায় এরপর কী করবেন।',
           'কমিউনিটি প্যাক লোড না হলে এখন আবার চেষ্টা করার বোতাম দেখা যায়। কালোবাজারে জন্মসাল দেওয়া না থাকলে একটি ছোট লাইন জানায় অফার, লিস্টিং আর হিস্ট্রি কীভাবে খুলবে।',
           'গেমে স্ক্রিন রিডারের আরও ভালো সাপোর্ট, আর ১০টি ভাষাতেই লেখা আরও মসৃণ।',
-          'হোমের খেলোয়াড় খুঁজুন আমাদের Discord খোলে। কম্পিউটারে হোম আর রুম তৈরি ল্যাপটপের স্ক্রিনে আরও ভালোভাবে ধরে, আর Esc পপ-আপ বন্ধ করে।',
+          'হোমের “খেলোয়াড় খুঁজুন” আমাদের Discord খোলে। কম্পিউটারে হোম আর রুম তৈরি ল্যাপটপের স্ক্রিনে আরও ভালোভাবে ধরে, আর Esc পপ-আপ বন্ধ করে।',
           'অনন্য জিনিসে আবার চালানোর বোতামের নাম এখন প্রকাশ দেখুন, আর রিসেটের পর আর্লি রিলিজের নোট নিজে থেকেই সরে যায়।', // S14
         ],
       },
