@@ -500,6 +500,21 @@ const ptBR: HelpText = {
             'Comprar ou vender itens, Intel ou contas por dinheiro de verdade é contra as regras.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "O que significa a procedência de um item?",
+                a: [
+                  "A página de um item mostra de onde veio aquela cópia: <b>Interceptado</b> (tirado de uma interceptação, incluindo as da Noite de Jogos), <b>Forjado</b> (feito numa Fusão), <b>Concedido</b> (um presente, um sorteio, um código ou algo que nós damos a você) ou <b>Conquistado</b> (Noite de Jogos, conquistas, níveis e plano de membro).",
+                  "Itens concedidos não podem ser trocados: eles foram dados a você e ficam nesta conta. Os conquistados mantêm as próprias regras de troca.",
+                  "Só um Único interceptado tem um quinto número, o seu <b>Efeito</b>: um de dez detalhes sutis no card e na página dele.",
+                  "Veja como cada Único foi cunhado no <archive>Arquivo</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: 'O que é a proteção de 7 dias? Posso desfazer uma troca?',

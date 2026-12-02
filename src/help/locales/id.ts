@@ -500,6 +500,21 @@ const id: HelpText = {
             'Membeli atau menjual item, Intel, atau akun dengan uang sungguhan melanggar aturan.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "Apa arti asal sebuah item?",
+                a: [
+                  "Halaman item menunjukkan dari mana salinan itu berasal: <b>Disadap</b> (langsung dari sadapan, termasuk sadapan Malam Permainan), <b>Ditempa</b> (dibuat lewat Tukar Tambah), <b>Dianugerahkan</b> (hadiah, giveaway, kode, atau pemberian dari kami) atau <b>Diraih</b> (Malam Permainan, pencapaian, level, dan keanggotaan).",
+                  "Item yang dianugerahkan tidak bisa ditukar: item ini diberikan untukmu dan tetap di akun ini. Item yang diraih tetap mengikuti aturan tukarnya sendiri.",
+                  "Hanya item Unik yang Disadap punya angka kelima, yaitu <b>Efek Brankas</b>: satu dari sepuluh sentuhan halus di kartu dan halamannya.",
+                  "Lihat bagaimana setiap item Unik dicetak di <archive>Arsip</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: 'Apa itu perlindungan 7 hari? Bisakah membatalkan pertukaran?',

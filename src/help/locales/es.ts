@@ -500,6 +500,21 @@ const es: HelpText = {
             'Comprar o vender objetos, Intel o cuentas por dinero real va contra las reglas.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "¿Qué significa la procedencia de un objeto?",
+                a: [
+                  "La página de un objeto muestra de dónde salió esa copia: <b>Interceptado</b> (sacado de una intercepción, incluidas las de la Noche de Juegos), <b>Forjado</b> (hecho en un Canje), <b>Otorgado</b> (un regalo, un sorteo, un código o algo que te damos nosotros) o <b>Ganado</b> (Noche de Juegos, logros, niveles y membresía).",
+                  "Los objetos otorgados no se pueden intercambiar: te los otorgaron y se quedan en esta cuenta. Los ganados siguen sus propias reglas de intercambio.",
+                  "Solo un Único interceptado tiene un quinto número, su <b>Efecto</b>: uno de diez detalles sutiles en su tarjeta y en su página.",
+                  "Mira cómo se acuñó cada Único en <archive>El Archivo</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: '¿Qué es la protección de 7 días? ¿Puedo deshacer un intercambio?',

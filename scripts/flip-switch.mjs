@@ -111,6 +111,8 @@ const SWITCHES = {
   // site-storeswitch-1126: release day, after BOTH stores show the app publicly (STORES_OPEN: store buttons on, /hello goes home).
   // Website only, no legal text, no date. --undo if a store pulls the app.
   storesLive: { live: [['storesLive', true]], day: null, step: 'release day, both stores public' },
+  // site-origin-faq-1202: Help #item-origin. Thursday after the reset, once app stack-19 (item origins) is on phones. Help only, no date.
+  originFaq: { live: [['originFaq', true]], day: null, step: 'Thu reset + stack-19' },
 }
 
 const args = process.argv.slice(2)

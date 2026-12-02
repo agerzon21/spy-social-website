@@ -530,6 +530,21 @@ const en: HelpText = {
             'Buying or selling items, Intel or accounts for real money is against the rules.',
           ],
         },
+        // site-origin-faq-1202: an item copy's origin, the app's four names (uniqueOrigin.ts), behind LIVE.originFaq.
+        ...(o.originFaq
+          ? [
+              {
+                id: 'item-origin',
+                q: "What does an item’s origin mean?",
+                a: [
+                  "An item’s page shows where that copy came from: <b>Intercepted</b> (pulled from an Intercept, Game Night Intercepts included), <b>Forged</b> (made by a Trade Up), <b>Commissioned</b> (a gift, a giveaway, a code or something we give you) or <b>Earned</b> (Game Night, achievements, levels and membership).",
+                  "Commissioned items can’t be traded: they were given to you and stay on this account. Earned items keep their own trade rules.",
+                  "Only an Intercepted Unique has a fifth number, its <b>Vault Effect</b>: one of ten faint extras on its card and its page.",
+                  "See how each Unique was minted on <archive>The Archive</archive>.",
+                ],
+              },
+            ]
+          : []),
         {
           id: 'trade-protection',
           q: 'What is the 7-day protection? Can I undo a trade?',
