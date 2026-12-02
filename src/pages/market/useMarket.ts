@@ -4,13 +4,14 @@ import { fetchMarket, fetchMarketItem, marketSoon, withDemo, type MarketItemPage
 import { loadArtIndex, loadLookIndex, type Looks } from '../../lib/archive'
 import { useItemLines } from '../../lib/marketArt'
 import { marketStrings, type MarketStrings } from './strings'
+import { marketInfo, type MarketInfo } from './info'
 
 const NO_LOOKS: Looks = { item: new Set(), worn: new Set(), scene: new Set(), motion: {} }
 
 export type LoadState = 'loading' | 'ok' | 'busy' | 'soon'
 
-/** The page's words, the reader's language and the pictures the Archive has drawn (a Legendary's plain picture). */
-export function useMarketWords(): { w: MarketStrings; lang: LangCode; locale: string; art: Set<string>; looks: Looks } {
+/** The page's words (and its notes: ./info, market-info-1202), the reader's language and the pictures the Archive has drawn (a Legendary's plain picture). */
+export function useMarketWords(): { w: MarketStrings; info: MarketInfo; lang: LangCode; locale: string; art: Set<string>; looks: Looks } {
   const { lang, language } = useLang()
   const [art, setArt] = useState<Set<string>>(new Set())
   const [looks, setLooks] = useState<Looks>(NO_LOOKS)
@@ -22,7 +23,7 @@ export function useMarketWords(): { w: MarketStrings; lang: LangCode; locale: st
       live = false
     }
   }, [])
-  return { w: marketStrings(lang), lang, locale: language.locale, art, looks }
+  return { w: marketStrings(lang), info: marketInfo(lang), lang, locale: language.locale, art, looks }
 }
 
 /** The item lines (descriptions) in the reader's language (lib/marketArt: the Archive's Unique pages read them too). */

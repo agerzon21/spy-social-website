@@ -315,3 +315,47 @@
 /* The charts' place while their chunk loads (speed-1111): the height they take with no trades (394 px), so the page
    below hardly moves when they arrive. */
 .chartWait { min-height: 394px; }
+
+/* ---- a word that says more (market-info-1202: InfoTip) ---- */
+/* The label is the button: its own type, a dotted underline and a small (i); nothing that looks like a button. */
+.tipWrap { display: inline; }
+.tipBtn { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: help; }
+.tipLabel { text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.tipIcon { display: inline-block; width: 0.78em; height: 0.78em; margin-inline-start: 0.32em; vertical-align: -0.02em; opacity: 0.6; }
+.tipBtn:hover .tipIcon, .tipBtn[aria-expanded='true'] .tipIcon { opacity: 1; color: var(--ss-highlight); }
+.tipBtn:hover .tipLabel, .tipBtn[aria-expanded='true'] .tipLabel { text-decoration-color: var(--ss-highlight); }
+.tipBtn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
+.tipPop {
+  position: fixed;
+  z-index: 60;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: 1px solid var(--ss-line-strong);
+  background: var(--ss-deep);
+  color: var(--ss-body);
+  font: 400 14px/1.45 var(--ss-font-body);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: start;
+  white-space: normal;
+  word-break: normal;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.85);
+}
+.tipPop[hidden] { display: none; }
+.tipPop b { color: var(--ss-text); }
+:global([data-theme='light']) .tipPop { box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35); }
+
+/* ---- about this item (market-info-1202): the app's own facts, three panels under the numbers ---- */
+.about { margin-top: 44px; }
+.aboutGrid { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 820px) { .aboutGrid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; } }
+.aboutCard { min-width: 0; padding: 18px 18px 16px; border: var(--ss-hairline) solid var(--ss-line-strong); background: var(--ss-surface); }
+.aboutCard h3 { margin: 0 0 10px; font: 900 22px/1 var(--ss-font-display); text-transform: uppercase; color: var(--ss-text); }
+.aboutCard ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aboutCard li { position: relative; padding-inline-start: 16px; color: var(--ss-body); font-size: 15px; line-height: 1.5; }
+.aboutCard li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.62em; width: 6px; height: 6px; background: var(--ss-highlight); }
+.aboutCard li b { color: var(--ss-text); }
+.aboutLink { display: inline-block; margin-top: 12px; font: 700 15px/1.3 var(--ss-font-body); color: var(--ss-link); }
+.aboutLink:hover { color: var(--ss-link-hover); }
+.chipsLabel { display: inline-flex; align-items: center; min-height: 36px; margin-inline-end: 4px; font: 700 14px/1.2 var(--ss-font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ss-muted); }
