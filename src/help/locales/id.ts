@@ -811,7 +811,7 @@ const id: HelpText = {
                 "<b>Kapan?</b> Intel dan item direset paling lambat 7 Desember, mungkin lebih awal.",
                 "Yang tetap ada: akun, teman, dan paketmu, XP dan level, pencapaian, statistik, nilai permainan latihan, semua yang kamu beli di toko aplikasi (termasuk keanggotaan dan pembelian), serta hadiah dan gelar dari kreator. Para penguji tetap punya <b>Pin Beta</b> dan gelar penguji.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
-                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. Keanggotaan dibuka untuk dijual saat peluncuran penuh. Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
+                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset." + (o.purchases ? "" : " Keanggotaan dibuka untuk dijual saat peluncuran penuh.") + " Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
                 "Merasa ada yang salah? Kirim email ke <email/> dengan username-mu.",
                 "Pemberitahuan ini muncul di Brankas, Pasar Gelap, dan layar pertukaran. Ketuk untuk membaca lebih lanjut, atau ketuk X untuk menyembunyikannya di ponsel itu.",
               ],

@@ -807,7 +807,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               "<b>Quand ?</b> L’Intel et les objets sont réinitialisés d’ici le 7 décembre, peut-être avant.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
-              "Le temps de membre offert pour le test prend fin à la réinitialisation. Les formules membre ouvrent à la vente au lancement complet. Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
+              "Le temps de membre offert pour le test prend fin à la réinitialisation." + (o.purchases ? "" : " Les formules membre ouvrent à la vente au lancement complet.") + " Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
               "Tu penses qu'il y a un souci ? Écris à <email/> avec ton nom d'utilisateur.",
               "Le message s'affiche dans le Coffre, le Marché noir et les écrans d'échanges. Touche-le pour en savoir plus, ou touche X pour le masquer sur ce téléphone.",
             ],

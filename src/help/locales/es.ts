@@ -811,7 +811,7 @@ const es: HelpText = {
                 "<b>¿Cuándo?</b> Los Intel y objetos se reinician a más tardar el 7 de diciembre, quizá antes.",
                 "Conservas tu cuenta, tus amigos y tus paquetes, tu XP y tu nivel, tus logros, tus estadísticas, las notas de las partidas de práctica, todo lo que compraste en una tienda (membresías y compras incluidas) y los regalos y títulos de creadores. Los testers conservan el <b>Pin beta</b> y sus títulos de tester.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
-                "El tiempo de membresía dado para la prueba termina en el reinicio. Las membresías salen a la venta en el lanzamiento completo. Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».",
+                "El tiempo de membresía dado para la prueba termina en el reinicio." + (o.purchases ? "" : " Las membresías salen a la venta en el lanzamiento completo.") + " Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».",
                 "¿Crees que algo salió mal? Escríbenos a <email/> con tu nombre de usuario.",
                 "El aviso aparece en la Bóveda, el Mercado Negro y las pantallas de intercambios. Tócalo para leer más, o toca la X para ocultarlo en ese teléfono.",
               ],
