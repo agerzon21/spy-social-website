@@ -658,6 +658,7 @@ const es: HelpText = {
             'El nivel se fija al ganarla. Cuanto más alto, mejores probabilidades.',
             "Un <b>Único</b> es una copia irrepetible: una gema de prisma, un marco de lámina arcoíris, un nombre en clave y un número que ninguna otra copia tiene. Cada copia conserva sus propios colores por dentro.",
             ...(o.u6152 ? ["El nombre en clave es el nombre del Único, como <b>Despacho de Ónix</b>. Debajo, en letra más pequeña, va el Legendario del que salió, con su número: Avión de papel #37."] : []),
+            ...(o.itemOrigin ? ["En un Único, <b>Ver revelación</b> vuelve a mostrar cómo el Legendario se transformó en él, y <b>Reproducir efecto</b> reproduce su efecto al momento."] : []),
           ],
         },
         {
@@ -719,6 +720,22 @@ const es: HelpText = {
             'Una copia que compraste o recibiste en un intercambio cuenta como repetida si tienes otra copia de ese objeto. Tu única copia siempre se queda.',
           ],
         },
+        ...(o.itemOrigin
+          ? [
+            {
+              id: 'item-origin',
+              q: "¿De dónde salió este objeto?",
+              a: [
+                "Cada copia muestra su <b>procedencia</b>: cómo llegó al juego. Se fija cuando se crea la copia y nunca cambia, ni con un intercambio ni con una venta.",
+                "<b>Interceptado</b>: salió de una intercepción, incluidas las de Noche de Juegos. En los Únicos es la procedencia más rara, y un Único Interceptado tiene un brillo sutil.",
+                "<b>Forjado</b>: hecho con un Canje.",
+                "<b>Asignado</b>: de un regalo, un sorteo o un código, o dado por nosotros. Se queda en tu cuenta: no se puede intercambiar, vender, poner en el Mercado Negro ni usar en un Canje. Puedes seguir usándolo.",
+                "Algunos objetos ganados, como los títulos ★ de Noche de Juegos, tampoco se pueden intercambiar aunque no sean Asignados: siempre se quedan con quien los ganó.",
+                "En la <b>Bóveda</b> y en el <b>Mercado Negro</b>, <b>Ordenar y filtrar</b> tiene un filtro de <b>Procedencia</b>.",
+              ],
+            },
+          ]
+          : []),
         {
           id: 'intel',
           q: '¿Qué es el Intel?',

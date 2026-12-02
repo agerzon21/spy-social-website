@@ -2351,6 +2351,13 @@ export const LIVE = {
    */
   helpPasteCode: true,
   /**
+   * help-item-origin-1202, STAGED OFF: the app's item origin (Intercepted / Forged / Commissioned) and the Unique buttons'
+   * new names (Watch Reveal, Play Effect), app feat/unique-origin-1202. Turns on #item-origin and #intercept-tiers' Watch
+   * Reveal line in ten languages (help/types itemOrigin). Help only: no legal date moves. Flip when the app update with
+   * the origins is on phones.
+   */
+  helpItemOrigin: false,
+  /**
    * policy-sync-1122, STAGED OFF, OWNER DECIDES: the playtest's one $50 bonus is sent by PayPal (the Beta 3 form and day
    * card say PayPal) instead of "a gift card" (Privacy's playtest paragraph). ON only if the owner picks PayPal; then
    * also bump PRIVACY_LAST_UPDATED.

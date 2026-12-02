@@ -658,6 +658,7 @@ const id: HelpText = {
             'Tingkatnya ditetapkan saat kamu mendapatkannya. Makin tinggi tingkatnya, makin bagus peluangnya.',
             "Item <b>Unik</b> adalah salinan satu-satunya: permata prisma, bingkai foil pelangi, nama sandi, dan nomor yang tidak dimiliki salinan lain. Setiap salinan menyimpan warnanya sendiri di dalamnya.",
             ...(o.u6152 ? ["Nama sandi adalah nama item Unik, seperti <b>Kiriman Oniks</b>. Di bawahnya, dengan huruf lebih kecil, ada item Legendaris asalnya beserta nomornya: Pesawat Kertas #37."] : []),
+            ...(o.itemOrigin ? ["Pada item Unik, <b>Tonton pengungkapan</b> memutar lagi item Legendaris yang berubah menjadi item itu, dan <b>Putar efek</b> langsung memutar efeknya."] : []),
           ],
         },
         {
@@ -719,6 +720,22 @@ const id: HelpText = {
             'Salinan yang kamu beli atau dapat dari pertukaran dihitung sebagai duplikat jika kamu punya salinan lain dari item itu. Satu-satunya salinanmu selalu tetap ada.',
           ],
         },
+        ...(o.itemOrigin
+          ? [
+            {
+              id: 'item-origin',
+              q: "Dari mana item ini berasal?",
+              a: [
+                "Setiap salinan menunjukkan <b>asal</b>-nya: bagaimana item itu masuk ke permainan. Asal ditetapkan saat salinan dibuat dan tidak pernah berubah, bahkan setelah ditukar atau dijual.",
+                "<b>Disadap</b>: keluar dari sadapan, termasuk sadapan Malam Permainan. Untuk item Unik, ini asal yang lebih langka, dan item Unik yang Disadap punya kilau halus.",
+                "<b>Ditempa</b>: dibuat lewat Tukar Tambah.",
+                "<b>Diberikan</b>: dari hadiah, giveaway, atau kode, atau diberikan oleh kami. Item ini tetap di akunmu: tidak bisa ditukar, dijual, dipasang di Pasar Gelap, atau dipakai di Tukar Tambah. Kamu tetap bisa memakainya.",
+                "Beberapa item hasil bermain, seperti gelar ★ Malam Permainan, juga tidak bisa ditukar meski tidak Diberikan: item itu selalu tetap milik pemain yang mendapatkannya.",
+                "Di <b>Vault</b> dan <b>Pasar Gelap</b>, <b>Urutkan & Filter</b> punya filter <b>Asal</b>.",
+              ],
+            },
+          ]
+          : []),
         {
           id: 'intel',
           q: 'Apa itu Intel?',

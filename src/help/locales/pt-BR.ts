@@ -658,6 +658,7 @@ const ptBR: HelpText = {
             'O nível é definido quando você ganha. Quanto mais alto, melhores as chances.',
             "Um <b>Único</b> é uma cópia exclusiva: uma gema de prisma, uma moldura de folha arco-íris, um codinome e um número que nenhuma outra cópia tem. Cada cópia mantém suas próprias cores por dentro.",
             ...(o.u6152 ? ["O codinome é o nome do Único, como <b>Despacho de Ônix</b>. Embaixo, em letra menor, aparece o Lendário de onde ele veio, com o número: Avião de papel #37."] : []),
+            ...(o.itemOrigin ? ["Num Único, <b>Ver revelação</b> mostra de novo o Lendário se transformando nele, e <b>Ver efeito</b> toca o efeito na hora."] : []),
           ],
         },
         {
@@ -719,6 +720,22 @@ const ptBR: HelpText = {
             'Uma cópia que você comprou ou recebeu numa troca conta como repetida se você tem outra cópia desse item. Sua única cópia sempre fica.',
           ],
         },
+        ...(o.itemOrigin
+          ? [
+            {
+              id: 'item-origin',
+              q: "De onde veio este item?",
+              a: [
+                "Cada cópia mostra sua <b>procedência</b>: como ela entrou no jogo. Ela é definida quando a cópia é criada e nunca muda, nem depois de uma troca ou venda.",
+                "<b>Interceptado</b>: saiu de uma interceptação, incluindo as da Noite de Jogos. Nos Únicos é a procedência mais rara, e um Único Interceptado tem um brilho sutil.",
+                "<b>Forjado</b>: feito com uma Fusão.",
+                "<b>Concedido</b>: veio de um presente, sorteio ou código, ou foi dado por nós. Fica na sua conta: não pode ser trocado, vendido, anunciado no Mercado Negro nem usado em uma Fusão. Você ainda pode usá-lo.",
+                "Alguns itens conquistados, como os títulos ★ da Noite de Jogos, também não podem ser trocados, mesmo não sendo Concedidos: eles sempre ficam com quem os conquistou.",
+                "No <b>Cofre</b> e no <b>Mercado Negro</b>, <b>Ordenar e filtrar</b> tem um filtro de <b>Procedência</b>.",
+              ],
+            },
+          ]
+          : []),
         {
           id: 'intel',
           q: 'O que é o Intel?',

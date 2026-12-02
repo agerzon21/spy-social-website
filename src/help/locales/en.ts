@@ -688,6 +688,7 @@ const en: HelpText = {
             'The tier is set when you earn it. The higher the tier, the better the odds.',
             "A <b>Unique</b> is a one-of-one copy: a prism gem, a rainbow foil frame, a codename and a number no other copy has. Each copy keeps its own colours inside.",
             ...(o.u6152 ? ["A Unique’s codename is its name, like <b>Onyx Dispatch</b>. The Legendary it came from shows under it in smaller text, with its number: Paper Plane #37."] : []),
+            ...(o.itemOrigin ? ["On a Unique, <b>Watch Reveal</b> shows its Legendary turning into it again, and <b>Play Effect</b> plays its effect right away."] : []),
           ],
         },
         {
@@ -749,6 +750,22 @@ const en: HelpText = {
             'A copy you bought or got in a trade counts as a spare when you hold another copy of that item. Your only copy always stays.',
           ],
         },
+        ...(o.itemOrigin
+          ? [
+            {
+              id: 'item-origin',
+              q: "Where did this item come from?",
+              a: [
+                "Every copy shows its <b>origin</b>: how it came into the game. It’s set when the copy is made and never changes, even after a trade or a sale.",
+                "<b>Intercepted</b>: pulled from an Intercept, Game Night Intercepts included. For Uniques it’s the rarer origin, and an Intercepted Unique has a subtle glow.",
+                "<b>Forged</b>: made with a Trade Up.",
+                "<b>Commissioned</b>: from a gift, a giveaway or a code, or given by us. It stays with your account: it can’t be traded, sold, listed on the Black Market or used in a Trade Up. You can still wear it.",
+                "Some earned items, like Game Night ★ titles, can’t be traded either, even though they aren’t Commissioned: they always stay with the player who earned them.",
+                "In the <b>Vault</b> and on the <b>Black Market</b>, <b>Sort & Filter</b> has an <b>Origin</b> filter.",
+              ],
+            },
+          ]
+          : []),
         {
           id: 'intel',
           q: 'What is Intel?',

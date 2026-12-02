@@ -654,6 +654,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Le niveau est fixé quand tu la gagnes. Plus il est haut, meilleures sont les chances.",
           "Un <b>Unique</b> est un exemplaire sans pareil : une gemme prisme, un cadre en feuille arc-en-ciel, un nom de code et un numéro qu'aucun autre n'a. Chaque exemplaire garde ses propres couleurs à l'intérieur.",
           ...(o.u6152 ? ["Le nom de code est le nom de l'Unique, comme <b>Dépêche d'onyx</b>. En dessous, en plus petit, s'affiche le Légendaire dont il vient, avec son numéro : Avion en papier #37."] : []),
+          ...(o.itemOrigin ? ["Sur un Unique, <b>Voir la révélation</b> remontre son Légendaire qui se transforme en lui, et <b>Lancer l’effet</b> joue son effet tout de suite."] : []),
         ],
       },
       {
@@ -715,6 +716,22 @@ const sections = (o: HelpOpts): HelpSection[] => [
           'Un exemplaire acheté ou reçu dans un échange compte comme doublon si tu as un autre exemplaire de cet objet. Ton seul exemplaire reste toujours.',
         ],
       },
+      ...(o.itemOrigin
+        ? [
+          {
+            id: 'item-origin',
+            q: "D’où vient cet objet ?",
+            a: [
+              "Chaque exemplaire affiche son <b>origine</b> : comment il est arrivé dans le jeu. Elle est fixée à sa création et ne change jamais, même après un échange ou une vente.",
+              "<b>Intercepté</b> : sorti d’une interception, y compris celles de la soirée jeux. Pour les Uniques, c’est l’origine la plus rare, et un Unique Intercepté a une lueur discrète.",
+              "<b>Forgé</b> : obtenu avec un Échange.",
+              "<b>Attribué</b> : issu d’un cadeau, d’une distribution ou d’un code, ou donné par nous. Il reste sur ton compte : il ne peut être ni échangé, ni vendu, ni mis en vente au Marché noir, ni utilisé dans un Échange. Tu peux toujours le porter.",
+              "Certains objets gagnés, comme les titres ★ de soirée jeux, ne s’échangent pas non plus, sans être Attribués : ils restent toujours à celui qui les a gagnés.",
+              "Dans le <b>Coffre</b> et au <b>Marché noir</b>, <b>Trier et filtrer</b> propose un filtre <b>Origine</b>.",
+            ],
+          },
+        ]
+        : []),
       {
         id: 'intel',
         q: "C'est quoi, l'Intel ?",

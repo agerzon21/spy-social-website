@@ -134,6 +134,13 @@ export interface HelpOpts {
   r21: boolean
   /** The app's PASTE CODE button on the sign-in code step is on phones (LIVE.helpPasteCode, otp-easy-1122; 2.2.1): #code-not-arriving's Paste Code line. TRANSLATIONS UNREVIEWED: agent's, in the app's own button words (emailCode.ts pasteCode). */
   pasteCode: boolean
+  /**
+   * Every item copy shows its origin, Intercepted / Forged / Commissioned, and the Unique buttons are Watch Reveal + Play Effect
+   * (LIVE.helpItemOrigin, app feat/unique-origin-1202): #item-origin and #intercept-tiers' Watch Reveal line. TRANSLATIONS
+   * UNREVIEWED: agent's; the origin words are the app's own (localization/translations/uniqueOrigin.ts), the site's Help
+   * words for Trade Up, Vault and Black Market.
+   */
+  itemOrigin: boolean
 }
 
 export interface HelpItem {
