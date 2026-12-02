@@ -811,7 +811,7 @@ const ptBR: HelpText = {
                 "<b>Quando?</b> Intel e itens são reiniciados na quinta-feira, 3 de dezembro.",
                 "Você mantém sua conta, seus amigos e seus pacotes, seu XP e seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, tudo o que comprou numa loja (planos e compras incluídos) e os presentes e títulos de criadores. Quem testou mantém o <b>Pin beta</b> e os títulos de testador.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
-                "O tempo de plano dado para o teste termina no reset. Os planos de membro abrem para venda no lançamento completo. Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
+                "O tempo de plano dado para o teste termina no reset." + (o.purchases ? "" : " Os planos de membro abrem para venda no lançamento completo.") + " Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.",
                 "Acha que algo deu errado? Escreva para <email/> com seu nome de usuário.",
                 "O aviso aparece no Cofre, no Mercado Negro e nas telas de trocas. Toque nele para ler mais, ou no X para escondê-lo naquele celular.",
               ],
