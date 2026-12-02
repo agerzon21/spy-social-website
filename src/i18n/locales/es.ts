@@ -501,7 +501,7 @@ const es: Strings = {
         `Toca ${o.avatars ? 'el avatar' : 'la imagen'} en la parte superior de la pantalla de inicio para abrir <b>Cuenta</b>.${
           o.oldApps ? ' (En las versiones anteriores a la 2.2, Cuenta es el icono de abajo a la derecha de la pantalla de inicio.)' : ''
         }`,
-        `Toca <b>Ajustes</b> arriba a la derecha y luego, en <b>Cuenta e inicio de sesión</b>, <b>Eliminar cuenta</b> (la última fila). Una cuenta de invitado se elimina con <b>Cerrar sesión</b>, en el mismo lugar.${
+        `Toca <b>Ajustes</b> arriba a la derecha y luego, en <b>Cuenta e inicio de sesión</b>, <b>Eliminar cuenta</b> (la última fila). Una cuenta de invitado también se elimina con <b>Eliminar cuenta</b>, en el mismo lugar.${
           o.oldApps ? ' (En las versiones anteriores a la 2.2, Eliminar cuenta está en la Zona de peligro, al final de Cuenta.)' : ''
         }`,
       ],

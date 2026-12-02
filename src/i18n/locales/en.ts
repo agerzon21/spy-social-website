@@ -560,7 +560,7 @@ const en = {
         `Tap the ${o.avatars ? 'avatar' : 'picture'} at the top of the home screen to open <b>Account</b>.${
           o.oldApps ? ' (In versions before 2.2, Account is the icon at the bottom right of the home screen.)' : ''
         }`,
-        `Tap <b>Settings</b> at the top right, then, under <b>Account & Sign-In</b>, <b>Delete Account</b> (the last row). A guest account is deleted with <b>Sign Out</b> instead, in the same place.${
+        `Tap <b>Settings</b> at the top right, then, under <b>Account & Sign-In</b>, <b>Delete Account</b> (the last row). A guest account is deleted with <b>Delete Account</b> too, in the same place.${
           o.oldApps ? ' (In versions before 2.2, Delete Account is in the Danger Zone at the bottom of Account.)' : ''
         }`,
       ],

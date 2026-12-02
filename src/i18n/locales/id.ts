@@ -501,7 +501,7 @@ const id: Strings = {
         `Ketuk ${o.avatars ? 'avatar' : 'gambar profil'} di bagian atas layar beranda untuk membuka <b>Akun</b>.${
           o.oldApps ? ' (Di versi sebelum 2.2, Akun adalah ikon di kanan bawah layar beranda.)' : ''
         }`,
-        `Ketuk <b>Pengaturan</b> di kanan atas, lalu, di bagian <b>Akun & masuk</b>, ketuk <b>Hapus akun</b> (baris terakhir). Akun tamu dihapus dengan <b>Keluar</b>, di tempat yang sama.${
+        `Ketuk <b>Pengaturan</b> di kanan atas, lalu, di bagian <b>Akun & masuk</b>, ketuk <b>Hapus akun</b> (baris terakhir). Akun tamu juga dihapus dengan <b>Hapus akun</b>, di tempat yang sama.${
           o.oldApps ? ' (Di versi sebelum 2.2, Hapus akun ada di Zona bahaya di bagian bawah Akun.)' : ''
         }`,
       ],

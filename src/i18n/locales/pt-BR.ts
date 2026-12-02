@@ -501,7 +501,7 @@ const ptBR: Strings = {
         `Toque ${o.avatars ? 'no avatar' : 'na foto'} no alto da tela inicial para abrir <b>Conta</b>.${
           o.oldApps ? ' (Em versões anteriores à 2.2, Conta é o ícone no canto inferior direito da tela inicial.)' : ''
         }`,
-        `Toque em <b>Ajustes</b> no canto superior direito e, em <b>Conta e acesso</b>, em <b>Excluir conta</b> (a última linha). Uma conta de visitante é excluída com <b>Sair</b>, no mesmo lugar.${
+        `Toque em <b>Ajustes</b> no canto superior direito e, em <b>Conta e acesso</b>, em <b>Excluir conta</b> (a última linha). Uma conta de visitante também é excluída com <b>Excluir conta</b>, no mesmo lugar.${
           o.oldApps ? ' (Em versões anteriores à 2.2, Excluir conta fica na Zona de perigo, no fim de Conta.)' : ''
         }`,
       ],

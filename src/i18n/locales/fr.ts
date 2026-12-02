@@ -500,7 +500,7 @@ const fr: Strings = {
         `Appuie sur ${o.avatars ? "l'avatar" : 'la photo'} en haut de l'écran d'accueil pour ouvrir <b>Compte</b>.${
           o.oldApps ? " (Dans les versions antérieures à 2.2, Compte est l'icône en bas à droite de l'écran d'accueil.)" : ''
         }`,
-        `Appuie sur <b>Réglages</b> en haut à droite, puis, sous <b>Compte et connexion</b>, sur <b>Supprimer le compte</b> (la dernière ligne). Un compte invité se supprime plutôt avec <b>Se déconnecter</b>, au même endroit.${
+        `Appuie sur <b>Réglages</b> en haut à droite, puis, sous <b>Compte et connexion</b>, sur <b>Supprimer le compte</b> (la dernière ligne). Un compte invité se supprime aussi avec <b>Supprimer le compte</b>, au même endroit.${
           o.oldApps ? ' (Dans les versions antérieures à 2.2, Supprimer le compte se trouve dans la Zone dangereuse, en bas de Compte.)' : ''
         }`,
       ],
