@@ -444,7 +444,7 @@ const en = {
     title: 'Game Night Rules',
     what: {
       title: 'What Game Night is',
-      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM Eastern Time, and Saturday from 2 to 4 PM). While it runs, the Home screen shows a Game Night card. Press <b>PLAY NOW</b> on the card to be seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and smaller ones if not enough players are waiting. Each night has its own game. <b>PRIZES</b> on the card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
+      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM and Saturday from 2 to 4 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <b>PLAY NOW</b> on the card to be seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and smaller ones if not enough players are waiting. Each night has its own game. <b>PRIZES</b> on the card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
     },
     who: {
       title: 'Who can take part',
@@ -501,7 +501,7 @@ const en = {
     changes: {
       title: 'Changes',
       /** <link>: the Terms of Service. */
-      text: 'We may change, move or cancel a Game Night, or change what it pays, at any time; the app always shows the current night and what it pays. We may also end a night early or pause new sign-ups; the app shows it when we do. If a reward is given by mistake or earned against these rules, we may take it back. If anything goes wrong during a night (for example, a server problem), we decide fairly what counts. These rules are part of our <link>Terms of Service</link>.',
+      text: 'We may change, move or cancel a Game Night, or change what it pays, at any time; the app always shows the current night and what it pays. We may also end a night early or stop seating new players; the app shows it when we do. If a reward is given by mistake or earned against these rules, we may take it back. If anything goes wrong during a night (for example, a server problem), we decide fairly what counts. These rules are part of our <link>Terms of Service</link>.',
     },
     runs: {
       title: 'Who runs Game Night',

@@ -378,7 +378,7 @@ const fr: Strings = {
     title: 'Règles de la Soirée jeux',
     what: {
       title: "Ce qu'est la Soirée jeux",
-      text: "La Soirée jeux, ce sont des parties en ligne que SpySocial organise les soirs annoncés dans l'appli (en général le vendredi de 20 h à 22 h, heure de l'Est des États-Unis, et le samedi de 14 h à 16 h). Pendant qu'elle a lieu, l'accueil affiche une carte de la Soirée jeux. Touche <b>Jouer</b> sur la carte pour être placé à une table avec d'autres joueurs de la Soirée jeux. Les tables démarrent toutes seules à mesure que les joueurs arrivent : les plus grandes d'abord, puis de plus petites s'il n'y a pas assez de joueurs en attente. Chaque soirée a son propre jeu. <b>Prix</b>, sur la carte, montre ce que tu peux y gagner : l'Intel de Soirée jeux, les titres ★ et les interceptions de Soirée jeux qu'il permet d'obtenir.",
+      text: "La Soirée jeux, ce sont des parties en ligne que SpySocial organise les soirs annoncés dans l'appli (en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis). Pendant qu'elle a lieu, l'accueil affiche une carte de la Soirée jeux. Touche <b>Jouer</b> sur la carte pour être placé à une table avec d'autres joueurs de la Soirée jeux. Les tables démarrent toutes seules à mesure que les joueurs arrivent : les plus grandes d'abord, puis de plus petites s'il n'y a pas assez de joueurs en attente. Chaque soirée a son propre jeu. <b>Prix</b>, sur la carte, montre ce que tu peux y gagner : l'Intel de Soirée jeux, les titres ★ et les interceptions de Soirée jeux qu'il permet d'obtenir.",
     },
     who: {
       title: 'Qui peut participer',
@@ -427,7 +427,7 @@ const fr: Strings = {
     },
     changes: {
       title: 'Changements',
-      text: "Nous pouvons modifier, déplacer ou annuler une Soirée jeux, ou changer ce qu'elle rapporte, à tout moment ; l'appli affiche toujours la soirée en cours et ce qu'elle rapporte. Nous pouvons aussi terminer une soirée plus tôt ou suspendre les nouvelles inscriptions ; l'appli l'indique quand nous le faisons. Si une récompense est donnée par erreur ou obtenue contre ces règles, nous pouvons la reprendre. Si quelque chose tourne mal pendant une soirée (par exemple un problème de serveur), nous décidons équitablement de ce qui compte. Ces règles font partie de nos <link>conditions d'utilisation</link>.",
+      text: "Nous pouvons modifier, déplacer ou annuler une Soirée jeux, ou changer ce qu'elle rapporte, à tout moment ; l'appli affiche toujours la soirée en cours et ce qu'elle rapporte. Nous pouvons aussi terminer une soirée plus tôt ou ne plus placer de nouveaux joueurs aux tables ; l'appli l'indique quand nous le faisons. Si une récompense est donnée par erreur ou obtenue contre ces règles, nous pouvons la reprendre. Si quelque chose tourne mal pendant une soirée (par exemple un problème de serveur), nous décidons équitablement de ce qui compte. Ces règles font partie de nos <link>conditions d'utilisation</link>.",
     },
     runs: {
       title: 'Qui organise la Soirée jeux',

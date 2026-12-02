@@ -379,7 +379,7 @@ const id: Strings = {
     title: 'Aturan Malam Permainan',
     what: {
       title: 'Apa itu Malam Permainan',
-      text: 'Malam Permainan adalah permainan online yang diadakan SpySocial di malam yang kami umumkan di aplikasi (biasanya Jumat pukul 20.00–22.00 waktu bagian timur AS, dan Sabtu pukul 14.00–16.00). Selama berlangsung, Beranda menampilkan kartu Malam Permainan. Ketuk <b>Main Sekarang</b> di kartu itu untuk duduk bersama pemain Malam Permainan lainnya. Meja dimulai sendiri saat pemain berdatangan: meja besar lebih dulu, lalu meja yang lebih kecil jika pemain yang menunggu tidak cukup. Setiap malam punya permainannya sendiri. Tombol <b>Hadiah</b> di kartu menampilkan apa yang bisa kamu dapat di sana: Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan yang bisa dibeli dengannya.',
+      text: 'Malam Permainan adalah permainan online yang diadakan SpySocial di malam yang kami umumkan di aplikasi (biasanya Jumat pukul 20.00–22.00 dan Sabtu pukul 14.00–16.00, waktu bagian timur AS). Selama berlangsung, Beranda menampilkan kartu Malam Permainan. Ketuk <b>Main Sekarang</b> di kartu itu untuk duduk bersama pemain Malam Permainan lainnya. Meja dimulai sendiri saat pemain berdatangan: meja besar lebih dulu, lalu meja yang lebih kecil jika pemain yang menunggu tidak cukup. Setiap malam punya permainannya sendiri. Tombol <b>Hadiah</b> di kartu menampilkan apa yang bisa kamu dapat di sana: Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan yang bisa dibeli dengannya.',
     },
     who: {
       title: 'Siapa yang bisa ikut',
@@ -428,7 +428,7 @@ const id: Strings = {
     },
     changes: {
       title: 'Perubahan',
-      text: 'Kami bisa mengubah, memindahkan, atau membatalkan Malam Permainan, atau mengubah hadiahnya, kapan saja; aplikasi selalu menampilkan malam yang sedang berjalan dan hadiahnya. Kami juga bisa mengakhiri malam lebih awal atau menjeda pendaftaran baru; aplikasi menampilkannya saat kami melakukannya. Jika hadiah diberikan karena kesalahan atau didapat dengan melanggar aturan ini, kami bisa menariknya kembali. Jika ada masalah selama malam berlangsung (misalnya, gangguan server), kami memutuskan dengan adil apa yang dihitung. Aturan ini adalah bagian dari <link>Ketentuan Layanan</link> kami.',
+      text: 'Kami bisa mengubah, memindahkan, atau membatalkan Malam Permainan, atau mengubah hadiahnya, kapan saja; aplikasi selalu menampilkan malam yang sedang berjalan dan hadiahnya. Kami juga bisa mengakhiri malam lebih awal atau berhenti mendudukkan pemain baru di meja; aplikasi menampilkannya saat kami melakukannya. Jika hadiah diberikan karena kesalahan atau didapat dengan melanggar aturan ini, kami bisa menariknya kembali. Jika ada masalah selama malam berlangsung (misalnya, gangguan server), kami memutuskan dengan adil apa yang dihitung. Aturan ini adalah bagian dari <link>Ketentuan Layanan</link> kami.',
     },
     runs: {
       title: 'Siapa yang menyelenggarakan Malam Permainan',

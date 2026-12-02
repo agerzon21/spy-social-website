@@ -379,7 +379,7 @@ const ptBR: Strings = {
     title: 'Regras da Noite de Jogos',
     what: {
       title: 'O que é a Noite de Jogos',
-      text: 'A Noite de Jogos são partidas online que o SpySocial organiza nas noites que anunciamos no app (normalmente na sexta das 20h às 22h, no horário do leste dos EUA, e no sábado das 14h às 16h). Enquanto ela acontece, o início mostra um cartão da Noite de Jogos. Toque em <b>Jogar agora</b> no cartão para sentar com outros jogadores da Noite de Jogos. As mesas começam sozinhas conforme os jogadores chegam: primeiro as maiores, e menores se não houver jogadores suficientes esperando. Cada noite tem seu próprio jogo. <b>Prêmios</b>, no cartão, mostra o que você pode ganhar lá: Intel da Noite de Jogos, os títulos ★ e as interceptações da Noite de Jogos que ele compra.',
+      text: 'A Noite de Jogos são partidas online que o SpySocial organiza nas noites que anunciamos no app (normalmente na sexta das 20h às 22h e no sábado das 14h às 16h, no horário do leste dos EUA). Enquanto ela acontece, o início mostra um cartão da Noite de Jogos. Toque em <b>Jogar agora</b> no cartão para sentar com outros jogadores da Noite de Jogos. As mesas começam sozinhas conforme os jogadores chegam: primeiro as maiores, e menores se não houver jogadores suficientes esperando. Cada noite tem seu próprio jogo. <b>Prêmios</b>, no cartão, mostra o que você pode ganhar lá: Intel da Noite de Jogos, os títulos ★ e as interceptações da Noite de Jogos que ele compra.',
     },
     who: {
       title: 'Quem pode participar',
@@ -424,11 +424,11 @@ const ptBR: Strings = {
         '<b>Nível 3</b>: Raro 45%, Épico 33%, Mítico 17,7%, Lendário 4,3%. Sem Único.',
         '<b>Nível 4</b>: Épico 58,8%, Mítico 32%, Lendário 7,5%, Único 1,7%. O Único só existe no Nível 4.',
       ],
-      text: 'Qual item de uma raridade você recebe é aleatório, e todos os itens dessa raridade no After Hours têm a mesma chance. O After Hours tem um só Lendário, Apagão, então um Único de uma interceptação da Noite de Jogos é sempre um Apagão Único. Cada um dos seus quatro detalhes (a luz, a cor, os olhos e a saída) vem de um número sorteado quando ele é criado: cada um é um de dez, todos com a mesma chance, e cerca de 1 em cada 100 Apagões Únicos é o Eclipse (a luz, os olhos e a saída combinam). Nenhum plano, compra ou qualquer outra coisa muda essas chances. O app sempre mostra as chances em uso, com a data da última mudança; se as mudarmos, atualizamos esta página no mesmo dia e registramos a mudança na nossa página de <link>Transparência</link>.',
+      text: 'Qual item de uma raridade você recebe é aleatório, e todos os itens dessa raridade no After Hours têm a mesma chance. O After Hours tem um só Lendário, Apagão, então um Único de uma interceptação da Noite de Jogos é sempre um Apagão Único. Cada um dos quatro detalhes dele (a luz, a cor, os olhos e a saída) vem de um número sorteado quando ele é criado: cada um é um de dez, todos com a mesma chance, e cerca de 1 em cada 100 Apagões Únicos é o Eclipse (a luz, os olhos e a saída combinam). Nenhum plano, compra ou qualquer outra coisa muda essas chances. O app sempre mostra as chances em uso, com a data da última mudança; se as mudarmos, atualizamos esta página no mesmo dia e registramos a mudança na nossa página de <link>Transparência</link>.',
     },
     changes: {
       title: 'Mudanças',
-      text: 'Podemos mudar, mover ou cancelar uma Noite de Jogos, ou mudar o que ela paga, a qualquer momento; o app sempre mostra a noite atual e o que ela paga. Também podemos encerrar uma noite mais cedo ou pausar novas inscrições; o app mostra quando fazemos isso. Se uma recompensa for dada por engano ou ganha contra estas regras, podemos tirá-la. Se algo der errado durante uma noite (por exemplo, um problema no servidor), decidimos de forma justa o que conta. Estas regras fazem parte dos nossos <link>Termos de uso</link>.',
+      text: 'Podemos mudar, mover ou cancelar uma Noite de Jogos, ou mudar o que ela paga, a qualquer momento; o app sempre mostra a noite atual e o que ela paga. Também podemos encerrar uma noite mais cedo ou parar de sentar novos jogadores nas mesas; o app mostra quando fazemos isso. Se uma recompensa for dada por engano ou ganha contra estas regras, podemos tirá-la. Se algo der errado durante uma noite (por exemplo, um problema no servidor), decidimos de forma justa o que conta. Estas regras fazem parte dos nossos <link>Termos de uso</link>.',
     },
     runs: {
       title: 'Quem organiza a Noite de Jogos',
