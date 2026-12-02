@@ -98,6 +98,9 @@
 .itemTitle { margin-bottom: 10px; }
 .text { margin: 0; max-width: 44em; font-size: 17px; line-height: 1.55; color: var(--ss-muted); }
 .coming .text { color: var(--ss-text); }
+.points { margin: 10px 0 0; padding: 0; padding-inline-start: 1.2em; list-style: disc outside; max-width: 44em; font-size: 17px; line-height: 1.55; color: var(--ss-muted); }
+.points li + li { margin-top: 4px; }
+.coming .points { color: var(--ss-text); }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 8px 0 0; }
 /* An entry with no links keeps the card's bottom room even. */
 .coming .item > article:not(:has(.links)) { padding-bottom: 20px; }

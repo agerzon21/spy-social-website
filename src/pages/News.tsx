@@ -26,6 +26,13 @@ const Item = ({ entry }: { entry: NewsEntry }) => {
           {words.title}
         </DisplayHeading>
         <p className={s.text}>{words.body}</p>
+        {words.points?.length ? (
+          <ul className={s.points}>
+            {words.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : null}
         {entry.links?.length ? <NewsLinks links={entry.links} lang={lang} className={s.links} /> : null}
       </article>
     </li>
