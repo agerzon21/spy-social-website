@@ -337,7 +337,7 @@ const en: HelpText = {
           q: "Can I play SpySocial on a computer?",
           a: [
             "You can sign in at play.spysocial.app with the account you made in the app. There you see your agent, your Vault, the Black Market and your trades.",
-            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "For now, playing games in the browser is open only to testers and creators we invite. Everyone else can sign in and use their account there (Account, your agent, the Vault, the Black Market, trades, settings, How to Play), and sees <b>Browser Play Coming Soon</b> where a game would start. Browser play opens to everyone later, with the PC version; we will announce it.",
+            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it.",
             "No account yet? Get the app from the App Store or Google Play and make one there.",
           ],
         },
@@ -841,7 +841,7 @@ const en: HelpText = {
                 "<b>When?</b> Intel and items reset on Thursday, Dec 3.",
                 "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
-                "Membership time given for the test ends at the reset. Memberships open for sale at full launch. Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.",
+                `Membership time given for the test ends at the reset. ${o.purchases ? '' : 'Memberships open for sale at full launch. '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
                 "Think something went wrong? Email <email/> with your username.",
                 "The note shows in the Vault, the Black Market and the trading screens. Tap it to read more, or tap X to hide it on that phone.",
               ],

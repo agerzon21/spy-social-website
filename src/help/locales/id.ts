@@ -307,7 +307,7 @@ const id: HelpText = {
           q: "Bisakah saya main SpySocial di komputer?",
           a: [
             "Kamu bisa masuk di play.spysocial.app dengan akun yang kamu buat di aplikasi. Di sana kamu melihat agenmu, Brankasmu, Pasar Gelap, dan pertukaranmu.",
-            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : "Untuk sekarang, bermain di browser hanya terbuka untuk penguji dan kreator yang kami undang. Pemain lain bisa masuk dan memakai akunnya (Akun, agenmu, Brankas, Pasar Gelap, pertukaran, pengaturan, Cara Bermain), dan melihat <b>Main di browser segera hadir</b> di tempat permainan akan dimulai. Bermain di browser dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
+            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember pukul 00.00 ET. Setelah itu hanya terbuka untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
             "Belum punya akun? Unduh aplikasinya dari App Store atau Google Play, lalu buat akun di sana.",
           ],
         },
@@ -811,7 +811,7 @@ const id: HelpText = {
                 "<b>Kapan?</b> Intel dan item direset pada Kamis, 3 Desember.",
                 "Yang tetap ada: akun, teman, dan paketmu, XP dan level, pencapaian, statistik, nilai permainan latihan, semua yang kamu beli di toko aplikasi (termasuk keanggotaan dan pembelian), serta hadiah dan gelar dari kreator. Para penguji tetap punya <b>Pin Beta</b> dan gelar penguji.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapat dari bermain kembali utuh, walau sudah dipakai. Yang didapat dari menghancurkan salinan tidak kembali.` : "Gelar ★ Malam Permainanmu tetap ada, dan semua Intel Malam Permainan yang kamu dapatkan kembali utuh, walau sudah dipakai."] : []),
-                "Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. Keanggotaan dibuka untuk dijual saat peluncuran penuh. Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.",
+                `Waktu keanggotaan yang diberikan untuk uji coba berakhir saat reset. ${o.purchases ? '' : 'Keanggotaan dibuka untuk dijual saat peluncuran penuh. '}Penguji yang pernah bermain dengan orang lain mendapat keanggotaan 1 bulan sebagai terima kasih: lihat “Di mana hadiah penguji betaku?”.`,
                 "Merasa ada yang salah? Kirim email ke <email/> dengan username-mu.",
                 "Pemberitahuan ini muncul di Brankas, Pasar Gelap, dan layar pertukaran. Ketuk untuk membaca lebih lanjut, atau ketuk X untuk menyembunyikannya di ponsel itu.",
               ],
