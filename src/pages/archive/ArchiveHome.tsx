@@ -8,7 +8,11 @@ import ui from '../../components/ui/ui.module.css'
 import { artKey, artOf, attributesOf, codenameOf, copyNameOf, lookOf, nameOf, ownArtOf, serialText, uniquePath } from '../../lib/archive'
 import { LIVE } from '../../lib/legalRelease'
 import { TRADE_UP_TEXT_UNIQUES } from '../../lib/ledgerScope'
-import { ArchiveState, BetaNotice, FloatDigits, Piece, UniqueCard } from './ArchiveBits'
+import { ArchiveState, BetaNotice, Piece, UniqueCard } from './ArchiveBits'
+import { FloatExplainer } from './FloatExplainer'
+import { explainerStrings } from './explainerStrings'
+import { Tip } from './Tip'
+import x from './explainer.module.css'
 import { fmt, useArchive, useUniques } from './useArchive'
 import s from './archive.module.css'
 
@@ -46,6 +50,9 @@ function fillCaption(text: string, day: string, n: string) {
 const ArchiveHome = () => {
   const { w, data, art, looks, locale, lang } = useArchive()
   const h = w.home
+  const t = explainerStrings(lang)
+  // The pillars' tips, in their order: minted once, numbered, on the ledger (archive-home-explainer-1202).
+  const pillarTips = [t.tips.minted, t.tips.numbered, t.tips.ledger]
   const { list, state: readState, retry } = useUniques()
   const state = PREVIEW_EMPTY ? 'ok' : readState
   const copies = useMemo(() => (PREVIEW_EMPTY ? [] : list?.copies ?? []), [list])
@@ -81,10 +88,8 @@ const ArchiveHome = () => {
   const example = copies.find((c) => c.item_code === EXAMPLE_ITEM) ?? null
   const exampleFloat = example?.float ?? '0.4808210000000000'
   const exampleCode = example ? codenameOf(data, EXAMPLE_ITEM, example.serial) : null
-  const exampleAttrs = attributesOf(data, EXAMPLE_ITEM, exampleFloat)
   const cats = copies.filter((c) => c.item_code === EXAMPLE_ITEM)
   const breed = data?.items[EXAMPLE_ITEM]?.attrs.find((a) => a.place === 1)
-  const colour = data?.items[EXAMPLE_ITEM]?.attrs.find((a) => a.place === 2)
 
   return (
     <div className={`${s.page} ${s.foil}`}>
@@ -171,7 +176,10 @@ const ArchiveHome = () => {
                 <li key={p.title} className={s.pillar}>
                   <span className={s.pillarNo}>0{i + 1}</span>
                   <Icon className={s.pillarIcon} aria-hidden focusable={false} />
-                  <h3>{p.title}</h3>
+                  <div className={x.withTip}>
+                    <h3>{p.title}</h3>
+                    <Tip label={t.more.replace('{t}', p.title)} text={pillarTips[i]} />
+                  </div>
                   <p>{p.text}</p>
                 </li>
               )
@@ -186,62 +194,18 @@ const ArchiveHome = () => {
             <p className={s.sectionLede}>{h.float.lede}</p>
           </div>
 
-          <div className={s.floatBox}>
-            <div className={s.floatLabel}>
-              {/* The copy's codename first, its Legendary and number after it (codename-1118, as the app's uniqueFullName),
-                  the two kept whole so a phone wraps between them, not inside "Spy Cat #00022". */}
-              {h.float.example}: {exampleCode ? <>{exampleCode} · </> : null}
-              <span className={s.floatBase}>{nameOf(data, EXAMPLE_ITEM)}{example ? ` ${serialText(example.serial)}` : ''}</span>
-            </div>
-            <FloatDigits float={exampleFloat} />
-            <div className={s.floatSub}>
-              {exampleAttrs.map((a) => `${a.label}: ${a.value}`).join('  ·  ')}
-            </div>
-          </div>
-
-          <ul className={s.digitGrid}>
-            {h.float.digits.map((d) => (
-              <li key={d.n} className={s.digitCard}>
-                <div className={s.digitN}>{d.n}</div>
-                <div className={s.digitWhat}>{d.what}</div>
-                <p>{d.text}</p>
-              </li>
-            ))}
-          </ul>
-          <p className={s.scaleNote}>{h.float.pattern}</p>
-
-          <div className={s.ten}>
-            <h3 className={s.tenTitle} id="ten-variants">{h.float.variantsTitle}</h3>
-            {/* Each picture's alt is empty: its caption names it (said once, not twice). Scrolls sideways on a phone: a Tab stop so a keyboard can scroll it too (WCAG 2.1.1, a11y-1111). */}
-            <div className={s.tenRow} role="region" aria-labelledby="ten-variants" tabIndex={0}>
-              {Array.from({ length: 10 }, (_, d) => (
-                <figure key={d} className={s.tenCell} style={{ margin: 0 }}>
-                  <img src={artKey(`x-cat-d1-${d}`, true)} alt="" width={320} height={320} loading="lazy" decoding="async" />
-                  <figcaption className={s.tenDigit}>
-                    <b>{d}</b>
-                    <span>{breed?.values[d]?.name}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-
-          <div className={s.ten}>
-            <h3 className={s.tenTitle} id="ten-colours">{h.float.coloursTitle}</h3>
-            {/* Each picture's alt is empty: its caption names it (said once, not twice). Scrolls sideways on a phone: a Tab stop so a keyboard can scroll it too (WCAG 2.1.1, a11y-1111). */}
-            <div className={s.tenRow} role="region" aria-labelledby="ten-colours" tabIndex={0}>
-              {Array.from({ length: 10 }, (_, d) => (
-                <figure key={d} className={s.tenCell} style={{ margin: 0 }}>
-                  <img src={artKey(`x-cat-d2-${d}`, true)} alt="" width={320} height={320} loading="lazy" decoding="async" />
-                  <figcaption className={s.tenDigit}>
-                    <b>{d}</b>
-                    {colour?.values[d]?.hex ? <span className={s.sw} style={{ background: colour.values[d].hex ?? undefined }} aria-hidden /> : null}
-                    <span>{colour?.values[d]?.name}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
+          <FloatExplainer
+            float={exampleFloat}
+            data={data}
+            label={
+              <>
+                {/* The copy's codename first, its Legendary and number after it (codename-1118, as the app's uniqueFullName),
+                    the two kept whole so a phone wraps between them, not inside "Spy Cat #00022". */}
+                {h.float.example}: {exampleCode ? <>{exampleCode} · </> : null}
+                <span className={s.floatBase}>{nameOf(data, EXAMPLE_ITEM)}{example ? ` ${serialText(example.serial)}` : ''}</span>
+              </>
+            }
+          />
 
           {cats.length ? (
             <div className={s.scale}>
@@ -290,7 +254,10 @@ const ArchiveHome = () => {
           </div>
           <div className={s.sources}>
             <div className={s.source}>
-              <h3>{h.sources.intercept.title}</h3>
+              <div className={x.withTip}>
+                <h3>{h.sources.intercept.title}</h3>
+                <Tip label={t.more.replace('{t}', h.sources.intercept.title)} text={t.tips.intercept} />
+              </div>
               <p>{h.sources.intercept.text}</p>
               <div className={s.odds} role="img" aria-label={`${data?.words.tiers[4] ?? 'Enigma'}: ${data?.words.unique ?? 'Unique'} 0.5%, ${data?.words.legendary ?? 'Legendary'} 10%`}>
                 {ENIGMA.map((o) => (
@@ -304,7 +271,10 @@ const ArchiveHome = () => {
               </div>
             </div>
             <div className={s.source}>
-              <h3>{h.sources.tradeUp.title}</h3>
+              <div className={x.withTip}>
+                <h3>{h.sources.tradeUp.title}</h3>
+                <Tip label={t.more.replace('{t}', h.sources.tradeUp.title)} text={t.tips.tradeUp} />
+              </div>
               {/* ledger-uniques-1111: the ten Legendary copies aren't burned on the ledger once it carries Uniques only */}
               <p>{LIVE.ledgerUniquesOnly ? TRADE_UP_TEXT_UNIQUES[lang] : h.sources.tradeUp.text}</p>
               <div className={s.tradeUp} aria-hidden="true">

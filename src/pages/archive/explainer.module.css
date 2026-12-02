@@ -1,0 +1,283 @@
+/*
+ * The hue explainer (archive-home-explainer-1202): the example number's five marked digits answer pointing, focus and
+ * taps by lighting their card (and a card lights its digits), the rows zoom on the cat, and the Vault effects are drawn
+ * as the app draws them (components/rarity/OriginGlow). Every colour is the skin's (--ss-*); sides are logical.
+ */
+
+/* ---- the number ---- */
+.labelRow { display: flex; align-items: center; gap: 8px; }
+.labelRow > span { min-width: 0; }
+.digits { align-items: flex-end; }
+.group {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.group:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 4px; }
+.dg { transition: color 160ms ease, opacity 160ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+.marked { color: var(--ss-text); }
+.marked::after {
+  content: attr(data-n);
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  font: 700 14px/1 var(--ss-font-body);
+  letter-spacing: 0.06em;
+  padding: 2px 5px;
+  color: var(--ss-on-accent);
+  background: var(--ss-accent);
+}
+.m2::after { background: var(--ss-highlight); }
+.m3::after, .m4::after { background: var(--ss-text); color: var(--ss-page); }
+/* The fifth: the Unique's foil (it exists only on an Intercepted copy), dark type on it. */
+.m5::after { background: conic-gradient(#ff6b6b, #ffd166, #8fe3a8, #5ec8ff, #b18cff, #ff8fd1, #ff6b6b); color: #0a0a0a; }
+
+/* Something lit: the rest of the number steps back, the lit digits rise. */
+.engaged .dg:not(.on) { opacity: 0.38; }
+.dg.on { color: var(--ss-text); transform: translateY(-4px); }
+.dg.on::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6%;
+  bottom: -4px;
+  height: 3px;
+  background: var(--ss-highlight);
+  animation: underline 260ms ease-out;
+}
+@keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.fxLine { white-space: nowrap; }
+.hint { margin: 10px 0 0; font-size: 14px; color: var(--ss-muted); }
+@media (hover: none) { .hint { font-style: normal; } }
+
+/* ---- the five cards ---- */
+@media (min-width: 1100px) { .cards.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 1099px) { .cards.five > :last-child { grid-column: 1 / -1; } }
+.card {
+  position: relative;
+  border-top-width: 3px;
+  border-top-style: solid;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: background-color 180ms ease, outline-color 180ms ease, opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1.3);
+  cursor: default;
+}
+.card:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.cards .card.c_v { border-top-color: var(--ss-accent); }
+.cards .card.c_c { border-top-color: var(--ss-highlight); }
+.cards .card.c_d { border-top-color: var(--ss-text); }
+.cards .card.c_fx { border-top-color: transparent; border-image: conic-gradient(#ff6b6b, #ffd166, #8fe3a8, #5ec8ff, #b18cff, #ff8fd1, #ff6b6b) 1; border-image-width: 3px 0 0 0; }
+.cards .card.c_rest { border-top-color: var(--ss-line-strong); }
+.engaged .card:not(.cardOn) { opacity: 0.55; }
+.cardOn { background: var(--ss-surface-hover); outline-color: var(--ss-line-strong); transform: translateY(-3px); animation: cardFlash 420ms ease-out; }
+@keyframes cardFlash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 209, 102, 0); }
+}
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 7px;
+  font: 700 12px/1.2 var(--ss-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text);
+  border: var(--ss-hairline) solid var(--ss-line-strong);
+}
+
+/* ---- the rows ---- */
+.rowTitle { display: flex; align-items: center; gap: 10px; }
+.rowMark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  font: 800 15px/1 var(--ss-font-display);
+  letter-spacing: 0.04em;
+  color: var(--ss-on-accent);
+  background: var(--ss-accent);
+  flex: none;
+}
+.rowMark.m2 { background: var(--ss-highlight); }
+.rowMark.m3 { background: var(--ss-text); color: var(--ss-page); }
+.rowMark.m5 { background: conic-gradient(#ff6b6b, #ffd166, #8fe3a8, #5ec8ff, #b18cff, #ff8fd1, #ff6b6b); color: #0a0a0a; }
+.rowNote { margin: -4px 0 12px; font-size: 14px; color: var(--ss-muted); }
+/* The example's own value in each row: ringed. */
+.mine img, .mine .fxTile { outline: 2px solid var(--ss-highlight); outline-offset: 2px; }
+.zoomCell img { object-fit: cover; }
+
+/* Digits 3 and 4: two lists of ten names. */
+.names { display: grid; gap: 14px; overflow-x: auto; padding-bottom: 6px; overscroll-behavior-x: contain; }
+.nameRow { display: grid; gap: 8px; min-width: 0; }
+@media (min-width: 900px) { .nameRow { grid-template-columns: 150px minmax(0, 1fr); align-items: start; } }
+.nameLabel { display: flex; align-items: center; gap: 8px; font: 700 14px/1.2 var(--ss-font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ss-muted); }
+.nameLabel b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; background: var(--ss-text); color: var(--ss-page); font: 800 14px/1 var(--ss-font-display); letter-spacing: 0; }
+.nameList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(104px, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nameList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 8px;
+  font: 600 14px/1.2 var(--ss-font-body);
+  color: var(--ss-text);
+  background: var(--ss-surface);
+  border: var(--ss-hairline) solid var(--ss-line);
+}
+.nameList li b { flex: none; color: var(--ss-muted); font: 800 14px/1 var(--ss-font-display); }
+.nameList li span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.nameList li.mine { border-color: var(--ss-highlight); outline: none; }
+
+/* ---- the Vault effects, the stronger set (owner Dec 2 ~12:15; app feat/effects-stronger-s20-1202 components/rarity/OriginGlow, the same sizes in px as the app's pt) ---- */
+.fxCell { padding: 8px 6px 0; }
+.fxTile { position: relative; border-radius: 12px; }
+.fxTile img { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; border: var(--ss-hairline) solid var(--ss-line-strong); }
+.fxOver, .fxCorners, .fxSeal, .fxTicks { position: absolute; inset: 0; border-radius: 12px; pointer-events: none; }
+/* 0 halo: three rings outside the edge, fading out */
+.fx_halo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2.5px color-mix(in srgb, var(--fx) 90%, transparent),
+    0 0 0 5px color-mix(in srgb, var(--fx) 55%, transparent),
+    0 0 0 7.5px color-mix(in srgb, var(--fx) 28%, transparent);
+}
+/* 1 edge: a bright line inside the edge, a white hairline inside that */
+.fx_edge .fxOver { border: 3px solid var(--fx); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9); }
+/* 2 sheen: a soft light in the top start corner */
+.fx_sheen .fxOver { background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, color-mix(in srgb, var(--fx) 38%, transparent) 16%, rgba(255, 255, 255, 0) 38%); }
+:global([dir='rtl']) .fx_sheen .fxOver { background: linear-gradient(225deg, rgba(255, 255, 255, 0.72) 0%, color-mix(in srgb, var(--fx) 38%, transparent) 16%, rgba(255, 255, 255, 0) 38%); }
+/* 3 photo corners: four brackets */
+.fxCorners i { position: absolute; width: 16px; height: 16px; }
+.fxCorners i::before, .fxCorners i::after { content: ''; position: absolute; background: color-mix(in srgb, var(--fx) 95%, transparent); border-radius: 1px; }
+.fxCorners i::before { width: 16px; height: 3px; }
+.fxCorners i::after { width: 3px; height: 16px; }
+.fxCorners i:nth-child(1) { top: 5px; left: 5px; }
+.fxCorners i:nth-child(2) { top: 5px; right: 5px; }
+.fxCorners i:nth-child(3) { bottom: 5px; left: 5px; }
+.fxCorners i:nth-child(4) { bottom: 5px; right: 5px; }
+.fxCorners i:nth-child(1)::before, .fxCorners i:nth-child(1)::after { top: 0; left: 0; }
+.fxCorners i:nth-child(2)::before, .fxCorners i:nth-child(2)::after { top: 0; right: 0; }
+.fxCorners i:nth-child(3)::before, .fxCorners i:nth-child(3)::after { bottom: 0; left: 0; }
+.fxCorners i:nth-child(4)::before, .fxCorners i:nth-child(4)::after { bottom: 0; right: 0; }
+/* 4 seal: a small wax seal at the bottom end corner, a ring and a dot */
+.fxSeal i {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 24%;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--fx) 95%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--fx) 95%, transparent) 0 4px, transparent 4.1px), rgba(12, 14, 20, 0.55);
+}
+.fxSeal i::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--fx) 80%, transparent); }
+/* 5 vignette: a soft dark band inside the edge, a hairline of its colour */
+.fx_vignette .fxOver { border: 7px solid rgba(8, 10, 16, 0.5); box-shadow: inset 0 0 0 1.5px var(--fx); }
+/* 6 spotlight: the top a shade brighter, fading down */
+.fx_spotlight .fxOver { background: linear-gradient(180deg, rgba(255, 252, 235, 0.58) 0%, color-mix(in srgb, var(--fx) 24%, transparent) 20%, rgba(255, 255, 255, 0) 46%); }
+/* 7 deco: an Art Deco double rule inside the edge */
+.fx_deco .fxOver { inset: 3px; border: 2.5px solid var(--fx); border-radius: 9px; }
+.fx_deco .fxOver::after { content: ''; position: absolute; inset: 1.5px; border: 1.5px solid color-mix(in srgb, var(--fx) 90%, transparent); border-radius: 4.5px; }
+/* 8 ticks: three short marks at the middle of each edge */
+.fxTicks > span { position: absolute; display: flex; gap: 3px; justify-content: center; }
+.fxTicks i { display: block; background: var(--fx); }
+.tk_t, .tk_b { left: 0; right: 0; }
+.tk_t { top: 3px; align-items: flex-start; }
+.tk_b { bottom: 3px; align-items: flex-end; }
+.tk_t i, .tk_b i { width: 2.5px; height: 8px; }
+.tk_t i:nth-child(2), .tk_b i:nth-child(2) { height: 13px; }
+.tk_l, .tk_r { top: 0; bottom: 0; flex-direction: column; }
+.tk_l { left: 3px; align-items: flex-start; }
+.tk_r { right: 3px; align-items: flex-end; }
+.tk_l i, .tk_r i { width: 8px; height: 2.5px; }
+.tk_l i:nth-child(2), .tk_r i:nth-child(2) { width: 13px; }
+/* 9 glint: a four-point glint on the end edge, a third of the way down */
+.fxGlint { position: absolute; top: 28%; inset-inline-end: 2px; width: 28px; height: 28px; pointer-events: none; }
+.fxGlint::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: color-mix(in srgb, var(--fx) 38%, transparent); }
+.fxGlint svg { position: relative; display: block; }
+
+/* ---- a tip ---- */
+.tipBtn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ss-muted);
+  font-size: 16px;
+  cursor: help;
+  vertical-align: middle;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.tipBtn:hover, .tipBtnOpen { color: var(--ss-highlight); background: var(--ss-surface-strong); }
+.tipBtn:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 0; }
+.tipCard {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: 500 15px/1.5 var(--ss-font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ss-text);
+  background: var(--ss-band);
+  border: var(--ss-hairline) solid var(--ss-line-strong);
+  border-top: 3px solid var(--ss-highlight);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  animation: tipIn 160ms ease-out;
+}
+@keyframes tipIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* A heading with a tip beside it. */
+.withTip { display: flex; align-items: center; gap: 10px; }
+.withTip > :first-child { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dg, .card, .tipBtn { transition: none; }
+  .dg.on { transform: none; }
+  .dg.on::before { animation: none; }
+  .cardOn { transform: none; animation: none; }
+  .tipCard { animation: none; }
+}
+.withTip.withTip { margin-bottom: 8px; }
+.withTip.withTip h3 { margin-block: 0; }
+
+/* Wider screens: the names wrap in rows of five, never a sideways scroll. */
+@media (min-width: 700px) {
+  .nameList { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* A long name breaks at a hyphenation point, never mid-letter ("Tortoiseshel-l"). */
+.explainer .tenRow { gap: 8px; }
+.explainer .tenDigit { gap: 5px; font-size: 13px; align-items: flex-start; }
+.explainer .tenDigit b { min-width: 20px; height: 20px; flex: none; font-size: 13px; }
+.explainer .tenDigit .sw { margin-top: 3px; }
+.explainer .tenDigit span:not(.sw) { overflow-wrap: break-word; word-break: normal; hyphens: auto; padding-top: 2px; }

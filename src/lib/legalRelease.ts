@@ -1755,6 +1755,15 @@ export const LIVE = {
    */
   archiveOrigins: false,
   /**
+   * archive-item-plus-1202 (owner Wed Dec 2): an Intercepted Unique's Vault effect ("the fifth number", app
+   * lib/unique/vaultEffect) on its Archive page: the gold "5" under the hue, the VAULT EFFECT certificate row with its
+   * scale, and the Origin row's words about it (pages/archive/plusRules originMeans.interceptedFx). Owner approved the
+   * effects (Dec 2). OFF until the app's stack-20 (ORIGIN_EFFECTS_ON=true) is published to phones; ON in the first site
+   * push after that: node scripts/flip-switch.mjs archiveVaultEffect. The row also needs the origin read
+   * (unique_origin_public, live after launch_watch) and shows only for an Intercepted copy.
+   */
+  archiveVaultEffect: false,
+  /**
    * ledger-reasons-1111 (owner Nov 11; app repo server file 20261231999988_ledger_reasons_1111): when SpySocial takes a
    * minted copy away for integrity (a bot farm, cheating, a fraud refund, a glitch or duplicate, a correction of ours),
    * the ledger says so plainly: the original lines stay, a new burn line's note reads "burn:<reason> case:<ref>", and the

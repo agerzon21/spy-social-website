@@ -1,0 +1,115 @@
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { FaCircleInfo } from 'react-icons/fa6'
+import x from './explainer.module.css'
+
+/** The page's side gutter: a tip never runs closer than this to the screen's edge (no sideways scroll on a phone). */
+const GUTTER = 16
+
+/**
+ * A short explanation beside a heading (archive-home-explainer-1202): an (i) button that shows a small card of text.
+ * A mouse opens it by pointing and it closes on leaving; a tap or a click pins it open until the next tap, Escape,
+ * a tap elsewhere or the focus leaving; the keyboard opens it on focus. The card is placed by the button and kept
+ * inside the screen (above the button when there is no room below), drawn over the page (a portal, so no card or row
+ * clips it). The button is a disclosure: its name says what it explains, aria-expanded says whether it is open.
+ */
+export function Tip({ label, text, className }: { label: string; text: string; className?: string }) {
+  const id = useId()
+  const btn = useRef<HTMLButtonElement>(null)
+  const card = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null)
+
+  const close = useCallback(() => {
+    setOpen(false)
+    setPinned(false)
+  }, [])
+
+  const place = useCallback(() => {
+    const b = btn.current
+    if (!b) return
+    const r = b.getBoundingClientRect()
+    const vw = document.documentElement.clientWidth
+    const width = Math.min(320, vw - GUTTER * 2)
+    const left = Math.min(Math.max(r.left + r.width / 2 - width / 2, GUTTER), vw - GUTTER - width)
+    const h = card.current?.offsetHeight ?? 0
+    const below = r.bottom + 8
+    const top = h && below + h > window.innerHeight - 8 && r.top - 8 - h > 8 ? r.top - 8 - h : below
+    setPos({ top, left, width })
+  }, [])
+
+  useLayoutEffect(() => {
+    if (open) place()
+  }, [open, place])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+    }
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (btn.current?.contains(t) || card.current?.contains(t)) return
+      close()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('scroll', place, { passive: true })
+    window.addEventListener('resize', place)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('scroll', place)
+      window.removeEventListener('resize', place)
+    }
+  }, [open, close, place])
+
+  return (
+    <>
+      <button
+        ref={btn}
+        type="button"
+        className={`${x.tipBtn} ${open ? x.tipBtnOpen : ''} ${className ?? ''}`}
+        aria-label={label}
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse') setOpen(true)
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse' && !pinned) setOpen(false)
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={(e) => {
+          if (!card.current?.contains(e.relatedTarget as Node | null)) close()
+        }}
+        onClick={(e) => {
+          // Its own tap only: never also the card or digit it sits in.
+          e.stopPropagation()
+          if (pinned) close()
+          else {
+            setPinned(true)
+            setOpen(true)
+          }
+        }}
+      >
+        <FaCircleInfo aria-hidden focusable={false} />
+      </button>
+      {open && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={card}
+              id={id}
+              className={x.tipCard}
+              // Hidden for the first frame, until it is measured and placed.
+              style={pos ? { top: pos.top, left: pos.left, width: pos.width } : { top: 0, left: 0, visibility: 'hidden' }}
+            >
+              {text}
+            </div>,
+            document.body,
+          )
+        : null}
+    </>
+  )
+}
