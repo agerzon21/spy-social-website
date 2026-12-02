@@ -93,6 +93,12 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
   }
 
   const onButtonKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    // Escape on the logo itself (Shift+Tab back from the rows) closes it too.
+    if (e.key === 'Escape' && open) {
+      e.preventDefault()
+      setOpen(false)
+      return
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       setOpen(true)
