@@ -1,6 +1,6 @@
 import type { HelpText } from '../types'
 
-/** Português (pt-BR): "você", direto e informal como o app; termos do app (Sala privada, Criar sala, Jogar online, Buscar partida, Ações, Adivinhar, Cofre, Mercado Negro, Achados raros, interceptações, Intel, Ajustes). */
+/** Português (pt-BR): "você", direto e informal como o app; termos do app (Sala privada, Criar sala, Jogar online, Buscar partida, Ações, Adivinhar, Cofre, Mercado Negro, Achados raros, interceptações, Intel, Configurações). */
 // help-new-1117 (2026-11-17, against app int/u62-15-prep): #question-rounds, #game-night-weekly, #game-night-rewards, #game-night-intercepts, #practice-members, #membership-switch, #two-memberships, #sign-up-email; agent translation, unreviewed.
 const ptBR: HelpText = {
   title: 'Ajuda e perguntas frequentes',
@@ -113,7 +113,7 @@ const ptBR: HelpText = {
             'Os jogadores desenham, um de cada vez, num quadro compartilhado. Os locais dão pistas da palavra sem desenhá-la de vez. Os espiões acrescentam algo vago que possa servir.',
             'Depois que todos jogaram sua vez, abrem as votações e o palpite do espião. As rodadas seguem até o fim da partida.',
             'Os desenhos do Spy Sketch não são descritos em voz alta, então um leitor de tela (VoiceOver, TalkBack) não consegue acompanhar o desenho.',
-            "Seu traço começa sob o dedo. Se preferir ver onde ele vai começar, ative o <b>Modo precisão</b> nos <b>Ajustes</b>, em Desenho, ou no quadro: um lápis fica acima do dedo, você mira com ele e desenha a partir da ponta (<b>Segurar parado</b> ou <b>Levantar e tocar</b>).",
+            "Seu traço começa sob o dedo. Se preferir ver onde ele vai começar, ative o <b>Modo precisão</b> nas <b>Configurações</b>, em Desenho, ou no quadro: um lápis fica acima do dedo, você mira com ele e desenha a partir da ponta (<b>Segurar parado</b> ou <b>Levantar e tocar</b>).",
             ...(o.guestSaveBeforeBuy ? ["O próprio quadro de desenho pode ser alcançado com um leitor de tela: ele diz de quem é a vez de desenhar e a página, e na sua vez como desenhar (toque duas vezes e segure, depois arraste)."] : []),
           ],
         },
@@ -293,7 +293,7 @@ const ptBR: HelpText = {
               a: [
                 'As partidas de treino estão incluídas em todos os planos. Uma partida salva pode ser continuada a qualquer momento.',
                 ...(o.practiceAi
-                  ? ['Membros recebem uma nota de A a F em toda partida e, se você tem 16 anos ou mais e toca em <b>Experimentar</b> quando o app pergunta, comentários opcionais da IA sobre suas frases enquanto joga; para os outros, quem avalia é o celular. Para parar, desative <b>Avaliar minhas frases de treino com IA</b> nos Ajustes. Uma linha que só devolve a pergunta (“E você, o que acha?”) não é uma resposta e recebe nota baixa.']
+                  ? ['Membros recebem uma nota de A a F em toda partida e, se você tem 16 anos ou mais e toca em <b>Experimentar</b> quando o app pergunta, comentários opcionais da IA sobre suas frases enquanto joga; para os outros, quem avalia é o celular. Para parar, desative <b>Avaliar minhas frases de treino com IA</b> nas Configurações. Uma linha que só devolve a pergunta (“E você, o que acha?”) não é uma resposta e recebe nota baixa.']
                   : []),
                 'Os tutoriais continuam grátis para todos. É preciso passar no tutorial de um jogo (qualquer nota de A a D) antes de jogá-lo online.',
                 'Sem assinatura, <b>Partida de treino</b> no último cartão do tutorial fica cinza e diz «As partidas de treino são para membros». O tutorial continua valendo. A linha embaixo é um link para <b>Membros</b>.',
@@ -337,13 +337,13 @@ const ptBR: HelpText = {
               ? [
                   'Cada um vê a partida no seu idioma, segredo e dicas incluídos, então uma mesma mesa pode misturar idiomas.',
                   o.autoTranslation
-                    ? 'Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'
+                    ? 'Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nas Configurações.'
                     : 'Toque em <b>Traduzir</b> numa mensagem para ler no seu idioma.',
                 ]
-              : ['Numa sala privada, o anfitrião escolhe o idioma da partida para o segredo e as dicas.', ...(o.autoTranslation ? ['Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nos Ajustes.'] : [])]),
+              : ['Numa sala privada, o anfitrião escolhe o idioma da partida para o segredo e as dicas.', ...(o.autoTranslation ? ['Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nas Configurações.'] : [])]),
             ...(o.autoTranslation ? ['A tradução do chat é grátis para todos: quem traduz é o tradutor embutido do seu telefone, e a mensagem vem marcada como <b>Traduzido pelo seu telefone</b>. Os membros têm uma tradução com IA mais esperta, que entende o jogo. O Jogar online pode oferecer adicionar seu idioma ao tradutor do telefone.'] : []),
             ...(o.autoTranslation ? ["Abaixo de uma mensagem traduzida, toque em <b>Ver original</b> para lê-la como foi escrita."] : []),
-            ...(o.u6153 ? ["Quando você troca o idioma nos <b>Ajustes</b>, o app mostra um indicador de carregamento enquanto passa para o novo idioma."] : []),
+            ...(o.u6153 ? ["Quando você troca o idioma nas <b>Configurações</b>, o app mostra um indicador de carregamento enquanto passa para o novo idioma."] : []),
           ],
         },
       ],
@@ -365,7 +365,7 @@ const ptBR: HelpText = {
                 "Sua carta fica na parte de baixo da tela a partida toda, com a mesma cara: a de um local mantém a imagem do lugar, e a de um espião na Máfia mostra em vermelho o nome dos outros espiões.",
                 "Na Máfia com mais de um espião, toque em <b>CANAL DOS ESPIÕES</b> para conversar em particular com os outros espiões (o canal fecha enquanto um espião tenta adivinhar o segredo): na sua carta antes de começar, depois na barra de cima, ou ao lado do chat numa votação. Basta um toque; um número mostra as mensagens novas, e uma mensagem de outro espião diz “… está tentando falar com você”.",
                 "A etiqueta vermelha fica nas fotos dos outros espiões a partida toda. Os locais nunca veem as etiquetas, o botão nem o chat.",
-                "Numa chamada de voz? Ative <b>Mesmo som para todos os papéis</b> (Ajustes, Som e música) para o microfone não captar o som de revelação de um espião. O app só pergunta isso (<b>Jogando em chamada?</b>) numa sala privada <b>Online</b>.",
+                "Numa chamada de voz? Ative <b>Mesmo som para todos os papéis</b> (Configurações, Som e música) para o microfone não captar o som de revelação de um espião. O app só pergunta isso (<b>Jogando em chamada?</b>) numa sala privada <b>Online</b>.",
                 "Toda carta de papel virada para baixo tem o mesmo verso: uma carta azul-marinho e dourada. Nada nela mostra o seu papel.",
               ],
             },
@@ -389,7 +389,7 @@ const ptBR: HelpText = {
             "Toque no microfone, fale e toque de novo para parar. Funciona nos chats da partida e do lobby e nas perguntas do Spy Talk.",
             "Quem faz isso é o reconhecimento de voz do seu celular (ou do seu navegador). Recebemos só o texto, nunca o áudio. Detalhes: <privacy>Política de privacidade</privacy>.",
             "Para conversar durante a partida, faça uma chamada de voz à parte, no Discord ou pelo telefone, por exemplo.",
-            ...(o.roleReveal ? ["Numa chamada, o anfitrião escolhe <b>Online</b> em <b>Onde vocês vão jogar?</b>, e cada um pode ativar <b>Mesmo som para todos os papéis</b> (Ajustes, Som e música) para nenhum microfone captar o som de revelação de um espião."] : []),
+            ...(o.roleReveal ? ["Numa chamada, o anfitrião escolhe <b>Online</b> em <b>Onde vocês vão jogar?</b>, e cada um pode ativar <b>Mesmo som para todos os papéis</b> (Configurações, Som e música) para nenhum microfone captar o som de revelação de um espião."] : []),
             "Numa sala privada de Spy Talk, <b>Falar em voz alta</b> deixa todos perguntarem e responderem falando, sem digitar.",
           ],
         },
@@ -537,7 +537,7 @@ const ptBR: HelpText = {
             'A pausa por aparelho novo dura 24 horas; a por mudança de e-mail ou de login, 3 dias.',
             'Isso protege seus itens se outra pessoa entrar na sua conta.',
             'Também podemos pausar nós mesmos as trocas de uma conta, para protegê-la ou enquanto verificamos uma fraude.',
-            "Uma verificação de jogo limpo pausa as trocas e o Mercado Negro enquanto durar. Com a reputação Banida, trocas, presentes e o Mercado Negro ficam fechados até ela se recuperar: veja <b>Reputação</b> em Ajustes.",
+            "Uma verificação de jogo limpo pausa as trocas e o Mercado Negro enquanto durar. Com a reputação Banida, trocas, presentes e o Mercado Negro ficam fechados até ela se recuperar: veja <b>Reputação</b> em Configurações.",
             'Qualquer uma dessas pausas, inclusive o seu próprio bloqueio, fecha na hora suas ofertas e anúncios abertos no Mercado Negro. O mesmo acontece com um banimento, uma suspensão ou uma verificação de jogo limpo. Os itens voltam para você, o Intel de uma oferta de compra espera você coletar, e as ofertas de outros jogadores nos seus anúncios voltam para eles. Nada reabre quando termina: é preciso anunciar de novo.',
             'Se desconectarmos sua conta em todos os aparelhos sem pausar as trocas, suas ofertas e anúncios do Mercado Negro feitos antes disso mostram <b>Em espera</b> e não são executados. Quando seu novo login puder trocar, toque em <b>Colocar de volta</b> em cada um que for seu, ou pare-o.',
           ],
@@ -880,7 +880,7 @@ const ptBR: HelpText = {
               id: 'membership-switch',
               q: 'Posso mudar entre o plano mensal e o anual?',
               a: [
-                'Sim, no app: abra o <b>Cofre</b> e depois <b>Membros</b>. No mensal, toque em <b>Subir para Elite</b> (anual) ou <b>Subir para Mestre-espião</b> (Vitalício). No anual também aparece <b>Mudar para o mensal</b>: a moldura, o título e a etiqueta Elite viram os de Agente, e as outras vantagens continuam.',
+                'Sim, no app: abra o <b>Cofre</b> e depois <b>Plano</b>. No mensal, toque em <b>Subir para Elite</b> (anual) ou <b>Subir para Mestre-espião</b> (Vitalício). No anual também aparece <b>Mudar para o mensal</b>: a moldura, o título e a etiqueta Elite viram os de Agente, e as outras vantagens continuam.',
                 'Você nunca paga duas vezes. No Google Play, o novo plano começa na hora e o tempo que você já pagou vira tempo no novo plano. Na App Store, a Apple decide quando ele começa, muitas vezes na sua próxima renovação, e credita o tempo que você já pagou.',
                 'Um plano cobrado pela outra loja é mudado nessa loja: comprar outro plano aqui faria você pagar duas vezes.',
                 ...(o.googlePassStop
@@ -892,8 +892,8 @@ const ptBR: HelpText = {
               id: 'two-memberships',
               q: 'O app diz que tenho dois planos ativos',
               a: [
-                'Você está pagando dois ao mesmo tempo: por exemplo, o Vitalício e um plano mensal, ou um em cada loja. O app diz de qual você precisa e qual cancelar, quando você o abre e na aba <b>Membros</b>.',
-                'Toque em <b>Gerenciar plano</b> para cancelar o que sobra na loja dele. Cancelar só interrompe a próxima cobrança: o tempo que você já pagou continua seu.',
+                'Você está pagando dois ao mesmo tempo: por exemplo, o Vitalício e um plano mensal, ou um em cada loja. O app diz de qual você precisa e qual cancelar, quando você o abre e na aba <b>Plano</b>.',
+                'Toque em <b>Gerenciar assinatura</b> para cancelar o que sobra na loja dele. Cancelar só interrompe a próxima cobrança: o tempo que você já pagou continua seu.',
                 ...(o.googlePassStop ? ['Se o que sobra é cobrado pelo Google Play, <b>Parar renovação</b> faz isso direto no app.'] : []),
                 'Nada fica bloqueado enquanto isso: <b>Depois</b> esconde o aviso até a próxima vez que você abrir o app.',
               ],
@@ -910,7 +910,7 @@ const ptBR: HelpText = {
                 "Conta o tempo em que você foi membro sem interrupção: um plano mensal ou anual, o Vitalício, um presente ou um código. Tempo reembolsado e compras de teste não contam.",
                 "Ele se ganha ficando. No primeiro dia em que você deixar de ser membro (depois do período de carência que a loja dá quando um pagamento falha), seu tempo de membro e seus carimbos zeram. Se você voltar a ser membro, “Membro desde” e seu tempo começam do zero.",
                 "O <b>Vitalício</b> é a exceção: seu tempo conta desde o seu primeiro dia como membro, incluindo os meses de plano mensal ou anual antes dele, e continua crescendo, com cada carimbo que adicionarmos depois.",
-                "Os outros jogadores veem só há quanto tempo, com seu carimbo, na sua ficha de jogador, nunca a data nem o preço. Desative <b>Mostrar meu tempo de membro</b> nos Ajustes para esconder. O tempo de uma conta de menor de 13 anos nunca aparece para os outros.",
+                "Os outros jogadores veem só há quanto tempo, com seu carimbo, na sua ficha de jogador, nunca a data nem o preço. Desative <b>Mostrar meu tempo de membro</b> nas Configurações para esconder. O tempo de uma conta de menor de 13 anos nunca aparece para os outros.",
                 "Os carimbos só mudam a aparência do seu perfil: não dão XP nem chances melhores, e não podem ser trocados.",
               ],
             },
@@ -932,9 +932,9 @@ const ptBR: HelpText = {
             '<b>iPhone ou iPad:</b> Ajustes, seu nome, Assinaturas, SpySocial.',
             '<b>Android:</b> o app Google Play Store, sua foto de perfil, Pagamentos e assinaturas, Assinaturas, SpySocial.',
             o.googlePassStop
-              ? '<b>Gerenciar plano</b> no app abre a mesma página. Apagar o app ou a conta não cancela um plano mensal ou anual. Comprar o Vitalício para sozinho um plano cobrado pelo Google Play, mas não um cobrado pela App Store.'
-              : '<b>Gerenciar plano</b> no app abre a mesma página. Apagar o app ou a conta, ou comprar o Vitalício, não cancela um plano mensal ou anual.',
-            ...(o.memberLoyalty ? ["No <b>Cofre</b>, <b>Cancelar plano</b> (abaixo de Gerenciar plano) mostra antes uma tela com os fatos: se o seu plano terminar, seu tempo de membro e seus carimbos zeram e começam do zero, e seu preço garantido termina. O único botão, <b>Continuar para cancelar</b>, leva direto à loja. <b>Gerenciar plano</b> continua abrindo a loja diretamente. Nada muda antes do fim do período pago."] : []),
+              ? '<b>Gerenciar assinatura</b> no app abre a mesma página. Apagar o app ou a conta não cancela um plano mensal ou anual. Comprar o Vitalício para sozinho um plano cobrado pelo Google Play, mas não um cobrado pela App Store.'
+              : '<b>Gerenciar assinatura</b> no app abre a mesma página. Apagar o app ou a conta, ou comprar o Vitalício, não cancela um plano mensal ou anual.',
+            ...(o.memberLoyalty ? ["No <b>Cofre</b>, <b>Cancelar plano</b> (abaixo de Gerenciar assinatura) mostra antes uma tela com os fatos: se o seu plano terminar, seu tempo de membro e seus carimbos zeram e começam do zero, e seu preço garantido termina. O único botão, <b>Continuar para cancelar</b>, leva direto à loja. <b>Gerenciar assinatura</b> continua abrindo a loja diretamente. Nada muda antes do fim do período pago."] : []),
           ],
         },
         {
@@ -1055,7 +1055,7 @@ const ptBR: HelpText = {
           id: 'change-name',
           q: 'Como mudo meu nome?',
           a: [
-            o.launch ? "Mude seu nome de exibição, seu nome de usuário (uma vez a cada 30 dias) e sua 2ª e 3ª cor em <b>Ajustes</b>." : 'Mude seu nome de exibição quando quiser na página da sua conta, e seu nome de usuário uma vez a cada 30 dias.',
+            o.launch ? "Mude seu nome de exibição, seu nome de usuário (uma vez a cada 30 dias) e sua 2ª e 3ª cor em <b>Configurações</b>." : 'Mude seu nome de exibição quando quiser na página da sua conta, e seu nome de usuário uma vez a cada 30 dias.',
             ...(o.launch ? [] : ['Uma conta nova começa com um nome de exibição aleatório no idioma do seu app.']),
             o.launch ? "Ao criar uma conta, você escolhe seu @usuário e uma cor, e seu nome de exibição é feito a partir do nome de usuário. Ele nunca usa o nome da sua conta Google ou Apple." : "Ao criar uma conta nova, seu @usuário é feito a partir do nome de exibição que você digita e acompanha esse nome até você digitar um seu ou jogar o dado. Ele nunca usa o nome da sua conta Google ou Apple.",
             'Nas mesas do Jogar online, quem não conhece você vê sua cor de agente no lugar. Os nomes seguem as <rules>regras da comunidade</rules>.',
@@ -1074,7 +1074,7 @@ const ptBR: HelpText = {
           id: 'delete-account',
           q: 'Como excluo minha conta?',
           a: [
-            "No app: <b>Conta</b>, <b>Ajustes</b>, <b>Conta e acesso</b>, <b>Excluir conta</b> (a linha vermelha). Toque em <b>Enviar código</b> e digite o código de 6 dígitos que enviamos por e-mail: seu perfil e seu histórico de partidas são excluídos na hora. Não dá para desfazer. Uma conta de visitante também é excluída ali, ou ao sair da conta.",
+            "No app: <b>Conta</b>, <b>Configurações</b>, <b>Conta e acesso</b>, <b>Excluir conta</b> (a linha vermelha). Toque em <b>Enviar código</b> e digite o código de 6 dígitos que enviamos por e-mail: seu perfil e seu histórico de partidas são excluídos na hora. Não dá para desfazer. Uma conta de visitante também é excluída ali, ou ao sair da conta.",
             'Você também pode pedir por e-mail: veja <delete>Excluir sua conta</delete>.',
             "Excluir sua conta não cancela seu plano. Cancele primeiro na App Store ou no Google Play, ou você continuará sendo cobrado.",
           ],
@@ -1099,7 +1099,7 @@ const ptBR: HelpText = {
           a: [
             "No lobby, toque e segure o cartão da pessoa. Na partida, toque e segure a foto dela: <b>Denunciar</b> e <b>Bloquear</b> ficam no fim das suas anotações sobre ela. No fim de jogo, toque no cartão dela.",
             'Uma pessoa lê cada denúncia, e o jogador não fica sabendo quem enviou.',
-            'Bloquear mantém vocês separados: nenhum dos dois entra numa sala onde o outro está. Desbloqueie nos Ajustes, em <b>Privacidade e segurança</b>: <b>Jogadores bloqueados</b>.',
+            'Bloquear mantém vocês separados: nenhum dos dois entra numa sala onde o outro está. Desbloqueie nas Configurações, em <b>Privacidade e segurança</b>: <b>Jogadores bloqueados</b>.',
             'Mentir e blefar faz parte do jogo e não é motivo de denúncia.',
             'Numa mesa com um grupo, escolha <b>Conluio</b> se achar que eles se ajudam fora do jogo. <b>Denunciar o grupo</b> cobre todos do grupo deles naquela mesa.',
           ],
@@ -1124,7 +1124,7 @@ const ptBR: HelpText = {
           id: 'reputation',
           q: "O que é a minha reputação?",
           a: [
-            "Toda conta tem uma. Veja a sua em Ajustes, em <b>Reputação</b>: Excelente, Boa, Baixa, Em risco ou Banida. Contas novas começam em Boa.",
+            "Toda conta tem uma. Veja a sua em Configurações, em <b>Reputação</b>: Excelente, Boa, Baixa, Em risco ou Banida. Contas novas começam em Boa.",
             "Sua reputação vem do seu histórico: há quanto tempo você joga e se houve denúncias, advertências, silenciamentos ou pausas. A pontuação exata não aparece. Registros antigos contam menos com o tempo e deixam de contar após 90 dias.",
             "Contas novas e jogadores com reputação mais baixa têm mais desenhos verificados automaticamente.",
             "Enquanto ela estiver Banida, Jogar online, salas públicas, Noites de Jogos, trocas, presentes e o Mercado Negro ficam fechados para você, e talvez as salas privadas também. Você ainda pode entrar e continua com seus itens. Ela se recupera com o tempo se você jogar limpo.",
@@ -1199,8 +1199,8 @@ const ptBR: HelpText = {
           id: 'laggy',
           q: "O jogo está travando",
           a: [
-            "Abra <b>Ajustes</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Ele desliga de uma vez <b>Fundos animados</b>, <b>Itens brilhantes</b>, <b>Agente em repouso</b>, <b>Brilho de carregamento</b> e <b>Pulsos e brilhos</b>. Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desligue o que quiser. <b>Grandes momentos</b> (comemorações completas, revelação de papéis e virada de cartas) tem o próprio interruptor: o Modo desempenho não mexe nele, e você pode desligá-lo à parte. Desativado = mais fluido em celulares antigos.",
-            "Abrindo muitas Interceptações? Ative <b>Abertura rápida</b> em <b>Ajustes</b>, <b>Tela</b>: elas abrem direto nos resultados. O que você ganha é igual.",
+            "Abra <b>Configurações</b>, depois <b>Desempenho</b>, e ative o <b>Modo desempenho</b> (menos efeitos, jogo mais fluido). Ele desliga de uma vez <b>Fundos animados</b>, <b>Itens brilhantes</b>, <b>Agente em repouso</b>, <b>Brilho de carregamento</b> e <b>Pulsos e brilhos</b>. Para escolher um por um, desative primeiro o <b>Modo desempenho</b> e depois desligue o que quiser. <b>Grandes momentos</b> (comemorações completas, revelação de papéis e virada de cartas) tem o próprio interruptor: o Modo desempenho não mexe nele, e você pode desligá-lo à parte. Desativado = mais fluido em celulares antigos.",
+            "Abrindo muitas Interceptações? Ative <b>Abertura rápida</b> em <b>Configurações</b>, <b>Tela</b>: elas abrem direto nos resultados. O que você ganha é igual.",
             "Feche outros apps, reinicie o SpySocial e confira se você está numa conexão estável de Wi-Fi ou dados móveis.",
           ],
         },
@@ -1232,7 +1232,7 @@ const ptBR: HelpText = {
             'Atualize o SpySocial na App Store ou no Google Play, se houver atualização.',
             'Feche o app por completo (deslize para fora), abra, depois feche e abra mais uma vez.',
             'Reinicie o celular e veja se há espaço livre: uma atualização pode falhar com o celular cheio.',
-            'Continua? Use <b>Ajustes e ajuda</b>, <b>Ajuda e suporte</b>, <b>Relatar um problema</b> se conseguir chegar lá, ou escreva para <email/> com o modelo do celular, a versão do sistema, o que você estava fazendo e o horário com seu fuso.',
+            'Continua? Use <b>Configurações e ajuda</b>, <b>Ajuda e suporte</b>, <b>Relatar um problema</b> se conseguir chegar lá, ou escreva para <email/> com o modelo do celular, a versão do sistema, o que você estava fazendo e o horário com seu fuso.',
             'Se você estava numa partida, o app reconecta, ou toque em <b>Voltar</b> no cartão da sua sala, na tela inicial. Seu lugar fica guardado.',
           ],
         },

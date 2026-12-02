@@ -29,7 +29,7 @@ const id: HelpText = {
           id: 'from-a-video',
           q: "Saya datang dari sebuah video. Apa itu SpySocial?",
           a: [
-            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di ruangan pribadi atau online. Bermain di browser menyusul nanti, bersama versi PC.",
+            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser menyusul nanti, bersama versi PC.",
           ],
         },
         {
@@ -504,7 +504,7 @@ const id: HelpText = {
           id: 'trade-protection',
           q: 'Apa itu perlindungan 7 hari? Bisakah membatalkan pertukaran?',
           a: [
-            'Yang kamu dapat dari pertukaran dilindungi selama 7 hari. Item bisa langsung dipakai, tapi belum bisa ditukar, dihancurkan, atau dipakai untuk Tukar Tambah, dan Intel yang diterima belum bisa dipakai.',
+            'Yang kamu dapat dari pertukaran dilindungi selama 7 hari. Item bisa langsung dipakai, tapi belum bisa ditukar, dihancurkan, atau dipakai untuk Tukar tambah, dan Intel yang diterima belum bisa dipakai.',
             ...(o.r21 ? ["Di <b>Brankas</b>, item yang dilindungi diberi label <b>Terlindungi</b>. Ketuk labelnya untuk melihat sisa waktunya."] : []),
             ...(o.interceptsInTrades ? ['Sadapan belum dibuka yang kamu dapat tetap tersegel selama 7 hari itu: belum bisa dibuka, ditukar, atau dijual.'] : []),
             'Dalam 7 hari itu kamu bisa membatalkan pertukaranmu, sekali tiap 90 hari. Semua pertukaranmu yang masih dilindungi dibatalkan di kedua arah, dan pertukaranmu dijeda 30 hari.',
@@ -604,7 +604,7 @@ const id: HelpText = {
           q: 'Apakah penjualan di Pasar Gelap dilindungi?',
           a: [
             'Penjualan di Item langsung final.',
-            'Item Unik yang dibeli di Temuan Langka dilindungi 3 hari: tidak bisa ditukar, dipasang, dihancurkan, atau dipakai Tukar Tambah, dan Intel penjual menunggu. Dalam waktu itu penjualan bisa dibatalkan, seperti pertukaran.',
+            'Item Unik yang dibeli di Temuan Langka dilindungi 3 hari: tidak bisa ditukar, dipasang, dihancurkan, atau dipakai Tukar tambah, dan Intel penjual menunggu. Dalam waktu itu penjualan bisa dibatalkan, seperti pertukaran.',
             ...(o.r21 ? ["Item itu bisa langsung dipakai: ada di <b>Brankas</b>-mu dengan label <b>Terlindungi</b> yang menunjukkan sisa waktunya."] : []),
             'Kalau pembeli atau penjual menghapus akunnya dalam 3 hari itu, penjualan dibatalkan: pembeli mendapat Intel-nya kembali, atau penjual mendapat item Unik-nya kembali.',
           ],
@@ -667,7 +667,8 @@ const id: HelpText = {
             '<b>Kemenangan:</b> setiap 10 kemenangan di Main online memberimu 5 sadapan, salah satunya tingkat Rahasia atau lebih.',
             "<b>Harian:</b> permainan Main online pertamamu tiap hari memberi satu. Tiap hari ke-7 berturut-turut menambah satu Rahasia atau lebih tinggi, dan tiap hari ke-30, satu Enigma.",
             ...(o.gnRewards ? ["<b>Malam Permainan:</b> permainanmu di sana memberi Intel Malam Permainan, yang bisa kamu pakai untuk mendapatkan sadapan Malam Permainan (di bawah)."] : o.gnRewardsRules ? [] : ["<b>Malam Permainan:</b> menangkan satu permainan di sana, sebagai warga atau mata-mata, dan kamu dapat satu Enigma, sekali per malam."]),
-            `<b>Kode dan hadiah:</b> kode dari kreator atau dari kami berlaku sekali per akun, dan sadapannya terbuka setelah permainan Main online pertamamu yang dihitung. Kami juga memberi sebagian sebagai hadiah. Sadapan dari kode atau hadiah dan isinya hanya untukmu: tidak bisa ditukar, dijual, dipakai di Tukar Tambah, atau diberikan, berapa pun permainan yang kamu mainkan. Kamu tetap bisa membukanya dan memakai isinya. Semuanya tetap di akunmu.${o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"}`,
+            `<b>Kode dan hadiah:</b> kode dari kreator atau dari kami berlaku sekali per akun, dan sadapannya terbuka setelah permainan Main online pertamamu yang dihitung. Kami juga memberi sebagian sebagai hadiah. Sadapan dari kode atau hadiah dan isinya hanya untukmu: tidak bisa ditukar, dijual, dipakai di Tukar tambah, atau diberikan, berapa pun permainan yang kamu mainkan. Kamu tetap bisa membukanya dan memakai isinya. Semuanya tetap di akunmu.${o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"}`,
+
             "<b>Sambutan:</b> akun tersimpan mendapat sadapan pertama gratis. Seperti sadapan dari kode atau hadiah, sadapan itu dan isinya tetap di akunmu: tidak bisa ditukar atau dijual.",
             'Room privat tidak memberi sadapan.',
             ...(o.resetDone
@@ -702,7 +703,7 @@ const id: HelpText = {
         },
         {
           id: 'vault-filter-empty',
-          q: 'Mengapa Vault saya bertuliskan «Tidak ada yang cocok» padahal saya punya item?',
+          q: 'Mengapa Brankas saya bertuliskan «Tidak ada yang cocok» padahal saya punya item?',
           a: [
             'Pilihan di <b>Urutkan & Filter</b> atau pencarian menyembunyikannya. Ketuk <b>Hapus filter</b> langsung di layar itu untuk melihat semuanya lagi.',
             'Angka di atas sama dengan daftar yang terlihat, termasuk filter.',
@@ -714,7 +715,8 @@ const id: HelpText = {
           a: [
             '<b>Hancurkan</b> salinan duplikat untuk mendapat Intel, sebanyak yang ditampilkan aplikasi.',
             ...(o.gnTiers4 ? [`Salinan duplikat item <b>After Hours</b> apa pun, bagaimanapun kamu mendapatkannya, dihancurkan menjadi Intel Malam Permainan.`] : []),
-            '<b>Tukar Tambah:</b> 5 duplikat dari satu kelangkaan memberimu 1 item acak dari kelangkaan berikutnya, dan 10 duplikat Legendaris memberimu satu item Unik.' + " Item dari hadiah atau kode tidak bisa dipakai di Tukar Tambah." + (o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"),
+            '<b>Tukar tambah:</b> 5 duplikat dari satu kelangkaan memberimu 1 item acak dari kelangkaan berikutnya, dan 10 duplikat Legendaris memberimu satu item Unik.' + " Item dari hadiah atau kode tidak bisa dipakai di Tukar tambah." + (o.resetDone ? '' : " (Item hadiah dari sebelum 26 November masih bisa ditukar sampai reset sebelum peluncuran, yang menghapusnya.)"),
+
             'Hanya duplikat yang dihitung, bukan salinan pertamamu atau item Unik.',
             'Salinan yang kamu beli atau dapat dari pertukaran dihitung sebagai duplikat jika kamu punya salinan lain dari item itu. Satu-satunya salinanmu selalu tetap ada.',
           ],
@@ -755,7 +757,7 @@ const id: HelpText = {
           q: 'Item atau sadapanku hilang',
           a: [
             'Mungkin ditahan oleh penawaran terbuka di Pasar Gelap. Kamu bisa menghentikan penawaran kapan saja.',
-            'Mungkin sudah kamu hancurkan atau pakai untuk Tukar Tambah.',
+            'Mungkin sudah kamu hancurkan atau pakai untuk Tukar tambah.',
             'Pertukaran yang dibatalkan mengembalikannya ke pemain yang memberikannya.',
             'Saat keanggotaan berakhir atau dananya dikembalikan, yang datang bersamanya tidak lagi tersedia.',
             ...(o.resetDone ? [] : ['Sadapan dari versi uji dan item-itemnya dihapus sebelum 2.2 dibuka untuk semua.']),
@@ -1200,7 +1202,7 @@ const id: HelpText = {
           q: "Game-nya lag",
           a: [
             "Buka <b>Pengaturan</b>, lalu <b>Performa</b>, dan nyalakan <b>Mode performa</b> (efek lebih sedikit, game lebih mulus). Mode ini mematikan sekaligus <b>Latar bergerak</b>, <b>Item berkilau</b>, <b>Agen diam</b>, <b>Kilau pemuatan</b>, dan <b>Denyut dan cahaya</b>. Untuk memilih satu per satu, matikan dulu <b>Mode performa</b>, lalu matikan yang kamu mau. <b>Momen besar</b> (selebrasi penuh, pengungkapan peran, dan pembalikan kartu) punya sakelar sendiri: Mode performa tidak menyentuhnya, dan kamu bisa mematikannya terpisah. Mati = lebih mulus di ponsel lama.",
-            "Membuka banyak Intercept? Aktifkan <b>Buka Cepat</b> di <b>Pengaturan</b>, <b>Tampilan</b>: langsung terbuka ke hasil. Yang kamu dapat sama saja.",
+            "Membuka banyak Sadapan? Aktifkan <b>Buka Cepat</b> di <b>Pengaturan</b>, <b>Tampilan</b>: langsung terbuka ke hasil. Yang kamu dapat sama saja.",
             "Tutup aplikasi lain, mulai ulang SpySocial, dan pastikan koneksi Wi-Fi atau data selulermu stabil.",
           ],
         },

@@ -14,7 +14,7 @@ const fr: PressStrings = {
     eyebrow: 'En un paragraphe',
     title: 'À propos de SpySocial',
     short: (out) =>
-      `SpySocial est un jeu d'ambiance gratuit de bluff et de déduction pour 3 à 21\u00A0joueurs, chacun sur son téléphone ou sa tablette. Tout le monde connaît le secret, sauf les espions. Dans Spy Talk, le secret est un lieu, et les joueurs posent des questions et y répondent à tour de rôle. Dans Spy Sketch, c'est un mot, que les joueurs dessinent à tour de rôle sur un tableau commun pendant que les espions font semblant. Puis la table vote. La version\u00A02.2 ${out ? 'est sortie' : 'sort'} sur iPhone, iPad et Android, avec Spy Sketch, les tables de Jouer en ligne, un tutoriel guidé, les soirées jeux, les amis, les échanges et 10\u00A0langues. Il n'y a pas de pub, et la seule chose à vendre est un statut de membre facultatif.`,
+      `SpySocial est un jeu d'ambiance gratuit de bluff et de déduction pour 3 à 21\u00A0joueurs, chacun sur son téléphone ou sa tablette. Tout le monde connaît le secret, sauf les espions. Dans Spy Talk, le secret est un lieu, et les joueurs posent des questions et y répondent à tour de rôle. Dans Spy Sketch, c'est un mot, que les joueurs dessinent à tour de rôle sur un tableau commun pendant que les espions font semblant. Puis la table vote. La version\u00A02.2 ${out ? 'est sortie' : 'sort'} sur iPhone, iPad et Android, avec Spy Sketch, les tables de Jouer en ligne, un tutoriel guidé, les Soirées jeux, les amis, les échanges et 10\u00A0langues. Il n'y a pas de pub, et la seule chose à vendre est un statut de membre facultatif.`,
     moreTitle: 'La version longue',
     sections: [
       {
@@ -23,7 +23,7 @@ const fr: PressStrings = {
       },
       {
         title: 'Façons de jouer',
-        text: "Les salons privés accueillent jusqu'à 21\u00A0personnes, avec leurs propres règles et packs\u00A0; les amis entrent avec un QR code, un lien d'invitation ou le code du salon. Jouer en ligne t'installe à une table de 4 ou 8, où les inconnus se voient en couleurs d'agent, comme Agent Turquoise, et pas par leur nom. La soirée jeux est un événement en ligne programmé, avec des titres qu'on ne gagne que ce soir-là. Les nouveaux joueurs commencent par un tutoriel guidé de quelques minutes, puis des parties d'entraînement contre des agents IA, notées de A à F.",
+        text: "Les salons privés accueillent jusqu'à 21\u00A0personnes, avec leurs propres règles et packs\u00A0; les amis entrent avec un QR code, un lien d'invitation ou le code du salon. Jouer en ligne t'installe à une table de 4 ou 8, où les inconnus se voient en couleurs d'agent, comme Agent Turquoise, et pas par leur nom. La Soirée jeux est un événement en ligne programmé, avec des titres qu'on ne gagne que ce soir-là. Les nouveaux joueurs commencent par un tutoriel guidé de quelques minutes, puis des parties d'entraînement contre des agents IA, notées de A à F.",
       },
       {
         title: '10\u00A0langues',
@@ -35,7 +35,7 @@ const fr: PressStrings = {
       },
       {
         title: 'Gratuit, avec une seule chose à vendre',
-        text: "Il n'y a pas de pub. Spy Talk, Spy Sketch, les soirées jeux, les interceptions, les échanges et le Marché noir sont gratuits. La seule chose à vendre est un statut de membre facultatif\u00A0: l'abonnement mensuel ou annuel, ou l'accès à vie (un seul paiement). Il débloque tous les packs premium pour tout le monde dans les salons dont le membre est l'hôte ou à sa table de Jouer en ligne, et ajoute le créateur de packs, 50\u00A0% d'XP en plus et des tables réservées aux membres. Aucun pack ni lot n'est vendu à l'unité, et les interceptions et l'Intel ne sont jamais vendues.",
+        text: "Il n'y a pas de pub. Spy Talk, Spy Sketch, les Soirées jeux, les interceptions, les échanges et le Marché noir sont gratuits. La seule chose à vendre est un statut de membre facultatif\u00A0: l'abonnement mensuel ou annuel, ou l'accès à vie (un seul paiement). Il débloque tous les packs premium pour tout le monde dans les salons dont le membre est l'hôte ou à sa table de Jouer en ligne, et ajoute le créateur de packs, 50\u00A0% d'XP en plus et des tables réservées aux membres. Aucun pack ni lot n'est vendu à l'unité, et les interceptions et l'Intel ne sont jamais vendues.",
       },
     ],
   },

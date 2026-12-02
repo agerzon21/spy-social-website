@@ -232,7 +232,7 @@ const es: Strings = {
         '<b>Escribe</b> el código de sala aquí o en la app',
       ],
       onlineTitle: 'Jugar en línea',
-      onlineText: '«Buscar partida» te sienta en una mesa de 4 u 8. Los extraños nunca ven tu nombre, solo tu color de agente. También hay noches de juegos programadas.',
+      onlineText: '«Buscar partida» te sienta en una mesa de 4 u 8. Los extraños nunca ven tu nombre, solo tu color de agente. También hay Noches de Juegos programadas.',
       agentsLabel: 'Colores de agente',
       agents: {
         Teal: 'Agente Turquesa',
@@ -302,7 +302,7 @@ const es: Strings = {
   rules: {
     title: 'Normas de la comunidad',
     intro: (o: { onePool: boolean; photos: boolean }) =>
-      `Las salas públicas${o.onePool ? ' (las mesas de «Jugar en línea» y nuestras noches de juegos)' : ''} te ponen a jugar con gente que no conoces. Estas normas hacen que sea divertido para todos. Se aplican a los nombres,${o.photos ? ' las fotos,' : ''} el chat, los dibujos y tu forma de jugar, en salas públicas y privadas, y forman parte de nuestros <link>Términos de servicio</link>.`,
+      `Las salas públicas${o.onePool ? ' (las mesas de «Jugar en línea» y nuestras Noches de Juegos)' : ''} te ponen a jugar con gente que no conoces. Estas normas hacen que sea divertido para todos. Se aplican a los nombres,${o.photos ? ' las fotos,' : ''} el chat, los dibujos y tu forma de jugar, en salas públicas y privadas, y forman parte de nuestros <link>Términos de servicio</link>.`,
     kind: {
       title: '1. Sé amable',
       hate: 'Nada de odio ni acoso: ni insultos dirigidos a un jugador, ni términos ofensivos, ni ataques a la identidad de nadie.',
@@ -324,7 +324,7 @@ const es: Strings = {
       personal: 'No compartas nombres reales, direcciones, números de teléfono ni usuarios de redes sociales, ni tuyos ni de nadie.',
       spam: 'Nada de anuncios, spam ni enlaces en las salas públicas.',
       minors:
-        'En cualquier sala o grupo con un jugador menor de 18 años o que no nos haya dicho su edad se bloquean para todos los enlaces, los correos, los números de teléfono, las redes sociales y otros datos personales (una dirección, dónde vive alguien, un colegio, un nombre real). En las mesas de «Jugar en línea» y en las noches de juegos siempre están bloqueados.',
+        'En cualquier sala o grupo con un jugador menor de 18 años o que no nos haya dicho su edad se bloquean para todos los enlaces, los correos, los números de teléfono, las redes sociales y otros datos personales (una dirección, dónde vive alguien, un colegio, un nombre real). En las mesas de «Jugar en línea» y en las Noches de Juegos siempre están bloqueados.',
     },
     reports: {
       title: '4. Una persona lee los reportes',
@@ -437,7 +437,7 @@ const es: Strings = {
         }`,
       private: '<b>Salas privadas:</b> solo pueden unirse quienes tienen el código, el enlace o el código QR de la sala, y el anfitrión puede sacar a un jugador.',
       publicOnePool:
-        '<b>Salas públicas</b> con jugadores que tu hijo o hija no conoce: las mesas de «Jugar en línea», donde la app sienta a los jugadores automáticamente y todos juegan con las mismas reglas estándar, y las noches de juegos que organizamos a una hora fija. Los jugadores no pueden crear salas públicas, y ningún jugador es anfitrión de una.',
+        '<b>Salas públicas</b> con jugadores que tu hijo o hija no conoce: las mesas de «Jugar en línea», donde la app sienta a los jugadores automáticamente y todos juegan con las mismas reglas estándar, y las Noches de Juegos que organizamos a una hora fija. Los jugadores no pueden crear salas públicas, y ningún jugador es anfitrión de una.',
       public: (playOnline: boolean) =>
         `<b>Salas públicas y Noches de Juegos</b> con jugadores que tu hijo o hija no conoce${playOnline ? ', incluido «Jugar en línea», que sienta a los jugadores en una mesa automáticamente' : ''}.`,
       buy: '<b>Cosas para comprar:</b> paquetes y membresías, a través del App Store o Google Play.',
@@ -485,9 +485,9 @@ const es: Strings = {
       publicRooms:
         '<b>Las salas públicas</b> requieren una cuenta guardada con un correo confirmado, una edad de 13 años o más y la aceptación de nuestras Normas de la comunidad. Los invitados solo pueden jugar en salas privadas, y los jugadores con una pausa o un bloqueo no pueden entrar en salas públicas.',
       filter:
-        '<b>Filtro del chat:</b> los nombres y el chat se revisan antes de que nadie los vea. En las salas públicas se bloquean los términos ofensivos, las palabras sexuales explícitas y los insultos. En las salas privadas se bloquean las palabras más graves. En cualquier sala o grupo con un jugador menor de 18 años o que no nos haya dicho su edad se bloquean para todos los enlaces, los correos, los números de teléfono, las redes sociales y otros datos personales (una dirección, dónde vive alguien, un colegio, un nombre real). En las mesas de «Jugar en línea» y en las noches de juegos siempre están bloqueados.',
+        '<b>Filtro del chat:</b> los nombres y el chat se revisan antes de que nadie los vea. En las salas públicas se bloquean los términos ofensivos, las palabras sexuales explícitas y los insultos. En las salas privadas se bloquean las palabras más graves. En cualquier sala o grupo con un jugador menor de 18 años o que no nos haya dicho su edad se bloquean para todos los enlaces, los correos, los números de teléfono, las redes sociales y otros datos personales (una dirección, dónde vive alguien, un colegio, un nombre real). En las mesas de «Jugar en línea» y en las Noches de Juegos siempre están bloqueados.',
       filterMild:
-        'En las mesas de «Jugar en línea» y en las noches de juegos, las palabrotas comunes no se bloquean, pero todos las ven censuradas: la primera letra y luego asteriscos (m*****). Las palabras más suaves se muestran tal cual.',
+        'En las mesas de «Jugar en línea» y en las Noches de Juegos, las palabrotas comunes no se bloquean, pero todos las ven censuradas: la primera letra y luego asteriscos (m*****). Las palabras más suaves se muestran tal cual.',
       reports:
         '<b>Reportes, bloqueos y sanciones:</b> una persona lee cada reporte en menos de 24 horas, y el jugador reportado no sabe quién lo envió. Los reportes que involucran a un jugador menor de 18 años se leen primero. Las sanciones van desde una advertencia hasta un silenciamiento del chat, una pausa de las salas públicas o un bloqueo de la cuenta. Nuestras <link>Normas de la comunidad</link> indican lo que no está permitido.',
       drawingCheck:
@@ -798,7 +798,7 @@ const es: Strings = {
         { title: 'Noches de Juegos', text: 'Partidas en línea programadas. Toca «Recordarme» y te avisaremos antes de que empiecen.' },
         {
           title: 'Colores de agente',
-          text: 'En las mesas de «Jugar en línea» y en las noches de juegos, los desconocidos ven el color de tu agente, como el Agente Turquesa, nunca tu nombre. Elige tus tres colores favoritos.',
+          text: 'En las mesas de «Jugar en línea» y en las Noches de Juegos, los desconocidos ven el color de tu agente, como el Agente Turquesa, nunca tu nombre. Elige tus tres colores favoritos.',
         },
         {
           title: 'Códigos de creadores',

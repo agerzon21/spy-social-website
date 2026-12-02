@@ -262,7 +262,7 @@ const ALL_ENTRIES: NewsEntry[] = [
       },
       ru: {
         title: 'Большое обновление приложения',
-        body: 'Новый главный экран, свежий вид Compete и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. Game Night, Vault, Black Market и обмен тоже стали лучше, а Practice теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
+        body: 'Новый главный экран, свежий вид «Соревнований» и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. «Игровой вечер», «Тайник», «Чёрный рынок» и обмены тоже стали лучше, а тренировочные игры теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
       },
     },
   },
@@ -359,12 +359,13 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'SpySocial sedang dalam rilis awal. Intel dan item direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item.',
       },
       'zh-Hans': {
-        title: '重置将于12 月 3 日（星期四）进行',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品将于12 月 3 日（星期四）重置。你保留：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就会随物品一起重置。',
+        title: '重置将于 12 月 3 日（星期四）进行',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品将于 12 月 3 日（星期四）重置。你保留：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。宝库和交易成就会随物品一起重置。',
+
       },
       hi: {
         title: 'रीसेट गुरुवार, 3 दिसंबर को होगा',
-        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम गुरुवार, 3 दिसंबर को रीसेट होंगे। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। वॉल्ट और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट होंगी।',
+        body: 'SpySocial अभी अर्ली रिलीज़ में है। इंटेल और आइटम गुरुवार, 3 दिसंबर को रीसेट होंगे। आपके पास रहेंगे: अकाउंट, नाम और लेवल; XP, गेम की उपलब्धियाँ और आँकड़े; स्टोर से खरीदी गई मेंबरशिप; और आपका कमाया गेम नाइट इंटेल। रीसेट होंगे: बाकी सारा इंटेल, इंटरसेप्ट और आइटम, रोज़ाना की स्ट्रीक, और खुले ट्रेड व लिस्टिंग। तिजोरी और ट्रेडिंग की उपलब्धियाँ आइटम के साथ रीसेट होंगी।',
       },
       ar: {
         title: 'إعادة الضبط يوم الخميس 3 ديسمبر',
@@ -402,8 +403,8 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'SpySocial sedang dalam rilis awal. Intel dan item sudah direset pada Kamis, 3 Desember. Kamu tetap memiliki akun, nama, dan level; XP, pencapaian permainan, dan statistik; keanggotaan yang kamu beli di toko; serta Intel Malam Permainan yang kamu dapat. Yang direset: semua Intel lainnya, sadapan dan item, rangkaian harian, serta perdagangan dan listing yang terbuka. Pencapaian Brankas dan perdagangan direset bersama item. Gelar ★ Malam Permainan dan gelar dari kode tetap ada, dan penguji tetap memiliki Pin Beta. Pembeku rentetan juga direset, dan nomor koleksi dimulai lagi.',
       },
       'zh-Hans': {
-        title: '重置已于12 月 3 日（星期四）完成',
-        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于12 月 3 日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。游戏之夜 ★ 称号和兑换码获得的称号都保留了，测试者也保留了内测徽章。连续保护也已清零，收藏品编号重新开始。',
+        title: '重置已于 12 月 3 日（星期四）完成',
+        body: 'SpySocial 正处于抢先发布阶段。情报和物品已于 12 月 3 日（星期四）重置。你保留了：账号、名字和等级；经验值、游戏成就和统计；在商店购买的会员；以及你获得的游戏之夜情报。已重置：所有其他情报、密函和物品、每日连续记录，以及未完成的交易和挂单。保险库和交易成就已随物品一起重置。游戏之夜 ★ 称号和兑换码获得的称号都保留了，测试者也保留了内测徽章。连续保护也已清零，收藏品编号重新开始。',
       },
       hi: {
         title: 'रीसेट गुरुवार, 3 दिसंबर को हो गया',
@@ -637,7 +638,7 @@ const ALL_ENTRIES: NewsEntry[] = [
           en: 'Game Night rules',
           ru: 'Правила игрового вечера',
           es: 'Reglas de la Noche de Juegos',
-          fr: 'Règles de la soirée jeux',
+          fr: 'Règles de la Soirée jeux',
           'pt-BR': 'Regras da Noite de Jogos',
           id: 'Aturan Malam Permainan',
           'zh-Hans': '游戏之夜规则',
@@ -662,7 +663,7 @@ const ALL_ENTRIES: NewsEntry[] = [
       },
       fr: {
         title: 'Soirée de première',
-        body: 'La première soirée jeux après le lancement complet a lieu deux fois : le premier vendredi qui suit, de 20 h à 22 h, heure de l’Est américain, puis à nouveau le premier samedi qui suit, de 14 h à 16 h, heure de l’Est. C’est la même soirée Spy Talk les deux jours : viens à l’une ou aux deux.',
+        body: 'La première Soirée jeux après le lancement complet a lieu deux fois : le premier vendredi qui suit, de 20 h à 22 h, heure de l’Est américain, puis à nouveau le premier samedi qui suit, de 14 h à 16 h, heure de l’Est. C’est la même soirée Spy Talk les deux jours : viens à l’une ou aux deux.',
       },
       'pt-BR': {
         title: 'Noite de Estreia',
