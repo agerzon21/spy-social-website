@@ -606,9 +606,9 @@ export const LIVE = {
    * The site's ways into the browser version: Play in Your Browser on /join/<code> on a computer, the home page's
    * badge on a computer, and the footer link (lib/playUrl, components/Hero, components/Footer, pages/Join). Off while
    * playing in the browser is invite-only (owner 2026-10-10: the links wait until browser play opens to everyone).
-   * Flip when the server's web_beta gate goes off (every account can play in a browser). No legal text reads it, so
-   * flipping it alone changes no Last Updated date; check that the Privacy and Terms text under browserLegal still
-   * fits open play then. VITE_PLAY_URL (Vercel env) can point the links elsewhere (a preview); unset, they go to
+   * Flip when the server's web_beta gate goes off (every account can play in a browser). Privacy's Your Browser
+   * sentence reads it (W1), and off moves Privacy's Last Updated to PRIVACY_W1_1129_DAY via PRIVACY_1201_DAY; the
+   * Terms do not read it. VITE_PLAY_URL (Vercel env) can point the links elsewhere (a preview); unset, they go to
    * https://play.spysocial.app.
    */
   browserLinks: false,
