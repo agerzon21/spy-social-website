@@ -61,8 +61,8 @@ const es: ArchiveStrings = {
     },
     empty: {
       stampTop: 'Primera acuñación',
-      stampDay: 'Lanzamiento completo',
-      caption: 'Los primeros Únicos se acuñarán con el lanzamiento completo. Cada uno parte de uno de los {n} Legendarios, como estos.',
+      stampDay: 'Pendiente',
+      caption: 'Aún no hay Únicos. Aparecen aquí a medida que los agentes los sacan de las intercepciones o los consiguen por canje. Cada uno parte de uno de los {n} Legendarios, como estos.',
       statDay: 'Primeros Únicos acuñados',
       statSerial: 'Primer número de cada uno',
       statOdds: 'Probabilidad de Único en una Enigma',
