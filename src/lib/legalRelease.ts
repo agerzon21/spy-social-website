@@ -2492,8 +2492,12 @@ if (LIVE.gnTiers4_1120 && !Number.isFinite(Date.parse(GN_TIERS4_1120_DAY))) {
   throw new Error('LIVE.gnTiers4_1120 is on but GN_TIERS4_1120_DAY is not a date: node scripts/flip-switch.mjs gnTiers4_1120 --day "<apply day>"')
 }
 /** The latest of several "Month D, YYYY" days (null skipped): a switch's day can then move a date whatever the chain's order. */
-const latestOf = (...days: Array<string | null>): string =>
-  days.reduce<string>((a, b) => (b !== null && Date.parse(b) > Date.parse(a) ? b : a), days[0] as string)
+const latestOf = (...days: Array<string | null>): string => {
+  // The latest of the days given (a null: that change isn't on). Started from the first real day, not days[0]: a
+  // null first (purchases off) left the reduce at null and the Terms with an empty "Last Updated" (THU-SITE-TIPS-QA-1202).
+  const real = days.filter((d): d is string => d !== null)
+  return real.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a), real[0] ?? '')
+}
 
 /** policy-audit-1123: unconditional text (Privacy: Beta 3 survey fields and answers deleted by Dec 1, the browser version's birth year and crash reports, Creator Mode videos; Terms 6: creator videos vs our own advertising). Both Last Updated dates never earlier than this day. */
 export const POLICY_AUDIT_1123_DAY = 'November 23, 2026'
