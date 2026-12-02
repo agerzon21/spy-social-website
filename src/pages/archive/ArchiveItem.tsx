@@ -22,7 +22,10 @@ import {
   type HistoryEvent,
 } from '../../lib/archive'
 import { ArchiveState, BetaNotice, FloatDigits, OriginsSeal, Piece } from './ArchiveBits'
-import { showsOrigins } from './origins'
+import { originsWords, showsOrigins } from './origins'
+import { AboutUnique, AnimButtons, TraitList, type Trait } from './ItemPlus'
+import { fetchOrigin, ORIGIN_ORDER, plusWords, scaleOf, VAULT_EFFECTS, vaultEffectOf, type OriginRead } from './plusRules'
+import p from './itemPlus.module.css'
 import { dayText, fmt, setText, useArchive } from './useArchive'
 import { howLine } from './serverWords'
 import s from './archive.module.css'
@@ -63,6 +66,18 @@ const ArchiveItem = () => {
       .catch((e) => setState(e instanceof ArchiveBusy && /archive 400/.test(e.message) ? 'soon' : 'busy'))
   }, [item, serial, valid])
   useEffect(load, [load])
+  // The copy's origin (archive-item-plus-1202): the server's own read, separate from op unique; nothing shown without it.
+  const [origin, setOrigin] = useState<OriginRead | null>(null)
+  useEffect(() => {
+    setOrigin(null)
+    if (!valid) return
+    let live = true
+    fetchOrigin(item, serial).then((o) => live && setOrigin(o))
+    return () => {
+      live = false
+    }
+  }, [item, serial, valid])
+  const [activePlace, setActivePlace] = useState<number | null>(null)
 
   const name = nameOf(data, item)
   const code = codenameOf(data, item, serial)
@@ -124,6 +139,57 @@ const ArchiveItem = () => {
   const supplyParts = u && LIVE.ledgerReasons && typeof u.item.removed === 'number'
     ? rw.supply(fmt(u.item.minted, locale), fmt(u.item.removed, locale), fmt(u.item.held, locale))
     : null
+  // The certificate's traits, each with its whole scale (archive-item-plus-1202), and the fifth number: an Intercepted
+  // copy's Vault effect, only when the server's read says Intercepted (never guessed from `source`).
+  const pw = plusWords(lang)
+  const specs = data?.items[item]?.attrs ?? []
+  const traits: Trait[] = attrs.map((a) => {
+    const spec = specs.find((x) => x.id === a.id)
+    const values = scaleOf(spec?.values ?? [])
+    return { key: a.id, label: a.label, place: a.place, value: a.value, hex: a.hex, values, at: values.length ? a.digit % values.length : -1 }
+  })
+  const fx = u && LIVE.archiveVaultEffect && origin?.intercepted && traits.length ? vaultEffectOf(data, item, u.float) : null
+  if (fx) {
+    traits.push({
+      key: 'vault_effect',
+      label: pw.effectLabel,
+      place: fx.place,
+      value: pw.effects[fx.effect],
+      hex: null,
+      values: scaleOf(VAULT_EFFECTS.map((e) => ({ name: pw.effects[e] }))),
+      at: fx.digit,
+      note: pw.effectNote,
+      wide: true,
+      fifth: true,
+    })
+  }
+  // The origin, once the server's read names it: what it means on hover, all four behind "All origin types" (owner Dec 2).
+  if (u && origin?.origin) {
+    const all = ORIGIN_ORDER
+    traits.push({
+      key: 'origin',
+      label: pw.originLabel,
+      place: null,
+      value: pw.origins[origin.origin],
+      hex: null,
+      values: all.map((o) => ({ name: pw.origins[o], hex: null, digits: [] })),
+      at: all.indexOf(origin.origin),
+      descs: all.map((o) => (o === 'intercepted' && LIVE.archiveVaultEffect ? `${pw.originMeans.intercepted} ${pw.originMeans.interceptedFx}` : pw.originMeans[o])),
+      allLabel: pw.allOrigins,
+      allIntro: pw.originIntro,
+      wide: true,
+    })
+  }
+  // The certificate's other rows; an odd one out runs the whole width.
+  const rows: { k: string; label: string; value: React.ReactNode }[] = u
+    ? [
+        ...(code ? [{ k: 'codename', label: t.codename, value: code }] : []),
+        ...(u.pattern != null ? [{ k: 'pattern', label: t.pattern, value: u.pattern }] : []),
+        { k: 'minted', label: t.minted, value: dayText(u.minted_at, locale) },
+        { k: 'season', label: t.season, value: (u.set && (u.set.season_names[lang] ?? u.set.season_names.en)) || t.preSeason },
+      ]
+    : []
+  const setLine = showsOrigins(u?.set?.code) ? originsWords(lang).name : [st.set, st.season].filter(Boolean).join(' · ')
 
   return (
     <div className={`${s.page} ${s.foil}`}>
@@ -140,15 +206,18 @@ const ArchiveItem = () => {
 
         {state === 'busy' || state === 'soon' ? <ArchiveState kind={state} onRetry={load} /> : null}
 
-        <div className={s.itemGrid}>
-          <div className={s.stage} style={glow ? ({ '--glow': `${glow}66` } as React.CSSProperties) : undefined}>
-            <div className={s.stagePiece}>
-              <Piece src={pic?.src ?? null} alt={title} eager look={look} wear pending={pending} />
+        <div className={`${s.itemGrid} ${p.grid}`}>
+          <div className={p.artCol}>
+            <div className={s.stage} style={glow ? ({ '--glow': `${glow}66` } as React.CSSProperties) : undefined}>
+              <div className={s.stagePiece}>
+                <Piece src={pic?.src ?? null} alt={title} eager look={look} wear pending={pending} />
+              </div>
+              <div className={s.plinth} aria-hidden />
             </div>
-            <div className={s.plinth} aria-hidden />
+            {u ? <AnimButtons item={item} serial={serial} lang={lang} title={title} /> : null}
           </div>
 
-          <div>
+          <div className={p.mainCol}>
             <div className={s.kicker}>
               <span className={s.uniqueTag}>{data?.words.unique ?? 'Unique'}</span>
               {/* A Season 1 copy: the seal beside its UNIQUE tag, in place of the set's words (LIVE.archiveOrigins; the app's item sheet, 43C). */}
@@ -233,41 +302,16 @@ const ArchiveItem = () => {
                 </div>
                 <div className={s.certFloat}>
                   <div className={s.floatLabel}>{t.float}</div>
-                  <FloatDigits float={u.float} />
+                  <FloatDigits float={u.float} fifth={fx?.place ?? null} active={activePlace} />
+                  {traits.length ? <p className={p.hint}>{pw.hint}</p> : null}
                 </div>
-                <dl className={s.attrs}>
-                  {attrs.map((a) => (
-                    <div key={a.id} className={s.attr}>
-                      <dt>{a.label}</dt>
-                      <dd>
-                        {a.hex ? <span className={s.sw} style={{ background: a.hex }} aria-hidden /> : null}
-                        <span>{a.value}</span>
-                        <span className={s.attrDigit} aria-hidden>
-                          {a.place}
-                        </span>
-                      </dd>
+                <TraitList traits={traits} lang={lang} onActive={setActivePlace}>
+                  {rows.map((r, i) => (
+                    <div key={r.k} className={`${s.attr} ${rows.length % 2 === 1 && i === rows.length - 1 ? s.wide : ''}`}>
+                      <dt>{r.label}</dt>
+                      <dd>{r.value}</dd>
                     </div>
                   ))}
-                  {code ? (
-                    <div className={s.attr}>
-                      <dt>{t.codename}</dt>
-                      <dd>{code}</dd>
-                    </div>
-                  ) : null}
-                  {u.pattern != null ? (
-                    <div className={s.attr}>
-                      <dt>{t.pattern}</dt>
-                      <dd>{u.pattern}</dd>
-                    </div>
-                  ) : null}
-                  <div className={s.attr}>
-                    <dt>{t.minted}</dt>
-                    <dd>{dayText(u.minted_at, locale)}</dd>
-                  </div>
-                  <div className={s.attr}>
-                    <dt>{t.season}</dt>
-                    <dd>{(u.set && (u.set.season_names[lang] ?? u.set.season_names.en)) || t.preSeason}</dd>
-                  </div>
                   <div className={`${s.attr} ${s.wide}`}>
                     <dt>{t.how}</dt>
                     {/* The notes sit inside the <dd> (a <dl>'s groups hold only <dt> and <dd>), set back to the page's own text. */}
@@ -277,7 +321,7 @@ const ArchiveItem = () => {
                       {u.history[0]?.retro ? <p className={s.historyNote} style={{ marginTop: 4, fontWeight: 500, lineHeight: 1.6 }}>{t.recordedLater}</p> : null}
                     </dd>
                   </div>
-                </dl>
+                </TraitList>
                 <div className={s.supply}>
                   {t.supply(name, fmt(u.item.minted, locale), u.item.minted)}
                   {supplyParts ? <div data-testid="archive-supply">{supplyParts.join(' · ')}</div> : null}
@@ -301,6 +345,24 @@ const ArchiveItem = () => {
               <div className={`${s.cert} ${s.skeleton}`} style={{ height: 600 }} aria-hidden />
             ) : null}
           </div>
+
+          {u ? (
+            <div className={p.aboutCol}>
+              <AboutUnique
+                u={u}
+                item={item}
+                name={name}
+                set={setLine}
+                setLabel={t.set}
+                uniqueWord={data?.words.unique ?? 'Unique'}
+                legendaryWord={data?.words.legendary ?? 'Legendary'}
+                origin={origin?.origin ?? null}
+                lang={lang}
+                locale={locale}
+                others={t.others}
+              />
+            </div>
+          ) : null}
         </div>
 
         {u ? (

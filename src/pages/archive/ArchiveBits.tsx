@@ -70,19 +70,32 @@ export function OriginsSeal({ page = false }: { page?: boolean }) {
   )
 }
 
-/** The float as the certificate prints it: "0." and sixteen digits, the four that pick its looks marked. */
-export function FloatDigits({ float, marks = true }: { float: string; marks?: boolean }) {
+/**
+ * The float as the certificate prints it: "0." and sixteen digits, the four that pick its looks marked. `fifth`: the
+ * place of an Intercepted copy's Vault effect digit (archive-item-plus-1202), marked with its place in gold; `active`:
+ * the place of the trait whose scale is open, lit.
+ */
+export function FloatDigits({ float, marks = true, fifth = null, active = null }: { float: string; marks?: boolean; fifth?: number | null; active?: number | null }) {
   const digits = (float.split('.')[1] ?? '').padEnd(16, '0').slice(0, 16).split('')
   return (
     <div className={s.floatDigits}>
       {/* A plain <div> can't carry a name (aria-label): screen readers read the float from this text instead. */}
       <span className={s.srOnly}>{float}</span>
       <span className={s.lead} aria-hidden>0.</span>
-      {digits.map((d, i) => (
-        <span key={i} aria-hidden className={`${s.d} ${marks && i < 4 ? s[`d${i + 1}`] : ''}`} data-n={marks && i < 4 ? String(i + 1) : undefined}>
-          {d}
-        </span>
-      ))}
+      {digits.map((d, i) => {
+        const look = marks && i < 4
+        const fx = marks && fifth != null && i + 1 === fifth
+        return (
+          <span
+            key={i}
+            aria-hidden
+            className={`${s.d} ${look ? s[`d${i + 1}`] : ''} ${fx ? s.d5 : ''} ${active != null && active === i + 1 && (look || fx) ? s.dOn : ''}`}
+            data-n={look || fx ? String(i + 1) : undefined}
+          >
+            {d}
+          </span>
+        )
+      })}
     </div>
   )
 }

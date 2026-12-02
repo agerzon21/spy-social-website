@@ -226,6 +226,22 @@
 }
 .d2::after { background: var(--ss-highlight); }
 .d3::after, .d4::after { background: var(--ss-text); color: var(--ss-page); }
+/* An Intercepted copy's fifth number (its Vault effect, archive-item-plus-1202), in the serial's gold; the digit whose
+   trait's scale is open, lit. */
+.d5 { color: var(--ss-text); }
+.d5::after {
+  content: attr(data-n);
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  font: 800 14px/1 var(--ss-font-body);
+  letter-spacing: 0.06em;
+  color: #0a0a0a;
+  background: #ffd166;
+  padding: 2px 5px;
+}
+.dOn { color: var(--ss-highlight); text-shadow: 0 0 18px color-mix(in srgb, var(--ss-highlight) 60%, transparent); }
 .floatSub { margin-top: 30px; font-size: 14px; color: var(--ss-muted); }
 
 .digitGrid { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
