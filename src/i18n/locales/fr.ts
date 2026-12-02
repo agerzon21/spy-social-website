@@ -374,6 +374,71 @@ const fr: Strings = {
     },
   },
 
+  gameNightRules: {
+    title: 'Règles de la Soirée jeux',
+    what: {
+      title: "Ce qu'est la Soirée jeux",
+      text: "La Soirée jeux, ce sont des parties en ligne que SpySocial organise les soirs annoncés dans l'appli (en général le vendredi de 20 h à 22 h, heure de l'Est des États-Unis, et le samedi de 14 h à 16 h). Pendant qu'elle a lieu, l'accueil affiche une carte de la Soirée jeux. Touche <b>Jouer</b> sur la carte pour être placé à une table avec d'autres joueurs de la Soirée jeux. Les tables démarrent toutes seules à mesure que les joueurs arrivent : les plus grandes d'abord, puis de plus petites s'il n'y a pas assez de joueurs en attente. Chaque soirée a son propre jeu. <b>Prix</b>, sur la carte, montre ce que tu peux y gagner : l'Intel de Soirée jeux, les titres ★ et les interceptions de Soirée jeux qu'il permet d'obtenir.",
+    },
+    who: {
+      title: 'Qui peut participer',
+      text: (mods: boolean) =>
+        `Peut participer toute personne qui a accès à Jouer en ligne\u00a0: un compte SpySocial avec une adresse e-mail confirmée ou une connexion Apple ou Google, âgé de 13 ans ou plus, qui a accepté nos <link>conditions d'utilisation</link>. Les tables de la Soirée jeux sont des tables de Jouer en ligne\u00a0: les <link2>règles de la communauté</link2> et tous les outils de sécurité s'y appliquent comme à n'importe quelle autre table de Jouer en ligne (Signaler, Bloquer, Quitter et les filtres du chat). Comme toutes les tables de Jouer en ligne, elles n'ont pas de vote pour retirer un joueur ou pour terminer une partie\u00a0; une personne lit chaque signalement, et le développeur de SpySocial, quand il observe une table, peut rendre muet, retirer ou bannir un joueur, ou terminer la partie, pour la sécurité ou pour une règle enfreinte.${mods ? " Avec notre autorisation, un modérateur bénévole peut aussi observer une table de la Soirée jeux et y aider, et terminer une partie ou la soirée elle-même, chaque fois avec une raison écrite." : ''}`,
+    },
+    packs: {
+      title: 'Les packs et les réglages de la soirée',
+      text: "Nous choisissons les packs de chaque Soirée jeux, parmi nos propres packs et les packs de la communauté que notre équipe a déjà vérifiés et approuvés, ainsi que les réglages de ses tables, qui peuvent différer d'une table standard de Jouer en ligne (par exemple la façon dont le vote se déroule). Le (i) à côté de la soirée, sur l'accueil et sur sa carte, affiche les packs et chaque réglage différent. Tout le monde à une table de la Soirée jeux joue avec les packs de la soirée, quels que soient les packs débloqués, et les réglages de la soirée sont les mêmes pour toutes les tables de même taille.",
+    },
+    free: {
+      title: 'Aucun achat nécessaire',
+      text: "La participation est gratuite. Rien de ce que tu achètes dans SpySocial (une formule : Agent, Élite ou Maître espion) ne te donne plus d'Intel de Soirée jeux, un titre ★ ou une meilleure chance dans une interception de Soirée jeux, et tu n'as jamais besoin d'acheter quoi que ce soit pour participer ou pour les obtenir.",
+    },
+    intel: {
+      title: 'Intel de Soirée jeux',
+      text: "Pour chaque partie que tu gagnes à une table de la Soirée jeux qui <b>commence</b> pendant les horaires de la soirée, tu reçois de l'Intel de Soirée jeux : <b>500</b> pour une victoire (les locaux gagnent et tu es local, ou les espions gagnent et tu es espion), mais seulement si tu as joué au moins <b>la moitié de tes propres tours</b> dans cette partie. Une défaite donne <b>0</b>, tout comme une partie sans gagnant. Une partie qui commence avant la fin et se termine après compte quand même. L'écran de fin montre ce que tu as reçu.",
+      both: "Pour l'Intel de Soirée jeux et les titres ★ :",
+      bullets: [
+        "Jouer, c'est participer : poser une question, répondre, dessiner ou voter quand le jeu t'en donne l'occasion. Discuter dans le chat ne suffit pas.",
+        "Ne rapportent rien : quitter une partie avant la fin, rester à l'écart du jeu (ne pas jouer tes tours), être retiré de la table, une partie qui commence après les horaires de la soirée, une partie qui se termine sans résultat parce qu'un joueur est parti, une partie signalée par nos contrôles de fair-play, une table avec un spybot, et les comptes bannis.",
+        "Une partie rapporte, et compte pour les titres ★, seulement si tu as joué au moins la moitié de tes propres tours. Une victoire où tu n'as pas joué ne donne ni Intel de Soirée jeux ni point de titre. ★ Infiltré compte toujours une défaite ou une égalité que tu as jouée.",
+      ],
+      spend: (launch: boolean) =>
+        `L'Intel de Soirée jeux s'obtient uniquement en jouant à la Soirée jeux et en déchiquetant un doublon d'objet After Hours (voir Interceptions de Soirée jeux plus bas). Il ne peut pas être acheté, échangé, vendu ni donné à qui que ce soit, une formule n'y ajoute rien et il n'a <b>aucune valeur monétaire</b>. Il se dépense uniquement en interceptions de Soirée jeux.${launch ? '' : " Avant que SpySocial 2.2 ne s'ouvre à tous, les interceptions de Soirée jeux et leurs objets sont remis à zéro avec tout le reste, et chaque compte récupère tout l'Intel de Soirée jeux gagné en partie avant la remise à zéro, même celui qu'il a dépensé."}`,
+    },
+    titles: {
+      title: 'Les titres ★',
+      text: (launch: boolean) =>
+        `Quatre titres cosmétiques comptent ce que tu fais à la Soirée jeux\u00a0: <b>★ Infiltré</b> pour chaque partie de Soirée jeux que tu termines (une défaite ou une égalité compte aussi), <b>★ Héros local</b> pour chaque victoire en local, <b>★ Espion émérite</b> pour chaque victoire en espion, et <b>★ Agent double</b> pour chaque soirée où tu gagnes au moins une fois de chaque côté. Tu en portes un avec son nombre, comme ★ Infiltré ×12. Ils restent sur le compte qui les a gagnés\u00a0: ils ne peuvent pas être échangés, vendus ni donnés à qui que ce soit. Les titres des Soirées jeux de la bêta sont devenus des points sur ces titres.${launch ? '' : ' Les titres ★ restent lors de la remise à zéro avant le lancement.'}`,
+    },
+    intercepts: {
+      title: 'Interceptions de Soirée jeux',
+      text: "Dans <b>Compétition</b>, sur l'onglet <b>Soirée jeux</b>, l'Intel de Soirée jeux permet d'obtenir des interceptions de Soirée jeux : <b>Niveau 1</b> pour 400, <b>Niveau 2</b> pour 800, <b>Niveau 3</b> pour 1 600 et <b>Niveau 4</b> pour 3 200. Chacune s'ouvre sur un objet de la collection propre à la Soirée jeux, After Hours : Niveau 1 toute rareté, Niveau 2 Peu commun ou mieux, Niveau 3 Rare ou mieux, Niveau 4 Épique ou mieux avec une chance d'Unique. L'appli affiche les chances exactes par rareté (dans <b>Contenu</b>) avant que tu en obtiennes ou en ouvres une ; elle affiche seulement les chances, pas la liste des objets. Une fois obtenue, une interception de Soirée jeux et l'objet qu'elle contient fonctionnent comme toute interception que tu gagnes, comme le décrivent nos <link>conditions d'utilisation</link> (section 9). Un doublon de n'importe quel objet After Hours, quelle que soit la façon dont tu l'as obtenu (ouvert, acheté ou reçu dans un échange), se déchiquette contre de l'Intel de Soirée jeux (pas de l'Intel classique), au montant affiché par l'appli (jamais ta première copie d'un objet ; un Unique ne se déchiquette jamais). Les tables de la Soirée jeux sont des tables de Jouer en ligne, donc une victoire là-bas compte aussi pour tes interceptions comme toute victoire en Jouer en ligne, et ta première partie du jour là-bas te donne ton interception quotidienne.",
+    },
+    odds: {
+      title: 'Chances des interceptions de Soirée jeux',
+      intro: "La chance de chaque rareté quand tu ouvres une interception de Soirée jeux :",
+      tiers: [
+        '<b>Niveau 1</b> : Commun 63 %, Peu commun 25 %, Rare 9 %, Épique 2,2 %, Mythique 0,7 %, Légendaire 0,1 %.',
+        '<b>Niveau 2</b> : Peu commun 62 %, Rare 31 %, Épique 5 %, Mythique 1,7 %, Légendaire 0,3 %.',
+        "<b>Niveau 3</b> : Rare 45 %, Épique 33 %, Mythique 17,7 %, Légendaire 4,3 %. Pas d'Unique.",
+        "<b>Niveau 4</b> : Épique 58,8 %, Mythique 32 %, Légendaire 7,5 %, Unique 1,7 %. L'Unique n'existe que dans le Niveau 4.",
+      ],
+      text: "L'objet que tu obtiens dans une rareté est tiré au hasard, et chaque objet de cette rareté dans After Hours a la même chance. After Hours n'a qu'un Légendaire, Black-out, donc un Unique tiré d'une interception de Soirée jeux est toujours un Black-out Unique. Ses quatre détails (sa lumière, sa couleur, ses yeux et sa sortie) viennent chacun d'un nombre tiré au hasard à sa création : chacun est l'un de dix, tous aussi probables, et environ 1 Black-out Unique sur 100 est l'Éclipse (sa lumière, ses yeux et sa sortie concordent). Aucune formule, aucun achat ni rien d'autre ne change ces chances. L'appli affiche toujours les chances en vigueur, avec la date de leur dernier changement ; si nous les changeons, nous mettons cette page à jour le jour même et indiquons le changement sur notre page <link>Transparence</link>.",
+    },
+    changes: {
+      title: 'Changements',
+      text: "Nous pouvons modifier, déplacer ou annuler une Soirée jeux, ou changer ce qu'elle rapporte, à tout moment ; l'appli affiche toujours la soirée en cours et ce qu'elle rapporte. Nous pouvons aussi terminer une soirée plus tôt ou suspendre les nouvelles inscriptions ; l'appli l'indique quand nous le faisons. Si une récompense est donnée par erreur ou obtenue contre ces règles, nous pouvons la reprendre. Si quelque chose tourne mal pendant une soirée (par exemple un problème de serveur), nous décidons équitablement de ce qui compte. Ces règles font partie de nos <link>conditions d'utilisation</link>.",
+    },
+    runs: {
+      title: 'Qui organise la Soirée jeux',
+      text: "La Soirée jeux est organisée par SpySocial seul. <b>Apple et Google ne sont pas sponsors</b> et n'y participent d'aucune manière.",
+    },
+    questions: {
+      title: 'Questions',
+      text: 'Écris à <email/> pour toute question sur la Soirée jeux ou ses récompenses.',
+    },
+  },
+
   safety: {
     title: 'La sécurité sur SpySocial',
     intro:

@@ -222,7 +222,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             : o.gnRewardsRules
               ? 'Chaque soirée a ses packs et ses réglages : le (i) à côté de la soirée les affiche.'
               : 'Chaque soirée a ses packs, ses réglages et ses titres. Le (i) à côté de la soirée affiche ses packs et ses réglages, et <b>Prix</b>, sur la carte, ses titres.',
-          "C'est gratuit, et rien de ce que tu achètes n'améliore tes chances. Le règlement complet : <gnr>règles de la Soirée jeux</gnr> (en anglais).",
+          "C'est gratuit, et rien de ce que tu achètes n'améliore tes chances. Le règlement complet : <gnr>règles de la Soirée jeux</gnr>.",
         ],
       },
       ...(o.launch

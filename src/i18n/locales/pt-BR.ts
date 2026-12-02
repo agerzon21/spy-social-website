@@ -375,6 +375,71 @@ const ptBR: Strings = {
     },
   },
 
+  gameNightRules: {
+    title: 'Regras da Noite de Jogos',
+    what: {
+      title: 'O que é a Noite de Jogos',
+      text: 'A Noite de Jogos são partidas online que o SpySocial organiza nas noites que anunciamos no app (normalmente na sexta das 20h às 22h, no horário do leste dos EUA, e no sábado das 14h às 16h). Enquanto ela acontece, o início mostra um cartão da Noite de Jogos. Toque em <b>Jogar agora</b> no cartão para sentar com outros jogadores da Noite de Jogos. As mesas começam sozinhas conforme os jogadores chegam: primeiro as maiores, e menores se não houver jogadores suficientes esperando. Cada noite tem seu próprio jogo. <b>Prêmios</b>, no cartão, mostra o que você pode ganhar lá: Intel da Noite de Jogos, os títulos ★ e as interceptações da Noite de Jogos que ele compra.',
+    },
+    who: {
+      title: 'Quem pode participar',
+      text: (mods: boolean) =>
+        `Pode participar qualquer pessoa que possa usar o Jogar online: uma conta do SpySocial com e-mail confirmado ou login da Apple ou do Google, com 13 anos ou mais, que tenha aceitado nossos <link>Termos de uso</link>. As mesas da Noite de Jogos são mesas do Jogar online: as <link2>Regras da comunidade</link2> e todas as ferramentas de segurança valem como em qualquer outra mesa do Jogar online (Denunciar, Bloquear, Sair e os filtros do chat). Como toda mesa do Jogar online, elas não têm votações para remover um jogador ou encerrar uma partida; uma pessoa lê cada denúncia, e o desenvolvedor do SpySocial, quando observa uma mesa, pode silenciar, remover ou banir um jogador, ou encerrar a partida, por segurança ou por uma regra quebrada.${mods ? ' Com a nossa permissão, um moderador voluntário também pode observar uma mesa da Noite de Jogos e ajudar nela, e encerrar uma partida ou a própria noite, sempre com um motivo por escrito.' : ''}`,
+    },
+    packs: {
+      title: 'Os pacotes e ajustes da noite',
+      text: 'Escolhemos os pacotes de cada Noite de Jogos, entre os nossos próprios pacotes e os pacotes da comunidade que a nossa equipe já revisou e aprovou, e os ajustes com que as mesas jogam, que podem ser diferentes de uma mesa padrão do Jogar online (por exemplo, como a votação funciona). O (i) ao lado da noite, no início e no cartão dela, mostra os pacotes e cada ajuste diferente. Todos numa mesa da Noite de Jogos jogam com os pacotes da noite, sejam quais forem os pacotes que desbloquearam, e os ajustes da noite são os mesmos para todas as mesas do mesmo tamanho.',
+    },
+    free: {
+      title: 'Nenhuma compra necessária',
+      text: 'Participar é grátis. Nada que você compra no SpySocial (um plano: Agente, Elite ou Mestre-espião) dá mais Intel da Noite de Jogos, um título ★ ou mais chance numa interceptação da Noite de Jogos, e você nunca precisa comprar nada para participar ou para ganhá-los.',
+    },
+    intel: {
+      title: 'Intel da Noite de Jogos',
+      text: 'Por cada partida que você vence numa mesa da Noite de Jogos que <b>começa</b> durante o horário da noite, você recebe Intel da Noite de Jogos: <b>500</b> por vitória (os locais vencem e você é local, ou os espiões vencem e você é espião), mas só se você jogou pelo menos <b>metade dos seus próprios turnos</b> nessa partida. Uma derrota dá <b>0</b>, assim como uma partida sem vencedor. Uma partida que começa antes do fim e termina depois ainda conta. O fim de jogo mostra quanto você recebeu.',
+      both: 'Para o Intel da Noite de Jogos e os títulos ★:',
+      bullets: [
+        'Jogar significa participar: perguntar, responder, desenhar ou votar quando o jogo der a chance. Só conversar no chat não conta.',
+        'Não recebem nada: sair de uma partida antes do fim, ficar ausente do jogo (não jogar seus turnos), ser removido da mesa, uma partida que começa depois do horário da noite, uma partida que termina sem resultado porque um jogador saiu, uma partida que nossas verificações de jogo limpo sinalizam, uma mesa com um spybot e contas banidas.',
+        'Uma partida paga, e conta para os títulos ★, só se você jogou pelo menos metade dos seus próprios turnos nela. Uma vitória em que você ficou de fora não dá Intel da Noite de Jogos nem conta para o título. ★ Operativo continua contando uma derrota ou um empate que você jogou.',
+      ],
+      spend: (launch: boolean) =>
+        `O Intel da Noite de Jogos só é ganho jogando na Noite de Jogos e triturando uma cópia repetida de um item do After Hours (veja Interceptações da Noite de Jogos abaixo). Ele não pode ser comprado, trocado, vendido nem dado a ninguém, o plano não acrescenta nada a ele e ele <b>não tem valor em dinheiro</b>. Ele só é gasto em interceptações da Noite de Jogos.${launch ? '' : ' Antes de o SpySocial 2.2 abrir para todos, as interceptações da Noite de Jogos e os itens delas são zerados com todo o resto, e cada conta recebe de volta todo o Intel da Noite de Jogos que ganhou em partidas antes do reinício, mesmo o que gastou.'}`,
+    },
+    titles: {
+      title: 'Os títulos ★',
+      text: (launch: boolean) =>
+        `Quatro títulos cosméticos contam o que você faz na Noite de Jogos: <b>★ Operativo</b> por cada partida da Noite de Jogos que você termina (uma derrota ou um empate também contam), <b>★ Herói local</b> por cada vitória como local, <b>★ Espião exímio</b> por cada vitória como espião e <b>★ Agente duplo</b> por cada noite em que você vence pelo menos uma vez em cada lado. Você usa um com o número dele, como ★ Operativo ×12. Eles ficam com a conta que os ganhou: não podem ser trocados, vendidos nem dados a ninguém. Os títulos das Noites de Jogos do beta viraram contagens nesses títulos.${launch ? '' : ' Os títulos ★ continuam depois do reinício antes do lançamento.'}`,
+    },
+    intercepts: {
+      title: 'Interceptações da Noite de Jogos',
+      text: 'Em <b>Competir</b>, na aba <b>Noite de Jogos</b>, o Intel da Noite de Jogos compra interceptações da Noite de Jogos: <b>Nível 1</b> por 400, <b>Nível 2</b> por 800, <b>Nível 3</b> por 1.600 e <b>Nível 4</b> por 3.200. Cada uma se abre em um item da coleção própria da Noite de Jogos, After Hours: Nível 1 de qualquer raridade, Nível 2 Incomum ou melhor, Nível 3 Raro ou melhor, Nível 4 Épico ou melhor, com chance de um Único. O app mostra as chances exatas de cada raridade (em <b>O que tem dentro</b>) antes de você comprar ou abrir uma; ele mostra só as chances, não uma lista dos itens. Depois de comprada, uma interceptação da Noite de Jogos e o item que sai dela funcionam como qualquer interceptação que você ganha, como descrevem nossos <link>Termos de uso</link> (seção 9). Uma cópia repetida de qualquer item do After Hours, não importa como você o conseguiu (abrindo, comprando ou numa troca), é triturada por Intel da Noite de Jogos (não por Intel comum), no valor que o app mostra (nunca a sua primeira cópia de um item; um Único nunca é triturado). As mesas da Noite de Jogos são mesas do Jogar online, então uma vitória lá também conta para as suas interceptações como qualquer vitória no Jogar online, e a sua primeira partida do dia lá dá a sua interceptação diária.',
+    },
+    odds: {
+      title: 'Chances das interceptações da Noite de Jogos',
+      intro: 'A chance de cada raridade ao abrir uma interceptação da Noite de Jogos:',
+      tiers: [
+        '<b>Nível 1</b>: Comum 63%, Incomum 25%, Raro 9%, Épico 2,2%, Mítico 0,7%, Lendário 0,1%.',
+        '<b>Nível 2</b>: Incomum 62%, Raro 31%, Épico 5%, Mítico 1,7%, Lendário 0,3%.',
+        '<b>Nível 3</b>: Raro 45%, Épico 33%, Mítico 17,7%, Lendário 4,3%. Sem Único.',
+        '<b>Nível 4</b>: Épico 58,8%, Mítico 32%, Lendário 7,5%, Único 1,7%. O Único só existe no Nível 4.',
+      ],
+      text: 'Qual item de uma raridade você recebe é aleatório, e todos os itens dessa raridade no After Hours têm a mesma chance. O After Hours tem um só Lendário, Apagão, então um Único de uma interceptação da Noite de Jogos é sempre um Apagão Único. Cada um dos seus quatro detalhes (a luz, a cor, os olhos e a saída) vem de um número sorteado quando ele é criado: cada um é um de dez, todos com a mesma chance, e cerca de 1 em cada 100 Apagões Únicos é o Eclipse (a luz, os olhos e a saída combinam). Nenhum plano, compra ou qualquer outra coisa muda essas chances. O app sempre mostra as chances em uso, com a data da última mudança; se as mudarmos, atualizamos esta página no mesmo dia e registramos a mudança na nossa página de <link>Transparência</link>.',
+    },
+    changes: {
+      title: 'Mudanças',
+      text: 'Podemos mudar, mover ou cancelar uma Noite de Jogos, ou mudar o que ela paga, a qualquer momento; o app sempre mostra a noite atual e o que ela paga. Também podemos encerrar uma noite mais cedo ou pausar novas inscrições; o app mostra quando fazemos isso. Se uma recompensa for dada por engano ou ganha contra estas regras, podemos tirá-la. Se algo der errado durante uma noite (por exemplo, um problema no servidor), decidimos de forma justa o que conta. Estas regras fazem parte dos nossos <link>Termos de uso</link>.',
+    },
+    runs: {
+      title: 'Quem organiza a Noite de Jogos',
+      text: 'A Noite de Jogos é organizada só pelo SpySocial. <b>A Apple e o Google não são patrocinadores</b> e não participam de forma alguma.',
+    },
+    questions: {
+      title: 'Dúvidas',
+      text: 'Escreva para <email/> com qualquer dúvida sobre a Noite de Jogos ou as recompensas dela.',
+    },
+  },
+
   safety: {
     title: 'Segurança no SpySocial',
     intro:

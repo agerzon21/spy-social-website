@@ -375,6 +375,71 @@ const id: Strings = {
     },
   },
 
+  gameNightRules: {
+    title: 'Aturan Malam Permainan',
+    what: {
+      title: 'Apa itu Malam Permainan',
+      text: 'Malam Permainan adalah permainan online yang diadakan SpySocial di malam yang kami umumkan di aplikasi (biasanya Jumat pukul 20.00–22.00 waktu bagian timur AS, dan Sabtu pukul 14.00–16.00). Selama berlangsung, Beranda menampilkan kartu Malam Permainan. Ketuk <b>Main Sekarang</b> di kartu itu untuk duduk bersama pemain Malam Permainan lainnya. Meja dimulai sendiri saat pemain berdatangan: meja besar lebih dulu, lalu meja yang lebih kecil jika pemain yang menunggu tidak cukup. Setiap malam punya permainannya sendiri. Tombol <b>Hadiah</b> di kartu menampilkan apa yang bisa kamu dapat di sana: Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan yang bisa dibeli dengannya.',
+    },
+    who: {
+      title: 'Siapa yang bisa ikut',
+      text: (mods: boolean) =>
+        `Siapa pun yang bisa memakai Main online bisa ikut: akun SpySocial dengan alamat email yang sudah dikonfirmasi atau masuk dengan Apple atau Google, berusia 13 tahun ke atas, dan sudah menyetujui <link>Ketentuan Layanan</link> kami. Meja Malam Permainan adalah meja Main online: <link2>Aturan komunitas</link2> dan semua alat keamanan berlaku seperti di meja Main online lainnya (Laporkan, Blokir, Keluar, dan filter chat). Seperti semua meja Main online, tidak ada voting untuk mengeluarkan pemain atau mengakhiri permainan; setiap laporan dibaca oleh manusia, dan pengembang SpySocial, saat mengawasi meja, bisa membisukan, mengeluarkan, atau mem-ban pemain, atau mengakhiri permainan, demi keamanan atau karena aturan dilanggar.${mods ? ' Dengan izin kami, moderator sukarelawan juga bisa mengawasi meja Malam Permainan dan membantu di sana, serta mengakhiri permainan atau malam itu sendiri, masing-masing dengan alasan tertulis.' : ''}`,
+    },
+    packs: {
+      title: 'Paket dan pengaturan malam itu',
+      text: 'Kami memilih paket setiap Malam Permainan, dari paket kami sendiri dan Paket Komunitas yang sudah ditinjau dan disetujui tim kami, serta pengaturan yang dipakai mejanya, yang bisa berbeda dari meja Main online biasa (misalnya cara voting berjalan). Tombol (i) di samping malam itu, di Beranda dan di kartunya, menampilkan paket dan setiap pengaturan yang berbeda. Semua orang di meja Malam Permainan memainkan paket malam itu, apa pun paket yang sudah mereka buka, dan pengaturan malam itu sama untuk semua meja berukuran sama.',
+    },
+    free: {
+      title: 'Tidak perlu membeli apa pun',
+      text: 'Ikut serta itu gratis. Tidak ada yang kamu beli di SpySocial (keanggotaan: Agen, Elite, atau Dalang) yang memberimu lebih banyak Intel Malam Permainan, gelar ★, atau peluang lebih baik di sadapan Malam Permainan, dan kamu tidak pernah perlu membeli apa pun untuk ikut atau mendapatkannya.',
+    },
+    intel: {
+      title: 'Intel Malam Permainan',
+      text: 'Untuk setiap permainan yang kamu menangkan di meja Malam Permainan yang <b>dimulai</b> selama jam malam itu, kamu mendapat Intel Malam Permainan: <b>500</b> untuk kemenangan (warga menang dan kamu warga, atau mata-mata menang dan kamu mata-mata), tetapi hanya jika kamu memainkan setidaknya <b>separuh giliranmu sendiri</b> di permainan itu. Kekalahan memberi <b>0</b>, begitu juga permainan tanpa pemenang. Permainan yang dimulai sebelum jam berakhir dan selesai setelahnya tetap dihitung. Layar akhir menampilkan yang kamu dapat.',
+      both: 'Untuk Intel Malam Permainan dan gelar ★:',
+      bullets: [
+        'Bermain berarti ikut serta: bertanya, menjawab, menggambar, atau memberi suara saat permainan memberimu kesempatan. Sekadar chat tidak dihitung.',
+        'Ini tidak mendapat apa-apa: keluar dari permainan sebelum selesai, tidak hadir di permainan (tidak mengambil giliranmu), dikeluarkan dari meja, permainan yang dimulai setelah jam malam itu, permainan yang berakhir tanpa hasil karena ada pemain yang kabur, permainan yang ditandai pemeriksaan permainan adil kami, meja dengan spybot, dan akun yang di-ban.',
+        'Permainan hanya memberi hadiah, dan dihitung untuk gelar ★, jika kamu memainkan setidaknya separuh giliranmu sendiri di dalamnya. Kemenangan yang kamu lewatkan tanpa bermain tidak memberi Intel Malam Permainan dan tidak menambah hitungan gelar. ★ Operatif tetap menghitung kekalahan atau seri yang kamu mainkan.',
+      ],
+      spend: (launch: boolean) =>
+        `Intel Malam Permainan hanya didapat dengan bermain di Malam Permainan dan dengan menghancurkan salinan duplikat item After Hours (lihat Sadapan Malam Permainan di bawah). Intel ini tidak bisa dibeli, ditukar, dijual, atau diberikan ke siapa pun, keanggotaan tidak menambahkan apa pun, dan Intel ini <b>tidak punya nilai uang</b>. Intel ini hanya dipakai untuk sadapan Malam Permainan.${launch ? '' : ' Sebelum SpySocial 2.2 dibuka untuk semua orang, sadapan Malam Permainan dan item-nya di-reset bersama semua yang lain, dan setiap akun mendapat kembali semua Intel Malam Permainan yang didapatnya dari permainan sebelum reset, termasuk yang sudah dipakai.'}`,
+    },
+    titles: {
+      title: 'Gelar ★',
+      text: (launch: boolean) =>
+        `Empat gelar kosmetik menghitung apa yang kamu lakukan di Malam Permainan: <b>★ Operatif</b> untuk setiap permainan Malam Permainan yang kamu selesaikan (kalah atau seri juga dihitung), <b>★ Pahlawan Warga</b> untuk setiap kemenangan sebagai warga, <b>★ Mata-mata Ulung</b> untuk setiap kemenangan sebagai mata-mata, dan <b>★ Agen Ganda</b> untuk setiap malam kamu menang setidaknya sekali di setiap pihak. Kamu memakai satu gelar dengan angkanya, misalnya ★ Operatif ×12. Gelar ini tetap di akun yang mendapatkannya: tidak bisa ditukar, dijual, atau diberikan ke siapa pun. Gelar dari Malam Permainan beta sudah menjadi hitungan di gelar-gelar ini.${launch ? '' : ' Gelar ★ tetap ada setelah reset sebelum peluncuran.'}`,
+    },
+    intercepts: {
+      title: 'Sadapan Malam Permainan',
+      text: 'Di <b>Kompetisi</b>, pada tab <b>Malam Permainan</b>, Intel Malam Permainan bisa membeli sadapan Malam Permainan: <b>Tingkat 1</b> seharga 400, <b>Tingkat 2</b> seharga 800, <b>Tingkat 3</b> seharga 1.600, dan <b>Tingkat 4</b> seharga 3.200. Masing-masing terbuka menjadi satu item dari koleksi khusus Malam Permainan, After Hours: Tingkat 1 kelangkaan apa pun, Tingkat 2 Tak Biasa atau lebih baik, Tingkat 3 Langka atau lebih baik, Tingkat 4 Epik atau lebih baik dengan peluang Unik. Aplikasi menampilkan peluang pasti setiap kelangkaan (di <b>Isinya</b>) sebelum kamu membeli atau membukanya; yang ditampilkan hanya peluangnya, bukan daftar item. Setelah dibeli, sadapan Malam Permainan dan item di dalamnya berlaku seperti sadapan lain yang kamu dapat, seperti dijelaskan <link>Ketentuan Layanan</link> kami (bagian 9). Salinan duplikat item After Hours apa pun, bagaimanapun kamu mendapatkannya (dibuka, dibeli, atau lewat pertukaran), dihancurkan menjadi Intel Malam Permainan (bukan Intel biasa), sebanyak yang ditampilkan aplikasi (tidak pernah salinan pertamamu dari suatu item; item Unik tidak pernah bisa dihancurkan). Meja Malam Permainan adalah meja Main online, jadi kemenangan di sana juga dihitung untuk sadapanmu seperti kemenangan Main online lainnya, dan permainan pertamamu hari itu di sana memberi sadapan harianmu.',
+    },
+    odds: {
+      title: 'Peluang sadapan Malam Permainan',
+      intro: 'Peluang setiap kelangkaan saat kamu membuka sadapan Malam Permainan:',
+      tiers: [
+        '<b>Tingkat 1</b>: Biasa 63%, Tak Biasa 25%, Langka 9%, Epik 2,2%, Mitis 0,7%, Legendaris 0,1%.',
+        '<b>Tingkat 2</b>: Tak Biasa 62%, Langka 31%, Epik 5%, Mitis 1,7%, Legendaris 0,3%.',
+        '<b>Tingkat 3</b>: Langka 45%, Epik 33%, Mitis 17,7%, Legendaris 4,3%. Tidak ada Unik.',
+        '<b>Tingkat 4</b>: Epik 58,8%, Mitis 32%, Legendaris 7,5%, Unik 1,7%. Unik hanya ada di Tingkat 4.',
+      ],
+      text: 'Item mana dari suatu kelangkaan yang kamu dapat itu acak, dan setiap item dengan kelangkaan itu di After Hours punya peluang yang sama. After Hours punya satu item Legendaris, Mati Lampu, jadi item Unik dari sadapan Malam Permainan selalu berupa Mati Lampu Unik. Empat detailnya (cahaya, warna, mata, dan cara keluarnya) masing-masing berasal dari angka yang diundi saat item itu dibuat: masing-masing satu dari sepuluh, semuanya berpeluang sama, dan sekitar 1 dari 100 Mati Lampu Unik adalah Gerhana (cahaya, mata, dan cara keluarnya cocok). Tidak ada keanggotaan, pembelian, atau hal lain yang mengubah peluang ini. Aplikasi selalu menampilkan peluang yang berlaku, beserta tanggal terakhir peluang itu berubah; jika kami mengubahnya, kami memperbarui halaman ini di hari yang sama dan mencatat perubahannya di halaman <link>Transparansi</link> kami.',
+    },
+    changes: {
+      title: 'Perubahan',
+      text: 'Kami bisa mengubah, memindahkan, atau membatalkan Malam Permainan, atau mengubah hadiahnya, kapan saja; aplikasi selalu menampilkan malam yang sedang berjalan dan hadiahnya. Kami juga bisa mengakhiri malam lebih awal atau menjeda pendaftaran baru; aplikasi menampilkannya saat kami melakukannya. Jika hadiah diberikan karena kesalahan atau didapat dengan melanggar aturan ini, kami bisa menariknya kembali. Jika ada masalah selama malam berlangsung (misalnya, gangguan server), kami memutuskan dengan adil apa yang dihitung. Aturan ini adalah bagian dari <link>Ketentuan Layanan</link> kami.',
+    },
+    runs: {
+      title: 'Siapa yang menyelenggarakan Malam Permainan',
+      text: 'Malam Permainan diselenggarakan oleh SpySocial sendiri. <b>Apple dan Google bukan sponsor</b> dan sama sekali tidak terlibat.',
+    },
+    questions: {
+      title: 'Pertanyaan',
+      text: 'Kirim email ke <email/> untuk pertanyaan apa pun tentang Malam Permainan atau hadiahnya.',
+    },
+  },
+
   safety: {
     title: 'Keamanan di SpySocial',
     intro:
