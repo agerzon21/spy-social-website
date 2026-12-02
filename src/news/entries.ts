@@ -258,7 +258,7 @@ export const NEWS: NewsEntry[] = [
       },
       ru: {
         title: 'Большое обновление приложения',
-        body: 'Новый главный экран, свежий вид Compete и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. Game Night, Vault, Black Market и обмен тоже стали лучше, а Practice теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
+        body: 'Новый главный экран, свежий вид «Соревнований» и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. «Игровой вечер», «Тайник», «Чёрный рынок» и обмены тоже стали лучше, а тренировочные игры теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
       },
     },
   },
@@ -590,7 +590,7 @@ export const NEWS: NewsEntry[] = [
           en: 'Game Night rules',
           ru: 'Правила игрового вечера',
           es: 'Reglas de la Noche de Juegos',
-          fr: 'Règles de la soirée jeux',
+          fr: 'Règles de la Soirée jeux',
           'pt-BR': 'Regras da Noite de Jogos',
           id: 'Aturan Malam Permainan',
           'zh-Hans': '游戏之夜规则',
@@ -615,7 +615,7 @@ export const NEWS: NewsEntry[] = [
       },
       fr: {
         title: 'Soirée de première',
-        body: 'La première soirée jeux après le lancement complet a lieu deux fois : le premier vendredi qui suit, de 20 h à 22 h, heure de l’Est américain, puis à nouveau le premier samedi qui suit, de 14 h à 16 h, heure de l’Est. C’est la même soirée Spy Talk les deux jours : viens à l’une ou aux deux.',
+        body: 'La première Soirée jeux après le lancement complet a lieu deux fois : le premier vendredi qui suit, de 20 h à 22 h, heure de l’Est américain, puis à nouveau le premier samedi qui suit, de 14 h à 16 h, heure de l’Est. C’est la même soirée Spy Talk les deux jours : viens à l’une ou aux deux.',
       },
       'pt-BR': {
         title: 'Noite de Estreia',

@@ -1,6 +1,6 @@
 import type { Strings } from './en'
 
-/** Português (pt-BR): "você", tom direto e informal como o app; termos do app (espião, locais, sala, anfitrião, Jogar online, Buscar partida, Ajustes). */
+/** Português (pt-BR): "você", tom direto e informal como o app; termos do app (espião, locais, sala, anfitrião, Jogar online, Buscar partida, Configurações). */
 const ptBR: Strings = {
   meta: {
     siteName: 'SpySocial',
@@ -181,7 +181,7 @@ const ptBR: Strings = {
       stampLocal: 'Local',
       tap: 'Toque num suspeito para acusar',
       eggFound: 'Olho de lince! Você achou o espião na primeira tentativa.',
-      eggWhere: 'Seu código para um título secreto no app (Conta > Ajustes > Inserir um código):',
+      eggWhere: 'Seu código para um título secreto no app (Conta > Configurações > Inserir um código):',
     },
     how: {
       eyebrow: 'Como se joga',
@@ -232,7 +232,7 @@ const ptBR: Strings = {
         '<b>Digite</b> o código da sala aqui ou no app',
       ],
       onlineTitle: 'Jogar online',
-      onlineText: 'Buscar partida coloca você numa mesa de 4 ou 8. Estranhos nunca veem seu nome, só sua cor de agente. E tem noites de jogos com hora marcada.',
+      onlineText: 'Buscar partida coloca você numa mesa de 4 ou 8. Estranhos nunca veem seu nome, só sua cor de agente. E tem Noites de Jogos com hora marcada.',
       agentsLabel: 'Cores de agente',
       agents: {
         Teal: 'Agente Turquesa',
@@ -302,7 +302,7 @@ const ptBR: Strings = {
   rules: {
     title: 'Regras da comunidade',
     intro: (o: { onePool: boolean; photos: boolean }) =>
-      `As salas públicas${o.onePool ? ' (as mesas do Jogar online e as nossas noites de jogos)' : ''} colocam você numa partida com pessoas que você não conhece. Estas regras mantêm o jogo divertido para todos. Elas valem para nomes,${o.photos ? ' fotos,' : ''} chat, desenhos e o jeito de jogar, em salas públicas e privadas, e fazem parte dos nossos <link>Termos de uso</link>.`,
+      `As salas públicas${o.onePool ? ' (as mesas do Jogar online e as nossas Noites de Jogos)' : ''} colocam você numa partida com pessoas que você não conhece. Estas regras mantêm o jogo divertido para todos. Elas valem para nomes,${o.photos ? ' fotos,' : ''} chat, desenhos e o jeito de jogar, em salas públicas e privadas, e fazem parte dos nossos <link>Termos de uso</link>.`,
     kind: {
       title: '1. Seja gentil',
       hate: 'Nada de ódio ou assédio: nada de insultos contra um jogador, ofensas discriminatórias ou ataques à identidade de alguém.',
@@ -324,7 +324,7 @@ const ptBR: Strings = {
       personal: 'Não compartilhe nomes reais, endereços, números de telefone ou perfis de redes sociais, seus ou de outras pessoas.',
       spam: 'Nada de anúncios, spam ou links em salas públicas.',
       minors:
-        'Em qualquer sala ou grupo com um jogador menor de 18 anos ou que não nos informou a idade, links, e-mails, números de telefone, redes sociais e outros dados pessoais (endereço de casa, onde alguém mora, escola, nome verdadeiro) ficam bloqueados para todos. Nas mesas do Jogar online e nas noites de jogos, eles ficam sempre bloqueados.',
+        'Em qualquer sala ou grupo com um jogador menor de 18 anos ou que não nos informou a idade, links, e-mails, números de telefone, redes sociais e outros dados pessoais (endereço de casa, onde alguém mora, escola, nome verdadeiro) ficam bloqueados para todos. Nas mesas do Jogar online e nas Noites de Jogos, eles ficam sempre bloqueados.',
     },
     reports: {
       title: '4. Uma pessoa lê as denúncias',
@@ -391,7 +391,7 @@ const ptBR: Strings = {
       },
       block: {
         title: 'Bloqueie',
-        text: 'Toque e segure no jogador e toque em <b>Bloquear</b>. Você não vê mais o chat dele, e nenhum dos dois pode entrar numa sala em que o outro esteja. Ele não fica sabendo. Você pode desbloquear quando quiser em Ajustes, em Privacidade e segurança: Jogadores bloqueados.',
+        text: 'Toque e segure no jogador e toque em <b>Bloquear</b>. Você não vê mais o chat dele, e nenhum dos dois pode entrar numa sala em que o outro esteja. Ele não fica sabendo. Você pode desbloquear quando quiser em Configurações, em Privacidade e segurança: Jogadores bloqueados.',
       },
       report: {
         title: 'Denuncie',
@@ -437,7 +437,7 @@ const ptBR: Strings = {
         }`,
       private: '<b>Salas privadas:</b> só entra quem tem o código, o link ou o QR da sala, e o anfitrião pode remover um jogador.',
       publicOnePool:
-        '<b>Salas públicas</b> com jogadores que seu filho ou sua filha não conhece: as mesas do Jogar online, onde o app distribui os jogadores automaticamente e todos jogam com as mesmas regras padrão, e as noites de jogos que organizamos com hora marcada. Os jogadores não podem criar salas públicas, e nenhum jogador é anfitrião de uma.',
+        '<b>Salas públicas</b> com jogadores que seu filho ou sua filha não conhece: as mesas do Jogar online, onde o app distribui os jogadores automaticamente e todos jogam com as mesmas regras padrão, e as Noites de Jogos que organizamos com hora marcada. Os jogadores não podem criar salas públicas, e nenhum jogador é anfitrião de uma.',
       public: (playOnline: boolean) =>
         `<b>Salas públicas e Noites de Jogos</b> com jogadores que seu filho ou sua filha não conhece${playOnline ? ', inclusive o Jogar online, que coloca os jogadores numa mesa automaticamente' : ''}.`,
       buy: '<b>O que dá para comprar:</b> pacotes e planos de membro, pela App Store ou pelo Google Play.',
@@ -485,9 +485,9 @@ const ptBR: Strings = {
       publicRooms:
         '<b>Salas públicas</b> exigem uma conta salva com e-mail confirmado, idade de 13 anos ou mais e aceite das nossas Regras da comunidade. Visitantes só podem jogar em salas privadas, e jogadores com pausa ou banimento não podem entrar em salas públicas.',
       filter:
-        '<b>Filtro do chat:</b> nomes e mensagens são verificados antes que alguém os veja. Em salas públicas, ofensas discriminatórias, palavras sexuais explícitas e insultos são bloqueados. Em salas privadas, as palavras mais graves são bloqueadas. Em qualquer sala ou grupo com um jogador menor de 18 anos ou que não nos informou a idade, links, e-mails, números de telefone, redes sociais e outros dados pessoais (endereço de casa, onde alguém mora, escola, nome verdadeiro) ficam bloqueados para todos. Nas mesas do Jogar online e nas noites de jogos, eles ficam sempre bloqueados.',
+        '<b>Filtro do chat:</b> nomes e mensagens são verificados antes que alguém os veja. Em salas públicas, ofensas discriminatórias, palavras sexuais explícitas e insultos são bloqueados. Em salas privadas, as palavras mais graves são bloqueadas. Em qualquer sala ou grupo com um jogador menor de 18 anos ou que não nos informou a idade, links, e-mails, números de telefone, redes sociais e outros dados pessoais (endereço de casa, onde alguém mora, escola, nome verdadeiro) ficam bloqueados para todos. Nas mesas do Jogar online e nas Noites de Jogos, eles ficam sempre bloqueados.',
       filterMild:
-        'Nas mesas do Jogar online e nas noites de jogos, palavrões comuns não são bloqueados, mas todos os veem censurados: a primeira letra e depois asteriscos (m****). Palavras mais leves aparecem como foram escritas.',
+        'Nas mesas do Jogar online e nas Noites de Jogos, palavrões comuns não são bloqueados, mas todos os veem censurados: a primeira letra e depois asteriscos (m****). Palavras mais leves aparecem como foram escritas.',
       reports:
         '<b>Denúncias, bloqueios e punições:</b> uma pessoa lê cada denúncia em até 24 horas, e o jogador denunciado não fica sabendo quem fez a denúncia. Denúncias que envolvem um jogador menor de 18 anos são lidas primeiro. As punições vão de uma advertência a um bloqueio do chat, uma pausa nas salas públicas ou um banimento. Nossas <link>Regras da comunidade</link> listam o que não é permitido.',
       drawingCheck:
@@ -501,7 +501,7 @@ const ptBR: Strings = {
         `Toque ${o.avatars ? 'no avatar' : 'na foto'} no alto da tela inicial para abrir <b>Conta</b>.${
           o.oldApps ? ' (Em versões anteriores à 2.2, Conta é o ícone no canto inferior direito da tela inicial.)' : ''
         }`,
-        `Toque em <b>Ajustes</b> no canto superior direito e, em <b>Conta e acesso</b>, em <b>Excluir conta</b> (a última linha). Uma conta de visitante também é excluída com <b>Excluir conta</b>, no mesmo lugar.${
+        `Toque em <b>Configurações</b> no canto superior direito e, em <b>Conta e acesso</b>, em <b>Excluir conta</b> (a última linha). Uma conta de visitante também é excluída com <b>Excluir conta</b>, no mesmo lugar.${
           o.oldApps ? ' (Em versões anteriores à 2.2, Excluir conta fica na Zona de perigo, no fim de Conta.)' : ''
         }`,
       ],
@@ -801,15 +801,15 @@ const ptBR: Strings = {
         { title: 'Noites de jogos', text: 'Partidas online com hora marcada. Toque em “Me avise” e a gente avisa antes de começar.' },
         {
           title: 'Cores de agente',
-          text: 'Nas mesas do Jogar online e nas noites de jogos, estranhos veem sua cor de agente, como Agente Turquesa, nunca o seu nome. Escolha suas três cores favoritas.',
+          text: 'Nas mesas do Jogar online e nas Noites de Jogos, estranhos veem sua cor de agente, como Agente Turquesa, nunca o seu nome. Escolha suas três cores favoritas.',
         },
         {
           title: 'Códigos de criadores',
-          text: 'Ganhou um código de um criador ou do SpySocial? Insira o código em Ajustes e ganhe um título ou outra recompensa.',
+          text: 'Ganhou um código de um criador ou do SpySocial? Insira o código em Configurações e ganhe um título ou outra recompensa.',
         },
         {
           title: 'Música e sons',
-          text: 'Três músicas lounge se revezam nos menus, o Spy Talk e o Spy Sketch têm cada um a sua, e novos sons marcam os últimos segundos, a revelação do Spy Sketch e a vitória. Escolha a música dos menus em Ajustes ou desligue a música.',
+          text: 'Três músicas lounge se revezam nos menus, o Spy Talk e o Spy Sketch têm cada um a sua, e novos sons marcam os últimos segundos, a revelação do Spy Sketch e a vitória. Escolha a música dos menus em Configurações ou desligue a música.',
         },
         {
           title: 'Tempo de jogo recomendado',
@@ -911,7 +911,7 @@ const ptBR: Strings = {
       `Toque ${o.avatars ? 'no seu avatar' : 'na sua foto'} no alto da tela inicial para abrir <b>Conta</b>.${
         o.oldApps ? ' (Em versões anteriores à 2.2, Conta é o ícone no canto inferior direito da tela inicial.)' : ''
       }`,
-      'Toque em <b>Ajustes</b> no canto superior direito.',
+      'Toque em <b>Configurações</b> no canto superior direito.',
       `Em <b>Conta e acesso</b>, toque em <b>Excluir conta</b> (a última linha, em vermelho) e depois em <b>Enviar código</b>.${
         o.oldApps ? ' (Em versões anteriores à 2.2, Excluir conta fica na Zona de perigo, no fim de Conta.)' : ''
       }`,
@@ -920,7 +920,7 @@ const ptBR: Strings = {
     atOnce: 'Sua conta é excluída na hora.',
     guestTitle: 'Contas de visitante',
     guest: (purchases: boolean, oldApps: boolean) =>
-      `Uma conta de visitante é excluída no momento em que você toca em <b>Excluir conta</b> (em Ajustes, em Conta e acesso; em versões anteriores, essa linha se chama <b>Sair</b>${oldApps ? '; em versões anteriores à 2.2, em Conta, na seção Conta e segurança' : ''}) e confirma. Um visitante não pode entrar de novo, então não há como recuperar a conta.${
+      `Uma conta de visitante é excluída no momento em que você toca em <b>Excluir conta</b> (em Configurações, em Conta e acesso; em versões anteriores, essa linha se chama <b>Sair</b>${oldApps ? '; em versões anteriores à 2.2, em Conta, na seção Conta e segurança' : ''}) e confirma. Um visitante não pode entrar de novo, então não há como recuperar a conta.${
         purchases
           ? ' As compras são a exceção, como em qualquer conta excluída: o que você comprou como visitante volta com Restaurar compras, na conta da App Store ou do Google Play com que você pagou.'
           : ''

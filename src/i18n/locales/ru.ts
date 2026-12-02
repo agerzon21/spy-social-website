@@ -92,7 +92,7 @@ const ru: Strings = {
     /** The link to the transparency page (LIVE.transparencyPage). */
     transparency: "Прозрачность",
     /** The link to the Game Night rules, once they're live (LIVE.gameNightRules). */
-    gameNightRules: "Правила вечера",
+    gameNightRules: "Правила игрового вечера",
     /** The link to the /beta playtest page, shown only until sign-ups close. */
     beta: "Плейтест беты 2",
     tagline: 'Компанейская игра в обман и дедукцию.',

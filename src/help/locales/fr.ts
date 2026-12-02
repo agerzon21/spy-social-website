@@ -41,7 +41,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'is-it-free',
         q: 'SpySocial est-il gratuit ?',
         a: [
-          'Oui. Les deux jeux, Jouer en ligne, les salons privés et la soirée jeux sont gratuits, sans publicité.',
+          'Oui. Les deux jeux, Jouer en ligne, les salons privés et la Soirée jeux sont gratuits, sans publicité.',
           `Devenir membre, c'est facultatif : ça débloque les packs premium et quelques looks pour ton agent. Rien de ce que tu achètes ne t'aide à gagner.${o.purchases ? " Pour devenir membre, ouvre le <b>Coffre</b>, puis <b>Formules</b>, et choisis sous <b>Choisis ta formule</b>." : " Le statut de membre sera en vente au lancement officiel."}`,
         ],
       },
@@ -84,7 +84,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'question-rounds',
             q: "C'est quoi, les manches de questions ?",
             a: [
-              "Certaines tables de Spy Talk jouent 2 manches de questions au lieu d'une : les salons privés dont l'hôte choisit 2 dans les <b>Règles</b> du salon, et les soirées jeux qui l'activent. Avec Jouer en ligne, c'est toujours 1 manche.",
+              "Certaines tables de Spy Talk jouent 2 manches de questions au lieu d'une : les salons privés dont l'hôte choisit 2 dans les <b>Règles</b> du salon, et les Soirées jeux qui l'activent. Avec Jouer en ligne, c'est toujours 1 manche.",
               "À la manche 1, chacun pose une question et répond à une. Dès que la dernière réponse arrive, la manche 2 commence, à l'envers : la personne à qui tu as posé ta question te pose la sienne. En haut de l'écran s'affiche « Manche 2 ».",
               "Puis la discussion, avec son temps habituel. Deux manches donnent aux locaux deux fois plus de réponses à vérifier, et à l'espion deux fois plus d'occasions de se trahir.",
             ],
@@ -95,7 +95,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'talk-out-loud',
         q: "C'est quoi, Parler à voix haute ?",
         a: [
-          "Une règle de Spy Talk pour jouer dans la même pièce ou en appel vocal. L'hôte l'active dans les <b>Règles</b> du salon ; elle est désactivée dans les nouveaux salons. Seulement dans les salons privés et les soirées jeux qui l'activent.",
+          "Une règle de Spy Talk pour jouer dans la même pièce ou en appel vocal. L'hôte l'active dans les <b>Règles</b> du salon ; elle est désactivée dans les nouveaux salons. Seulement dans les salons privés et les Soirées jeux qui l'activent.",
           "Pendant les questions, personne n'écrit ni n'utilise le micro : celui qui interroge pose sa question à voix haute et appuie sur <b>Terminé</b>, puis l'autre répond à voix haute et appuie à son tour sur <b>Terminé</b>.",
           "Rien n'est écrit, donc les notes ne gardent pas l'historique des questions.",
           "On conseille de la laisser désactivée, même autour d'une table : appuie sur le micro et pose ta question à voix haute. Tout le monde t'entend, et l'appli transforme ce que tu dis en texte que tous les joueurs voient dans l'historique des questions.",
@@ -117,7 +117,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'drawings-checked',
         q: "Les dessins de Spy Sketch sont-ils vérifiés ?",
         a: [
-          "Oui, pour la sécurité de tous. Aux tables de Jouer en ligne et aux soirées jeux, les tours de dessin terminés peuvent être vérifiés automatiquement par OpenAI, à la recherche de tout ce qui enfreint les <rules>règles de la communauté</rules>.",
+          "Oui, pour la sécurité de tous. Aux tables de Jouer en ligne et aux Soirées jeux, les tours de dessin terminés peuvent être vérifiés automatiquement par OpenAI, à la recherche de tout ce qui enfreint les <rules>règles de la communauté</rules>.",
           "La première fois, l'appli affiche <b>Les dessins sont vérifiés</b>. Appuie sur <b>J'accepte</b> pour jouer à Spy Sketch en ligne. Tant que tu n'acceptes pas, Spy Talk reste ouvert.",
           o.drawingMinorPeer
             ? "Dans un salon privé, un dessin est vérifié si quelqu'un le signale. Il peut aussi être vérifié automatiquement tant que peut le voir une personne, autre que le dessinateur, de moins de 18 ans ou qui ne nous a pas donné son âge. Le dessin d'un joueur qui a dit avoir moins de 18 ans ne reçoit que la première vérification, la basique, et seulement tant qu'un autre joueur présent a moins de 18 ans ou ne nous a pas donné son âge ; la seconde n'a lieu que si la première le signale."
@@ -133,7 +133,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Une pause dessin arrête le jeu jusqu’à 20 secondes : étudie le dessin, discute et regarde tes notes. Tous ceux encore en jeu votent <b>Garder la page</b> ou <b>Nouvelle page</b>. La pause finit plus tôt dès que tout le monde a voté.",
           "La page reste seulement si plus de la moitié des joueurs encore en jeu votent pour la garder. Une égalité, ou aucun vote, donne une page blanche. Tu peux toujours revoir les pages d’avant.",
           "<b>Jouer en ligne :</b> une page en plus au maximum. La pause arrive toutes les 2 manches à une table de 4, et après chaque manche à une table de 8. Si la table garde la page, la pause suivante arrive autant de manches plus tard.",
-          "<b>Salons privés et soirées jeux :</b> l’hôte (ou la soirée) règle <b>Nouvelle page</b> dans les règles : Non, 2, 3 ou 4 pages, ou Illimité. Un nouveau salon commence à 2, comme nous le conseillons. La pause arrive quand la feuille est pleine.",
+          "<b>Salons privés et Soirées jeux :</b> l’hôte (ou la soirée) règle <b>Nouvelle page</b> dans les règles : Non, 2, 3 ou 4 pages, ou Illimité. Un nouveau salon commence à 2, comme nous le conseillons. La pause arrive quand la feuille est pleine.",
           "Aucune pause ne commence dans les 45 dernières secondes de la partie.",
         ],
       },
@@ -158,7 +158,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Bonne réponse : tous les espions gagnent. Mauvaise réponse, ou temps écoulé : cet espion est éliminé. Si c'était le dernier, les locaux gagnent.",
           'Tout le monde voit qui devine : ça te trahit.',
           "Tu devines sans aide : ton chat reste fermé jusqu’à ta confirmation.",
-          "Avec <b>Une seule balle</b> (salons privés et soirées jeux qui l'activent), l'équipe des espions n'a qu'un essai : raté, et c'est toute l'équipe qui perd.",
+          "Avec <b>Une seule balle</b> (salons privés et Soirées jeux qui l'activent), l'équipe des espions n'a qu'un essai : raté, et c'est toute l'équipe qui perd.",
         ],
       },
       {
@@ -168,14 +168,14 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Les <b>locaux</b> gagnent en éliminant tous les espions par vote, ou si le dernier espion se trompe.",
           "Les <b>espions</b> gagnent avec une bonne réponse, quand le chrono de la partie arrive à zéro, ou quand un vote laisse autant d'espions que de locaux.",
           "Partir compte comme être éliminé par un vote : si le dernier espion part, les locaux gagnent ; si trop de locaux partent, les espions gagnent. Si cela arrive avant la fin des questions (dans Spy Sketch, au premier tour), la partie affiche « Pas de résultat » et ne compte pas.",
-          "<b>Vote final :</b> s'il reste exactement un espion, tout le monde vote une dernière fois quand le temps est écoulé, quand plus personne n'a de vote à lancer ou quand la dernière chance d'en lancer un est passée. Si l'espion est démasqué, les locaux gagnent. Il est actif dans Jouer en ligne, et c'est un réglage dans les salons privés. Une table de Jouer en ligne ou une soirée jeux peut aussi le jouer avec deux espions : démasque l'un des deux et les locaux gagnent.",
+          "<b>Vote final :</b> s'il reste exactement un espion, tout le monde vote une dernière fois quand le temps est écoulé, quand plus personne n'a de vote à lancer ou quand la dernière chance d'en lancer un est passée. Si l'espion est démasqué, les locaux gagnent. Il est actif dans Jouer en ligne, et c'est un réglage dans les salons privés. Une table de Jouer en ligne ou une Soirée jeux peut aussi le jouer avec deux espions : démasque l'un des deux et les locaux gagnent.",
           "Les résultats d'un vote final s'ouvrent sous un ruban rouge <b>Vote final</b> qui dit pourquoi : « Le chrono a parlé », « Plus aucun vote à lancer » ou « La dernière chance est passée ».",
-          "<b>Informateur</b> (Spy Talk et Spy Sketch, salons privés et soirées jeux qui l'activent, avec au moins 2 espions et 6 joueurs) : la carte d'un local dit <b>Tu sais : Nom fait partie des espions</b>, avec un seul espion nommé, même s'il y en a plus. Les cartes des autres locaux comptent l'informateur, comme « 2 espions · 1 informateur ». Quand les locaux gagnent par un vote ou par la mauvaise réponse du dernier espion, les espions, même démasqués, ont 30 secondes pour désigner l'informateur et voler la victoire. Pas après un raté avec <b>Une seule balle</b>, ni quand le dernier espion s'en va.",
+          "<b>Informateur</b> (Spy Talk et Spy Sketch, salons privés et Soirées jeux qui l'activent, avec au moins 2 espions et 6 joueurs) : la carte d'un local dit <b>Tu sais : Nom fait partie des espions</b>, avec un seul espion nommé, même s'il y en a plus. Les cartes des autres locaux comptent l'informateur, comme « 2 espions · 1 informateur ». Quand les locaux gagnent par un vote ou par la mauvaise réponse du dernier espion, les espions, même démasqués, ont 30 secondes pour désigner l'informateur et voler la victoire. Pas après un raté avec <b>Une seule balle</b>, ni quand le dernier espion s'en va.",
         ],
       },
       {
         id: 'special-rules',
-        q: "Quelles règles spéciales un salon privé ou une soirée jeux peut-il utiliser ?",
+        q: "Quelles règles spéciales un salon privé ou une Soirée jeux peut-il utiliser ?",
         a: [
           "<b>Votes par partie :</b> chaque joueur peut lancer 1, 2 ou 3 votes par partie, ou sans limite (un nouveau salon commence à 1). Quand un vote démasque un espion, chaque joueur qui en a lancé un le récupère.",
           "Quand plus personne encore en jeu n'a de vote à lancer, le chrono de la partie saute à ses 5 dernières secondes. Quand il reste autant de votes que d'espions en jeu, ou moins, une dernière chance de 15 secondes permet d'en lancer un. Si personne n'en lance un à temps, un vote final suit s'il est actif (vois comment chaque camp gagne, plus haut) ; sinon, les espions gagnent.",
@@ -213,16 +213,16 @@ const sections = (o: HelpOpts): HelpSection[] => [
       },
       {
         id: 'game-night',
-        q: "C'est quoi, la soirée jeux ?",
+        q: "C'est quoi, la Soirée jeux ?",
         a: [
-          o.launch ? "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Sur l’accueil, ouvre <b>Compétition</b>, puis l’onglet <b>Soirée jeux</b> et touche <b>Jouer</b>." : "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Touche <b>Jouer</b> sur la carte de la soirée jeux, sur l'accueil.",
-          "La soirée jeux demande un compte sauvegardé : un invité sauvegarde d’abord le sien.",
+          o.launch ? "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Sur l’accueil, ouvre <b>Compétition</b>, puis l’onglet <b>Soirée jeux</b> et touche <b>Jouer</b>." : "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Touche <b>Jouer</b> sur la carte de la Soirée jeux, sur l'accueil.",
+          "La Soirée jeux demande un compte sauvegardé : un invité sauvegarde d’abord le sien.",
           o.gnRewards
-            ? "Chaque soirée a ses packs et ses réglages : le (i) à côté de la soirée les affiche. <b>Prix</b>, sur la carte, montre ce que tu gagnes : l'Intel de soirée jeux et les titres ★."
+            ? "Chaque soirée a ses packs et ses réglages : le (i) à côté de la soirée les affiche. <b>Prix</b>, sur la carte, montre ce que tu gagnes : l'Intel de Soirée jeux et les titres ★."
             : o.gnRewardsRules
               ? 'Chaque soirée a ses packs et ses réglages : le (i) à côté de la soirée les affiche.'
               : 'Chaque soirée a ses packs, ses réglages et ses titres. Le (i) à côté de la soirée affiche ses packs et ses réglages, et <b>Prix</b>, sur la carte, ses titres.',
-          "C'est gratuit, et rien de ce que tu achètes n'améliore tes chances. Le règlement complet : <gnr>règles de la soirée jeux</gnr> (en anglais).",
+          "C'est gratuit, et rien de ce que tu achètes n'améliore tes chances. Le règlement complet : <gnr>règles de la Soirée jeux</gnr> (en anglais).",
         ],
       },
       ...(o.launch
@@ -242,11 +242,11 @@ const sections = (o: HelpOpts): HelpSection[] => [
         ? [
           {
             id: 'game-night-weekly',
-            q: "C'est quand, la soirée jeux ?",
+            q: "C'est quand, la Soirée jeux ?",
             a: [
-              "Une fois par semaine : le vendredi, en général de 20 h à 22 h, puis la même soirée jeux à nouveau le samedi de 14 h à 16 h, heure de l'Est des États-Unis.",
+              "Une fois par semaine : le vendredi, en général de 20 h à 22 h, puis la même Soirée jeux à nouveau le samedi de 14 h à 16 h, heure de l'Est des États-Unis.",
               "Viens à l'une des deux, ou joue aux deux.",
-              o.launch ? "Nous annonçons chaque soirée dans l’appli, sur l’accueil, dans Compétition, sur l’onglet Soirée jeux." : "Nous annonçons chaque soirée dans l'appli, sur la carte de la soirée jeux de l'accueil.",
+              o.launch ? "Nous annonçons chaque soirée dans l’appli, sur l’accueil, dans Compétition, sur l’onglet Soirée jeux." : "Nous annonçons chaque soirée dans l'appli, sur la carte de la Soirée jeux de l'accueil.",
             ],
           },
           ]
@@ -255,16 +255,16 @@ const sections = (o: HelpOpts): HelpSection[] => [
         ? [
           {
             id: 'game-night-rewards',
-            q: "Qu'est-ce que je gagne en soirée jeux ?",
+            q: "Qu'est-ce que je gagne en Soirée jeux ?",
             a: [
-              o.gnTiers4 ? `De l'<b>Intel de soirée jeux</b> pour chaque partie que tu gagnes : 500, mais seulement si tu as joué au moins la moitié de tes propres tours. Une défaite, ou une partie sans gagnant, donne 0. L'écran de fin montre ce que tu as gagné.` : "De l'<b>Intel de soirée jeux</b> pour chaque partie que tu termines : 500 pour une victoire, 200 pour une défaite, 0 si la partie se termine sans gagnant. L'écran de fin montre ce que tu as gagné.",
-              "Pas d'Intel de soirée jeux si tu quittes avant la fin, si tu es retiré de la table ou ne participes pas, si la partie commence après la fermeture de la soirée jeux (une partie lancée à temps et finie plus tard rapporte quand même), si nos contrôles de fair-play signalent la partie, ou à une table avec des spybots. Une partie qui s'arrête tôt parce que quelqu'un est parti ne rapporte rien à personne.",
-              "Des <b>titres ★</b> à compteur : <b>★ Infiltré</b> pour chaque partie de soirée jeux terminée, <b>★ Héros local</b> pour chaque victoire en local, <b>★ Espion émérite</b> pour chaque victoire en espion, et <b>★ Agent double</b> pour chaque soirée où tu gagnes des deux côtés. Porte-les avec leur nombre, comme ★ Infiltré ×12.",
+              o.gnTiers4 ? `De l'<b>Intel de Soirée jeux</b> pour chaque partie que tu gagnes : 500, mais seulement si tu as joué au moins la moitié de tes propres tours. Une défaite, ou une partie sans gagnant, donne 0. L'écran de fin montre ce que tu as gagné.` : "De l'<b>Intel de Soirée jeux</b> pour chaque partie que tu termines : 500 pour une victoire, 200 pour une défaite, 0 si la partie se termine sans gagnant. L'écran de fin montre ce que tu as gagné.",
+              "Pas d'Intel de Soirée jeux si tu quittes avant la fin, si tu es retiré de la table ou ne participes pas, si la partie commence après la fermeture de la Soirée jeux (une partie lancée à temps et finie plus tard rapporte quand même), si nos contrôles de fair-play signalent la partie, ou à une table avec des spybots. Une partie qui s'arrête tôt parce que quelqu'un est parti ne rapporte rien à personne.",
+              "Des <b>titres ★</b> à compteur : <b>★ Infiltré</b> pour chaque partie de Soirée jeux terminée, <b>★ Héros local</b> pour chaque victoire en local, <b>★ Espion émérite</b> pour chaque victoire en espion, et <b>★ Agent double</b> pour chaque soirée où tu gagnes des deux côtés. Porte-les avec leur nombre, comme ★ Infiltré ×12.",
               ...(o.gnTiers4 ? [`Une partie compte pour les titres ★ seulement si vous avez joué au moins la moitié de vos propres tours. ★ Infiltré compte toujours une défaite ou une égalité jouée.`] : []),
-              "L'Intel de soirée jeux et les titres ★ sont à toi seul : ils ne s'échangent pas, et le statut de membre n'y ajoute rien. Dépense l'Intel en interceptions de soirée jeux.",
+              "L'Intel de Soirée jeux et les titres ★ sont à toi seul : ils ne s'échangent pas, et le statut de membre n'y ajoute rien. Dépense l'Intel en interceptions de Soirée jeux.",
               ...(o.launch
                 ? []
-                : ["Les titres des soirées jeux de la bêta se sont ajoutés au compteur de ces titres. À la remise à zéro avant le lancement, l'Intel de soirée jeux que tu as gagné revient en entier, même si tu l'as dépensé, et tes titres ★ restent. Les interceptions de soirée jeux et leurs objets repartent de zéro comme tout le reste."]),
+                : ["Les titres des Soirées jeux de la bêta se sont ajoutés au compteur de ces titres. À la remise à zéro avant le lancement, l'Intel de Soirée jeux que tu as gagné revient en entier, même si tu l'as dépensé, et tes titres ★ restent. Les interceptions de Soirée jeux et leurs objets repartent de zéro comme tout le reste."]),
               "Dans l’onglet <b>Soirée jeux</b>, <b>Comment fonctionne l’Intel de Soirée jeux</b> explique comment gagner et dépenser l’Intel.",
             ],
           },
@@ -278,7 +278,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           o.practiceMembers ? "<b>Étape 2, Parties d'entraînement</b> (pour les membres) : des parties complètes de 5 à 9 minutes contre des agents IA, notées de A à F. Elles se débloquent quand tu réussis le tutoriel de ce jeu, et tu peux reprendre là où tu t'es arrêté." : "<b>Étape 2, Parties d'entraînement :</b> des parties complètes de 5 à 9 minutes contre des agents IA, notées de A à F. Elles se débloquent quand tu réussis le tutoriel de ce jeu, et tu peux reprendre là où tu t'es arrêté.",
           "Chaque étape d'un tutoriel ou d'une partie d'entraînement a une carte de coach qui explique quoi faire. Une fois son bouton principal touché, la commande à utiliser reste éclairée jusqu'à ce qu'elle serve, et on peut quitter depuis n'importe quelle carte.",
           "Chaque jeu en a quatre : côté local ou côté espion, à une table de 4 ou de 8. Un A dans les huit te vaut le titre <b>Sans-faute</b> (comptes sauvegardés seulement).",
-          "Il faut réussir le tutoriel de chaque jeu avant d’y jouer en ligne, avec un compte sauvegardé (n’importe quelle note de A à D suffit). Les parties d’entraînement ne sont pas nécessaires. La soirée jeux ne le demande jamais.",
+          "Il faut réussir le tutoriel de chaque jeu avant d’y jouer en ligne, avec un compte sauvegardé (n’importe quelle note de A à D suffit). Les parties d’entraînement ne sont pas nécessaires. La Soirée jeux ne le demande jamais.",
         ],
       },
       ...(o.practiceMembers
@@ -354,7 +354,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'role-reveal',
             q: "Comment marche la révélation des rôles ?",
             a: [
-              "Les parties en ligne ont une révélation des rôles : Jouer en ligne, les soirées jeux et les salons privés dont l'hôte a choisi <b>En ligne</b>. Appuie sur ta carte : la lumière s'éteint et un projecteur éclaire ton rôle.",
+              "Les parties en ligne ont une révélation des rôles : Jouer en ligne, les Soirées jeux et les salons privés dont l'hôte a choisi <b>En ligne</b>. Appuie sur ta carte : la lumière s'éteint et un projecteur éclaire ton rôle.",
               "Les <b>locaux</b> voient le secret et combien d'espions se cachent parmi eux : dans Spy Talk, le lieu et son image (chaque lieu de nos packs en a une) ; dans Spy Sketch, seulement le mot.",
               "Les <b>espions</b> reçoivent une carte sombre. En mode Mafia, les autres espions apparaissent à côté de toi, avec leur nom et une étiquette rouge « Espion ». En mode Classique, les espions ne se connaissent pas, donc les autres apparaissent comme <b>Inconnu</b>.",
               "Appuie sur <b>Continuer</b> dès que c'est bon pour toi. La partie avance quand tout le monde a appuyé sur « Continuer », ou quand le chrono arrive à zéro.",
@@ -372,7 +372,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               "Quand un hôte crée un salon privé, l'appli demande <b>Où jouez-vous ?</b> Choisis <b>En ligne</b> si chacun est sur son téléphone, où qu'il soit, appel vocal compris : révélation complète des rôles et chat des espions en un geste. Choisis <b>Même pièce</b> autour d'une table : ça active <b>Poker face</b>.",
               "Avec Poker face, toutes les cartes de rôle se ressemblent : pas de carte d'espion sombre, pas d'étiquette rouge « Espion », et rien ne s'allume quand un message des espions arrive. Le mode Mafia affiche quand même en petit le nom des autres espions. Les espions ouvrent leur chat par un appui long sur leur carte (sur ordinateur, par un clic droit). Pendant un vote, ils appuient longuement sur le bouton du chat.",
               "Pourquoi : autour d'une table, un coup d'œil au téléphone du voisin pourrait trahir son rôle. Poker face évite les accidents, pas la triche. Le revers : les autres espions sont plus durs à repérer et à joindre.",
-              "L'hôte peut le changer entre deux parties dans les <b>Règles</b> du salon, et les joueurs qui arrivent voient <b>« Poker face » est activé</b>. Aux soirées jeux, il se règle soirée par soirée. Il n'existe pas dans Jouer en ligne.",
+              "L'hôte peut le changer entre deux parties dans les <b>Règles</b> du salon, et les joueurs qui arrivent voient <b>« Poker face » est activé</b>. Aux Soirées jeux, il se règle soirée par soirée. Il n'existe pas dans Jouer en ligne.",
             ],
           },
           ]
@@ -444,8 +444,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Un chef et ses amis qui jouent ensemble, jusqu'à 21 personnes en tout. Il faut être membre pour en créer un. " + (o.partyNoMember ? "Si le chef part, la main passe à un membre." : "Si le chef part, la main passe d'abord à un membre."),
           ...(o.partyLeaderLapse ? ["Si le chef n'est plus membre, le groupe est dissous pour tout le monde ; la main ne passe à personne. Une partie en cours va jusqu'au bout, puis chacun cherche de son côté."] : []),
           ...(o.partyNoMember ? ["Si le chef part et que plus personne n'est membre, le groupe est dissous pour tout le monde."] : []),
-          "Aux tables de Jouer en ligne et aux soirées jeux, un groupe occupe au plus la moitié d'une table, signalé à tous : jusqu'à 2 à une table de 4, jusqu'à 4 à une table de 8.",
-          "À une table de 12 places d'une soirée jeux, jusqu'à 6. Les membres du groupe qui cherchent seuls comptent aussi : ensemble, jamais plus de la moitié d'une table.",
+          "Aux tables de Jouer en ligne et aux Soirées jeux, un groupe occupe au plus la moitié d'une table, signalé à tous : jusqu'à 2 à une table de 4, jusqu'à 4 à une table de 8.",
+          "À une table de 12 places d'une Soirée jeux, jusqu'à 6. Les membres du groupe qui cherchent seuls comptent aussi : ensemble, jamais plus de la moitié d'une table.",
           "Pour s'asseoir à la même table, cherchez depuis le groupe : <b>Jouer en ligne</b> tout seul, c'est une recherche en solo. Après une partie de Jouer en ligne, <b>Retour à ton groupe</b> t'y ramène.",
           'Quitter une partie en cours te vaut la pause habituelle de Jouer en ligne, et ton groupe ne peut pas chercher de table avant la fin de celle-ci. Tant que tu as une place dans une partie, tu restes dans le groupe, même si ton téléphone se met en veille.',
           'Tout groupe peut ouvrir un salon privé ensemble, et un groupe trop grand pour une table y joue.',
@@ -457,7 +457,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Qui peut voir que je suis en ligne, ou m'inviter ?",
         a: [
           "C'est toi qui décides, dans <b>Confidentialité et amis</b> : qui peut t'ajouter, si tes amis te voient en ligne, et qui peut t'inviter dans des salons et des groupes.",
-          'Tes amis voient seulement En ligne, Joue en ligne, Dans un salon privé ou À la soirée jeux, jamais quel salon. Personne ne voit ta liste d\'amis.',
+          'Tes amis voient seulement En ligne, Joue en ligne, Dans un salon privé ou À la Soirée jeux, jamais quel salon. Personne ne voit ta liste d\'amis.',
           'Les adultes peuvent avoir un profil public et des abonnés. Pas les moins de 18 ans.',
         ],
       },
@@ -500,7 +500,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'trade-protection',
         q: "C'est quoi, la protection de 7 jours ? Puis-je annuler un échange ?",
         a: [
-          "Ce que tu reçois dans un échange est protégé pendant 7 jours. Tu peux porter un objet tout de suite, mais pas encore l'échanger, le déchiqueter ni l'utiliser dans un Échange, et l'Intel reçu ne se dépense pas encore.",
+          "Ce que tu reçois dans un échange est protégé pendant 7 jours. Tu peux porter un objet tout de suite, mais pas encore l'échanger, le déchiqueter ni l'utiliser dans une fusion, et l'Intel reçu ne se dépense pas encore.",
           ...(o.r21 ? ["Dans le <b>Coffre</b>, un objet protégé porte l'étiquette <b>Protégé</b>. Touche-la pour voir le temps restant."] : []),
           ...(o.interceptsInTrades ? ["Une interception non ouverte que tu reçois reste scellée pendant ces 7 jours : tu ne peux pas encore l'ouvrir, l'échanger ni la mettre en vente."] : []),
           'Pendant ces 7 jours, tu peux annuler tes échanges, une fois tous les 90 jours. Ça défait tous tes échanges protégés, dans les deux sens, et met tes échanges en pause pendant 30 jours.',
@@ -600,7 +600,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'Les ventes du Marché noir sont-elles protégées ?',
         a: [
           'Une vente sur Objets est définitive tout de suite.',
-          "Un Unique acheté sur Trouvailles rares est protégé pendant 3 jours : impossible de l'échanger, de le remettre en vente, de le déchiqueter ou de l'utiliser dans un Échange, et l'Intel du vendeur attend. Pendant ce temps, la vente peut être annulée, comme un échange.",
+          "Un Unique acheté sur Trouvailles rares est protégé pendant 3 jours : impossible de l'échanger, de le remettre en vente, de le déchiqueter ou de l'utiliser dans une fusion, et l'Intel du vendeur attend. Pendant ce temps, la vente peut être annulée, comme un échange.",
           ...(o.r21 ? ["Tu peux le porter tout de suite : il est dans ton <b>Coffre</b> avec l'étiquette <b>Protégé</b>, qui affiche le temps restant."] : []),
           "Si l'acheteur ou le vendeur supprime son compte pendant ces 3 jours, la vente est annulée : l'acheteur récupère son Intel, ou le vendeur récupère l'Unique.",
         ],
@@ -662,8 +662,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           '<b>Victoires :</b> toutes les 10 victoires à Jouer en ligne, tu reçois 5 interceptions, dont une de niveau Secret ou mieux.',
           "<b>Chaque jour :</b> ta première partie du jour à Jouer en ligne t'en donne une. Chaque 7e jour d'affilée en ajoute une Secret ou mieux, et chaque 30e jour, une Enigma.",
-          ...(o.gnRewards ? ["<b>Soirée jeux :</b> tes parties y rapportent de l'Intel de soirée jeux, qui te permet d'obtenir des interceptions de soirée jeux (plus bas)."] : o.gnRewardsRules ? [] : ["<b>Soirée jeux :</b> gagne une partie, en local ou en espion, et tu reçois une Enigma, une par soirée."]),
-          `<b>Codes et cadeaux :</b> un code d'un créateur ou de nous marche une fois par compte, et ses interceptions se débloquent après ta première partie comptée à Jouer en ligne. Nous en offrons aussi. Les interceptions d'un code ou d'un cadeau et ce qu'elles contiennent sont pour toi seul : ils ne s'échangent pas, ne se vendent pas, ne vont pas dans un Échange et ne s'offrent pas, quel que soit ton nombre de parties. Tu peux toujours les ouvrir et porter ce qui en sort. Ils restent sur ton compte.${o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"}`,
+          ...(o.gnRewards ? ["<b>Soirée jeux :</b> tes parties y rapportent de l'Intel de Soirée jeux, qui te permet d'obtenir des interceptions de Soirée jeux (plus bas)."] : o.gnRewardsRules ? [] : ["<b>Soirée jeux :</b> gagne une partie, en local ou en espion, et tu reçois une Enigma, une par soirée."]),
+          `<b>Codes et cadeaux :</b> un code d'un créateur ou de nous marche une fois par compte, et ses interceptions se débloquent après ta première partie comptée à Jouer en ligne. Nous en offrons aussi. Les interceptions d'un code ou d'un cadeau et ce qu'elles contiennent sont pour toi seul : ils ne s'échangent pas, ne se vendent pas, ne vont pas dans une fusion et ne s'offrent pas, quel que soit ton nombre de parties. Tu peux toujours les ouvrir et porter ce qui en sort. Ils restent sur ton compte.${o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"}`,
           "<b>Bienvenue :</b> un compte sauvegardé reçoit une première interception gratuite. Comme celles d’un code ou d’un cadeau, elle et ce qu’elle contient restent sur ton compte : ils ne s’échangent pas et ne se vendent pas.",
           'Les salons privés ne donnent pas d\'interceptions.',
           ...(o.launch
@@ -675,14 +675,14 @@ const sections = (o: HelpOpts): HelpSection[] => [
         ? [
           {
             id: 'game-night-intercepts',
-            q: "C'est quoi, les interceptions de soirée jeux ?",
+            q: "C'est quoi, les interceptions de Soirée jeux ?",
             a: [
-              o.gnTiers4 ? `Des interceptions que tu obtiens avec l'Intel de soirée jeux, dans <b>Compétition</b>, sur l'onglet <b>Soirée jeux</b> : <b>Niveau 1</b> pour 400 (toute rareté, jusqu'à Légendaire), <b>Niveau 2</b> pour 800 (Peu commun ou mieux), <b>Niveau 3</b> pour 1 600 (Rare ou mieux) et <b>Niveau 4</b> pour 3 200 (Épique ou mieux, avec une chance d'Unique).` : "Des interceptions que tu obtiens avec l'Intel de soirée jeux, dans <b>Compétition</b>, sur l'onglet <b>Soirée jeux</b> : <b>Niveau 1</b> pour 400 (toute rareté, jusqu'à Légendaire), <b>Niveau 2</b> pour 800 (Peu commun ou mieux) et <b>Niveau 3</b> pour 10 000 (Épique ou mieux, avec une chance d'Unique).",
+              o.gnTiers4 ? `Des interceptions que tu obtiens avec l'Intel de Soirée jeux, dans <b>Compétition</b>, sur l'onglet <b>Soirée jeux</b> : <b>Niveau 1</b> pour 400 (toute rareté, jusqu'à Légendaire), <b>Niveau 2</b> pour 800 (Peu commun ou mieux), <b>Niveau 3</b> pour 1 600 (Rare ou mieux) et <b>Niveau 4</b> pour 3 200 (Épique ou mieux, avec une chance d'Unique).` : "Des interceptions que tu obtiens avec l'Intel de Soirée jeux, dans <b>Compétition</b>, sur l'onglet <b>Soirée jeux</b> : <b>Niveau 1</b> pour 400 (toute rareté, jusqu'à Légendaire), <b>Niveau 2</b> pour 800 (Peu commun ou mieux) et <b>Niveau 3</b> pour 10 000 (Épique ou mieux, avec une chance d'Unique).",
               ...(o.r21 ? ["Tu peux en obtenir jusqu'à 5 d'un même niveau à la fois, autant que ton Intel de Soirée jeux le permet, et les ouvrir sur place, dans l'onglet <b>Soirée jeux</b>."] : []),
-              "Elles s'ouvrent sur la collection propre à la soirée jeux, <b>After Hours</b> : 14 objets de salle de cartes pour ton agent qu'aucune autre interception ne contient. Comme pour toute interception, l'appli affiche les chances exactes.",
-              ...(o.gnTiers4 ? [`Un doublon de n'importe quel objet <b>After Hours</b>, quelle que soit la façon dont tu l'as obtenu (ouvert, acheté ou reçu dans un échange), se déchiquette contre de l'<b>Intel de soirée jeux</b>, pas de l'Intel, au montant affiché par l'appli (jamais ta première copie).`] : []),
-              ...(o.u6153 ? ["Le fond Légendaire de la soirée jeux est <b>Black-out</b>, qui s'appelait avant L'Arrière-salle. Sa scène de repos est <b>Rain Window</b>."] : []),
-              "Une interception achetée attend dans <b>À ouvrir</b>. Ouvre-la sur l'onglet <b>Soirée jeux</b> ou dans le <b>Coffre</b>, comme celles que tu as déjà. Contrairement à l'Intel de soirée jeux, les interceptions et ce qu'elles contiennent s'échangent comme tout ce que tu gagnes.",
+              "Elles s'ouvrent sur la collection propre à la Soirée jeux, <b>After Hours</b> : 14 objets de salle de cartes pour ton agent qu'aucune autre interception ne contient. Comme pour toute interception, l'appli affiche les chances exactes.",
+              ...(o.gnTiers4 ? [`Un doublon de n'importe quel objet <b>After Hours</b>, quelle que soit la façon dont tu l'as obtenu (ouvert, acheté ou reçu dans un échange), se déchiquette contre de l'<b>Intel de Soirée jeux</b>, pas de l'Intel, au montant affiché par l'appli (jamais ta première copie).`] : []),
+              ...(o.u6153 ? ["Le fond Légendaire de la Soirée jeux est <b>Black-out</b>, qui s'appelait avant L'Arrière-salle. Sa scène de repos est <b>Rain Window</b>."] : []),
+              "Une interception achetée attend dans <b>À ouvrir</b>. Ouvre-la sur l'onglet <b>Soirée jeux</b> ou dans le <b>Coffre</b>, comme celles que tu as déjà. Contrairement à l'Intel de Soirée jeux, les interceptions et ce qu'elles contiennent s'échangent comme tout ce que tu gagnes.",
               "Touche <b>Contenu</b> sur un palier pour voir les probabilités par rareté. Seules les probabilités sont affichées, pas la liste des objets.",
             ],
           },
@@ -709,8 +709,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'Que faire des doublons ?',
         a: [
           "<b>Déchiquette</b> un doublon contre de l'Intel, au montant affiché par l'appli.",
-          ...(o.gnTiers4 ? [`Un doublon de n'importe quel objet <b>After Hours</b>, quelle que soit la façon dont tu l'as obtenu, se déchiquette plutôt contre de l'Intel de soirée jeux.`] : []),
-          "<b>Échange :</b> 5 doublons d'une rareté te donnent 1 objet au hasard de la rareté suivante, et 10 doublons Légendaires te donnent un Unique." + " Les objets d’un cadeau ou d’un code ne peuvent pas entrer dans un Échange." + (o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"),
+          ...(o.gnTiers4 ? [`Un doublon de n'importe quel objet <b>After Hours</b>, quelle que soit la façon dont tu l'as obtenu, se déchiquette plutôt contre de l'Intel de Soirée jeux.`] : []),
+          "<b>Fusion :</b> 5 doublons d'une rareté te donnent 1 objet au hasard de la rareté suivante, et 10 doublons Légendaires te donnent un Unique." + " Les objets d’un cadeau ou d’un code ne peuvent pas entrer dans une fusion." + (o.launch ? '' : " (Les objets cadeaux d’avant le 26 novembre peuvent encore s’échanger jusqu’à la réinitialisation d’avant le lancement, qui les supprime.)"),
           'Seuls les doublons comptent, jamais ton premier exemplaire ni un Unique.',
           'Un exemplaire acheté ou reçu dans un échange compte comme doublon si tu as un autre exemplaire de cet objet. Ton seul exemplaire reste toujours.',
         ],
@@ -751,7 +751,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'Il me manque un objet ou une interception',
         a: [
           "Il est peut-être réservé par une offre ouverte au Marché noir. Tu peux arrêter l'offre à tout moment.",
-          "Tu l'as peut-être déchiqueté ou utilisé dans un Échange.",
+          "Tu l'as peut-être déchiqueté ou utilisé dans une fusion.",
           "Un échange annulé le renvoie au joueur qui l'a donné.",
           "Quand une formule membre se termine ou est remboursée, ce qui allait avec n'est plus disponible.",
           ...(o.launch ? [] : ['Les interceptions des versions de test et leurs objets sont effacés avant que la 2.2 ouvre à tout le monde.']),
@@ -806,7 +806,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
               "Tu joues en accès anticipé, pendant que SpySocial est encore en cours de finalisation. Lors de la réinitialisation du lancement, l'économie repart de zéro : l'Intel passe à 0 et ta série repart, toutes les interceptions et leurs objets sont effacés (ceux offerts ou obtenus par code aussi), les échanges en cours et les annonces du Marché noir sont annulés, et les numéros de collection repartent de zéro.",
               "<b>Quand ?</b> L’Intel et les objets sont réinitialisés le jeudi 3 décembre.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
-              ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de soirée jeux restent, et tu récupères tout l'Intel de soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
+              ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               "Le temps de membre offert pour le test prend fin à la réinitialisation. Les formules membre ouvrent à la vente au lancement complet. Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».",
               "Tu penses qu'il y a un souci ? Écris à <email/> avec ton nom d'utilisateur.",
               "Le message s'affiche dans le Coffre, le Marché noir et les écrans d'échanges. Touche-le pour en savoir plus, ou touche X pour le masquer sur ce téléphone.",
@@ -876,7 +876,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'membership-switch',
             q: 'Puis-je passer de la formule mensuelle à la formule annuelle, et inversement ?',
             a: [
-              "Oui, dans l'appli : ouvre le <b>Coffre</b>, puis <b>Membres</b>. Avec la formule mensuelle, touche <b>Passer à Élite</b> (annuelle) ou <b>Passer à Maître espion</b> (accès à vie). Avec la formule annuelle, il y a aussi <b>Passer au mensuel</b> : le cadre, le titre et l'étiquette Élite deviennent ceux d'Agent, et tous les autres avantages restent.",
+              "Oui, dans l'appli : ouvre le <b>Coffre</b>, puis <b>Formules</b>. Avec la formule mensuelle, touche <b>Passer à Élite</b> (annuelle) ou <b>Passer à Maître espion</b> (accès à vie). Avec la formule annuelle, il y a aussi <b>Passer au mensuel</b> : le cadre, le titre et l'étiquette Élite deviennent ceux d'Agent, et tous les autres avantages restent.",
               "Tu ne paies jamais deux fois. Sur Google Play, la nouvelle formule commence tout de suite et le temps déjà payé devient du temps sur la nouvelle. Sur l'App Store, Apple décide quand elle commence, souvent à ton prochain renouvellement, et te crédite le temps déjà payé.",
               "Une formule facturée par l'autre boutique se change dans cette boutique : en acheter une autre ici te ferait payer deux fois.",
               ...(o.googlePassStop
@@ -888,7 +888,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'two-memberships',
             q: "L'appli dit que j'ai deux formules actives",
             a: [
-              "Tu paies deux formules à la fois : par exemple l'accès à vie et une formule mensuelle, ou une sur chaque boutique. L'appli te dit laquelle garder et laquelle résilier, à l'ouverture et dans l'onglet <b>Membres</b>.",
+              "Tu paies deux formules à la fois : par exemple l'accès à vie et une formule mensuelle, ou une sur chaque boutique. L'appli te dit laquelle garder et laquelle résilier, à l'ouverture et dans l'onglet <b>Formules</b>.",
               "Touche <b>Gérer ma formule</b> pour résilier celle en trop dans sa boutique. Résilier arrête seulement le prochain prélèvement : tu gardes le temps déjà payé.",
               ...(o.googlePassStop ? ["Si celle en trop est facturée par Google Play, <b>Arrêter le renouvellement</b> l'arrête directement depuis l'appli."] : []),
               "Rien n'est bloqué en attendant : <b>Plus tard</b> masque le message jusqu'à ta prochaine ouverture de l'appli.",
@@ -969,7 +969,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'Compte invité ou sauvegardé : quelle différence ?',
         a: [
           "Un <b>invité</b> peut faire les tutoriels et jouer tout de suite dans les salons privés. Un compte invité vit sur un seul téléphone, et se déconnecter le supprime pour de bon.",
-          `Un compte <b>sauvegardé</b> (Apple, Google ou ton e-mail${o.passwordless ? ', avec un code envoyé par e-mail, sans mot de passe' : ''}) garde ton nom, ta progression et ton statut de membre sur n'importe quel téléphone, et te permet de jouer en ligne, de rejoindre la soirée jeux et d'ajouter des amis.`,
+          `Un compte <b>sauvegardé</b> (Apple, Google ou ton e-mail${o.passwordless ? ', avec un code envoyé par e-mail, sans mot de passe' : ''}) garde ton nom, ta progression et ton statut de membre sur n'importe quel téléphone, et te permet de jouer en ligne, de rejoindre la Soirée jeux et d'ajouter des amis.`,
           "Un invité qui touche Jouer en ligne voit <b>Sauvegarde ton compte pour jouer en ligne</b> : pour jouer en ligne, il faut un compte sauvegardé, pour que chaque joueur de la partie puisse être signalé et bloqué.",
           "Tu peux sauvegarder un compte invité à tout moment depuis la page de ton compte, sans rien perdre. Amis, Échanges et le Marché noir demandent d'abord à un invité de le sauvegarder.",
           ...(o.guestSaveBeforeBuy ? ["Pour acheter un statut de membre, un invité sauvegarde d'abord son compte (avec Apple, Google ou un e-mail), pour ne jamais perdre ce statut. L'achat continue dès que le compte est sauvegardé."] : []),
@@ -1112,7 +1112,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'moderators',
         q: 'Qui modère SpySocial ?',
         a: [
-          "Notre équipe lit chaque signalement et décide de la suite. Des modérateurs bénévoles de confiance aident, avec notre accord : aux tables de la soirée jeux, avec les messages signalés et avec les packs de la communauté.",
+          "Notre équipe lit chaque signalement et décide de la suite. Des modérateurs bénévoles de confiance aident, avec notre accord : aux tables de la Soirée jeux, avec les messages signalés et avec les packs de la communauté.",
           'Tu peux faire appel de toute décision en écrivant à <email/>.',
         ],
       },
@@ -1123,7 +1123,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Chaque compte en a une. Regarde la tienne dans les Réglages, sous <b>Réputation</b> : Excellente, Bonne, Faible, En danger ou Bloquée. Les nouveaux comptes commencent à Bonne.",
           "Ta réputation vient de ton historique : depuis quand tu joues, et les signalements, avertissements, chats coupés et pauses. Le score exact n'est pas affiché. Les anciennes notes comptent moins avec le temps et ne comptent plus après 90 jours.",
           "Pour les nouveaux comptes et les joueurs à la réputation plus faible, davantage de dessins sont vérifiés automatiquement.",
-          "Tant qu'elle est Bloquée, Jouer en ligne, les salons publics, les soirées jeux, les échanges, les cadeaux et le Marché noir te sont fermés, et parfois les salons privés aussi. Tu peux toujours te connecter et tu gardes tes objets. Elle remonte avec le temps si tu joues franc jeu.",
+          "Tant qu'elle est Bloquée, Jouer en ligne, les salons publics, les Soirées jeux, les échanges, les cadeaux et le Marché noir te sont fermés, et parfois les salons privés aussi. Tu peux toujours te connecter et tu gardes tes objets. Elle remonte avec le temps si tu joues franc jeu.",
           "Tu penses que c'est une erreur ? Écris à <email/> et on vérifiera.",
         ],
       },
@@ -1208,7 +1208,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Impossible de rejoindre une partie en cours : attends qu'elle finisse. Le salon peut aussi être plein ou verrouillé.",
           "Si l'hôte a changé le code, les anciens liens et QR codes ne marchent plus. Si l'hôte t'a exclu, tu ne peux pas revenir dans ce salon.",
           "Une invitation vers un salon qui n'existe plus affiche tout de suite <b>Cette invitation ne fonctionne pas</b> ou <b>Salon fermé</b>, avant de te demander ton année de naissance.",
-          'Jouer en ligne et la soirée jeux demandent un compte sauvegardé.',
+          'Jouer en ligne et la Soirée jeux demandent un compte sauvegardé.',
         ],
       },
       {
@@ -1264,7 +1264,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           'Autorise les notifications de SpySocial dans les réglages de ton téléphone.',
           "Dans l'appli, <b>Confidentialité et amis</b> a des interrupteurs pour les demandes d'ami, les invitations, les nouveaux packs, les échanges et le Marché noir.",
           "Sur Android, les notifications d'amis, de groupe, d'échanges et du Marché noir partagent une seule catégorie dans les réglages du téléphone, <b>Amis, groupe et échanges</b> : la désactiver là-bas les arrête toutes.",
-          "Les notifications de partie arrivent quand tu cherches une partie à Jouer en ligne, et les rappels de soirée jeux quand tu touches <b>Me le rappeler</b>. Les invités n'en reçoivent pas.",
+          "Les notifications de partie arrivent quand tu cherches une partie à Jouer en ligne, et les rappels de Soirée jeux quand tu touches <b>Me le rappeler</b>. Les invités n'en reçoivent pas.",
           'Les moins de 18 ans ne reçoivent pas de notifications sociales, ni notre réponse sur un pack envoyé à Communauté, entre 22 h et 7 h.',
         ],
       },
@@ -1273,7 +1273,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: 'Comment contacter le support ?',
         a: [
           "Écris à <email/>. Pour ton compte, écris depuis son adresse e-mail. Une personne lit chaque message.",
-          'Pour les nouvelles, les soirées jeux et les joueurs qui cherchent une partie, rejoins notre <discord>Discord</discord>.',
+          'Pour les nouvelles, les Soirées jeux et les joueurs qui cherchent une partie, rejoins notre <discord>Discord</discord>.',
           "Sur l'accueil, la partie <b>Trouver des joueurs</b> de la carte du haut ouvre notre serveur Discord. Il est réservé aux joueurs de 16 ans et plus, et ceux de 16 et 17 ans voient d'abord une courte note de sécurité.",
         ],
       },

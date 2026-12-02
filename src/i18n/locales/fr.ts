@@ -20,7 +20,7 @@ const fr: Strings = {
       market: "Prix du Marché noir",
       transparency: "Rapport de transparence",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
-      gameNightRules: "Règles de la soirée jeux",
+      gameNightRules: "Règles de la Soirée jeux",
       faq: "Aide et FAQ",
       contact: 'Nous contacter',
       rules: 'Règles de la communauté',
@@ -47,9 +47,9 @@ const fr: Strings = {
       archive: "Chaque Unique de SpySocial consigné\u00A0: son image, son numéro, ses attributs, sa frappe et chaque vente, sans nommer aucun joueur.",
       market: "Le prix de chaque objet SpySocial au Marché noir\u00A0: des prix tirés des échanges des joueurs, les plus fortes hausses et baisses, les plus échangés, sans nommer aucun joueur.",
       transparency: "Chaque mois\u00A0: combien d’Intel a été gagné, dépensé et corrigé dans SpySocial, chaque incident et chaque changement de règle, sans nommer aucun joueur.",
-      gameNightRules: "Les règles de la soirée jeux de SpySocial\u00A0: quand elle a lieu, qui peut participer, comment obtenir les titres de la soirée et le titre bonus du développeur.",
-      gameNightRulesRewards: "Les règles de la soirée jeux de SpySocial : quand elle a lieu, qui peut participer, et comment fonctionnent l'Intel de soirée jeux, les titres ★ et les interceptions de soirée jeux.",
-      faq: "Aide SpySocial : comment jouer à Spy Talk et Spy Sketch, Jouer en ligne, salons privés et soirée jeux, amis, échanges, Marché noir, interceptions, Intel, statut de membre, ton compte, sécurité et dépannage.",
+      gameNightRules: "Les règles de la Soirée jeux de SpySocial\u00A0: quand elle a lieu, qui peut participer, comment obtenir les titres de la soirée et le titre bonus du développeur.",
+      gameNightRulesRewards: "Les règles de la Soirée jeux de SpySocial : quand elle a lieu, qui peut participer, et comment fonctionnent l'Intel de Soirée jeux, les titres ★ et les interceptions de Soirée jeux.",
+      faq: "Aide SpySocial : comment jouer à Spy Talk et Spy Sketch, Jouer en ligne, salons privés et Soirée jeux, amis, échanges, Marché noir, interceptions, Intel, statut de membre, ton compte, sécurité et dépannage.",
       contact: "Contacte l'équipe SpySocial\u00A0: écris à support@spysocial.app pour de l'aide avec l'appli, ton compte ou autre chose.",
       rules: "Les règles de la communauté SpySocial\u00A0: sois sympa, bluffe sans tricher, garde ta vie privée, et ce qui arrive quand quelqu'un enfreint les règles.",
       safety: "La sécurité sur SpySocial pour les joueurs de 13 à 17\u00A0ans et pour les parents\u00A0: comment quitter, bloquer et signaler, et où trouver de l'aide.",
@@ -57,7 +57,7 @@ const fr: Strings = {
       terms: "Les conditions d'utilisation de SpySocial\u00A0: qui peut jouer, ton compte et ton contenu, les salons publics, les règles de la communauté, la modération et les recours.",
       childSafety: "Les standards de SpySocial contre les abus et l'exploitation sexuels des enfants\u00A0: ce que nous interdisons, comment signaler un problème, ce que nous faisons et notre contact pour la protection des enfants.",
       whatsNew: "Les notes de version de SpySocial\u00A0: nouveautés, corrections et améliorations de chaque version de l'appli.",
-      news: "Actualités et annonces de SpySocial : les bêtas, la sortie publique et les soirées jeux, avec les dates, les horaires et comment participer.",
+      news: "Actualités et annonces de SpySocial : les bêtas, la sortie publique et les Soirées jeux, avec les dates, les horaires et comment participer.",
       roadmap:
         "Ce qui arrive sur SpySocial : tout sur la version 2.2, de « Jouer en ligne » et Spy Sketch à la traduction automatique du chat, et ce qui est prévu ensuite : mode classé, saisons et tournois.",
       press: "Le kit presse de SpySocial\u00A0: ce qu'est le jeu, la fiche technique, la date de sortie, les logos et captures d'écran à télécharger, et le contact presse.",
@@ -92,7 +92,7 @@ const fr: Strings = {
     /** The link to the transparency page (LIVE.transparencyPage). */
     transparency: "Transparence",
     /** The link to the Game Night rules, once they're live (LIVE.gameNightRules). */
-    gameNightRules: "Règles de la soirée jeux",
+    gameNightRules: "Règles de la Soirée jeux",
     /** The link to the /beta playtest page, shown only until sign-ups close. */
     beta: "Test bêta\u00a02",
     tagline: "Le jeu d'ambiance de bluff et de déduction.",
@@ -231,7 +231,7 @@ const fr: Strings = {
         "<b>Saisis</b> le code du salon ici ou dans l'appli",
       ],
       onlineTitle: 'Jouer en ligne',
-      onlineText: "«\u00A0Trouver une partie\u00A0» t'installe à une table de 4 ou 8. Les inconnus ne voient jamais ton nom, seulement ta couleur d'agent. Et des soirées jeux programmées.",
+      onlineText: "«\u00A0Trouver une partie\u00A0» t'installe à une table de 4 ou 8. Les inconnus ne voient jamais ton nom, seulement ta couleur d'agent. Et des Soirées jeux programmées.",
       agentsLabel: "Couleurs d'agent",
       agents: {
         Teal: 'Agent Turquoise',
@@ -301,7 +301,7 @@ const fr: Strings = {
   rules: {
     title: 'Règles de la communauté',
     intro: (o: { onePool: boolean; photos: boolean }) =>
-      `Les salons publics${o.onePool ? ' (les tables de «\u00A0Jouer en ligne\u00A0» et nos soirées jeux)' : ''} te font jouer avec des gens que tu ne connais pas. Ces règles gardent le jeu agréable pour tout le monde. Elles s'appliquent aux noms,${o.photos ? ' aux photos,' : ''} au chat, aux dessins et à ta façon de jouer, dans les salons publics comme privés, et font partie de nos <link>conditions d'utilisation</link>.`,
+      `Les salons publics${o.onePool ? ' (les tables de «\u00A0Jouer en ligne\u00A0» et nos Soirées jeux)' : ''} te font jouer avec des gens que tu ne connais pas. Ces règles gardent le jeu agréable pour tout le monde. Elles s'appliquent aux noms,${o.photos ? ' aux photos,' : ''} au chat, aux dessins et à ta façon de jouer, dans les salons publics comme privés, et font partie de nos <link>conditions d'utilisation</link>.`,
     kind: {
       title: '1. Sois sympa',
       hate: "Ni haine ni harcèlement\u00A0: pas d'insultes visant un joueur, pas d'injures, pas d'attaques contre l'identité de quiconque.",
@@ -323,7 +323,7 @@ const fr: Strings = {
       personal: "Ne partage pas de vrais noms, d'adresses, de numéros de téléphone ni de pseudos de réseaux sociaux, ni les tiens ni ceux des autres.",
       spam: 'Pas de pub, de spam ni de liens dans les salons publics.',
       minors:
-        "Dans tout salon ou groupe où se trouve un joueur de moins de 18 ans ou qui ne nous a pas donné son âge, les liens, adresses e-mail, numéros de téléphone, comptes de réseaux sociaux et autres informations personnelles (adresse du domicile, lieu de vie, école, vrai nom) sont bloqués pour tout le monde. Aux tables de «\u00A0Jouer en ligne\u00A0» et aux soirées jeux, ils sont toujours bloqués.",
+        "Dans tout salon ou groupe où se trouve un joueur de moins de 18 ans ou qui ne nous a pas donné son âge, les liens, adresses e-mail, numéros de téléphone, comptes de réseaux sociaux et autres informations personnelles (adresse du domicile, lieu de vie, école, vrai nom) sont bloqués pour tout le monde. Aux tables de «\u00A0Jouer en ligne\u00A0» et aux Soirées jeux, ils sont toujours bloqués.",
     },
     reports: {
       title: '4. Une personne lit les signalements',
@@ -353,10 +353,10 @@ const fr: Strings = {
     },
     breaking: {
       title: "Ce qui se passe quand quelqu'un enfreint les règles",
-      text: "En général, d'abord un avertissement. Les problèmes répétés ou graves entraînent un blocage du chat (de 1 heure à 7 jours), une pause des salons publics et des soirées jeux (de 1 à 30 jours), ou un bannissement. Partager les informations personnelles de quelqu'un, ou quoi que ce soit qui sexualise un enfant, peut entraîner un bannissement immédiat. Chaque notification dans l'appli indique ce qui est limité, pourquoi et jusqu'à quand, avec un identifiant comme S-207.",
+      text: "En général, d'abord un avertissement. Les problèmes répétés ou graves entraînent un blocage du chat (de 1 heure à 7 jours), une pause des salons publics et des Soirées jeux (de 1 à 30 jours), ou un bannissement. Partager les informations personnelles de quelqu'un, ou quoi que ce soit qui sexualise un enfant, peut entraîner un bannissement immédiat. Chaque notification dans l'appli indique ce qui est limité, pourquoi et jusqu'à quand, avec un identifiant comme S-207.",
       /** minorRooms: LIVE.safetyFacts1114 (legal-cov2-1114): a sexual drawing in a private room a minor can see comes off at once. */
       drawings: (minorRooms: boolean) =>
-        "Les dessins des salons publics et des soirées jeux peuvent être vérifiés automatiquement à tout moment, et les dessins signalés sont vérifiés aussi. Si un dessin que tu as fait enfreint ces règles, ton compte peut être suspendu ou banni des salons publics et des soirées jeux, quelle que soit ton ancienneté. Dans un salon public, un tour qui enfreint ces règles est retiré du dessin et compte comme une sanction\u00A0: d'abord un avertissement, puis 3, 7 et 30 jours sans salons publics ni soirées jeux, et à la cinquième sanction en 90 jours, pour de bon. Dans tous les salons, un symbole de haine (une croix gammée en est un, sauf si le mot de la manche lui donne clairement un sens religieux), une injure écrite ou un message de haine visant quelqu'un exclut le joueur de la partie, et des salons publics et des soirées jeux pour de bon, et un dessin qui sexualise un enfant entraîne la suppression du compte et est traité comme l'indique la section Protection des enfants ci-dessus. Le gore et les monstres sont autorisés. " +
+        "Les dessins des salons publics et des Soirées jeux peuvent être vérifiés automatiquement à tout moment, et les dessins signalés sont vérifiés aussi. Si un dessin que tu as fait enfreint ces règles, ton compte peut être suspendu ou banni des salons publics et des Soirées jeux, quelle que soit ton ancienneté. Dans un salon public, un tour qui enfreint ces règles est retiré du dessin et compte comme une sanction\u00A0: d'abord un avertissement, puis 3, 7 et 30 jours sans salons publics ni Soirées jeux, et à la cinquième sanction en 90 jours, pour de bon. Dans tous les salons, un symbole de haine (une croix gammée en est un, sauf si le mot de la manche lui donne clairement un sens religieux), une injure écrite ou un message de haine visant quelqu'un exclut le joueur de la partie, et des salons publics et des Soirées jeux pour de bon, et un dessin qui sexualise un enfant entraîne la suppression du compte et est traité comme l'indique la section Protection des enfants ci-dessus. Le gore et les monstres sont autorisés. " +
         (minorRooms
           ? "Dans un salon privé où un joueur de moins de 18\u00A0ans, ou un joueur qui ne nous a pas indiqué son âge, peut voir le dessin, un dessin à caractère sexuel est retiré du tableau aussitôt et une personne de notre équipe décide de la suite. Dans les autres salons privés, un dessin n'entraîne une mesure automatique que s'il est signalé et aussi grave que les cas ci-dessus\u00A0; pour tout le reste, c'est la personne qui lit le signalement qui décide. "
           : "Dans un salon privé, un dessin signalé n'entraîne une mesure automatique que s'il est aussi grave\u00A0; pour tout le reste, c'est la personne qui lit le signalement qui décide. ") +
@@ -436,9 +436,9 @@ const fr: Strings = {
         }`,
       private: "<b>Salons privés\u00A0:</b> seules les personnes qui ont le code, le lien ou le QR code du salon peuvent entrer, et l'hôte peut retirer un joueur.",
       publicOnePool:
-        "<b>Salons publics</b> avec des joueurs que ton enfant ne connaît pas\u00A0: les tables de «\u00A0Jouer en ligne\u00A0», où l'appli place les joueurs automatiquement et où tout le monde joue avec les mêmes règles standard, et les soirées jeux que nous organisons à heure fixe. Les joueurs ne peuvent pas créer de salons publics, et aucun joueur n'en est l'hôte.",
+        "<b>Salons publics</b> avec des joueurs que ton enfant ne connaît pas\u00A0: les tables de «\u00A0Jouer en ligne\u00A0», où l'appli place les joueurs automatiquement et où tout le monde joue avec les mêmes règles standard, et les Soirées jeux que nous organisons à heure fixe. Les joueurs ne peuvent pas créer de salons publics, et aucun joueur n'en est l'hôte.",
       public: (playOnline: boolean) =>
-        `<b>Salons publics et soirées jeux</b> avec des joueurs que ton enfant ne connaît pas${playOnline ? ', dont «\u00A0Jouer en ligne\u00A0», qui place automatiquement les joueurs à une table' : ''}.`,
+        `<b>Salons publics et Soirées jeux</b> avec des joueurs que ton enfant ne connaît pas${playOnline ? ', dont «\u00A0Jouer en ligne\u00A0», qui place automatiquement les joueurs à une table' : ''}.`,
       buy: "<b>Ce qu'on peut acheter\u00A0:</b> packs et formules membres, via l'App Store ou Google Play.",
       /** `buy` once only memberships are sold (LIVE.membershipsOnly). */
       buyMembers:
@@ -484,9 +484,9 @@ const fr: Strings = {
       publicRooms:
         "<b>Les salons publics</b> demandent un compte sauvegardé avec une adresse e-mail confirmée, un âge de 13 ans ou plus et l'acceptation de nos règles de la communauté. Les invités ne peuvent jouer que dans des salons privés, et les joueurs suspendus ou bannis ne peuvent pas rejoindre les salons publics.",
       filter:
-        "<b>Filtre du chat\u00A0:</b> les noms et le chat sont vérifiés avant que quiconque les voie. Dans les salons publics, les injures, les mots sexuels explicites et les insultes sont bloqués. Dans les salons privés, les mots les plus graves sont bloqués. Dans tout salon ou groupe où se trouve un joueur de moins de 18 ans ou qui ne nous a pas donné son âge, les liens, adresses e-mail, numéros de téléphone, comptes de réseaux sociaux et autres informations personnelles (adresse du domicile, lieu de vie, école, vrai nom) sont bloqués pour tout le monde. Aux tables de «\u00A0Jouer en ligne\u00A0» et aux soirées jeux, ils sont toujours bloqués.",
+        "<b>Filtre du chat\u00A0:</b> les noms et le chat sont vérifiés avant que quiconque les voie. Dans les salons publics, les injures, les mots sexuels explicites et les insultes sont bloqués. Dans les salons privés, les mots les plus graves sont bloqués. Dans tout salon ou groupe où se trouve un joueur de moins de 18 ans ou qui ne nous a pas donné son âge, les liens, adresses e-mail, numéros de téléphone, comptes de réseaux sociaux et autres informations personnelles (adresse du domicile, lieu de vie, école, vrai nom) sont bloqués pour tout le monde. Aux tables de «\u00A0Jouer en ligne\u00A0» et aux Soirées jeux, ils sont toujours bloqués.",
       filterMild:
-        "Aux tables de «\u00A0Jouer en ligne\u00A0» et aux soirées jeux, les gros mots courants ne sont pas bloqués, mais tout le monde les voit censurés\u00A0: la première lettre, puis des astérisques (m****). Les mots plus légers s'affichent tels quels.",
+        "Aux tables de «\u00A0Jouer en ligne\u00A0» et aux Soirées jeux, les gros mots courants ne sont pas bloqués, mais tout le monde les voit censurés\u00A0: la première lettre, puis des astérisques (m****). Les mots plus légers s'affichent tels quels.",
       reports:
         "<b>Signalements, blocages et sanctions\u00A0:</b> une personne lit chaque signalement sous 24 heures, et le joueur signalé ne sait pas qui l'a signalé. Les signalements qui concernent un joueur de moins de 18 ans sont lus en priorité. Les sanctions vont de l'avertissement au blocage du chat, à une suspension des salons publics ou au bannissement. Nos <link>règles de la communauté</link> listent ce qui est interdit.",
       drawingCheck:
@@ -761,7 +761,7 @@ const fr: Strings = {
   news: {
     eyebrow: "Actualités",
     title: "À la une",
-    lede: "Bêtas, sortie et soirées jeux\u00a0: ce qui se passe chez SpySocial, et quand. Toutes les heures sont à l’heure de l’Est américain (ET).",
+    lede: "Bêtas, sortie et Soirées jeux\u00a0: ce qui se passe chez SpySocial, et quand. Toutes les heures sont à l’heure de l’Est américain (ET).",
     upcoming: "À venir",
     earlier: "Déjà passé",
     latest: "À la une",
@@ -803,7 +803,7 @@ const fr: Strings = {
         },
         {
           title: "Couleurs d'agent",
-          text: "Aux tables de « Jouer en ligne » et aux soirées jeux, les inconnus voient ta couleur d'agent, comme Agent Turquoise, jamais ton nom. Choisis tes trois couleurs préférées.",
+          text: "Aux tables de « Jouer en ligne » et aux Soirées jeux, les inconnus voient ta couleur d'agent, comme Agent Turquoise, jamais ton nom. Choisis tes trois couleurs préférées.",
         },
         {
           title: 'Codes de créateurs',
@@ -862,7 +862,7 @@ const fr: Strings = {
 
   joinEvent: {
     label: 'Soirée jeux publique',
-    broken: 'Ce lien de soirée jeux ne fonctionne pas',
+    broken: 'Ce lien de Soirée jeux ne fonctionne pas',
     brokenHelp: 'Vérifie-le, ou ouvre SpySocial et parcours les salons.',
     live: 'En direct',
     cancelled: 'Annulée',
@@ -1069,17 +1069,17 @@ const fr: Strings = {
     },
     notes: {
       tag: "Lancement",
-      summary: "Notre plus grosse mise à jour : Spy Sketch, Jouer en ligne, la soirée jeux, la partie d'entraînement, les échanges, le Marché noir et le statut de membre.",
+      summary: "Notre plus grosse mise à jour : Spy Sketch, Jouer en ligne, la Soirée jeux, la partie d'entraînement, les échanges, le Marché noir et le statut de membre.",
       items: [
         { title: "Partie d'entraînement", text: "Apprends Spy Talk et Spy Sketch dans une vraie partie contre des agents IA, en local ou en espion. On te guide à chaque coup et on note ta partie de A à F." },
         { title: "Mes déductions", text: "Les espions notent ce qu'ils apprennent sur leur page de déductions, gardent une liste courte des lieux ou mots possibles et tentent leur dernière réponse à partir d'elle." },
         { title: "Règles des salons privés", text: "Des règles optionnelles, comme l'Informateur : un local qui connaît un espion en secret. Dans Comment jouer > Options et réglages, chacune a une courte démo jouable." },
         { title: "Amis et groupes", text: "Ajoute des amis avec ton code ami ou par nom d'utilisateur, suis des joueurs et cherchez une table ensemble, en groupe. Créer un groupe est réservé aux membres. Sur iPhone et iPad, les amis, les groupes et les échanges sont réservés aux 18 ans et plus." },
-        { title: "Interceptions", text: "Des dossiers scellés avec un objet au hasard pour ton agent, gagnés en remportant des parties dans Jouer en ligne et avec ta série quotidienne ; à la soirée jeux, tu gagnes de l'Intel de Soirée jeux à dépenser en interceptions de Soirée jeux. Certains objets sont des Uniques : un seul exemplaire, avec sa couleur et son numéro de série. Les chances s'affichent avant l'ouverture. Jamais vendues contre de l'argent." },
+        { title: "Interceptions", text: "Des dossiers scellés avec un objet au hasard pour ton agent, gagnés en remportant des parties dans Jouer en ligne et avec ta série quotidienne ; à la Soirée jeux, tu gagnes de l'Intel de Soirée jeux à dépenser en interceptions de Soirée jeux. Certains objets sont des Uniques : un seul exemplaire, avec sa couleur et son numéro de série. Les chances s'affichent avant l'ouverture. Jamais vendues contre de l'argent." },
         { title: "Intel et échanges", text: "L'Intel est l'argent du jeu : tu le gagnes en jouant et tu le dépenses dans le Coffre. Il ne s'achète pas et n'a aucune valeur monétaire. Échange des objets avec tes amis dès que ton compte a 7 jours, que ton e-mail est confirmé et que tu as terminé 3 parties comptées. Chaque échange est protégé 7 jours." },
         { title: "Packs de la communauté", text: "Parcours dans Communauté les packs créés par les joueurs. Les membres écrivent les leurs avec le créateur de packs et les partagent." },
         { title: "10 langues", text: "Anglais, espagnol et russe, plus le français, le portugais (Brésil), le chinois (simplifié), l'hindi, l'arabe, le bengali et l'indonésien en bêta. Chacun voit le jeu dans sa langue." },
-        { title: "Notifications", text: "Pour les invitations et demandes d'amis, les échanges, les offres du Marché noir et les soirées jeux où tu as touché « Me le rappeler »." },
+        { title: "Notifications", text: "Pour les invitations et demandes d'amis, les échanges, les offres du Marché noir et les Soirées jeux où tu as touché « Me le rappeler »." },
       ],
       practiceMembers: { title: "Partie d'entraînement", text: "Apprends Spy Talk et Spy Sketch avec des agents IA, en local ou en espion : un tutoriel guidé gratuit pour chaque jeu, puis des parties d'entraînement complètes, incluses dans toutes les formules, notées de A à F." },
       more: "Et aussi : statistiques, niveaux jusqu'à 100 avec prestige, succès, titres, cadres et célébrations, mentions avec @, mini-jeux dans l'Arcade, un micro plus rapide, un retour en partie sans accroc après la mise en veille du téléphone, et un nouveau look sur chaque écran.",
