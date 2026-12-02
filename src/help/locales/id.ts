@@ -729,9 +729,9 @@ const id: HelpText = {
                 "Setiap salinan menunjukkan <b>asal</b>-nya: bagaimana item itu masuk ke permainan. Asal ditetapkan saat salinan dibuat dan tidak pernah berubah, bahkan setelah ditukar atau dijual.",
                 "<b>Disadap</b>: keluar dari sadapan, termasuk sadapan Malam Permainan. Untuk item Unik, ini asal yang lebih langka, dan item Unik yang Disadap punya kilau halus.",
                 "<b>Ditempa</b>: dibuat lewat Tukar Tambah.",
-                "<b>Diberikan</b>: dari hadiah, giveaway, atau kode, atau diberikan oleh kami. Item ini tetap di akunmu: tidak bisa ditukar, dijual, dipasang di Pasar Gelap, atau dipakai di Tukar Tambah. Kamu tetap bisa memakainya.",
-                "Beberapa item hasil bermain, seperti gelar ★ Malam Permainan, juga tidak bisa ditukar meski tidak Diberikan: item itu selalu tetap milik pemain yang mendapatkannya.",
-                "Di <b>Vault</b> dan <b>Pasar Gelap</b>, <b>Urutkan & Filter</b> punya filter <b>Asal</b>.",
+                "<b>Dianugerahkan</b>: dari hadiah, giveaway, atau kode, atau diberikan oleh kami. Item ini tetap di akunmu: tidak bisa ditukar, dijual, dipasang di Pasar Gelap, atau dipakai di Tukar Tambah. Kamu tetap bisa memakainya.",
+                "Beberapa item hasil bermain, seperti gelar ★ Malam Permainan, juga tidak bisa ditukar meski tidak Dianugerahkan: item itu selalu tetap milik pemain yang mendapatkannya.",
+                "Di <b>Brankas</b> dan <b>Pasar Gelap</b>, <b>Urutkan & filter</b> punya filter <b>Asal</b>.",
               ],
             },
           ]
