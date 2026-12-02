@@ -81,6 +81,7 @@ const ar: Strings = {
     archive: 'الأرشيف',
     shop: 'المتجر',
     lightMode: 'الوضع الفاتح',
+    siteMenu: { menu: 'قائمة SpySocial', game: 'الصفحة الرئيسية للعبة (اللعب)', site: 'الرئيسية (spysocial.app)', market: 'السوق السوداء', archive: 'الأرشيف', help: 'المساعدة' },
   },
 
   footer: {

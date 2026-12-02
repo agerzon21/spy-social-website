@@ -81,6 +81,7 @@ const ptBR: Strings = {
     archive: 'Arquivo',
     shop: 'Loja',
     lightMode: 'Modo claro',
+    siteMenu: { menu: 'Menu do SpySocial', game: 'Início do jogo (Jogar)', site: 'Início (spysocial.app)', market: 'Mercado Negro', archive: 'O Arquivo', help: 'Ajuda' },
   },
 
   footer: {

@@ -81,6 +81,7 @@ const id: Strings = {
     archive: 'Arsip',
     shop: 'Toko',
     lightMode: 'Mode terang',
+    siteMenu: { menu: 'Menu SpySocial', game: 'Beranda permainan (Main)', site: 'Beranda (spysocial.app)', market: 'Pasar Gelap', archive: 'Arsip', help: 'Bantuan' },
   },
 
   footer: {

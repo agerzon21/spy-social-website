@@ -81,6 +81,7 @@ const es: Strings = {
     archive: 'Archivo',
     shop: 'Tienda',
     lightMode: 'Modo claro',
+    siteMenu: { menu: 'Menú de SpySocial', game: 'Inicio del juego (Jugar)', site: 'Inicio (spysocial.app)', market: 'Mercado Negro', archive: 'El Archivo', help: 'Ayuda' },
   },
 
   footer: {

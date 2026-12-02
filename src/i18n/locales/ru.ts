@@ -81,6 +81,7 @@ const ru: Strings = {
     archive: 'Архив',
     shop: 'Мерч',
     lightMode: 'Светлая тема',
+    siteMenu: { menu: 'Меню SpySocial', game: 'Главная игры (Играть)', site: 'Главная (spysocial.app)', market: 'Чёрный рынок', archive: 'Архив', help: 'Помощь' },
   },
 
   footer: {
