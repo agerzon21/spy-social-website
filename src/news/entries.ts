@@ -244,43 +244,43 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'Store release: App Store and Google Play',
-        body: 'SpySocial is coming to the App Store and Google Play. Your account, level and store-bought membership stay. Questions? Ask in our Discord.',
+        body: 'SpySocial is now on the App Store and Google Play. Your account, level and store-bought membership stay. Questions? Ask in our Discord.',
       },
       ru: {
         title: 'Релиз в магазинах: App Store и Google Play',
-        body: 'SpySocial выходит в App Store и Google Play. Аккаунт, уровень и купленная в магазине подписка останутся. Вопросы? Пишите в наш Discord.',
+        body: 'SpySocial теперь доступен в App Store и Google Play. Аккаунт, уровень и купленная в магазине подписка останутся. Вопросы? Пишите в наш Discord.',
       },
       es: {
         title: 'Lanzamiento en tiendas: App Store y Google Play',
-        body: 'SpySocial llega al App Store y a Google Play. Tu cuenta, tu nivel y tu membresía comprada en la tienda se mantienen. ¿Dudas? Pregunta en nuestro Discord.',
+        body: 'SpySocial ya está en el App Store y en Google Play. Tu cuenta, tu nivel y tu membresía comprada en la tienda se mantienen. ¿Dudas? Pregunta en nuestro Discord.',
       },
       fr: {
         title: 'Sortie sur les stores : App Store et Google Play',
-        body: 'SpySocial arrive sur l’App Store et Google Play. Ton compte, ton niveau et ton statut de membre acheté en boutique restent. Des questions ? Pose-les sur notre Discord.',
+        body: 'SpySocial est disponible sur l’App Store et Google Play. Ton compte, ton niveau et ton statut de membre acheté en boutique restent. Des questions ? Pose-les sur notre Discord.',
       },
       'pt-BR': {
         title: 'Lançamento nas lojas: App Store e Google Play',
-        body: 'O SpySocial está chegando à App Store e ao Google Play. Sua conta, seu nível e seu plano de membro comprado na loja continuam. Dúvidas? Pergunte no nosso Discord.',
+        body: 'O SpySocial já está na App Store e no Google Play. Sua conta, seu nível e seu plano de membro comprado na loja continuam. Dúvidas? Pergunte no nosso Discord.',
       },
       id: {
         title: 'Rilis di toko: App Store dan Google Play',
-        body: 'SpySocial segera hadir di App Store dan Google Play. Akun, level, dan keanggotaan yang kamu beli di toko tetap ada. Ada pertanyaan? Tanyakan di Discord kami.',
+        body: 'SpySocial kini hadir di App Store dan Google Play. Akun, level, dan keanggotaan yang kamu beli di toko tetap ada. Ada pertanyaan? Tanyakan di Discord kami.',
       },
       'zh-Hans': {
         title: '商店发布：App Store 和 Google Play',
-        body: 'SpySocial 即将登陆 App Store 和 Google Play。你的账号、等级和在商店购买的会员保持不变。有问题？欢迎到我们的 Discord 提问。',
+        body: 'SpySocial 现已登陆 App Store 和 Google Play。你的账号、等级和在商店购买的会员保持不变。有问题？欢迎到我们的 Discord 提问。',
       },
       hi: {
         title: 'स्टोर रिलीज़: App Store और Google Play',
-        body: 'SpySocial जल्द ही App Store और Google Play पर आ रहा है। आपका अकाउंट, लेवल और स्टोर से खरीदी गई मेंबरशिप बने रहेंगे। सवाल हैं? हमारे Discord पर पूछें।',
+        body: 'SpySocial अब App Store और Google Play पर उपलब्ध है। आपका अकाउंट, लेवल और स्टोर से खरीदी गई मेंबरशिप बने रहेंगे। सवाल हैं? हमारे Discord पर पूछें।',
       },
       ar: {
         title: 'الإصدار في المتجرين: App Store وGoogle Play',
-        body: 'سيصل SpySocial قريبًا إلى App Store وGoogle Play. ويبقى حسابك ومستواك وعضويتك المشتراة من المتجر. للأسئلة والأفكار: Discord الخاص بنا.',
+        body: 'أصبح SpySocial الآن على App Store وGoogle Play. ويبقى حسابك ومستواك وعضويتك المشتراة من المتجر. للأسئلة والأفكار: Discord الخاص بنا.',
       },
       bn: {
         title: 'স্টোর রিলিজ: App Store ও Google Play',
-        body: 'SpySocial শীঘ্রই App Store ও Google Play-তে আসছে। আপনার অ্যাকাউন্ট, লেভেল আর স্টোর থেকে কেনা সদস্যপদ থাকবে। প্রশ্ন আছে? আমাদের Discord-এ জিজ্ঞাসা করুন।',
+        body: 'SpySocial এখন App Store ও Google Play-তে আছে। আপনার অ্যাকাউন্ট, লেভেল আর স্টোর থেকে কেনা সদস্যপদ থাকবে। প্রশ্ন আছে? আমাদের Discord-এ জিজ্ঞাসা করুন।',
       },
     },
   },

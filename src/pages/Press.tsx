@@ -91,7 +91,7 @@ const Press = () => {
   const { lang, language } = useLang()
   const p = pressStrings(lang)
   // Out from the launch, as the Roadmap reads it.
-  const out = avatarsLive(LIVE) || LIVE.launchSite
+  const out = avatarsLive(LIVE) || LIVE.launchSite || STORES_OPEN
   const money = (n: number) => {
     try {
       return new Intl.NumberFormat(language.locale, { style: 'currency', currency: 'USD' }).format(n)
