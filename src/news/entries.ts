@@ -108,7 +108,7 @@ export const NEWS: NewsEntry[] = [
     text: {
       en: {
         title: 'Updates this week',
-        body: 'Several small app updates arrived this week. They come by themselves: close and reopen the app to get the latest.',
+        body: 'Several small app updates arrived this week. They come by themselves: tap Update now when the app asks, or the update bar on Home.',
         points: [
           '“Time to Update” now waits until your game, tutorial or Practice Game is over, so an update never cuts into a round.',
           'When an update is waiting, online play stays locked until you update, and a clear update bar on Home takes you to it.', // S14
@@ -122,7 +122,7 @@ export const NEWS: NewsEntry[] = [
       },
       ru: {
         title: 'Обновления этой недели',
-        body: 'На этой неделе приложение получило несколько небольших обновлений. Они приходят сами: закройте и снова откройте приложение, чтобы получить последнюю версию.',
+        body: 'На этой неделе приложение получило несколько небольших обновлений. Они приходят сами: нажмите «Обновить сейчас», когда приложение предложит, или полосу обновления на главном экране.',
         points: [
           'Окно «Пора обновиться» теперь ждёт конца игры, обучения или тренировочной игры, так что обновление не прервёт раунд.',
           'Пока обновление ждёт установки, онлайн-игра закрыта, а понятная полоса обновления на главном экране ведёт прямо к нему.', // S14
@@ -136,7 +136,7 @@ export const NEWS: NewsEntry[] = [
       },
       es: {
         title: 'Novedades de esta semana',
-        body: 'Esta semana llegaron varias actualizaciones pequeñas de la app. Llegan solas: cierra la app y ábrela de nuevo para tener lo último.',
+        body: 'Esta semana llegaron varias actualizaciones pequeñas de la app. Llegan solas: toca Actualizar ahora cuando la app te lo pida, o la barra de actualización en Inicio.',
         points: [
           '“Hora de actualizar” ahora espera a que termine tu partida, el tutorial o la partida de práctica, así que una actualización nunca corta una ronda.',
           'Si hay una actualización pendiente, el juego en línea queda bloqueado hasta que actualices, y una barra de actualización clara en Inicio te lleva a ella.', // S14
@@ -150,7 +150,7 @@ export const NEWS: NewsEntry[] = [
       },
       fr: {
         title: 'Les mises à jour de la semaine',
-        body: 'Plusieurs petites mises à jour de l’app sont arrivées cette semaine. Elles arrivent toutes seules : ferme puis rouvre l’app pour avoir la dernière.',
+        body: 'Plusieurs petites mises à jour de l’app sont arrivées cette semaine. Elles arrivent toutes seules : touche Mettre à jour quand l’app te le propose, ou la barre de mise à jour sur l’accueil.',
         points: [
           '« Mise à jour nécessaire » attend désormais la fin de ta partie, du tutoriel ou de la partie d’entraînement : une mise à jour ne coupe plus jamais une manche.',
           'Quand une mise à jour attend, le jeu en ligne reste verrouillé jusqu’à la mise à jour, et une barre claire sur l’accueil t’y mène.', // S14
@@ -164,7 +164,7 @@ export const NEWS: NewsEntry[] = [
       },
       'pt-BR': {
         title: 'Novidades da semana',
-        body: 'Várias pequenas atualizações do app chegaram nesta semana. Elas chegam sozinhas: feche o app e abra de novo para ter a mais recente.',
+        body: 'Várias pequenas atualizações do app chegaram nesta semana. Elas chegam sozinhas: toque em Atualizar agora quando o app pedir, ou na barra de atualização no Início.',
         points: [
           '“Hora de atualizar” agora espera o fim da sua partida, do tutorial ou da partida de treino, então uma atualização nunca interrompe uma rodada.',
           'Quando há uma atualização esperando, o jogo online fica bloqueado até você atualizar, e uma barra de atualização clara no Início leva você até ela.', // S14
@@ -178,7 +178,7 @@ export const NEWS: NewsEntry[] = [
       },
       id: {
         title: 'Pembaruan minggu ini',
-        body: 'Beberapa pembaruan kecil aplikasi datang minggu ini. Semuanya datang sendiri: tutup aplikasi lalu buka lagi untuk mendapatkan yang terbaru.',
+        body: 'Beberapa pembaruan kecil aplikasi datang minggu ini. Semuanya datang sendiri: ketuk Perbarui sekarang saat aplikasi memintanya, atau bilah pembaruan di Beranda.',
         points: [
           '“Saatnya memperbarui” sekarang menunggu sampai permainan, tutorial, atau Permainan Latihan selesai, jadi pembaruan tidak pernah memotong ronde.',
           'Saat ada pembaruan yang menunggu, main online terkunci sampai kamu memperbarui, dan bilah pembaruan yang jelas di Beranda membawamu ke sana.', // S14
@@ -192,7 +192,7 @@ export const NEWS: NewsEntry[] = [
       },
       'zh-Hans': {
         title: '本周更新',
-        body: '本周应用推出了几次小更新。更新会自动到来：关闭应用后重新打开即可获得最新版本。',
+        body: '本周应用推出了几次小更新。更新会自动到来：应用提示时点按“立即更新”，或点按主页上的更新栏。',
         points: [
           '“该更新了”现在会等你的对局、教程或练习赛结束后再出现，更新不会再打断回合。',
           '有更新等待安装时，在线游戏会先锁定，主页上清晰的更新栏会带你去更新。', // S14
@@ -206,7 +206,7 @@ export const NEWS: NewsEntry[] = [
       },
       hi: {
         title: 'इस हफ़्ते के अपडेट',
-        body: 'इस हफ़्ते ऐप में कई छोटे अपडेट आए। ये अपने आप आते हैं: नया वर्ज़न पाने के लिए ऐप बंद करके दोबारा खोलें।',
+        body: 'इस हफ़्ते ऐप में कई छोटे अपडेट आए। ये अपने आप आते हैं: ऐप के पूछने पर “अभी अपडेट करें” पर टैप करें, या होम पर अपडेट बार पर।',
         points: [
           '“अपडेट का समय आ गया” अब आपका गेम, ट्यूटोरियल या प्रैक्टिस गेम खत्म होने तक रुकता है, इसलिए अपडेट कभी राउंड के बीच नहीं आता।',
           'जब कोई अपडेट इंतज़ार कर रहा हो, तो अपडेट करने तक ऑनलाइन खेल बंद रहता है, और होम पर साफ़ अपडेट बार आपको वहाँ ले जाता है।', // S14
@@ -220,7 +220,7 @@ export const NEWS: NewsEntry[] = [
       },
       ar: {
         title: 'تحديثات هذا الأسبوع',
-        body: 'وصلت هذا الأسبوع عدة تحديثات صغيرة للتطبيق. تصل تلقائيًا: أغلقوا التطبيق ثم افتحوه من جديد للحصول على أحدث إصدار.',
+        body: 'وصلت هذا الأسبوع عدة تحديثات صغيرة للتطبيق. تصل تلقائيًا: اضغطوا «التحديث الآن» عندما يطلب التطبيق ذلك، أو شريط التحديث في الشاشة الرئيسية.',
         points: [
           'أصبحت نافذة «حان وقت التحديث» تنتظر انتهاء اللعبة أو الدرس التعليمي أو لعبة التدريب، فلا يقطع التحديث أي جولة.',
           'عندما يكون هناك تحديث بالانتظار، يبقى اللعب عبر الإنترنت مقفلًا حتى التحديث، ويأخذكم شريط تحديث واضح في الشاشة الرئيسية إليه.', // S14
@@ -234,7 +234,7 @@ export const NEWS: NewsEntry[] = [
       },
       bn: {
         title: 'এই সপ্তাহের আপডেট',
-        body: 'এই সপ্তাহে অ্যাপে কয়েকটি ছোট আপডেট এসেছে। এগুলো নিজে থেকেই আসে: সর্বশেষ সংস্করণ পেতে অ্যাপ বন্ধ করে আবার খুলুন।',
+        body: 'এই সপ্তাহে অ্যাপে কয়েকটি ছোট আপডেট এসেছে। এগুলো নিজে থেকেই আসে: অ্যাপ জানতে চাইলে “এখনই আপডেট করুন”-এ ট্যাপ করুন, বা হোমের আপডেট বারে।',
         points: [
           '“আপডেটের সময় হয়েছে” এখন আপনার গেম, টিউটোরিয়াল বা প্র্যাকটিস গেম শেষ হওয়া পর্যন্ত অপেক্ষা করে, তাই আপডেট কখনো রাউন্ডের মাঝে আসে না।',
           'কোনো আপডেট অপেক্ষায় থাকলে, আপডেট না করা পর্যন্ত অনলাইন খেলা বন্ধ থাকে, আর হোমের স্পষ্ট আপডেট বার আপনাকে সেখানে নিয়ে যায়।', // S14
