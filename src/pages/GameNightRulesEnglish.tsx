@@ -33,7 +33,7 @@ const GameNightRulesEnglish: React.FC = () => (
     <H2>What Game Night is</H2>
     <P>
       Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM
-      Eastern Time, and Saturday from 2 to 4 PM). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
+      and Saturday from 2 to 4 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
       seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and
       smaller ones if not enough players are waiting.{' '}
       {LIVE.gnRewardsRules
@@ -261,7 +261,7 @@ const GameNightRulesEnglish: React.FC = () => (
     <H2>Changes</H2>
     <P>
       {LIVE.gnRewardsRules
-        ? "We may change, move or cancel a Game Night, or change what it pays, at any time; the app always shows the current night and what it pays. We may also end a night early or pause new sign-ups; the app shows it when we do. If a reward is given by mistake or earned against these rules, we may take it back."
+        ? "We may change, move or cancel a Game Night, or change what it pays, at any time; the app always shows the current night and what it pays. We may also end a night early or stop seating new players; the app shows it when we do. If a reward is given by mistake or earned against these rules, we may take it back."
         : 'We may change, move or cancel a Game Night, or change its titles, at any time; the app always shows the current night and its titles.'} If anything goes wrong during a night (for example, a server problem), we decide fairly what
       counts. These rules are part of our <PageLink to="/terms">Terms of Service</PageLink>.
     </P>

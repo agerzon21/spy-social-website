@@ -405,7 +405,7 @@ const es: Strings = {
     title: 'Reglas de la Noche de Juegos',
     what: {
       title: 'Qué es la Noche de Juegos',
-      text: 'La Noche de Juegos son partidas en línea que SpySocial organiza las noches que anunciamos en la app (normalmente los viernes de 8 a 10 PM, hora del Este de EE. UU., y los sábados de 2 a 4 PM). Mientras dura, el inicio muestra una tarjeta de la Noche de Juegos. Toca <b>Jugar ya</b> en la tarjeta para sentarte con otros jugadores de la Noche de Juegos. Las mesas empiezan solas a medida que llegan jugadores: primero las más grandes, y otras más pequeñas si no hay suficientes jugadores esperando. Cada noche tiene su propio juego. <b>Premios</b>, en la tarjeta, muestra lo que puedes ganar allí: Intel de Noche de Juegos, los títulos ★ y las intercepciones de Noche de Juegos que se compran con él.',
+      text: 'La Noche de Juegos son partidas en línea que SpySocial organiza las noches que anunciamos en la app (normalmente los viernes de 8 a 10 PM y los sábados de 2 a 4 PM, hora del Este de EE. UU.). Mientras dura, el inicio muestra una tarjeta de la Noche de Juegos. Toca <b>Jugar ya</b> en la tarjeta para sentarte con otros jugadores de la Noche de Juegos. Las mesas empiezan solas a medida que llegan jugadores: primero las más grandes, y otras más pequeñas si no hay suficientes jugadores esperando. Cada noche tiene su propio juego. <b>Premios</b>, en la tarjeta, muestra lo que puedes ganar allí: Intel de Noche de Juegos, los títulos ★ y las intercepciones de Noche de Juegos que se compran con él.',
     },
     who: {
       title: 'Quién puede participar',
@@ -454,7 +454,7 @@ const es: Strings = {
     },
     changes: {
       title: 'Cambios',
-      text: 'Podemos cambiar, mover o cancelar una Noche de Juegos, o cambiar lo que paga, en cualquier momento; la app siempre muestra la noche actual y lo que paga. También podemos terminar una noche antes de tiempo o pausar las nuevas inscripciones; la app lo muestra cuando lo hacemos. Si una recompensa se da por error o se gana incumpliendo estas reglas, podemos retirarla. Si algo sale mal durante una noche (por ejemplo, un problema del servidor), decidimos con justicia qué cuenta. Estas reglas forman parte de nuestros <link>Términos de servicio</link>.',
+      text: 'Podemos cambiar, mover o cancelar una Noche de Juegos, o cambiar lo que paga, en cualquier momento; la app siempre muestra la noche actual y lo que paga. También podemos terminar una noche antes de tiempo o dejar de sentar a nuevos jugadores; la app lo muestra cuando lo hacemos. Si una recompensa se da por error o se gana incumpliendo estas reglas, podemos retirarla. Si algo sale mal durante una noche (por ejemplo, un problema del servidor), decidimos con justicia qué cuenta. Estas reglas forman parte de nuestros <link>Términos de servicio</link>.',
     },
     runs: {
       title: 'Quién organiza la Noche de Juegos',
