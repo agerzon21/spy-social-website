@@ -8,6 +8,8 @@
 
 .logo {
   display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
   align-items: center;
   gap: 7px;
   margin: 0;
@@ -47,7 +49,10 @@
 @keyframes drop {
   from { opacity: 0; transform: translateY(-4px); }
 }
-.rule { height: var(--ss-hairline); margin: 5px 10px; background: var(--ss-line-strong); }
+.list { margin: 0; padding: 0; list-style: none; }
+/* The game's row, then a rule, then the site's parts (as the app's menu). */
+.list li:first-child { position: relative; padding-bottom: 11px; margin-bottom: 5px; }
+.list li:first-child::after { content: ''; position: absolute; inset-inline: 10px; bottom: 0; height: var(--ss-hairline); background: var(--ss-line-strong); }
 .row {
   display: flex;
   align-items: center;

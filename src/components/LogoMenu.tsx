@@ -23,9 +23,10 @@ import s from './LogoMenu.module.css'
  * The part you're on is marked as the app marks Game Home: a tinted row and a check in place of the arrow. Every row
  * opens in this tab (the site's links do; the app opens them in a new tab only so the game keeps running).
  *
- * A menu button (aria-haspopup / aria-expanded): opening it puts the focus on the part you're on; Up / Down / Home /
- * End move; Tab leaves it (closed, the focus on to the header's next stop; Shift+Tab back to the logo); Escape or a tap
- * outside closes it, Escape with the focus back on the logo. Leaving the page closes
+ * A disclosure of site links (SITE-A11Y-REVIEW-1202: a button with aria-expanded / aria-controls and a <nav> list, not
+ * an ARIA menu, so each row stays a link): opening it puts the focus on the part you're on; Up / Down / Home / End move;
+ * Tab is the browser's own, through the rows and on, and focus leaving it closes it; Escape or a tap outside closes it,
+ * Escape with the focus back on the logo. Leaving the page closes
  * it. Logical sides throughout, so Arabic mirrors.
  */
 
@@ -56,7 +57,7 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
-  const menu = useRef<HTMLDivElement>(null)
+  const menu = useRef<HTMLElement>(null)
   const menuId = useId()
 
   // Leaving the page closes it.
@@ -78,19 +79,8 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
     if (refocus) button.current?.focus()
   }
 
-  const leave = (back: boolean) => {
-    setOpen(false)
-    const logo = button.current
-    if (!logo) return
-    if (back) return logo.focus()
-    const stops = [...document.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')].filter(
-      (el) => !menu.current?.contains(el) && el.tabIndex >= 0 && el.getClientRects().length > 0,
-    )
-    ;(stops[stops.indexOf(logo) + 1] ?? logo).focus()
-  }
-
-  const onMenuKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const list = [...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])]
+  const onMenuKey = (e: KeyboardEvent<HTMLElement>) => {
+    const list = [...(menu.current?.querySelectorAll<HTMLElement>('a[href]') ?? [])]
     const at = list.indexOf(document.activeElement as HTMLElement)
     const go = (i: number) => list[(i + list.length) % list.length]?.focus()
     if (e.key === 'ArrowDown') go(at + 1)
@@ -98,9 +88,6 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
     else if (e.key === 'Home') go(0)
     else if (e.key === 'End') go(list.length - 1)
     else if (e.key === 'Escape') close(true)
-    // Tab leaves the menu (review 1202: no trap): it closes and the focus goes on from the logo, as if the menu
-    // weren't there (the rows go with it, so the browser's own Tab would start over from the page's top).
-    else if (e.key === 'Tab') leave(e.shiftKey)
     else return
     e.preventDefault()
   }
@@ -113,12 +100,18 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
   }
 
   return (
-    <div className={s.wrap} ref={wrap}>
+    <div
+      className={s.wrap}
+      ref={wrap}
+      // Tab is the browser's own (no trap, review 1202): through the rows and on; focus leaving the logo and its rows closes it.
+      onBlur={(e) => {
+        if (open && e.relatedTarget && !wrap.current?.contains(e.relatedTarget as Node)) setOpen(false)
+      }}
+    >
       <button
         ref={button}
         type="button"
         className={`${s.logo} ${className}`}
-        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         aria-label={w.menu}
@@ -133,43 +126,42 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
         </svg>
       </button>
       {open && (
-        <div ref={menu} id={menuId} className={s.menu} role="menu" aria-label={w.menu} onKeyDown={onMenuKey}>
-          {ROWS.map((row, i) => {
-            const on = row.key === here
-            const body = (
-              <>
-                <span className={s.icon} aria-hidden="true">
-                  {row.icon}
-                </span>
-                <span className={s.label}>{w[row.key]}</span>
-                <span className={on ? s.check : s.away} aria-hidden="true">
-                  {on ? <IoCheckmarkCircle /> : <IoOpenOutline />}
-                </span>
-              </>
-            )
-            const common = {
-              role: 'menuitem',
-              tabIndex: -1,
-              className: s.row,
-              'aria-current': on ? ('true' as const) : undefined,
-              onClick: () => setOpen(false),
-            }
-            return (
-              <div key={row.key} role="none">
-                {i === 1 && <div className={s.rule} role="separator" />}
-                {row.href ? (
-                  <a href={row.href} {...common}>
-                    {body}
-                  </a>
-                ) : (
-                  <SiteLink to={row.to!} {...common}>
-                    {body}
-                  </SiteLink>
-                )}
-              </div>
-            )
-          })}
-        </div>
+        <nav ref={menu} id={menuId} className={s.menu} aria-label={w.menu} onKeyDown={onMenuKey} data-logo-menu="">
+          <ul className={s.list}>
+            {ROWS.map((row) => {
+              const on = row.key === here
+              const body = (
+                <>
+                  <span className={s.icon} aria-hidden="true">
+                    {row.icon}
+                  </span>
+                  <span className={s.label}>{w[row.key]}</span>
+                  <span className={on ? s.check : s.away} aria-hidden="true">
+                    {on ? <IoCheckmarkCircle /> : <IoOpenOutline />}
+                  </span>
+                </>
+              )
+              const common = {
+                className: s.row,
+                'aria-current': on ? ('true' as const) : undefined,
+                onClick: () => setOpen(false),
+              }
+              return (
+                <li key={row.key}>
+                  {row.href ? (
+                    <a href={row.href} {...common}>
+                      {body}
+                    </a>
+                  ) : (
+                    <SiteLink to={row.to!} {...common}>
+                      {body}
+                    </SiteLink>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
       )}
     </div>
   )
