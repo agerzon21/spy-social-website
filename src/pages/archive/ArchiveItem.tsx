@@ -24,7 +24,7 @@ import {
 import { ArchiveState, BetaNotice, FloatDigits, OriginsSeal, Piece } from './ArchiveBits'
 import { originsWords, showsOrigins } from './origins'
 import { AboutUnique, AnimButtons, TraitList, type Trait } from './ItemPlus'
-import { fetchOrigin, ORIGIN_ORDER, plusWords, scaleOf, VAULT_EFFECTS, vaultEffectOf, type OriginRead } from './plusRules'
+import { fetchOrigin, ORIGIN_ORDER, plusWords, scaleOf, specialOf, VAULT_EFFECTS, vaultEffectOf, type OriginRead } from './plusRules'
 import p from './itemPlus.module.css'
 import { dayText, fmt, setText, useArchive } from './useArchive'
 import { howLine } from './serverWords'
@@ -143,11 +143,18 @@ const ArchiveItem = () => {
   // copy's Vault effect, only when the server's read says Intercepted (never guessed from `source`).
   const pw = plusWords(lang)
   const specs = data?.items[item]?.attrs ?? []
+  const special = u ? specialOf(item, u.float, lang) : null
   const traits: Trait[] = attrs.map((a) => {
     const spec = specs.find((x) => x.id === a.id)
     const values = scaleOf(spec?.values ?? [])
-    return { key: a.id, label: a.label, place: a.place, value: a.value, hex: a.hex, values, at: values.length ? a.digit % values.length : -1 }
+    // Blackout's light, eyes and exit (digits 1, 3, 4) also make its Eclipse: their scales say how.
+    const foot = special && (a.place === 1 || a.place === 3 || a.place === 4) ? special.rule : undefined
+    return { key: a.id, label: a.label, place: a.place, value: a.value, hex: a.hex, values, at: values.length ? a.digit % values.length : -1, foot }
   })
+  // The special code where this copy is one (the app's fifth certificate line: "Special  Eclipse"), its rule on hover.
+  if (special?.is && traits.length) {
+    traits.push({ key: 'special', label: special.label, place: null, value: special.value, hex: null, values: [{ name: special.value, hex: null, digits: [] }], at: 0, descs: [special.rule], wide: true })
+  }
   const fx = u && LIVE.archiveVaultEffect && origin?.intercepted && traits.length ? vaultEffectOf(data, item, u.float) : null
   if (fx) {
     traits.push({

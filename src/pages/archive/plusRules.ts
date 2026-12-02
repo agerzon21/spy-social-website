@@ -583,3 +583,39 @@ const zh: PlusWords = {
 const W: Record<LangCode, PlusWords> = { en, ru, es, 'pt-BR': ptBR, fr, id, hi, bn, ar, 'zh-Hans': zh }
 
 export const plusWords = (lang: LangCode): PlusWords => W[lang] ?? en
+
+// ------------------------------------------------------------------ a special code (Blackout's Eclipse)
+
+/**
+ * An item's special code (app lib/unique/backdropAttributes BACKDROP_SPECIALS, lib/unique/attributes uniqueSpecial): a
+ * rare reading of several digits with a look of its own, listed on the certificate after the four. Blackout's Eclipse:
+ * its first, third and fourth digits match (1 copy in 100). Words: the app's localization/translations/
+ * afterHoursBackdrop.ts (unique.attribute.special, unique.values.special.eclipse, and the last sentence of
+ * item_glossary.blackout_variants, its rule).
+ */
+type SpecialWords = { label: string; value: string; rule: string }
+const ECLIPSE: Record<LangCode, SpecialWords> = {
+  en: { label: 'Special', value: 'Eclipse', rule: 'When the first, third and fourth digits match (1 copy in 100), it is an Eclipse.' },
+  es: { label: 'Especial', value: 'Eclipse', rule: 'Si el primer, el tercer y el cuarto dígito coinciden (1 copia de cada 100), es un Eclipse.' },
+  ru: { label: 'Особая примета', value: 'Затмение', rule: 'Если первая, третья и четвёртая цифры совпадают (1 копия из 100), это Затмение.' },
+  'zh-Hans': { label: '特殊', value: '日食', rule: '第一、第三、第四位相同时（每 100 份中 1 份），就是日食。' },
+  hi: { label: 'खास', value: 'ग्रहण', rule: 'जब पहला, तीसरा और चौथा अंक एक जैसे हों (100 में 1 प्रति), तो यह ग्रहण होता है।' },
+  ar: { label: 'مميّز', value: 'كسوف', rule: 'إذا تطابق الرقم الأول والثالث والرابع (نسخة واحدة من كل 100) فهو كسوف.' },
+  fr: { label: 'Particularité', value: 'Éclipse', rule: "Quand la première, la troisième et la quatrième décimales sont identiques (1 exemplaire sur 100), c'est une Éclipse." },
+  bn: { label: 'বিশেষ', value: 'গ্রহণ', rule: 'প্রথম, তৃতীয় আর চতুর্থ অঙ্ক এক হলে (100টিতে 1টি কপি) এটি গ্রহণ।' },
+  'pt-BR': { label: 'Especial', value: 'Eclipse', rule: 'Quando o primeiro, o terceiro e o quarto dígitos são iguais (1 cópia em 100), é um Eclipse.' },
+  id: { label: 'Spesial', value: 'Gerhana', rule: 'Jika angka pertama, ketiga, dan keempat sama (1 dari 100 salinan), itu Gerhana.' },
+}
+
+/** The items with a special code, and the copy test (the float's first six digits, as the look reads them). */
+const SPECIALS: Readonly<Record<string, { words: Record<LangCode, SpecialWords>; test: (d: number[]) => boolean }>> = {
+  background_back_room: { words: ECLIPSE, test: (d) => d[0] === d[2] && d[0] === d[3] },
+}
+
+/** The item's special code's words (null: none), and whether this copy is one. */
+export function specialOf(item: string, float: string, lang: LangCode): (SpecialWords & { is: boolean }) | null {
+  const s = Object.prototype.hasOwnProperty.call(SPECIALS, item) ? SPECIALS[item] : null
+  if (!s) return null
+  const d = (float.split('.')[1] ?? '').replace(/\D/g, '').padEnd(6, '0').slice(0, 6).split('').map(Number)
+  return { ...(s.words[lang] ?? s.words.en), is: s.test(d) }
+}

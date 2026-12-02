@@ -42,6 +42,8 @@ export type Trait = {
   allLabel?: string
   /** A line over the list of all (with `descs`). */
   allIntro?: string
+  /** A line under the scale (Blackout's light, eyes and exit: the Eclipse's rule). */
+  foot?: string
 }
 
 type Open = { key: string; top: number; x: number; pinned: boolean; all: boolean }
@@ -219,6 +221,7 @@ export function TraitList({ traits, lang, onActive, children }: { traits: Trait[
               <p className={p.popFoot}>
                 {even && counts[0] === 1 ? pw.equal : null}
                 {active.fifth ? <span className={p.popNote}>{pw.effectNote}</span> : null}
+                {active.foot ? <span className={p.popNote}>{active.foot}</span> : null}
               </p>
             </>
           )}
