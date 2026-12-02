@@ -594,7 +594,7 @@ const fr: Strings = {
       updated: (day: string) => `Mis à jour le ${day}`,
       web: "Web",
       latest: "Toujours la dernière version",
-      later: "Plus tard",
+      later: "À venir",
     },
     releases: [
       {

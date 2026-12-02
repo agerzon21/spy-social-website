@@ -18,9 +18,9 @@
           "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
         ],
         "fr": [
-          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t'y ramène directement.",
-          "Les lecteurs d'écran fonctionnent mieux pendant les parties.",
-          "Le Marché noir t'explique comment ouvrir Offres et Annonces s'il manque ton année de naissance.",
+          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t’y ramène directement.",
+          "Les lecteurs d’écran fonctionnent mieux pendant les parties.",
+          "Le Marché noir t’explique comment ouvrir Offres et Ventes s’il manque ton année de naissance.",
           "Des messages plus clairs pour les échanges, les codes et les moments chargés."
         ],
         "pt-BR": [
@@ -30,39 +30,39 @@
           "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
         ],
         "id": [
-          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara Bermain langsung membawamu ke sana.",
+          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara bermain langsung membawamu ke sana.",
           "Pembaca layar bekerja lebih baik selama permainan.",
-          "Pasar Gelap menjelaskan cara membuka Penawaran dan Daftar jual jika tahun lahirmu belum diisi.",
-          "Pesan yang lebih ramah untuk tukar item, kode, dan saat server sibuk."
+          "Pasar Gelap menjelaskan cara membuka Penawaran dan Jualan jika tahun lahirmu belum diisi.",
+          "Pesan yang lebih ramah untuk pertukaran, kode, dan saat server sibuk."
         ],
         "zh-Hans": [
           "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
           "对局中的读屏功能更好用了。",
-          "如果缺少出生年份，黑市会告诉你如何开启报价和挂单。",
+          "如果缺少出生年份，黑市会告诉你如何打开“我的报价”和“我的在售”。",
           "交易、兑换码和繁忙时段的提示更友好。"
         ],
         "ar": [
           "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
           "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
-          "السوق السوداء تشرح لك كيف تفتح العروض والإعلانات إن لم تُدخل سنة ميلادك.",
+          "السوق السوداء تشرح لك كيف تفتح «عروضي» و«معروضاتي» إن لم تُدخل سنة ميلادك.",
           "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
         ],
         "ru": [
-          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к правилам» сразу ведёт туда.",
+          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к „Как играть“» сразу ведёт туда.",
           "Программы чтения с экрана стали лучше работать во время игры.",
           "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
           "Сообщения об обменах, кодах и перегрузке стали понятнее."
         ],
         "hi": [
-          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें पर वापस” सीधे वहीं ले जाता है।",
+          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें” पर वापस जाएँ बटन सीधे वहीं ले जाता है।",
           "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
-          "जन्म का साल न होने पर ब्लैक मार्केट बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
+          "जन्म का साल न होने पर काला बाज़ार बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
           "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন-এ ফিরুন” সোজা সেখানে নিয়ে যায়।",
+          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন”-এ ফিরে যান বোতাম সোজা সেখানে নিয়ে যায়।",
           "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
-          "জন্মসাল না থাকলে ব্ল্যাক মার্কেট জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
+          "জন্মসাল না থাকলে কালোবাজার জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
           "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
         ]
       }
@@ -84,9 +84,9 @@
           "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
         ],
         "fr": [
-          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t'y ramène directement.",
-          "Les lecteurs d'écran fonctionnent mieux pendant les parties.",
-          "Le Marché noir t'explique comment ouvrir Offres et Annonces s'il manque ton année de naissance.",
+          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t’y ramène directement.",
+          "Les lecteurs d’écran fonctionnent mieux pendant les parties.",
+          "Le Marché noir t’explique comment ouvrir Offres et Ventes s’il manque ton année de naissance.",
           "Des messages plus clairs pour les échanges, les codes et les moments chargés."
         ],
         "pt-BR": [
@@ -96,39 +96,39 @@
           "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
         ],
         "id": [
-          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara Bermain langsung membawamu ke sana.",
+          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara bermain langsung membawamu ke sana.",
           "Pembaca layar bekerja lebih baik selama permainan.",
-          "Pasar Gelap menjelaskan cara membuka Penawaran dan Daftar jual jika tahun lahirmu belum diisi.",
-          "Pesan yang lebih ramah untuk tukar item, kode, dan saat server sibuk."
+          "Pasar Gelap menjelaskan cara membuka Penawaran dan Jualan jika tahun lahirmu belum diisi.",
+          "Pesan yang lebih ramah untuk pertukaran, kode, dan saat server sibuk."
         ],
         "zh-Hans": [
           "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
           "对局中的读屏功能更好用了。",
-          "如果缺少出生年份，黑市会告诉你如何开启报价和挂单。",
+          "如果缺少出生年份，黑市会告诉你如何打开“我的报价”和“我的在售”。",
           "交易、兑换码和繁忙时段的提示更友好。"
         ],
         "ar": [
           "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
           "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
-          "السوق السوداء تشرح لك كيف تفتح العروض والإعلانات إن لم تُدخل سنة ميلادك.",
+          "السوق السوداء تشرح لك كيف تفتح «عروضي» و«معروضاتي» إن لم تُدخل سنة ميلادك.",
           "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
         ],
         "ru": [
-          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к правилам» сразу ведёт туда.",
+          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к „Как играть“» сразу ведёт туда.",
           "Программы чтения с экрана стали лучше работать во время игры.",
           "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
           "Сообщения об обменах, кодах и перегрузке стали понятнее."
         ],
         "hi": [
-          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें पर वापस” सीधे वहीं ले जाता है।",
+          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें” पर वापस जाएँ बटन सीधे वहीं ले जाता है।",
           "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
-          "जन्म का साल न होने पर ब्लैक मार्केट बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
+          "जन्म का साल न होने पर काला बाज़ार बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
           "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন-এ ফিরুন” সোজা সেখানে নিয়ে যায়।",
+          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন”-এ ফিরে যান বোতাম সোজা সেখানে নিয়ে যায়।",
           "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
-          "জন্মসাল না থাকলে ব্ল্যাক মার্কেট জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
+          "জন্মসাল না থাকলে কালোবাজার জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
           "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
         ]
       }
@@ -153,7 +153,7 @@
           "Les messages d’erreur disent maintenant quoi faire ensuite.",
           "Les écrans vides Échanges, Coffre et Trouvailles rares te montrent comment commencer.",
           "De courts conseils expliquent Compétition et le Marché noir.",
-          "Appuie sur Échap pour fermer une fenêtre."
+          "Appuie sur Échap pour fermer n’importe quelle fenêtre."
         ],
         "pt-BR": [
           "As mensagens de erro agora dizem o que fazer em seguida.",
@@ -163,7 +163,7 @@
         ],
         "id": [
           "Pesan error kini memberi tahu langkah selanjutnya.",
-          "Layar Tukar item, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
+          "Layar Pertukaran, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
           "Tips singkat menjelaskan Kompetisi dan Pasar Gelap.",
           "Tekan Esc untuk menutup jendela apa pun."
         ],
@@ -174,7 +174,7 @@
           "按 Esc 即可关闭任何窗口。"
         ],
         "ar": [
-          "رسائل الخطأ تخبرك الآن بما تفعله بعد ذلك.",
+          "رسائل الخطأ تخبرك الآن بما عليك فعله بعد ذلك.",
           "شاشات المبادلات والخزنة والنوادر الفارغة تُريك الآن كيف تبدأ.",
           "نصائح قصيرة تشرح المنافسة والسوق السوداء.",
           "اضغط Esc لإغلاق أي نافذة."

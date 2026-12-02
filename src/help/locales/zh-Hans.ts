@@ -1152,8 +1152,8 @@ const zh: HelpText = {
           id: 'which-version',
           q: "我应该用哪个版本？",
           a: [
-            "“更新内容”页面上的<whatsnew>当前版本</whatsnew>栏，列出 iPhone、Android 和网页版上最新的 SpySocial、最近一次更新的日期和更新内容。",
-            "想查看自己的应用，请打开<b>设置</b>：如果你已是最新更新，底部会显示<b>已是最新版本</b>。",
+            "“更新内容”页面上的<whatsnew>当前版本</whatsnew>栏列出 iPhone、Android 和网页版上最新的 SpySocial、最近一次更新的日期和更新内容。",
+            "想查看自己的应用，请打开<b>设置</b>：如果你的应用已是最新，底部会显示<b>已是最新版本</b>。",
           ],
         },
         {

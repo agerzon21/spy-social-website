@@ -1164,7 +1164,7 @@ const ptBR: HelpText = {
           q: "Qual versão eu devo ter?",
           a: [
             "O quadro <whatsnew>Versões atuais</whatsnew> em Novidades mostra o SpySocial mais novo para iPhone, Android e web, o dia da última atualização e o que ela traz.",
-            "Para conferir seu app, abra <b>Ajustes</b>: lá embaixo aparece <b>Você está com a versão mais recente</b> quando você tem a atualização mais nova.",
+            "Para conferir seu app, abra <b>Configurações</b>: lá embaixo aparece <b>Você está com a versão mais recente</b> quando você tem a atualização mais nova.",
           ],
         },
         {
