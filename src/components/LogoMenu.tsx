@@ -24,7 +24,8 @@ import s from './LogoMenu.module.css'
  * opens in this tab (the site's links do; the app opens them in a new tab only so the game keeps running).
  *
  * A menu button (aria-haspopup / aria-expanded): opening it puts the focus on the part you're on; Up / Down / Home /
- * End move, Tab stays inside it, Escape or a tap outside closes it, the focus back on the logo. Leaving the page closes
+ * End move; Tab leaves it (closed, the focus on to the header's next stop; Shift+Tab back to the logo); Escape or a tap
+ * outside closes it, Escape with the focus back on the logo. Leaving the page closes
  * it. Logical sides throughout, so Arabic mirrors.
  */
 
@@ -77,6 +78,17 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
     if (refocus) button.current?.focus()
   }
 
+  const leave = (back: boolean) => {
+    setOpen(false)
+    const logo = button.current
+    if (!logo) return
+    if (back) return logo.focus()
+    const stops = [...document.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')].filter(
+      (el) => !menu.current?.contains(el) && el.tabIndex >= 0 && el.getClientRects().length > 0,
+    )
+    ;(stops[stops.indexOf(logo) + 1] ?? logo).focus()
+  }
+
   const onMenuKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const list = [...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])]
     const at = list.indexOf(document.activeElement as HTMLElement)
@@ -86,8 +98,9 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
     else if (e.key === 'Home') go(0)
     else if (e.key === 'End') go(list.length - 1)
     else if (e.key === 'Escape') close(true)
-    // The focus stays in the menu while it's open (Escape or a pick leaves it).
-    else if (e.key === 'Tab') go(at + (e.shiftKey ? -1 : 1))
+    // Tab leaves the menu (review 1202: no trap): it closes and the focus goes on from the logo, as if the menu
+    // weren't there (the rows go with it, so the browser's own Tab would start over from the page's top).
+    else if (e.key === 'Tab') leave(e.shiftKey)
     else return
     e.preventDefault()
   }
