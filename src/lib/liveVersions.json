@@ -3,153 +3,133 @@
   "platforms": {
     "ios": {
       "version": "2.2.0",
-      "updated": "December 1, 2026",
+      "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "Tutorials run more smoothly, with clearer steps.",
-          "Error messages now say what to do next.",
-          "Empty Trades, Vault and Rare Finds screens show you how to get started.",
-          "Short tips explain Compete and the Black Market.",
-          "The update screen now waits until your tutorial or game is over."
+          "The tutorial now takes just a few minutes, and Back to How to Play takes you right there.",
+          "Screen readers work better during games.",
+          "The Black Market tells you how to open Offers and Listings if your birth year is missing.",
+          "Friendlier messages for trades, codes and busy moments."
         ],
         "es": [
-          "Los tutoriales van más fluidos y con pasos más claros.",
-          "Los mensajes de error ahora te dicen qué hacer.",
-          "Las pantallas vacías de Intercambios, Bóveda y Rarezas te muestran cómo empezar.",
-          "Consejos breves explican Competir y el Mercado Negro.",
-          "La pantalla de actualización ahora espera a que termine tu tutorial o tu partida."
+          "El tutorial ahora dura solo unos minutos, y Volver a Cómo jugar te lleva directo ahí.",
+          "Los lectores de pantalla funcionan mejor durante las partidas.",
+          "El Mercado Negro te explica cómo abrir Ofertas y Anuncios si falta tu año de nacimiento.",
+          "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
         ],
         "fr": [
-          "Les tutoriels sont plus fluides, avec des étapes plus claires.",
-          "Les messages d’erreur disent maintenant quoi faire ensuite.",
-          "Les écrans vides Échanges, Coffre et Trouvailles rares te montrent comment commencer.",
-          "De courts conseils expliquent Compétition et le Marché noir.",
-          "L’écran de mise à jour attend maintenant la fin de ton tutoriel ou de ta partie."
+          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t'y ramène directement.",
+          "Les lecteurs d'écran fonctionnent mieux pendant les parties.",
+          "Le Marché noir t'explique comment ouvrir Offres et Annonces s'il manque ton année de naissance.",
+          "Des messages plus clairs pour les échanges, les codes et les moments chargés."
         ],
         "pt-BR": [
-          "Os tutoriais estão mais fluidos, com passos mais claros.",
-          "As mensagens de erro agora dizem o que fazer em seguida.",
-          "As telas vazias de Trocas, Cofre e Achados raros mostram como começar.",
-          "Dicas curtas explicam o Competir e o Mercado Negro.",
-          "A tela de atualização agora espera seu tutorial ou sua partida terminar."
+          "O tutorial agora leva só alguns minutos, e Voltar para Como jogar leva você direto para lá.",
+          "Leitores de tela funcionam melhor durante as partidas.",
+          "O Mercado Negro explica como abrir Ofertas e Anúncios se faltar seu ano de nascimento.",
+          "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
         ],
         "id": [
-          "Tutorial berjalan lebih lancar, dengan langkah yang lebih jelas.",
-          "Pesan error kini memberi tahu langkah selanjutnya.",
-          "Layar Tukar item, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
-          "Tips singkat menjelaskan Kompetisi dan Pasar Gelap.",
-          "Layar pembaruan kini menunggu sampai tutorial atau permainanmu selesai."
+          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara Bermain langsung membawamu ke sana.",
+          "Pembaca layar bekerja lebih baik selama permainan.",
+          "Pasar Gelap menjelaskan cara membuka Penawaran dan Daftar jual jika tahun lahirmu belum diisi.",
+          "Pesan yang lebih ramah untuk tukar item, kode, dan saat server sibuk."
         ],
         "zh-Hans": [
-          "教程更流畅，步骤更清楚。",
-          "出错提示现在会告诉你下一步怎么做。",
-          "交易、宝库和稀有珍品页面为空时，会告诉你如何开始。",
-          "简短提示为你介绍竞技和黑市。",
-          "更新页面现在会等你的教程或对局结束后再出现。"
+          "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
+          "对局中的读屏功能更好用了。",
+          "如果缺少出生年份，黑市会告诉你如何开启报价和挂单。",
+          "交易、兑换码和繁忙时段的提示更友好。"
         ],
         "ar": [
-          "صارت الدروس التعليمية أسلس، بخطوات أوضح.",
-          "رسائل الخطأ تخبرك الآن بما تفعله بعد ذلك.",
-          "شاشات المبادلات والخزنة والنوادر الفارغة تُريك الآن كيف تبدأ.",
-          "نصائح قصيرة تشرح المنافسة والسوق السوداء.",
-          "شاشة التحديث تنتظر الآن حتى ينتهي الدرس التعليمي أو اللعبة."
+          "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
+          "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
+          "السوق السوداء تشرح لك كيف تفتح العروض والإعلانات إن لم تُدخل سنة ميلادك.",
+          "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
         ],
         "ru": [
-          "Обучение стало плавнее, а шаги — понятнее.",
-          "Сообщения об ошибках теперь подсказывают, что делать дальше.",
-          "Пустые экраны обменов, «Тайника» и «Редких находок» подсказывают, с чего начать.",
-          "Короткие подсказки объясняют «Соревнования» и «Чёрный рынок».",
-          "Экран обновления теперь ждёт, пока закончится обучение или игра."
+          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к правилам» сразу ведёт туда.",
+          "Программы чтения с экрана стали лучше работать во время игры.",
+          "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
+          "Сообщения об обменах, кодах и перегрузке стали понятнее."
         ],
         "hi": [
-          "ट्यूटोरियल अब ज़्यादा आसानी से चलते हैं, और कदम ज़्यादा साफ़ हैं।",
-          "गड़बड़ी के मैसेज अब बताते हैं कि आगे क्या करना है।",
-          "ट्रेड, तिजोरी और दुर्लभ चीज़ों की खाली स्क्रीन अब बताती हैं कि शुरुआत कैसे करें।",
-          "छोटे टिप्स मुकाबला और काला बाज़ार समझाते हैं।",
-          "अपडेट स्क्रीन अब आपका ट्यूटोरियल या गेम ख़त्म होने तक रुकती है।"
+          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें पर वापस” सीधे वहीं ले जाता है।",
+          "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
+          "जन्म का साल न होने पर ब्लैक मार्केट बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
+          "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন আরও মসৃণভাবে চলে, ধাপগুলোও আরও পরিষ্কার।",
-          "ভুলের মেসেজ এখন বলে দেয় এরপর কী করতে হবে।",
-          "ট্রেড, ভল্ট আর দুর্লভ জিনিসের খালি স্ক্রিন এখন দেখায় কীভাবে শুরু করবেন।",
-          "ছোট টিপস প্রতিযোগিতা আর কালোবাজার বুঝিয়ে দেয়।",
-          "আপডেট স্ক্রিন এখন আপনার টিউটোরিয়াল বা গেম শেষ হওয়া পর্যন্ত অপেক্ষা করে।"
+          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন-এ ফিরুন” সোজা সেখানে নিয়ে যায়।",
+          "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
+          "জন্মসাল না থাকলে ব্ল্যাক মার্কেট জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
+          "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
         ]
       }
     },
     "android": {
       "version": "2.2.0",
-      "updated": "December 1, 2026",
+      "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "Tutorials run more smoothly, with clearer steps.",
-          "Error messages now say what to do next.",
-          "Empty Trades, Vault and Rare Finds screens show you how to get started.",
-          "Short tips explain Compete and the Black Market.",
-          "The update screen now waits until your tutorial or game is over."
+          "The tutorial now takes just a few minutes, and Back to How to Play takes you right there.",
+          "Screen readers work better during games.",
+          "The Black Market tells you how to open Offers and Listings if your birth year is missing.",
+          "Friendlier messages for trades, codes and busy moments."
         ],
         "es": [
-          "Los tutoriales van más fluidos y con pasos más claros.",
-          "Los mensajes de error ahora te dicen qué hacer.",
-          "Las pantallas vacías de Intercambios, Bóveda y Rarezas te muestran cómo empezar.",
-          "Consejos breves explican Competir y el Mercado Negro.",
-          "La pantalla de actualización ahora espera a que termine tu tutorial o tu partida."
+          "El tutorial ahora dura solo unos minutos, y Volver a Cómo jugar te lleva directo ahí.",
+          "Los lectores de pantalla funcionan mejor durante las partidas.",
+          "El Mercado Negro te explica cómo abrir Ofertas y Anuncios si falta tu año de nacimiento.",
+          "Mensajes más amables para intercambios, códigos y momentos de mucha carga."
         ],
         "fr": [
-          "Les tutoriels sont plus fluides, avec des étapes plus claires.",
-          "Les messages d’erreur disent maintenant quoi faire ensuite.",
-          "Les écrans vides Échanges, Coffre et Trouvailles rares te montrent comment commencer.",
-          "De courts conseils expliquent Compétition et le Marché noir.",
-          "L’écran de mise à jour attend maintenant la fin de ton tutoriel ou de ta partie."
+          "Le tutoriel ne prend plus que quelques minutes, et Retour à Comment jouer t'y ramène directement.",
+          "Les lecteurs d'écran fonctionnent mieux pendant les parties.",
+          "Le Marché noir t'explique comment ouvrir Offres et Annonces s'il manque ton année de naissance.",
+          "Des messages plus clairs pour les échanges, les codes et les moments chargés."
         ],
         "pt-BR": [
-          "Os tutoriais estão mais fluidos, com passos mais claros.",
-          "As mensagens de erro agora dizem o que fazer em seguida.",
-          "As telas vazias de Trocas, Cofre e Achados raros mostram como começar.",
-          "Dicas curtas explicam o Competir e o Mercado Negro.",
-          "A tela de atualização agora espera seu tutorial ou sua partida terminar."
+          "O tutorial agora leva só alguns minutos, e Voltar para Como jogar leva você direto para lá.",
+          "Leitores de tela funcionam melhor durante as partidas.",
+          "O Mercado Negro explica como abrir Ofertas e Anúncios se faltar seu ano de nascimento.",
+          "Mensagens mais gentis para trocas, códigos e momentos de muito movimento."
         ],
         "id": [
-          "Tutorial berjalan lebih lancar, dengan langkah yang lebih jelas.",
-          "Pesan error kini memberi tahu langkah selanjutnya.",
-          "Layar Tukar item, Brankas, dan Temuan Langka yang kosong kini menunjukkan cara memulai.",
-          "Tips singkat menjelaskan Kompetisi dan Pasar Gelap.",
-          "Layar pembaruan kini menunggu sampai tutorial atau permainanmu selesai."
+          "Tutorial kini hanya beberapa menit, dan Kembali ke Cara Bermain langsung membawamu ke sana.",
+          "Pembaca layar bekerja lebih baik selama permainan.",
+          "Pasar Gelap menjelaskan cara membuka Penawaran dan Daftar jual jika tahun lahirmu belum diisi.",
+          "Pesan yang lebih ramah untuk tukar item, kode, dan saat server sibuk."
         ],
         "zh-Hans": [
-          "教程更流畅，步骤更清楚。",
-          "出错提示现在会告诉你下一步怎么做。",
-          "交易、宝库和稀有珍品页面为空时，会告诉你如何开始。",
-          "简短提示为你介绍竞技和黑市。",
-          "更新页面现在会等你的教程或对局结束后再出现。"
+          "教程现在只需几分钟，“返回玩法说明”会直接带你回到那里。",
+          "对局中的读屏功能更好用了。",
+          "如果缺少出生年份，黑市会告诉你如何开启报价和挂单。",
+          "交易、兑换码和繁忙时段的提示更友好。"
         ],
         "ar": [
-          "صارت الدروس التعليمية أسلس، بخطوات أوضح.",
-          "رسائل الخطأ تخبرك الآن بما تفعله بعد ذلك.",
-          "شاشات المبادلات والخزنة والنوادر الفارغة تُريك الآن كيف تبدأ.",
-          "نصائح قصيرة تشرح المنافسة والسوق السوداء.",
-          "شاشة التحديث تنتظر الآن حتى ينتهي الدرس التعليمي أو اللعبة."
+          "صار الدرس التعليمي يستغرق دقائق قليلة فقط، وزر العودة إلى طريقة اللعب يأخذك إليها مباشرة.",
+          "قارئات الشاشة تعمل بشكل أفضل أثناء اللعب.",
+          "السوق السوداء تشرح لك كيف تفتح العروض والإعلانات إن لم تُدخل سنة ميلادك.",
+          "رسائل ألطف للمبادلات والرموز وأوقات الازدحام."
         ],
         "ru": [
-          "Обучение стало плавнее, а шаги — понятнее.",
-          "Сообщения об ошибках теперь подсказывают, что делать дальше.",
-          "Пустые экраны обменов, «Тайника» и «Редких находок» подсказывают, с чего начать.",
-          "Короткие подсказки объясняют «Соревнования» и «Чёрный рынок».",
-          "Экран обновления теперь ждёт, пока закончится обучение или игра."
+          "Обучение теперь занимает всего несколько минут, а кнопка «Назад к правилам» сразу ведёт туда.",
+          "Программы чтения с экрана стали лучше работать во время игры.",
+          "«Чёрный рынок» подсказывает, как открыть предложения и лоты, если не указан год рождения.",
+          "Сообщения об обменах, кодах и перегрузке стали понятнее."
         ],
         "hi": [
-          "ट्यूटोरियल अब ज़्यादा आसानी से चलते हैं, और कदम ज़्यादा साफ़ हैं।",
-          "गड़बड़ी के मैसेज अब बताते हैं कि आगे क्या करना है।",
-          "ट्रेड, तिजोरी और दुर्लभ चीज़ों की खाली स्क्रीन अब बताती हैं कि शुरुआत कैसे करें।",
-          "छोटे टिप्स मुकाबला और काला बाज़ार समझाते हैं।",
-          "अपडेट स्क्रीन अब आपका ट्यूटोरियल या गेम ख़त्म होने तक रुकती है।"
+          "ट्यूटोरियल अब बस कुछ मिनट का है, और “कैसे खेलें पर वापस” सीधे वहीं ले जाता है।",
+          "गेम के दौरान स्क्रीन रीडर अब बेहतर काम करते हैं।",
+          "जन्म का साल न होने पर ब्लैक मार्केट बताता है कि ऑफ़र और लिस्टिंग कैसे खोलें।",
+          "ट्रेड, कोड और भीड़ के समय के मैसेज अब ज़्यादा साफ़ हैं।"
         ],
         "bn": [
-          "টিউটোরিয়াল এখন আরও মসৃণভাবে চলে, ধাপগুলোও আরও পরিষ্কার।",
-          "ভুলের মেসেজ এখন বলে দেয় এরপর কী করতে হবে।",
-          "ট্রেড, ভল্ট আর দুর্লভ জিনিসের খালি স্ক্রিন এখন দেখায় কীভাবে শুরু করবেন।",
-          "ছোট টিপস প্রতিযোগিতা আর কালোবাজার বুঝিয়ে দেয়।",
-          "আপডেট স্ক্রিন এখন আপনার টিউটোরিয়াল বা গেম শেষ হওয়া পর্যন্ত অপেক্ষা করে।"
+          "টিউটোরিয়াল এখন মাত্র কয়েক মিনিটের, আর “কীভাবে খেলবেন-এ ফিরুন” সোজা সেখানে নিয়ে যায়।",
+          "খেলার সময় স্ক্রিন রিডার এখন আরও ভালো কাজ করে।",
+          "জন্মসাল না থাকলে ব্ল্যাক মার্কেট জানায় কীভাবে অফার আর লিস্টিং খুলবেন।",
+          "ট্রেড, কোড আর ব্যস্ত সময়ের বার্তা এখন আরও পরিষ্কার।"
         ]
       }
     },
