@@ -1762,7 +1762,7 @@ export const LIVE = {
    * push after that: node scripts/flip-switch.mjs archiveVaultEffect. The row also needs the origin read
    * (unique_origin_public, live after launch_watch) and shows only for an Intercepted copy.
    */
-  archiveVaultEffect: false,
+  archiveVaultEffect: true,
   /**
    * archive-beta-banner-1202 (coordinator Dec 2): the Archive's "Beta test chain" banner (pages/archive/ArchiveBits
    * BetaNotice: home, all Uniques, a Unique's page). ON until the Dec 3 reset; OFF in Thursday's post-reset site push:
