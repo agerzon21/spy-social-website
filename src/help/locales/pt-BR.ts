@@ -29,7 +29,7 @@ const ptBR: HelpText = {
           id: 'from-a-video',
           q: "Vim de um vídeo. O que é SpySocial?",
           a: [
-            "SpySocial é um jogo de festa grátis de dedução social para 3 a 21 jogadores, no iPhone e no Android. Baixe na App Store ou no Google Play, crie uma conta e jogue com amigos em uma sala privada ou online. O jogo no navegador chega depois, com a versão para PC.",
+            "SpySocial é um jogo de festa grátis de dedução social para 3 a 21 jogadores, no iPhone e no Android. Baixe na App Store ou no Google Play, crie uma conta e jogue com amigos em uma sala privada ou online. Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro; depois chega com a versão para PC.",
           ],
         },
         {
@@ -341,7 +341,7 @@ const ptBR: HelpText = {
                     : 'Toque em <b>Traduzir</b> numa mensagem para ler no seu idioma.',
                 ]
               : ['Numa sala privada, o anfitrião escolhe o idioma da partida para o segredo e as dicas.', ...(o.autoTranslation ? ['Para membros, mensagens em outro idioma são traduzidas para o seu automaticamente. Para traduzir só quando tocar, desligue <b>Traduzir mensagens automaticamente</b> nas Configurações.'] : [])]),
-            ...(o.autoTranslation ? ['A tradução do chat é grátis para todos: quem traduz é o tradutor embutido do seu telefone, e a mensagem vem marcada como <b>Traduzido pelo seu telefone</b>. Os membros têm uma tradução com IA mais esperta, que entende o jogo. O Jogar online pode oferecer adicionar seu idioma ao tradutor do telefone.'] : []),
+            ...(o.autoTranslation ? ['A tradução do chat é grátis para todos: quem traduz é o tradutor embutido do seu telefone, e a mensagem vem marcada como <b>Traduzido pelo seu telefone</b>. Os membros têm uma tradução com IA mais esperta, que entende o jogo.'] : []),
             ...(o.autoTranslation ? ["Abaixo de uma mensagem traduzida, toque em <b>Ver original</b> para lê-la como foi escrita."] : []),
             ...(o.u6153 ? ["Quando você troca o idioma nas <b>Configurações</b>, o app mostra um indicador de carregamento enquanto passa para o novo idioma."] : []),
           ],
@@ -487,7 +487,7 @@ const ptBR: HelpText = {
           id: 'who-can-trade',
           q: 'Quem pode trocar, e o quê?',
           a: [
-            'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
+            'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que duraram pelo menos 2 minutos e entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
             ...(o.launch ? [] : ['As trocas ficam desativadas até o reset de quinta-feira, 3 de dezembro.']),
             ...(o.launch ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
@@ -562,7 +562,7 @@ const ptBR: HelpText = {
           id: 'black-market-who',
           q: 'Quem pode usar o Mercado Negro?',
           a: [
-            'Adultos que podem trocar: conta com pelo menos 7 dias, e-mail confirmado, 3 partidas contadas e trocas sem pausa.',
+            'Adultos que podem trocar: conta com pelo menos 7 dias, e-mail confirmado, 3 partidas contadas (de 2 minutos ou mais cada) e trocas sem pausa.',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
             'Menores de 18 podem olhar, mas não podem comprar, vender nem fazer ofertas.',
             ...(o.launch ? [] : ['O Mercado Negro fica fechado junto com as trocas até o reset.']),
@@ -737,7 +737,7 @@ const ptBR: HelpText = {
               id: 'shops-closed',
               q: 'Por que as lojas estão fechadas?',
               a: [
-                'Pouco antes do lançamento, as lojas fecham. O app mostra <b>As lojas reabrem no lançamento</b>.',
+                'Na quinta-feira, 3 de dezembro, as lojas fecham para o reset. O app mostra <b>As lojas estão fechadas enquanto a economia é zerada</b>.',
                 'Elas reabrem assim que o reset termina, cerca de 2 horas depois de fechar.',
               ],
             },
@@ -1253,11 +1253,11 @@ const ptBR: HelpText = {
           id: 'game-not-counted',
           q: 'Minha partida não contou',
           a: [
-            'Uma partida conta no seu histórico quando terminou e você tinha um lugar, seja jogando até o fim, saindo antes (uma derrota) ou estando ausente.',
-            'Não contam: partida encerrada pelo anfitrião, partida com poucos jogadores demais, distribuição cancelada, partida abandonada, ser removido da sala, um lugar a que você nunca chegou, ou assistir. Partida sem vencedor não é vitória nem derrota.',
+            'Uma partida conta no seu histórico quando terminou, durou pelo menos 2 minutos e você tinha um lugar, seja jogando até o fim, saindo antes (uma derrota) ou estando ausente.',
+            'Não contam: partida encerrada pelo anfitrião, partida com menos de 2 minutos, partida com poucos jogadores demais, distribuição cancelada, partida abandonada, ser removido da sala, um lugar a que você nunca chegou, ou assistir. Partida sem vencedor não é vitória nem derrota.',
             'Suas estatísticas mostram o Jogar online e as salas privadas separados, então veja o seletor no topo.',
             'Salas privadas nunca dão Intel nem interceptações, e partidas do Jogar online só dão se renderam XP.',
-            'Para trocar, você precisa de 3 partidas terminadas que contem e que nossas verificações de jogo limpo não tenham marcado, cada uma com pelo menos outras 2 contas salvas em outros celulares. Dois celulares no mesmo Wi-Fi valem; outra conta no seu próprio celular não é uma dessas 2.',
+            'Para trocar, você precisa de 3 partidas terminadas que contem (cada uma com pelo menos 2 minutos) e que nossas verificações de jogo limpo não tenham marcado, cada uma com pelo menos outras 2 contas salvas em outros celulares. Dois celulares no mesmo Wi-Fi valem; outra conta no seu próprio celular não é uma dessas 2.',
             'Se devia ter contado, escreva para <email/> com seu nome de usuário, o código da sala (se tiver) e quando você jogou.',
           ],
         },
