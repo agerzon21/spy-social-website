@@ -163,12 +163,12 @@ export const NEWS: NewsEntry[] = [
     ],
     text: {
       en: {
-        title: 'The reset happens by December 7',
-        body: 'SpySocial is in early release. Intel and items reset by December 7, maybe earlier. You keep your account, name and level; XP, game achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and items, your daily streak, and open trades and listings. Vault and trading achievements reset with the items.',
+        title: 'The reset is on Thursday, Dec 3',
+        body: 'SpySocial is in early release. Intel and items reset on Thursday, Dec 3. You keep your account, name and level; XP, game achievements and stats; store-bought membership; and the Game Night Intel you earned. Reset: all other Intel, Intercepts and items, your daily streak, and open trades and listings. Vault and trading achievements reset with the items.',
       },
       ru: {
-        title: 'Обнуление произойдёт до 7 декабря',
-        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулятся до 7 декабря, возможно раньше. Остаются: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнуляются: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнуляются вместе с предметами.',
+        title: 'Сброс в четверг, 3 декабря',
+        body: 'SpySocial в раннем релизе. Разведданные и предметы обнулятся в четверг, 3 декабря. Остаются: аккаунт, имя и уровень; опыт, игровые достижения и статистика; купленная в магазине подписка; заработанные разведданные игрового вечера. Обнуляются: все остальные разведданные, перехваты и предметы, ежедневная серия, открытые обмены и объявления. Достижения хранилища и обмена обнуляются вместе с предметами.',
       },
       es: {
         title: 'El reinicio llega antes del 7 de diciembre',
