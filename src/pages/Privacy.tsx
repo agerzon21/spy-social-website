@@ -7,6 +7,7 @@ import { HELLO_STRINGS } from '../hello/strings'
 import { useLang } from '../i18n'
 import { deletedAlso, deletedSummary } from '../lib/legalText'
 import {
+  LIVE,
   LLC_SINCE,
   LLC_STORE_NOTE,
   OPERATOR,
@@ -1080,7 +1081,9 @@ const Privacy: React.FC = () => {
             tips you've seen) in your browser's storage, and while you're signed in, some game data so it loads
             quickly (such as recent room codes and, once you play, other players' avatars). Signing out removes your sign-in and that
             game data from the browser, along with your recent Market picks, the note that your membership ended, your drawing-check notes, a guest's chosen name, a half-drawn turn, a Creator Mode exit waiting to be sent, and which game you hold a seat in on this device (the game, the sign-in session and your account ID, stored only in your browser). Your game settings, progress and marks (like mini-game best scores, saved practice games and their transcripts, your Creator Mode setting, your Drawing Check answers, your age answer and items you've marked) stay in the browser, kept apart for each account (the keys carry your account ID), so another account that signs in here doesn't see them. They, and your language and light or dark look, stay until you clear the browser's data; deleting your account does not remove them from a browser you used, and a guest's are left behind once the guest account is deleted at sign-out. {PRIVACY.coverage1116 ? "The game itself uses no cookies (Vercel's security check can set one, see Vercel below)" : 'It uses no cookies'}, and
-            we don't use your browser's storage for advertising or tracking. During early access, playing in the browser version is open to everyone: you can sign in or play as a guest at play.spysocial.app. The list of invited browser players we kept before is no longer used to decide who can play.
+            we don't use your browser's storage for advertising or tracking. {LIVE.browserLinks
+              ? ' During early access, playing in the browser version is open to everyone: you can sign in or play as a guest at play.spysocial.app. The list of invited browser players we kept before is no longer used to decide who can play.'
+              : ' Playing games in the browser version is not open to the public: it is available only to testers and creators we invite. Everyone else can sign in at play.spysocial.app to use their account (Vault, Black Market, trades). Browser play for everyone comes later, with the PC version.'}
             {PRIVACY.siteStorage1115 &&
               " Our website (spysocial.app, with its Archive and Market pages) shows itself in the language named in the link you opened, the language you picked on it before, or else the first of your browser's preferred languages that it offers. It keeps the language and the light or dark look you pick in your browser's storage, and, for that visit only, short technical notes (such as whether a page already tried to open the app, or to reload after it failed to load). They stay on your device: the website doesn't send them to us, and we don't use them for advertising or tracking."}
           </Item>

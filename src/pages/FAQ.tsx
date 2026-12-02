@@ -24,7 +24,7 @@ const EMAIL = 'support@spysocial.app'
 const OPTS: HelpOpts = {
   launch: LIVE.launchSite,
   resetDone: RESET_DONE,
-  browserPlay: false, // site-fresh-1130: no web play at launch; LIVE.browserLinks stays on for the sign-in links
+  browserPlay: false, // site-fresh-1130: no web play at launch; sign-in links use LIVE.webSignIn
   purchases: LIVE.purchases,
   passwordless: LIVE.passwordless,
   onePool: LIVE.onePool,
