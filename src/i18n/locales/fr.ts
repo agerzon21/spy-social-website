@@ -98,6 +98,7 @@ const fr: Strings = {
     beta: "Test bêta\u00a02",
     tagline: "Le jeu d'ambiance de bluff et de déduction.",
     play: 'Jouer',
+    explore: 'Explorer',
     legal: 'Mentions légales et sécurité',
     browser: 'Jouer dans le navigateur',
     signIn: 'Se connecter',

@@ -97,6 +97,7 @@ const zhHans: Strings = {
     beta: "第 2 轮内测",
     tagline: '社交推理派对游戏。',
     play: '开玩',
+    explore: '探索',
     legal: '法律与安全',
     browser: '在浏览器中玩',
     signIn: '登录',

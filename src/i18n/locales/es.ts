@@ -98,6 +98,7 @@ const es: Strings = {
     beta: "Prueba Beta 2",
     tagline: 'El juego de fiesta del engaño social.',
     play: 'Jugar',
+    explore: 'Explorar',
     legal: 'Legal y seguridad',
     browser: 'Juega en tu navegador',
     signIn: 'Iniciar sesión',

@@ -98,6 +98,7 @@ const ptBR: Strings = {
     beta: "Teste Beta 2",
     tagline: 'O jogo de festa da dedução social.',
     play: 'Jogar',
+    explore: 'Explorar',
     legal: 'Legal e segurança',
     browser: 'Jogue no navegador',
     signIn: 'Fazer login',

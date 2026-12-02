@@ -98,6 +98,7 @@ const id: Strings = {
     beta: "Playtest Beta 2",
     tagline: 'Game pesta tipu-tipuan sosial.',
     play: 'Main',
+    explore: 'Jelajahi',
     legal: 'Hukum & keamanan',
     browser: 'Main di browser',
     signIn: 'Masuk',

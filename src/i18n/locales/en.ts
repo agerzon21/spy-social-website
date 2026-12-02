@@ -132,6 +132,7 @@ const en = {
     beta: "Beta 2 playtest",
     tagline: 'The party game of social deception.',
     play: 'Play',
+    explore: 'Explore',
     legal: 'Legal & Safety',
     browser: 'Play in Your Browser',
     signIn: 'Sign in',
