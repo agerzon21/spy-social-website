@@ -25,7 +25,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'from-a-video',
         q: "Je viens d'une vidéo. C'est quoi, SpySocial ?",
         a: [
-          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. Le jeu dans le navigateur arrivera plus tard, avec la version PC.",
+          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre ; ensuite il reviendra avec la version PC.",
         ],
       },
       {
@@ -337,7 +337,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
                   : 'Touche <b>Traduire</b> sur un message pour le lire dans ta langue.',
               ]
             : ["Dans un salon privé, l'hôte choisit la langue de la partie pour le secret et les indices.", ...(o.autoTranslation ? ['Pour les membres, les messages dans une autre langue sont traduits automatiquement dans la tienne. Pour traduire seulement quand tu touches, désactive <b>Traduire les messages automatiquement</b> dans les Réglages.'] : [])]),
-          ...(o.autoTranslation ? ["La traduction du chat est gratuite pour tous : c'est le traducteur intégré de ton téléphone qui la fait, et le message porte la mention <b>Traduit par ton téléphone</b>. Les membres ont une traduction par IA plus intelligente, qui comprend le jeu. Jouer en ligne peut te proposer d'ajouter ta langue au traducteur du téléphone."] : []),
+          ...(o.autoTranslation ? ["La traduction du chat est gratuite pour tous : c'est le traducteur intégré de ton téléphone qui la fait, et le message porte la mention <b>Traduit par ton téléphone</b>. Les membres ont une traduction par IA plus intelligente, qui comprend le jeu."] : []),
           ...(o.autoTranslation ? ["Sous un message traduit, touche <b>Voir l’original</b> pour le lire tel qu’il a été écrit."] : []),
           ...(o.u6153 ? ["Quand tu changes de langue dans les <b>Réglages</b>, l'appli affiche un indicateur de chargement le temps de passer à la nouvelle langue."] : []),
         ],
@@ -483,7 +483,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'who-can-trade',
         q: 'Qui peut échanger, et quoi ?',
         a: [
-          "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
+          "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui ont duré au moins 2 minutes et comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
             ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation du jeudi 3 décembre.']),
           ...(o.launch ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
@@ -558,7 +558,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'black-market-who',
         q: 'Qui peut utiliser le Marché noir ?',
         a: [
-          "Les adultes qui peuvent échanger : un compte d'au moins 7 jours, un e-mail confirmé, 3 parties comptées et pas de pause des échanges.",
+          "Les adultes qui peuvent échanger : un compte d'au moins 7 jours, un e-mail confirmé, 3 parties comptées (de 2 minutes ou plus chacune) et pas de pause des échanges.",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
           "Les moins de 18 ans peuvent regarder, mais ni acheter, ni vendre, ni faire d'offres.",
           ...(o.launch ? [] : ['Le Marché noir est fermé avec les échanges jusqu’à la réinitialisation.']),
@@ -733,7 +733,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'shops-closed',
             q: 'Pourquoi les boutiques sont-elles fermées ?',
             a: [
-              "Juste avant le lancement, les boutiques ferment. L'appli affiche <b>Les boutiques rouvrent au lancement</b>.",
+              "Le jeudi 3 décembre, les boutiques ferment pour la réinitialisation. L'appli affiche <b>Les boutiques sont fermées pendant la réinitialisation de l'économie</b>.",
               'Elles rouvrent dès la fin de la réinitialisation, environ 2 heures après leur fermeture.',
             ],
           },
@@ -1249,11 +1249,11 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'game-not-counted',
         q: "Ma partie n'a pas compté",
         a: [
-          "Une partie compte dans ton palmarès quand elle s'est terminée et que tu avais une place, que tu aies joué jusqu'au bout, quitté avant la fin (une défaite) ou été absent.",
-          "Ne comptent pas : une partie arrêtée par l'hôte, une partie avec trop peu de joueurs, une distribution annulée, une partie abandonnée, être retiré du salon, une place où tu n'es jamais venu, ou regarder. Une partie sans gagnant n'est ni une victoire ni une défaite.",
+          "Une partie compte dans ton palmarès quand elle s'est terminée, qu'elle a duré au moins 2 minutes et que tu avais une place, que tu aies joué jusqu'au bout, quitté avant la fin (une défaite) ou été absent.",
+          "Ne comptent pas : une partie arrêtée par l'hôte, une partie de moins de 2 minutes, une partie avec trop peu de joueurs, une distribution annulée, une partie abandonnée, être retiré du salon, une place où tu n'es jamais venu, ou regarder. Une partie sans gagnant n'est ni une victoire ni une défaite.",
           'Tes stats séparent Jouer en ligne et les salons privés : regarde le sélecteur en haut.',
           "Les salons privés ne donnent jamais d'Intel ni d'interceptions, et les parties de Jouer en ligne n'en donnent que si elles ont rapporté de l'XP.",
-          "Pour échanger, il te faut 3 parties terminées qui comptent et que nos vérifications de fair-play n'ont pas signalées, chacune avec au moins 2 autres comptes sauvegardés sur d'autres téléphones. Deux téléphones sur le même Wi-Fi, ça passe ; un autre compte sur ton propre téléphone ne fait pas partie de ces 2.",
+          "Pour échanger, il te faut 3 parties terminées qui comptent (chacune d'au moins 2 minutes) et que nos vérifications de fair-play n'ont pas signalées, chacune avec au moins 2 autres comptes sauvegardés sur d'autres téléphones. Deux téléphones sur le même Wi-Fi, ça passe ; un autre compte sur ton propre téléphone ne fait pas partie de ces 2.",
           "Si elle aurait dû compter, écris à <email/> avec ton nom d'utilisateur, le code du salon (si tu l'as) et quand tu as joué.",
         ],
       },

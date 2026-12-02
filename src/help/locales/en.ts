@@ -59,7 +59,7 @@ const en: HelpText = {
           id: 'from-a-video',
           q: "I came from a video. What is SpySocial?",
           a: [
-            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play comes later with the PC version.",
+            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7; after that it comes with the PC version.",
           ],
         },
         {
@@ -371,7 +371,7 @@ const en: HelpText = {
                     : 'Tap <b>Translate</b> on a message to read it in your language.',
                 ]
               : ['In a private room, the host picks the game’s language for the secret and the hints.', ...(o.autoTranslation ? ['For members, messages in another language are translated into yours automatically. To translate only when you tap, turn off <b>Translate Messages Automatically</b> in Settings.'] : [])]),
-            ...(o.autoTranslation ? ['Chat translation is free for everyone: your phone’s built-in translator does it, and the message is marked <b>Translated by your phone</b>. Members get smarter AI translation that understands the game. Play Online may offer to add your language to your phone’s translator.'] : []),
+            ...(o.autoTranslation ? ['Chat translation is free for everyone: your phone’s built-in translator does it, and the message is marked <b>Translated by your phone</b>. Members get smarter AI translation that understands the game.'] : []),
             ...(o.autoTranslation ? ["Under a translated message, tap <b>Show original</b> to read it as it was written."] : []),
             ...(o.u6153 ? ["When you switch language in <b>Settings</b>, the app shows a loader while it turns to the new language."] : []),
           ],
@@ -517,7 +517,7 @@ const en: HelpText = {
           id: 'who-can-trade',
           q: 'Who can trade, and what?',
           a: [
-            'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that count toward your stats, with at least 2 other saved accounts on other phones).',
+            'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that lasted at least 2 minutes and count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             ...(o.launch ? [] : ['Trading is off until the reset on Thursday, Dec 3.']),
             ...(o.launch ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
@@ -592,7 +592,7 @@ const en: HelpText = {
           id: 'black-market-who',
           q: 'Who can use the Black Market?',
           a: [
-            'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games and no trading pause.',
+            'Adults who can trade: an account at least 7 days old, a confirmed email, 3 counted games (2 minutes or longer each) and no trading pause.',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
             'Players under 18 can look, but can’t buy, sell or make offers.',
             ...(o.launch ? [] : ['The Black Market is closed with trading until the reset.']),
@@ -767,7 +767,7 @@ const en: HelpText = {
               id: 'shops-closed',
               q: 'Why are the shops closed?',
               a: [
-                'Just before launch, the shops close. The app says <b>Shops reopen at launch</b>.',
+                'On Thursday, Dec 3 the shops close for the reset. The app says <b>Shops are closed while the economy resets</b>.',
                 'They open again as soon as the reset is done, about 2 hours after they close.',
               ],
             },
@@ -1283,11 +1283,11 @@ const en: HelpText = {
           id: 'game-not-counted',
           q: 'My game didn’t count',
           a: [
-            'A game counts on your record when it ended and you had a seat, whether you played to the end, left early (a loss) or were away.',
-            'These don’t count: a game the host ended, a game with too few players, a cancelled deal, an abandoned game, being removed from the room, a seat you never came to, or watching. A game with no winner is neither a win nor a loss.',
+            'A game counts on your record when it ended, lasted at least 2 minutes and you had a seat, whether you played to the end, left early (a loss) or were away.',
+            'These don’t count: a game the host ended, a game that lasted less than 2 minutes, a game with too few players, a cancelled deal, an abandoned game, being removed from the room, a seat you never came to, or watching. A game with no winner is neither a win nor a loss.',
             'Your stats show Play Online and private rooms apart, so check the switch at the top.',
             'Private rooms never give Intel or Intercepts, and Play Online games give them only if they earned XP.',
-            'For trading, you need 3 finished games that count and that our fair-play checks didn’t flag, each with at least 2 other saved accounts on other phones. Two phones on one Wi-Fi are fine; another account on your own phone isn’t one of the 2.',
+            'For trading, you need 3 finished games that count (each at least 2 minutes long) and that our fair-play checks didn’t flag, each with at least 2 other saved accounts on other phones. Two phones on one Wi-Fi are fine; another account on your own phone isn’t one of the 2.',
             'If it should have counted, email <email/> with your username, the room code (if you have it) and when you played.',
           ],
         },

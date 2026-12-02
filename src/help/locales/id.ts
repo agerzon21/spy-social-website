@@ -29,7 +29,7 @@ const id: HelpText = {
           id: 'from-a-video',
           q: "Saya datang dari sebuah video. Apa itu SpySocial?",
           a: [
-            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser menyusul nanti, bersama versi PC.",
+            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember; setelah itu hadir bersama versi PC.",
           ],
         },
         {
@@ -341,7 +341,7 @@ const id: HelpText = {
                     : 'Ketuk <b>Terjemahkan</b> pada pesan untuk membacanya dalam bahasamu.',
                 ]
               : ['Di room privat, host memilih bahasa permainan untuk rahasia dan petunjuk.', ...(o.autoTranslation ? ['Untuk member, pesan dalam bahasa lain diterjemahkan ke bahasamu otomatis. Untuk menerjemahkan hanya saat diketuk, matikan <b>Terjemahkan pesan otomatis</b> di Pengaturan.'] : [])]),
-            ...(o.autoTranslation ? ['Terjemahan chat gratis untuk semua: dikerjakan penerjemah bawaan ponselmu, dan pesannya ditandai <b>Diterjemahkan oleh ponselmu</b>. Member mendapat terjemahan AI yang lebih pintar dan paham permainannya. Main online bisa menawarkan untuk menambahkan bahasamu ke penerjemah ponsel.'] : []),
+            ...(o.autoTranslation ? ['Terjemahan chat gratis untuk semua: dikerjakan penerjemah bawaan ponselmu, dan pesannya ditandai <b>Diterjemahkan oleh ponselmu</b>. Member mendapat terjemahan AI yang lebih pintar dan paham permainannya.'] : []),
             ...(o.autoTranslation ? ["Di bawah pesan yang diterjemahkan, ketuk <b>Lihat aslinya</b> untuk membacanya seperti aslinya."] : []),
             ...(o.u6153 ? ["Saat kamu mengganti bahasa di <b>Pengaturan</b>, aplikasi menampilkan indikator memuat sampai beralih ke bahasa baru."] : []),
           ],
@@ -487,7 +487,7 @@ const id: HelpText = {
           id: 'who-can-trade',
           q: 'Siapa yang bisa tukar, dan apa saja?',
           a: [
-            'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
+            'Kamu bertukar dengan teman, di aplikasi atau di play.spysocial.app saat sudah masuk. Kamu butuh akun berusia minimal 7 hari, email terkonfirmasi, dan 3 permainan yang dihitung (permainan selesai yang berlangsung minimal 2 menit dan masuk ke statistikmu, dengan minimal 2 akun tersimpan lain di ponsel lain).',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
             ...(o.launch ? [] : ['Pertukaran nonaktif sampai reset pada Kamis, 3 Desember.']),
             ...(o.launch ? ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi."] : ["Penguji yang memainkan 3 permainan yang dihitung selama uji beta tidak perlu 3 lagi setelah peluncuran."]),
@@ -562,7 +562,7 @@ const id: HelpText = {
           id: 'black-market-who',
           q: 'Siapa yang bisa memakai Pasar Gelap?',
           a: [
-            'Orang dewasa yang bisa bertukar: akun minimal 7 hari, email terkonfirmasi, 3 permainan yang dihitung, dan pertukaran tidak sedang dijeda.',
+            'Orang dewasa yang bisa bertukar: akun minimal 7 hari, email terkonfirmasi, 3 permainan yang dihitung (masing-masing minimal 2 menit), dan pertukaran tidak sedang dijeda.',
             "7 hari itu dihitung sejak akun disimpan: waktu sebagai tamu tidak dihitung.",
             'Pemain di bawah 18 tahun bisa melihat, tapi tidak bisa membeli, menjual, atau menawar.',
             ...(o.launch ? [] : ['Pasar Gelap ditutup bersama pertukaran sampai reset.']),
@@ -737,7 +737,7 @@ const id: HelpText = {
               id: 'shops-closed',
               q: 'Kenapa toko tutup?',
               a: [
-                'Tepat sebelum peluncuran, toko-toko tutup. Aplikasi menulis <b>Toko dibuka kembali saat peluncuran</b>.',
+                'Pada Kamis, 3 Desember, toko-toko tutup selama reset. Aplikasi menulis <b>Toko ditutup selama ekonomi direset</b>.',
                 'Toko dibuka lagi begitu reset selesai, sekitar 2 jam setelah tutup.',
               ],
             },
@@ -1253,11 +1253,11 @@ const id: HelpText = {
           id: 'game-not-counted',
           q: 'Permainanku tidak dihitung',
           a: [
-            'Permainan masuk rekam jejakmu kalau sudah berakhir dan kamu punya kursi, baik kamu main sampai selesai, keluar lebih awal (kalah), atau sedang pergi.',
-            'Yang tidak dihitung: permainan yang diakhiri host, permainan dengan pemain yang terlalu sedikit, pembagian yang dibatalkan, permainan yang ditinggalkan, dikeluarkan dari room, kursi yang tidak pernah kamu datangi, atau menonton. Permainan tanpa pemenang bukan menang dan bukan kalah.',
+            'Permainan masuk rekam jejakmu kalau sudah berakhir, berlangsung minimal 2 menit, dan kamu punya kursi, baik kamu main sampai selesai, keluar lebih awal (kalah), atau sedang pergi.',
+            'Yang tidak dihitung: permainan yang diakhiri host, permainan yang kurang dari 2 menit, permainan dengan pemain yang terlalu sedikit, pembagian yang dibatalkan, permainan yang ditinggalkan, dikeluarkan dari room, kursi yang tidak pernah kamu datangi, atau menonton. Permainan tanpa pemenang bukan menang dan bukan kalah.',
             'Statistikmu memisahkan Main online dan room privat, jadi cek pengalih di bagian atas.',
             'Room privat tidak pernah memberi Intel atau sadapan, dan permainan Main online hanya memberinya kalau menghasilkan XP.',
-            'Untuk bertukar, kamu butuh 3 permainan selesai yang dihitung dan tidak ditandai oleh pemeriksaan permainan adil kami, masing-masing dengan minimal 2 akun tersimpan lain di ponsel lain. Dua ponsel di satu Wi-Fi tidak masalah; akun lain di ponselmu sendiri tidak termasuk 2 akun itu.',
+            'Untuk bertukar, kamu butuh 3 permainan selesai yang dihitung (masing-masing minimal 2 menit) dan tidak ditandai oleh pemeriksaan permainan adil kami, masing-masing dengan minimal 2 akun tersimpan lain di ponsel lain. Dua ponsel di satu Wi-Fi tidak masalah; akun lain di ponselmu sendiri tidak termasuk 2 akun itu.',
             'Kalau seharusnya dihitung, email ke <email/> dengan nama penggunamu, kode room (kalau ada), dan kapan kamu bermain.',
           ],
         },
