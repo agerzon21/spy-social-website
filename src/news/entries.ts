@@ -43,7 +43,7 @@ export interface NewsLink {
 export interface NewsEntry {
   id: string
   /** 'stores': listed only while the site sends people to the stores (STORES_OPEN, src/lib/legalRelease.ts: the launch flip or the early store release). */
-  gate?: 'stores'
+  gate?: 'stores' | 'news222'
   date: string
   /** True: the page shows no date for this entry (date still places it in the list). */
   undated?: boolean
@@ -57,6 +57,296 @@ export interface NewsEntry {
 const DISCORD = 'https://www.spysocial.app/discord'
 
 const ALL_ENTRIES: NewsEntry[] = [
+  {
+    // App 2.2.1 on the stores (store What's New: WHATSNEW-221-1201). Dated the day it went out; one entry for the store version.
+    id: 'app-221-dec-2',
+    date: 'December 2, 2026',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'App update 2.2.1 is in the stores',
+        body: 'Version 2.2.1 is out on iPhone and Android. Update in the App Store or Google Play.',
+        points: [
+          'Smoother play: Performance settings, with Big moments separate.',
+          'Free chat translation on your phone, marked “Translated by your phone”, with Show original, and a clear note when your phone can’t translate yet.',
+          'A tidier Home layout and spacing.',
+          'Hold a player’s card to Report or Block, in any mode.',
+          'One Sort & Filter sheet wherever items are listed, with a new Source filter.',
+          'Match Found on top, and an optional Quick Open for Intercepts.',
+          'Translation fixes and other bug fixes.',
+        ],
+      },
+      ru: {
+        title: 'Приложение 2.2.1 вышло в магазинах',
+        body: 'Версия 2.2.1 уже доступна на iPhone и Android. Обновитесь в App Store или Google Play.',
+        points: [
+          'Игра плавнее: настройки производительности, «Яркие моменты» отдельно.',
+          'Бесплатный перевод чата на телефоне с пометкой «Перевёл телефон» и кнопкой «Показать оригинал», а также понятная пометка, если телефон ещё не переводит.',
+          'Главный экран выглядит аккуратнее.',
+          'Удерживайте карточку игрока, чтобы пожаловаться или заблокировать, в любом режиме.',
+          'Единое окно «Сортировка и фильтр» везде, где есть список предметов, и новый фильтр «Источник».',
+          '«Игра найдена» поверх всего и необязательное «Быстрое открытие» перехватов.',
+          'Исправлены переводы и другие ошибки.',
+        ],
+      },
+      es: {
+        title: 'La actualización 2.2.1 de la app ya está en las tiendas',
+        body: 'La versión 2.2.1 ya está en iPhone y Android. Actualiza desde la App Store o Google Play.',
+        points: [
+          'Juego más fluido: Rendimiento, con Grandes momentos aparte.',
+          'Traducción gratuita del chat en tu teléfono, marcada «Traducido por tu teléfono», con «Ver original», y un aviso claro si el teléfono aún no traduce.',
+          'Inicio con mejor diseño y espaciado.',
+          'Mantén pulsada la tarjeta de un jugador para Denunciar o Bloquear, en cualquier modo.',
+          'Una sola hoja de Ordenar y filtrar donde haya objetos, con un nuevo filtro de Origen.',
+          '«Partida encontrada» encima de todo, y Apertura rápida opcional para Intercepciones.',
+          'Arreglos de traducción y otros fallos.',
+        ],
+      },
+      fr: {
+        title: 'La mise à jour 2.2.1 de l’appli est dans les stores',
+        body: 'La version 2.2.1 est disponible sur iPhone et Android. Mets à jour depuis l’App Store ou Google Play.',
+        points: [
+          'Jeu plus fluide : Performances, avec Grands moments à part.',
+          'Traduction gratuite du chat sur ton téléphone, marquée « Traduit par ton téléphone », avec « Voir l’original », et un message clair si ton téléphone ne traduit pas encore.',
+          'Accueil : mise en page et espacement revus.',
+          'Appui long sur la carte d’un joueur pour le signaler ou le bloquer, dans tous les modes.',
+          'Une seule fenêtre Trier et filtrer pour tous les objets, avec un filtre Provenance.',
+          '« Partie trouvée » au premier plan, et Ouverture rapide facultative des Interceptions.',
+          'Traductions et bugs corrigés.',
+        ],
+      },
+      'pt-BR': {
+        title: 'A atualização 2.2.1 do app já está nas lojas',
+        body: 'A versão 2.2.1 já está no iPhone e no Android. Atualize na App Store ou no Google Play.',
+        points: [
+          'Jogo mais fluido: Desempenho, com Grandes momentos à parte.',
+          'Tradução gratuita do chat no seu celular, marcada “Traduzido pelo seu celular”, com “Ver original”, e um aviso claro se o celular ainda não traduz.',
+          'Início com layout e espaçamento melhores.',
+          'Segure o cartão de um jogador para Denunciar ou Bloquear, em qualquer modo.',
+          'Uma só tela de Ordenar e filtrar onde houver itens, com novo filtro de Origem.',
+          '“Partida encontrada” por cima, e Abertura rápida opcional de Interceptações.',
+          'Correções de tradução e outros bugs.',
+        ],
+      },
+      id: {
+        title: 'Pembaruan aplikasi 2.2.1 sudah ada di toko',
+        body: 'Versi 2.2.1 kini tersedia di iPhone dan Android. Perbarui lewat App Store atau Google Play.',
+        points: [
+          'Permainan lebih lancar: Performa, dengan Momen besar terpisah.',
+          'Terjemahan chat gratis di ponselmu, bertanda “Diterjemahkan oleh ponselmu”, dengan “Lihat aslinya”, plus pesan jelas jika ponselmu belum bisa menerjemahkan.',
+          'Beranda lebih rapi.',
+          'Tekan lama kartu pemain untuk Laporkan atau Blokir, di mode apa pun.',
+          'Satu lembar Urutkan & filter di semua daftar item, dengan filter Sumber baru.',
+          '“Permainan ditemukan” di atas, dan Buka Cepat opsional untuk Sadapan.',
+          'Perbaikan terjemahan dan bug lainnya.',
+        ],
+      },
+      'zh-Hans': {
+        title: '应用 2.2.1 版已上架',
+        body: '2.2.1 版已在 iPhone 和 Android 上架。请到 App Store 或 Google Play 更新。',
+        points: [
+          '游戏更流畅：“性能”设置，“重要时刻”单独设置。',
+          '聊天翻译现可直接在手机上免费完成，标有“由你的手机翻译”，并可“查看原文”；手机暂时无法翻译时会有明确提示。',
+          '首页布局和间距更舒适。',
+          '长按玩家卡片即可举报或拉黑，所有模式通用。',
+          '所有物品列表统一使用“排序和筛选”面板，并新增“来源”筛选。',
+          '“找到对局”提醒始终显示在最上层；设置中可选“快速开启”密函。',
+          '修复翻译问题及其他问题。',
+        ],
+      },
+      hi: {
+        title: 'ऐप का अपडेट 2.2.1 स्टोर में आ गया है',
+        body: 'वर्शन 2.2.1 iPhone और Android पर आ गया है। App Store या Google Play से अपडेट करें।',
+        points: [
+          'गेम ज़्यादा स्मूद: परफ़ॉर्मेंस, “बड़े पल” अलग से।',
+          'चैट का मुफ़्त अनुवाद अब आपके फ़ोन पर, “आपके फ़ोन द्वारा अनुवादित” चिह्न और “मूल देखें” के साथ; फ़ोन अभी अनुवाद न कर सके तो साफ़ संदेश दिखता है।',
+          'होम का लेआउट और दूरी बेहतर।',
+          'किसी भी मोड में खिलाड़ी के कार्ड को देर तक दबाकर रिपोर्ट या ब्लॉक करें।',
+          'जहाँ भी आइटम की सूची है, वहाँ एक ही “क्रम और फ़िल्टर” शीट, साथ में नया “स्रोत” फ़िल्टर।',
+          '“मैच मिल गया” सबसे ऊपर; इंटरसेप्ट के लिए वैकल्पिक “क्विक ओपन”।',
+          'अनुवाद सुधार व अन्य गड़बड़ियाँ ठीक कीं।',
+        ],
+      },
+      ar: {
+        title: 'تحديث التطبيق 2.2.1 متاح في المتاجر',
+        body: 'الإصدار 2.2.1 متاح الآن على iPhone وAndroid. حدّثوا من App Store أو Google Play.',
+        points: [
+          'لعب أسلس: الأداء، مع «اللحظات الكبرى» منفصلة.',
+          'ترجمة مجانية للدردشة على هاتفكم مباشرةً، بعلامة «تُرجمت بواسطة هاتفكم»، مع «عرض الأصل»، ورسالة واضحة إن تعذّرت الترجمة على هاتفكم بعد.',
+          'تخطيط ومسافات أفضل للرئيسية.',
+          'الضغط مطولًا على بطاقة لاعب للإبلاغ عنه أو حظره في أي وضع.',
+          'نافذة «الترتيب والتصفية» واحدة في كل قائمة عناصر، مع تصفية «المصدر» الجديدة.',
+          '«العثور على لعبة» في الأعلى، و«فتح سريع» اختياري لعمليات الاعتراض.',
+          'إصلاحات للترجمة وأخطاء أخرى.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপের আপডেট 2.2.1 স্টোরে এসেছে',
+        body: 'ভার্সন 2.2.1 এখন iPhone ও Android-এ পাওয়া যাচ্ছে। App Store বা Google Play থেকে আপডেট করুন।',
+        points: [
+          'খেলা আরও মসৃণ: পারফরম্যান্স, “বড় মুহূর্ত” আলাদা।',
+          'চ্যাটের বিনামূল্যে অনুবাদ এখন আপনার ফোনেই, “আপনার ফোন দিয়ে অনূদিত” চিহ্নসহ, “মূল দেখুন” সহ; ফোন এখনো অনুবাদ করতে না পারলে স্পষ্ট বার্তা।',
+          'হোমের লেআউট ও ফাঁক আরও পরিপাটি।',
+          'যেকোনো মোডে খেলোয়াড়ের কার্ড চেপে ধরে রিপোর্ট বা ব্লক করুন।',
+          'যেখানেই আইটেমের তালিকা, সেখানে একটাই “সাজান ও ফিল্টার” শিট, সঙ্গে নতুন “উৎস” ফিল্টার।',
+          '“ম্যাচ পাওয়া গেছে” সবার উপরে; ইন্টারসেপ্টের জন্য ঐচ্ছিক “দ্রুত খোলা”।',
+          'অনুবাদের উন্নতি ও অন্যান্য ত্রুটি ঠিক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
+    // App 2.2.2 on the stores (STORE-NOTES-222-1202). Hidden until LIVE.news222 is flipped on (node scripts/flip-switch.mjs news222 --day) once
+    // the stores show 2.2.2; set the date to that day (Eastern Time). The Intercepted/Forged origin names are in 'item-origin-dec-2'.
+    id: 'app-222',
+    date: 'December 3, 2026',
+    gate: 'news222',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'App update 2.2.2 is in the stores',
+        body: 'Version 2.2.2 is out on iPhone and Android. It has everything from our recent app updates built in.',
+        points: [
+          'Smoother updates: if a download stalls, the app retries by itself.',
+          'A clearer hint to tap the gift and claim your streak day.',
+          'A tip when you pick a shape tool while drawing.',
+          'Easier-to-read text on the blue screens.',
+          'Other fixes and polish.',
+        ],
+      },
+      ru: {
+        title: 'Приложение 2.2.2 вышло в магазинах',
+        body: 'Версия 2.2.2 уже доступна на iPhone и Android. В неё уже встроено всё из недавних обновлений приложения.',
+        points: [
+          'Обновления стали надёжнее: если загрузка зависла, приложение само повторяет попытку.',
+          'Понятнее подсказка: нажмите на подарок, чтобы забрать награду за серию.',
+          'Подсказка для рисующего при выборе фигуры.',
+          'Текст на синих экранах читается легче.',
+          'Другие исправления и улучшения.',
+        ],
+      },
+      es: {
+        title: 'La actualización 2.2.2 de la app ya está en las tiendas',
+        body: 'La versión 2.2.2 ya está en iPhone y Android. Incluye todo lo de las últimas actualizaciones de la app.',
+        points: [
+          'Actualizaciones más fiables: si una descarga se detiene, la app reintenta sola.',
+          'Una pista más clara para tocar el regalo y reclamar el día de tu racha.',
+          'Un consejo para quien dibuja al elegir una forma.',
+          'Texto más fácil de leer en las pantallas azules.',
+          'Otros arreglos y mejoras.',
+        ],
+      },
+      fr: {
+        title: 'La mise à jour 2.2.2 de l’appli est dans les stores',
+        body: 'La version 2.2.2 est disponible sur iPhone et Android. Elle contient déjà tout ce qu’ont apporté nos dernières mises à jour.',
+        points: [
+          'Mises à jour plus fiables : si un téléchargement bloque, l’appli réessaie toute seule.',
+          'Un indice plus clair pour toucher le cadeau et récupérer ton jour de série.',
+          'Un conseil quand tu choisis une forme pendant ton tour de dessin.',
+          'Texte plus lisible sur les écrans bleus.',
+          'Autres corrections et améliorations.',
+        ],
+      },
+      'pt-BR': {
+        title: 'A atualização 2.2.2 do app já está nas lojas',
+        body: 'A versão 2.2.2 já está no iPhone e no Android. Ela já traz tudo das últimas atualizações do app.',
+        points: [
+          'Atualizações mais confiáveis: se um download travar, o app tenta de novo sozinho.',
+          'Uma dica mais clara para tocar no presente e resgatar o dia da sua sequência.',
+          'Uma dica para quem desenha ao escolher uma forma.',
+          'Texto mais fácil de ler nas telas azuis.',
+          'Outras correções e melhorias.',
+        ],
+      },
+      id: {
+        title: 'Pembaruan aplikasi 2.2.2 sudah ada di toko',
+        body: 'Versi 2.2.2 kini tersedia di iPhone dan Android. Isinya sudah mencakup semua pembaruan aplikasi terbaru.',
+        points: [
+          'Pembaruan lebih andal: jika unduhan macet, aplikasi mencoba lagi sendiri.',
+          'Petunjuk lebih jelas untuk mengetuk hadiah dan mengambil hari Rentetan-mu.',
+          'Tips untuk penggambar saat memilih alat bentuk.',
+          'Teks lebih mudah dibaca di layar biru.',
+          'Perbaikan dan penyempurnaan lainnya.',
+        ],
+      },
+      'zh-Hans': {
+        title: '应用 2.2.2 版已上架',
+        body: '2.2.2 版已在 iPhone 和 Android 上架，已包含近期应用更新的全部内容。',
+        points: [
+          '更新更稳：下载卡住时，应用会自动重试。',
+          '更清晰的提示：点按礼物即可领取当天的连续游玩奖励。',
+          '画画的人选择形状工具时会看到小提示。',
+          '蓝色界面上的文字更易阅读。',
+          '其他修复和优化。',
+        ],
+      },
+      hi: {
+        title: 'ऐप का अपडेट 2.2.2 स्टोर में आ गया है',
+        body: 'वर्शन 2.2.2 iPhone और Android पर आ गया है। इसमें हाल के ऐप अपडेट की सारी चीज़ें पहले से शामिल हैं।',
+        points: [
+          'अपडेट ज़्यादा भरोसेमंद: डाउनलोड अटक जाए तो ऐप खुद दोबारा कोशिश करता है।',
+          'स्ट्रीक का दिन पाने के लिए तोहफ़ा दबाने का संकेत अब साफ़ है।',
+          'ड्रॉ करने वाले के लिए शेप टूल चुनते समय एक सुझाव।',
+          'नीली स्क्रीन पर टेक्स्ट पढ़ना आसान।',
+          'अन्य सुधार और बेहतर अनुभव।',
+        ],
+      },
+      ar: {
+        title: 'تحديث التطبيق 2.2.2 متاح في المتاجر',
+        body: 'الإصدار 2.2.2 متاح الآن على iPhone وAndroid، ويضم كل ما جاءت به تحديثات التطبيق الأخيرة.',
+        points: [
+          'تحديثات أكثر موثوقية: إن تعثّر التنزيل، يعيد التطبيق المحاولة تلقائيًا.',
+          'تلميح أوضح للضغط على الهدية والحصول على يوم السلسلة.',
+          'نصيحة للرسّام عند اختيار أداة الأشكال.',
+          'نص أسهل قراءةً على الشاشات الزرقاء.',
+          'إصلاحات وتحسينات أخرى.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপের আপডেট 2.2.2 স্টোরে এসেছে',
+        body: 'ভার্সন 2.2.2 এখন iPhone ও Android-এ পাওয়া যাচ্ছে। সাম্প্রতিক অ্যাপ আপডেটের সবকিছু এতে আগে থেকেই আছে।',
+        points: [
+          'আপডেট আরও নির্ভরযোগ্য: ডাউনলোড আটকে গেলে অ্যাপ নিজেই আবার চেষ্টা করে।',
+          'টানা খেলার দিনের পুরস্কার নিতে উপহারে চাপার ইঙ্গিত এখন আরও স্পষ্ট।',
+          'যিনি আঁকছেন, শেপ টুল বেছে নেওয়ার সময় তাঁর জন্য একটি টিপ।',
+          'নীল স্ক্রিনে লেখা পড়া আরও সহজ।',
+          'অন্যান্য ত্রুটি সংশোধন ও উন্নতি।',
+        ],
+      },
+    },
+  },
   {
     id: 'update-dec-1',
     date: 'December 1, 2026',
