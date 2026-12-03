@@ -335,6 +335,7 @@ const es: Strings = {
       lying: 'Mentir y farolear son el juego. Nunca son motivo para reportar a nadie.',
       cheating: 'Revelar la palabra o la ubicación, o ponerse de acuerdo con otros jugadores fuera del juego, es hacer trampa.',
       leaving: 'Salir de partidas a propósito, quedarse inactivo o retrasar una ronda la arruina para el resto de la sala.',
+      fairPlay: "Los bots, los scripts, el farmeo, perder partidas a propósito y usar varias cuentas para conseguir recompensas también son trampa. Podemos bloquear todas las cuentas implicadas y retirar el Intel y los objetos obtenidos así, estén donde estén. Si compraste uno de esos objetos de buena fe, te devolvemos el Intel que pagaste por él.",
       online: (onePool: boolean) =>
         `En «Jugar en línea», no presentarte al inicio o salir de una partida ya empezada te da una pausa corta de ${onePool ? '«Jugar en línea»' : 'las partidas públicas'} (5 minutos, más si sigues saliendo).`,
     },

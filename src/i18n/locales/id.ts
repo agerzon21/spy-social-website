@@ -335,6 +335,7 @@ const id: Strings = {
       lying: 'Berbohong dan menggertak adalah inti permainan. Itu tidak pernah jadi alasan untuk melaporkan siapa pun.',
       cheating: 'Membocorkan kata atau lokasi, atau bersepakat dengan pemain lain di luar permainan, termasuk curang.',
       leaving: 'Sengaja keluar dari permainan, diam tak aktif, atau mengulur ronde merusak keseruan pemain lain di room.',
+      fairPlay: "Bot, skrip, farming, sengaja kalah, dan memakai beberapa akun untuk mengumpulkan hadiah juga termasuk curang. Kami bisa memblokir semua akun yang terlibat dan menarik kembali Intel dan item yang didapat dengan cara itu, di mana pun sekarang berada. Kalau kamu membeli item seperti itu dengan itikad baik, kami kembalikan Intel yang kamu bayar untuknya.",
       online: (onePool: boolean) =>
         `Di “Main online”, melewatkan awal permainan atau keluar dari permainan yang sudah dimulai membuatmu dijeda sebentar dari ${onePool ? '“Main online”' : 'permainan publik'} (5 menit, lebih lama kalau kamu terus keluar).`,
     },

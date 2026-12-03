@@ -721,6 +721,33 @@ const Terms: React.FC = () => {
             every correction without naming anyone.
           </li>
         )}
+        {/* LIVE.antiCheat1203 (ANTI-CHEAT-LOOP-1203, app repo, section 5 gaps a-c; owner picks Q1 A, Q2 A): take-back
+            follows cheated Intel and items to the cheater's other accounts; an innocent buyer gets the item removed
+            and the Intel refunded; the checks apply to everyone and keep changing. */}
+        {LIVE.antiCheat1203 && (
+          <li>
+            Our fair-play checks apply to every account, members included, and we keep improving them without
+            announcing each change. When a closed fair-play case shows that Intel or items came from cheating, farming,
+            bots or several accounts run by one person, we may follow them through trades and the Black Market and take
+            them back, freeze them or make them untradable, on any account of that person and on any other account
+            that knowingly took part. If you got such an item in good faith, we tell you, remove the item and give back
+            the Intel you paid for it (for an item you got in a trade, we give back what you gave for it where we can).
+            The cheater's balance pays for that refund and can go below 0. You can appeal a take-back within 30 days by
+            writing to <SupportEmail />.
+          </li>
+        )}
+        {/* FUTURE (Sealed, app server 20270101001660, SEALED-VERIFY-1203): uncomment, with a LIVE.sealed1660 switch and
+            its day in LEGAL_LAST_UPDATED, in the site push that goes up with Sealed. Not live: do not show it before then.
+        {LIVE.sealed1660 && (
+          <li>
+            Trading and the Black Market need a verified account: one that has passed the phone check in the app, or has
+            an active membership. An item you get while your account isn't verified is Sealed: it works in your games
+            like any other item, but it can't be traded, listed, sold or sent to another account, and the app marks it.
+            When your account becomes verified, its Sealed items unseal. Being verified doesn't exempt an account from our fair-play checks, and we
+            may take back, freeze or make untradable a verified account's Intel and items in the same way as any other.
+          </li>
+        )}
+        */}
         {/* LIVE.intercepts: Intercepts (the server's "crates"), earned only, odds shown (see legalRelease). */}
         {LIVE.intercepts && (
           <li>

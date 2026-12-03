@@ -335,6 +335,7 @@ const ptBR: Strings = {
       lying: 'Mentir e blefar fazem parte do jogo. Nunca são motivo para denunciar ninguém.',
       cheating: 'Revelar a palavra ou o lugar, ou combinar com outros jogadores fora do jogo, é trapaça.',
       leaving: 'Sair das partidas de propósito, ficar parado ou travar a rodada estraga o jogo para o resto da sala.',
+      fairPlay: "Bots, scripts, farm, perder partidas de propósito e usar várias contas para juntar recompensas também são trapaça. Podemos banir todas as contas envolvidas e retirar o Intel e os itens obtidos assim, onde quer que estejam. Se você comprou um desses itens de boa-fé, devolvemos o Intel que você pagou por ele.",
       online: (onePool: boolean) =>
         `No jogo online, perder o início de uma partida ou sair de uma partida já começada deixa você um tempo sem ${onePool ? 'jogar online' : 'partidas públicas'} (5 minutos, mais se você continuar saindo).`,
     },

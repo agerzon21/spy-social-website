@@ -390,6 +390,8 @@ const en = {
       lying: 'Lying and bluffing are the game. They are never a reason to report anyone.',
       cheating: 'Revealing the word or location, or agreeing with other players outside the game, is cheating.',
       leaving: 'Leaving games on purpose, going idle or stalling a round spoils it for the rest of the room.',
+      /** LIVE.antiCheat1203 (anticheat-terms-1203): bots, farming and alt accounts are cheating; take-back follows the Intel and items; a good-faith buyer gets the Intel back. */
+      fairPlay: "Bots, scripts, farming, losing games on purpose and using several accounts to collect rewards are cheating too. We can ban every account involved and take back the Intel and items that came from it, wherever they ended up. If you bought such an item in good faith, we give you back the Intel you paid for it.",
       online: (onePool: boolean) =>
         `In Play Online, missing a start or leaving a game that has started gives you a short break from ${onePool ? 'Play Online' : 'public games'} (5 minutes, longer if you keep leaving).`,
     },

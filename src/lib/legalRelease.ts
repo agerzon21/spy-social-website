@@ -2435,6 +2435,16 @@ export const LIVE = {
    */
   autoSuspend1128: true,
   /**
+   * anticheat-terms-1203 (ANTI-CHEAT-LOOP-1203, app repo, section 5; owner card `anticheat ok`): Terms 9's take-back
+   * item (cheated Intel and items followed to the cheater's other accounts; an innocent buyer's item removed and its
+   * Intel refunded; the checks apply to everyone and keep changing) and the Community Rules' fairPlay line (bots,
+   * farming, alt accounts; 10 languages). A wider reach of an existing remedy, no new duty on a player: no
+   * TERMS_PUBLISHED or terms_version raise. ANTI_CHEAT_1203_DAY moves LEGAL_LAST_UPDATED: set it to the publish day
+   *   node scripts/flip-switch.mjs antiCheat1203 --day "<publish day>"
+   * Must be live before Dec 8 08:00Z (real holds start). A website fact: LIVE, never PRIVACY_AHEAD.
+   */
+  antiCheat1203: true,
+  /**
    * site-origin-faq-1202, STAGED OFF: every item copy records its origin from Thursday's reset (app stack-19, UNIQUE-ORIGIN-1202):
    * Intercepted / Forged / Commissioned / Earned, the app's own names in ten languages (localization/translations/uniqueOrigin.ts).
    * Turns on Help #item-origin (help/types originFaq). Help only: no legal date moves. Flip on Thursday after the reset, once
@@ -2852,6 +2862,9 @@ export const AUTO_SUSPEND_1128_DAY = 'November 30, 2026'
 /** SITE-PURCHASES-FLIP-1202 (MEMBERSHIP-COPY-AUDIT-1201 MUST 3): the day memberships go on sale (LIVE.purchases on, right after buying-on call 2); Terms' Last Updated. Privacy unchanged (PRIVACY.purchases already on). */
 export const PURCHASES_ON_DAY = 'December 2, 2026'
 
+/** anticheat-terms-1203: LIVE.antiCheat1203's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). */
+export const ANTI_CHEAT_1203_DAY = 'December 3, 2026'
+
 export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.purchases ? PURCHASES_ON_DAY : null, sinceLlc(
   LIVE.tournaments
   ? 'December 4, 2026' // tournaments' Terms section: set to the day the site goes up with it on
@@ -2974,7 +2987,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.
       : LIVE.intelLedger
       ? 'October 30, 2026' // Terms 9: no Intel by hand, the ledger kept whole, the launch reset's Intel (E0, WI): set to the day the site goes up with it on
       : 'October 28, 2026' // Intercepts on (Terms 9; Safety; Game Night rules) and Terms 6's Post Anonymously / Show My Name (20261201680000) and Packs Studio wording; the Community Rules' swearing line (section 5: fine in private packs, censored in Community, 20261201790000), Terms 6's reviewer edits to a Community submission (a mild swear hidden, an entry taken out, the theme changed; told to the creator; 20261201860000); before it, October 27, 2026 (Custom, Community and featured Packs), October 25 (section 5: no votes at Play Online tables), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null, LIVE.resetDone ? RESET_DONE_DAY : null)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null, LIVE.resetDone ? RESET_DONE_DAY : null, LIVE.antiCheat1203 ? ANTI_CHEAT_1203_DAY : null)
 
 /**
  * "Last Updated" on the Privacy Policy and Delete Account, which can run ahead of the Terms (PRIVACY_AHEAD): the

@@ -108,6 +108,8 @@ const SWITCHES = {
   intelZero1117: { live: [['intelZero1117', true]], day: 'INTEL_ZERO_1117_DAY', step: 'D1 zero on live, before Dec 7' },
   // auto-suspend-1128: Terms 8's automatic pause after several reports; in the site push BEFORE app_config.auto_suspend goes on (step B), never after.
   autoSuspend1128: { live: [['autoSuspend1128', true]], day: 'AUTO_SUSPEND_1128_DAY', step: 'AUTO-SUSPEND-PLAN-1128 step B (before it)' },
+  // anticheat-terms-1203: Terms 9 take-back item + Community Rules fairPlay line; --day = the publish day (before Dec 8 08:00Z).
+  antiCheat1203: { live: [['antiCheat1203', true]], day: 'ANTI_CHEAT_1203_DAY', step: 'ANTI-CHEAT-LOOP-1203 Q4 (coord slot)' },
   // legal-gn-1117: on (--day re-dates it to the publish day). gnRewardsRules (above) now also moves Terms' and Privacy's Last Updated.
   tutorialGate1117: { live: [['tutorialGate1117', true]], day: 'TUTORIAL_GATE_1117_DAY', step: 'publish' },
   // archive-origins-1119 (B12): the Archive's Origins seal, Dec 6 (website commit A), before the Dec 8 genesis. No legal text, no date.

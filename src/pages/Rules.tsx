@@ -52,6 +52,7 @@ const Rules: React.FC = () => {
         <li>{t.bluff.lying}</li>
         <li>{t.bluff.cheating}</li>
         <li>{t.bluff.leaving}</li>
+        {LIVE.antiCheat1203 && <li>{t.bluff.fairPlay}</li>}
         {LIVE.playOnline && <li>{t.bluff.online(LIVE.onePool)}</li>}
       </UnorderedList>
 

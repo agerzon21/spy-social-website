@@ -334,6 +334,7 @@ const fr: Strings = {
       lying: 'Mentir et bluffer, c\'est le jeu. Ce n\'est jamais une raison de signaler quelqu\'un.',
       cheating: "Révéler le mot ou le lieu, ou s'entendre avec d'autres joueurs en dehors du jeu, c'est tricher.",
       leaving: 'Quitter des parties exprès, rester inactif ou faire traîner une manche gâche le jeu pour le reste du salon.',
+      fairPlay: "Les bots, les scripts, le farm, perdre des parties exprès et utiliser plusieurs comptes pour récupérer des récompenses, c'est aussi tricher. Nous pouvons bannir tous les comptes concernés et reprendre l'Intel et les objets obtenus ainsi, où qu'ils se trouvent. Si tu as acheté un tel objet de bonne foi, nous te rendons l'Intel que tu as payé.",
       online: (onePool: boolean) =>
         `Dans «\u00A0Jouer en ligne\u00A0», manquer un début de partie ou quitter une partie commencée te prive un court moment ${onePool ? 'de «\u00A0Jouer en ligne\u00A0»' : 'des parties publiques'} (5 minutes, plus si tu continues de quitter les parties).`,
     },
