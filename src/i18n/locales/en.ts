@@ -432,6 +432,87 @@ const en = {
     },
   },
 
+  /**
+   * The Game Night rules (www.spysocial.app/game-night-rules), part of the Terms of Service: the text for the rewards
+   * that are live (LIVE.gnRewardsRules + LIVE.gnTiers4_1120; src/pages/GameNightRules.tsx). Game words are the app's
+   * (localization/translations gnRewards1117, gnTiers1120, rarity, afterHoursBackdrop): Game Night Intel, the ★ titles'
+   * names, the tiers' names, the rarities, Blackout and the Eclipse. Numbers are exact: 500 for a win, 0 for a loss,
+   * 400 / 800 / 1,600 / 3,200 and the odds. Tags: <b> a button's name or a stressed word, <link> / <link2> the page
+   * links (see each), <email/> our support address.
+   */
+  gameNightRules: {
+    title: 'Game Night Rules',
+    what: {
+      title: 'What Game Night is',
+      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM and Saturday from 2 to 4 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <b>PLAY NOW</b> on the card to be seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and smaller ones if not enough players are waiting. Each night has its own game. <b>PRIZES</b> on the card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
+    },
+    who: {
+      title: 'Who can take part',
+      /** <link>: the Terms of Service; <link2>: the Community Rules. `mods`: LIVE.moderatorRoomActions. */
+      text: (mods: boolean) =>
+        `Anyone who can play Play Online can take part: a SpySocial account with a confirmed email address or Apple or Google sign-in, aged 13 or older, who has accepted our <link>Terms of Service</link>. Game Night tables are Play Online tables: the <link2>Community Rules</link2> and every safety tool apply as at any other Play Online table (Report, Block, Leave and the chat filters). Like every Play Online table, they have no votes to remove a player or to end a game; a person reads every report, and SpySocial's developer, when he watches a table, can mute, remove or ban a player, or end the game, for safety or a broken rule.${mods ? ' With our permission, a volunteer moderator may also watch a Game Night table and help at it, and end a game or the night itself, each with a written reason.' : ''}`,
+    },
+    packs: {
+      title: "The night's packs and settings",
+      text: "We choose each Game Night's packs, from our own packs and from Community Packs our team has already reviewed and approved, and the settings its tables play with, which can differ from a standard Play Online table (for example how voting works). The (i) next to the night on Home and on its card shows the packs and every setting that differs. Everyone at a Game Night table plays the night's packs, whatever packs they have unlocked, and the night's settings are the same for every table of the same size.",
+    },
+    free: {
+      title: 'No purchase necessary',
+      text: 'Taking part is free. Nothing you buy in SpySocial (a membership: Agent, Elite or Spymaster) gives you more Game Night Intel, a ★ title or a better chance in a Game Night Intercept, and you never need to buy anything to take part or to earn them.',
+    },
+    intel: {
+      title: 'Game Night Intel',
+      text: "For each game you win at a Game Night table that <b>starts</b> during the night's hours, you get Game Night Intel: <b>500</b> for a win (the Locals win and you're a Local, or the spies win and you're a spy), but only if you took at least <b>half of your own turns</b> in that game. A loss gives <b>0</b>, and so does a game with no winner. A game that starts before the end and finishes after it still counts. Game Over shows what you got.",
+      both: 'For Game Night Intel and the ★ titles:',
+      /** Three bullets, in this order. */
+      bullets: [
+        "Playing means taking part: asking, answering, drawing or voting when the game gives you the chance. Chatting alone doesn't count.",
+        "These get nothing: leaving a game before it ends, staying away from the game (not taking your turns), being removed from the table, a game that starts after the night's hours, a game that ends without a result because a player walked out, a game our fair-play checks flag, a table with a spybot, and accounts that are banned.",
+        'A game pays, and counts toward the ★ titles, only if you took at least half of your own turns in it. A win you sat out gives no Game Night Intel and no title count. ★ Operative still counts a loss or a tie you played.',
+      ],
+      /** `launch`: LIVE.launchSite (off: the reset before SpySocial 2.2 opens to everyone is still to come). */
+      spend: (launch: boolean) =>
+        `Game Night Intel is earned only by playing at Game Night and by shredding a spare After Hours item (see Game Night Intercepts below). It can't be bought, traded, sold or given to anyone, a membership adds nothing to it, and it has <b>no cash value</b>. It's spent only on Game Night Intercepts.${launch ? '' : ' Before SpySocial 2.2 opens to everyone, Game Night Intercepts and their items are reset with everything else, and each account gets back all the Game Night Intel it earned from games before the reset, even Intel it spent.'}`,
+    },
+    titles: {
+      title: 'The ★ titles',
+      text: (launch: boolean) =>
+        `Four cosmetic titles count what you do at Game Night: <b>★ Operative</b> for each Game Night game you finish (a loss or a tie counts too), <b>★ Local Hero</b> for each win as a Local, <b>★ Master Spy</b> for each win as a spy, and <b>★ Double Agent</b> for each night you win at least once on each side. You wear one with its count, like ★ Operative ×12. They stay with the account that earned them: they can't be traded, sold or given to anyone. Titles from the beta's Game Nights became counts on these titles.${launch ? '' : ' The ★ titles stay through the reset before launch.'}`,
+    },
+    intercepts: {
+      title: 'Game Night Intercepts',
+      /** <link>: the Terms of Service. */
+      text: "In <b>Compete</b>, on the <b>Game Night</b> tab, Game Night Intel buys Game Night Intercepts: <b>Tier 1</b> for 400, <b>Tier 2</b> for 800, <b>Tier 3</b> for 1,600 and <b>Tier 4</b> for 3,200. Each one opens into one item of Game Night's own set, After Hours: Tier 1 any rarity, Tier 2 Uncommon or better, Tier 3 Rare or better, Tier 4 Epic or better with a chance of a Unique. The app shows the exact rarity odds (under <b>What's inside</b>) before you buy or open one; it shows the odds only, not a list of the items. Once bought, a Game Night Intercept and the item it opens into work like any Intercept you earn, as our <link>Terms of Service</link> (section 9) describe. A spare copy of any After Hours item, however you got it (opened, bought or traded), shreds for Game Night Intel (not regular Intel), at the amount the app shows (never your first copy of an item; a Unique never shreds). Game Night tables are Play Online tables, so a win there also counts toward your Intercepts like any Play Online win, and your first game of the day there gives your daily Intercept.",
+    },
+    /** The odds, published with LIVE.oddsPublic1120: change them with the server's odds, the same day. */
+    odds: {
+      title: 'Game Night Intercept odds',
+      intro: 'The chance of each rarity when you open a Game Night Intercept:',
+      /** Tiers 1 to 4, in this order. */
+      tiers: [
+        '<b>Tier 1</b>: Common 63%, Uncommon 25%, Rare 9%, Epic 2.2%, Mythic 0.7%, Legendary 0.1%.',
+        '<b>Tier 2</b>: Uncommon 62%, Rare 31%, Epic 5%, Mythic 1.7%, Legendary 0.3%.',
+        '<b>Tier 3</b>: Rare 45%, Epic 33%, Mythic 17.7%, Legendary 4.3%. No Unique.',
+        '<b>Tier 4</b>: Epic 58.8%, Mythic 32%, Legendary 7.5%, Unique 1.7%. The Unique is only in Tier 4.',
+      ],
+      /** <link>: the Transparency page. */
+      text: "Which item of a rarity you get is random, and every item of that rarity in After Hours is equally likely. After Hours has one Legendary, Blackout, so a Unique from a Game Night Intercept is always a Unique Blackout. Its four details (its light, colour, eyes and exit) each come from a number drawn at random when it's made: each is one of ten, all equally likely, and about 1 Unique Blackout in 100 is the Eclipse (its light, eyes and exit match). No membership, purchase or anything else changes these odds. The app always shows the odds in use, with the date they last changed; if we change them, we update this page the same day and list the change on our <link>Transparency</link> page.",
+    },
+    changes: {
+      title: 'Changes',
+      /** <link>: the Terms of Service. */
+      text: 'We may change, move or cancel a Game Night, or change what it pays, at any time; the app always shows the current night and what it pays. We may also end a night early or stop seating new players; the app shows it when we do. If a reward is given by mistake or earned against these rules, we may take it back. If anything goes wrong during a night (for example, a server problem), we decide fairly what counts. These rules are part of our <link>Terms of Service</link>.',
+    },
+    runs: {
+      title: 'Who runs Game Night',
+      text: 'Game Night is run by SpySocial alone. <b>Apple and Google are not sponsors</b> and are not involved in any way.',
+    },
+    questions: {
+      title: 'Questions',
+      text: 'Email <email/> with any question about Game Night or its rewards.',
+    },
+  },
+
   /** The Safety page, for teens and for parents and carers. */
   safety: {
     title: 'Safety at SpySocial',
