@@ -29,7 +29,7 @@ const ptBR: ArchiveStrings = {
         { n: '1º dígito', what: 'A variante', text: 'A família: a raça do Gato espião, o modelo do Avião de papel, o fecho do Diamante Negro.' },
         { n: '2º dígito', what: 'A cor', text: 'Uma entre dez cores com nome, de Rubi a Prata, aplicada no item inteiro.' },
         { n: '3º e 4º', what: 'Os detalhes', text: 'Os toques próprios do item: o que o gato usa no pescoço e na cabeça, a bolsa e a porta da caixa-forte de O Golpe.' },
-        { n: 'O resto', what: 'O tom exato', text: 'Os dígitos depois do quarto ajustam o tom da cor, então duas cópias de um item nunca são iguais.' },
+        { n: 'O resto', what: 'O tom exato', text: 'Os dígitos restantes ajustam o tom exato, então duas cópias de um item nunca são iguais.' },
       ],
       pattern: 'E ainda uma semente de padrão de 0 a 999 para a gravação, e o número dele para o codinome.',
       example: 'Exemplo',

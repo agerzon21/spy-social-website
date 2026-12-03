@@ -29,7 +29,7 @@ const es: ArchiveStrings = {
         { n: '1.er dígito', what: 'La variante', text: 'Su familia: la raza del Gato espía, el modelo del Avión de papel, el broche del Diamante Negro.' },
         { n: '2.º dígito', what: 'El color', text: 'Uno de diez colores con nombre, de Rubí a Plata, que pinta todo el objeto.' },
         { n: '3.º y 4.º', what: 'Sus detalles', text: 'Los toques propios del objeto: lo que el gato lleva al cuello y en la cabeza, la bolsa y la puerta de la cámara de El Golpe.' },
-        { n: 'El resto', what: 'Su tono exacto', text: 'Los dígitos a partir del quinto matizan el color, así que nunca hay dos copias iguales de un objeto.' },
+        { n: 'El resto', what: 'Su tono exacto', text: 'Los dígitos restantes afinan el tono exacto, así que nunca hay dos copias iguales de un objeto.' },
       ],
       pattern: 'Además, una semilla de patrón del 0 al 999 para el grabado, y su número para el nombre en clave.',
       example: 'Ejemplo',
