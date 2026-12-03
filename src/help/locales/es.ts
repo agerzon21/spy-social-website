@@ -29,7 +29,7 @@ const es: HelpText = {
           id: 'from-a-video',
           q: "Vengo de un vídeo. ¿Qué es SpySocial?",
           a: [
-            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre; después llegará con la versión para PC.",
+            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. " + (o.browserOpen ? "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre; después llegará con la versión para PC." : "Jugar en el navegador en play.spysocial.app es solo para los probadores y creadores que invitamos; se abrirá a todos más adelante, con la versión para PC."),
           ],
         },
         {
@@ -307,7 +307,7 @@ const es: HelpText = {
           q: "¿Puedo jugar a SpySocial en un ordenador?",
           a: [
             "Puedes iniciar sesión en play.spysocial.app con la cuenta que creaste en la app. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
-            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
+            o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : o.browserOpen ? "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos." : "Jugar en el navegador en play.spysocial.app es solo para los probadores y creadores que invitamos. Se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
             "¿Aún no tienes cuenta? Descarga la app desde la App Store o Google Play y créala allí.",
           ],
         },

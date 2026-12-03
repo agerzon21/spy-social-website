@@ -29,7 +29,7 @@ const ptBR: HelpText = {
           id: 'from-a-video',
           q: "Vim de um vídeo. O que é SpySocial?",
           a: [
-            "SpySocial é um jogo de festa grátis de dedução social para 3 a 21 jogadores, no iPhone e no Android. Baixe na App Store ou no Google Play, crie uma conta e jogue com amigos em uma sala privada ou online. Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro; depois chega com a versão para PC.",
+            "SpySocial é um jogo de festa grátis de dedução social para 3 a 21 jogadores, no iPhone e no Android. Baixe na App Store ou no Google Play, crie uma conta e jogue com amigos em uma sala privada ou online. " + (o.browserOpen ? "Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro; depois chega com a versão para PC." : "Jogar no navegador em play.spysocial.app é só para testadores e criadores que convidamos; abre para todos mais tarde, com a versão para PC."),
           ],
         },
         {
@@ -307,7 +307,7 @@ const ptBR: HelpText = {
           q: "Posso jogar SpySocial no computador?",
           a: [
             "Você pode entrar em play.spysocial.app com a conta que criou no app. Lá você vê seu agente, seu Cofre, o Mercado Negro e suas trocas.",
-            o.browserPlay ? "Salas, Jogar online e a Noite de Jogos também funcionam no navegador." : "Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro, às 00h00 ET. Depois disso, fica aberto só a testadores e criadores que convidamos, e abre para todos mais tarde, com a versão para PC; avisaremos.",
+            o.browserPlay ? "Salas, Jogar online e a Noite de Jogos também funcionam no navegador." : o.browserOpen ? "Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro, às 00h00 ET. Depois disso, fica aberto só a testadores e criadores que convidamos, e abre para todos mais tarde, com a versão para PC; avisaremos." : "Jogar no navegador em play.spysocial.app é só para testadores e criadores que convidamos. Abre para todos mais tarde, com a versão para PC; avisaremos.",
             "Ainda não tem conta? Baixe o app na App Store ou no Google Play e crie a sua lá.",
           ],
         },

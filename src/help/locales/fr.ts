@@ -25,7 +25,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'from-a-video',
         q: "Je viens d'une vidéo. C'est quoi, SpySocial ?",
         a: [
-          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre ; ensuite il reviendra avec la version PC.",
+          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. " + (o.browserOpen ? "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre ; ensuite il reviendra avec la version PC." : "Jouer dans le navigateur sur play.spysocial.app est réservé aux testeurs et aux créateurs que nous invitons ; il s'ouvrira à tous plus tard, avec la version PC."),
         ],
       },
       {
@@ -305,7 +305,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Puis-je jouer à SpySocial sur ordinateur ?",
         a: [
           "Tu peux te connecter sur play.spysocial.app avec le compte que tu as créé dans l'appli. Tu y retrouves ton agent, ton Coffre, le Marché noir et tes échanges.",
-          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre à 00 h 00 (heure de l'Est). Ensuite, il ne sera ouvert qu'aux testeurs et aux créateurs que nous invitons, puis à tous plus tard, avec la version PC ; nous l'annoncerons.",
+          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : o.browserOpen ? "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre à 00 h 00 (heure de l'Est). Ensuite, il ne sera ouvert qu'aux testeurs et aux créateurs que nous invitons, puis à tous plus tard, avec la version PC ; nous l'annoncerons." : "Jouer dans le navigateur sur play.spysocial.app est réservé aux testeurs et aux créateurs que nous invitons. Il s'ouvrira à tous plus tard, avec la version PC ; nous l'annoncerons.",
           "Pas encore de compte ? Télécharge l'appli sur l'App Store ou Google Play et crée-le là.",
         ],
       },
