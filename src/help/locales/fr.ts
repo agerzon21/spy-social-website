@@ -485,7 +485,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Tu échanges avec tes amis, dans l'appli ou sur play.spysocial.app une fois connecté. Il te faut un compte d'au moins 7 jours, un e-mail confirmé et 3 parties comptées (des parties terminées qui ont duré au moins 2 minutes et comptent dans tes stats, avec au moins 2 autres comptes sauvegardés sur d'autres téléphones).",
           "Les 7 jours comptent à partir de la sauvegarde du compte : le temps passé en invité ne compte pas.",
-            ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation du jeudi 3 décembre.']),
+            ...(o.launch ? [] : ['Les échanges sont désactivés jusqu’à la réinitialisation du vendredi 4 décembre.']),
           ...(o.launch ? ["Les testeurs qui ont joué 3 parties comptées pendant le test bêta n’ont pas besoin de 3 autres."] : ["Les testeurs qui jouent 3 parties comptées pendant le test bêta n’en auront pas besoin de 3 autres après le lancement."]),
           "Chaque côté propose jusqu'à 10 objets, et les deux confirment avant l'échange. Les gros échanges demandent un code envoyé par e-mail.",
           ...(o.interceptsInTrades ? ['Les adultes peuvent aussi mettre des interceptions non ouvertes dans un échange : choisis combien de chaque niveau. Chacune compte pour un des 10 objets.'] : []),
@@ -748,7 +748,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'shops-closed',
             q: 'Pourquoi les boutiques sont-elles fermées ?',
             a: [
-              "Le jeudi 3 décembre, les boutiques ferment pour la réinitialisation. L'appli affiche <b>Les boutiques sont fermées pendant la réinitialisation de l'économie</b>.",
+              "Le vendredi 4 décembre, les boutiques ferment pour la réinitialisation. L'appli affiche <b>Les boutiques sont fermées pendant la réinitialisation de l'économie</b>.",
               'Elles rouvrent dès la fin de la réinitialisation, environ 2 heures après leur fermeture.',
             ],
           },
@@ -819,7 +819,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             q: "L'appli dit que tout sera réinitialisé avant le lancement. Ça veut dire quoi ?",
             a: [
               "Tu joues en accès anticipé, pendant que SpySocial est encore en cours de finalisation. Lors de la réinitialisation du lancement, l'économie repart de zéro : l'Intel passe à 0 et ta série repart, toutes les interceptions et leurs objets sont effacés (ceux offerts ou obtenus par code aussi), les échanges en cours et les annonces du Marché noir sont annulés, et les numéros de collection repartent de zéro.",
-              "<b>Quand ?</b> L’Intel et les objets sont réinitialisés le jeudi 3 décembre.",
+              "<b>Quand ?</b> L’Intel et les objets sont réinitialisés le vendredi 4 décembre.",
               "Tu gardes ton compte, tes amis et tes packs, ton XP et ton niveau, tes succès, tes stats, tes notes des parties d'entraînement, tout ce que tu as acheté sur un store (statut de membre et achats compris) ainsi que les cadeaux et titres de créateurs. Les testeurs gardent le <b>Pin bêta</b> et leurs titres de testeur.",
               ...(o.gnRewards ? [o.gnTiers4 ? `Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné en jouant, même si tu l'as dépensé. Celui obtenu en déchiquetant n'est pas rendu.` : "Tes titres ★ de Soirée jeux restent, et tu récupères tout l'Intel de Soirée jeux que tu as gagné, même si tu l'as dépensé."] : []),
               `Le temps de membre offert pour le test prend fin à la réinitialisation. ${o.purchases ? '' : 'Les formules membre ouvrent à la vente au lancement complet. '}Les testeurs qui ont joué une partie avec d'autres reçoivent un mois de membre en remerciement : voir « Où sont mes récompenses de la bêta ? ».`,
