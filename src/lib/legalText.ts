@@ -47,8 +47,8 @@ export const deletedSummary = (): string =>
       : null,
     PRIVACY.creatorCodes ? 'the link between your account and the creator code and reward codes you entered' : null,
     PRIVACY.banTombstone
-      ? 'the players you blocked, and the warnings, mutes and bans on your account (apart from the short record below)'
-      : 'the players you blocked, and the warnings, mutes and bans on your account',
+      ? `the players you blocked, and the warnings, ${PRIVACY.policyBanTiers ? 'pauses' : 'mutes'} and bans on your account (apart from the short record below)`
+      : `the players you blocked, and the warnings, ${PRIVACY.policyBanTiers ? 'pauses' : 'mutes'} and bans on your account`,
     'your settings and the answers you gave the app (such as your birth year)',
     PRIVACY.notifications ? "your devices' push addresses" : null,
     PRIVACY.practiceReportLog ? 'the practice games you sent with Report a Problem' : null,

@@ -538,9 +538,17 @@ const Terms: React.FC = () => {
       <Bullets>
         <li>remove or hide your content, or change your name{photos ? ' or remove your photo' : ''}</li>
         <li>give you a warning</li>
-        <li>mute your chat for a while</li>
-        <li>pause you from public rooms and events for a while</li>
+        {!LIVE.policyBanTiers && <li>mute your chat for a while</li>}
+        <li>
+          pause you from public rooms and events{LIVE.policyBanTiers ? ' (Play Online) for 1 to 30 days' : ' for a while'}
+        </li>
         <li>ban your account</li>
+        {LIVE.policyBanTiers && (
+          <li>
+            for serious or repeated breaches, also ban new accounts made on the devices that account used, and hold new
+            accounts on its home connection for up to 3 days until we've checked them
+          </li>
+        )}
         <li>remove you from a room or end a game</li>
         {LIVE.customPacks && (
           <li>
@@ -559,6 +567,9 @@ const Terms: React.FC = () => {
           : ''}{' '}
         Don't create a new account to get around a
         penalty; we may ban that account too.
+        {LIVE.policyBanTiers
+          ? " Penalties get stricter if they keep happening: usually a warning, then pauses that get longer, then a ban, and for serious or repeated breaches a ban that also covers the devices and connections the account used. A penalty follows the person: a new account with the same email address or Apple or Google sign-in gets it too, a new account on a banned account's device is banned, and one on its home connection may wait up to 3 days for our review, or be refused. Accounts that already existed are never touched, and a shared device or connection (a family tablet, a school, a cafe, a VPN) only alerts our team. You can appeal each of these (see Appeals below); if we got it wrong, we undo it."
+          : ''}
       </P>
       {LIVE.volunteerModerators && (
         <>
@@ -566,7 +577,7 @@ const Terms: React.FC = () => {
           <P>
             Some of these decisions may be made by community moderators: trusted adult players who volunteer to help
             us, have agreed in writing to keep what they see confidential, and act under our supervision. A community
-            moderator may act on reports and on what they see in Play Online rooms: warn a player, mute their chat,
+            moderator may act on reports and on what they see in Play Online rooms: warn a player,{LIVE.policyBanTiers ? '' : ' mute their chat,'}
             pause them from public rooms and events for up to 7 days, or remove them from a Play Online table.
             {LIVE.moderatorRoomActions
               ? ' With our permission, a moderator may also remove a reported message, watch a Game Night table and help at it, end a Game Night game or the night itself (each with a written reason), and approve or reject Community Packs waiting for review.'

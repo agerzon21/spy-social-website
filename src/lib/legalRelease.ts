@@ -1351,6 +1351,19 @@ export const LIVE = {
    */
   banTombstone: false,
   /**
+   * Ban tiers (policy-bantiers-0106; owner pick B, strict, Reddit-like; Mute dropped). Turns on, in one go: Terms' "What we can do"
+   * (no "mute your chat"; a Pause is 1 to 30 days; for serious or repeated breaches we also ban new accounts on the devices
+   * that account used and hold new accounts on its home connection for up to 3 days), the sentence that a penalty follows
+   * the person, "mute their chat" dropped from the community moderators' powers; Privacy's Safety Information, reputation
+   * and legal-basis lines (no "mutes"), the IP Address item's paragraph on the device and connection codes of a banned
+   * account, one Data Retention sentence, and AfterDeletion's / deletedSummary's "mute". Both Last Updated dates go to
+   * BAN_TIERS_DAY. POLICY FIRST: flip it and deploy the site on Jan 5-6, 2027, BEFORE ENABLE_20270101001710 -v option=B
+   * (connection capture starts at the enable). A server switch for every app version at once: set in LIVE, never in PRIVACY_AHEAD.
+   * Off again if tiers B is rolled back. (The owner's one-game live mute and old mute rows still exist: the text that
+   * names them stays as it is.)
+   */
+  policyBanTiers: false,
+  /**
    * Passwordless sign-in (app repo feat/email-code-signin): passwords go away; a saved account with an email signs in
    * with a one-time code we email (Apple / Google sign-in unchanged). Turns the password lines into code lines:
    * deletedSummary's first item, Privacy's Rate Limits, Data Retention's and AfterDeletionList's security-log
@@ -2829,9 +2842,13 @@ export const BROWSER_LIST_1123_DAY = 'November 23, 2026'
 
 /** auto-suspend-1128: LIVE.autoSuspend1128's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). Before step B goes live. */
 export const AUTO_SUSPEND_1128_DAY = 'November 30, 2026'
+/** policy-bantiers-0106: LIVE.policyBanTiers's day in both Last Updated dates: the day the site goes up with it on (Jan 5-6, before the tiers B enable). */
+export const BAN_TIERS_DAY = 'January 6, 2027'
 
 export const LEGAL_LAST_UPDATED: string = latestOf(sinceLlc(
-  LIVE.tournaments
+  LIVE.policyBanTiers
+  ? BAN_TIERS_DAY // ban tiers: the ladder without Mute, the device and connection ban (policy-bantiers-0106)
+  : LIVE.tournaments
   ? 'December 4, 2026' // tournaments' Terms section: set to the day the site goes up with it on
   : LIVE.intelZero1117
     ? INTEL_ZERO_1117_DAY // Terms 9's Intel: every account's Intel to 0 right before launch, Game Night Intel earned given back (intel-zero-1117, D1 zero)
@@ -2966,7 +2983,9 @@ export const SENTRY_SESSIONS_1119_DAY = 'November 19, 2026'
 export const IDLE_LINE_1124_DAY = 'November 24, 2026'
 
 export const PRIVACY_LAST_UPDATED: string = latestOf(sinceLlc(
-  LIVE.tournaments
+  LIVE.policyBanTiers
+  ? BAN_TIERS_DAY // IP Address: the device and connection codes of a banned account; no mutes (policy-bantiers-0106)
+  : LIVE.tournaments
   ? 'December 4, 2026' // the Tournaments item: set to the day the site goes up with it on
   : LIVE.bonusByPayPal1122
     ? BONUS_BY_PAYPAL_DAY // Test Versions: the one $50 bonus is sent by PayPal, not a gift card (policy-sync-1122, owner pick Nov 22)

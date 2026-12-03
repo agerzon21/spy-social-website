@@ -63,7 +63,7 @@ export const AfterDeletionList = ({ onDeletePage }: { onDeletePage?: boolean } =
     )}
     {PRIVACY.banTombstone && (
       <li>
-        If your account had a ban, pause or mute that was still running, or a warning or other sanction from the last 90
+        If your account had a ban, {PRIVACY.policyBanTiers ? 'pause or older chat mute' : 'pause or mute'} that was still running, or a warning or other sanction from the last 90
         days, we keep a short record of each: what it was, the rule it was for (as a category, not our notes), when it
         started and ends, and a coded fingerprint of each way you signed in (your email address once confirmed, and your
         Apple or Google account ID). The fingerprint is made with a secret key that only our server holds: it can't be
