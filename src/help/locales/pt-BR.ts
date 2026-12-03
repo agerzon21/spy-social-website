@@ -1026,7 +1026,7 @@ const ptBR: HelpText = {
           q: 'Não consigo entrar',
           a: [
             ...(o.passwordless ? ['Você pode entrar com Apple, com Google ou com um código de 6 dígitos que mandamos por e-mail. Não há mais senhas: se o app ainda pedir uma, atualize-o na App Store ou no Google Play.'] : []),
-            "Na tela de boas-vindas, toque em <b>Already have an account? Log in</b> e entre do mesmo jeito de antes.",
+            "Na tela de boas-vindas, toque em <b>Já tem conta? Entrar</b> e entre do mesmo jeito de antes.",
             'Entre do mesmo jeito de antes. Outro e-mail, ou o Ocultar Meu E-mail da Apple, abre uma conta nova e vazia no lugar da sua.',
             'Se o app abrir na tela de login com <b>Sua sessão neste dispositivo foi encerrada</b>, encerramos seu login ali do nosso lado, geralmente porque a conta foi desconectada de todos os aparelhos. Entre de novo do mesmo jeito: seu progresso está salvo. Uma conta de visitante não consegue entrar de novo.',
             'Se o app disser “Esta conta não pode entrar”, escreva para <email/> pelo e-mail da conta, e nós verificamos.',

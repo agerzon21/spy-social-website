@@ -1026,7 +1026,7 @@ const id: HelpText = {
           q: 'Aku tidak bisa masuk',
           a: [
             ...(o.passwordless ? ['Kamu bisa masuk dengan Apple, Google, atau kode 6 digit yang kami kirim lewat email. Sekarang tidak ada kata sandi lagi: kalau aplikasi masih memintanya, perbarui di App Store atau Google Play.'] : []),
-            "Di layar sambutan, ketuk <b>Already have an account? Log in</b>, lalu masuk dengan cara yang sama seperti sebelumnya.",
+            "Di layar sambutan, ketuk <b>Sudah punya akun? Masuk</b>, lalu masuk dengan cara yang sama seperti sebelumnya.",
             'Masuklah dengan cara yang sama seperti dulu. Email lain, atau Sembunyikan Email Saya dari Apple, membuka akun baru yang kosong, bukan akunmu.',
             'Jika aplikasi terbuka di layar Masuk dengan <b>Sesimu di Perangkat Ini Telah Berakhir</b>, sesimu di sana diakhiri dari pihak kami, biasanya karena akun itu dikeluarkan dari semua perangkat. Masuk lagi dengan cara yang sama: progresmu tersimpan. Akun tamu tidak bisa masuk lagi.',
             'Kalau aplikasi menulis “Akun ini tidak bisa masuk”, email ke <email/> dari alamat akun itu dan kami akan memeriksanya.',

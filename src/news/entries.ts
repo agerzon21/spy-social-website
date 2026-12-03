@@ -65,6 +65,38 @@ export const NEWS: NewsEntry[] = [
         title: 'Обновление приложения: новый экран приветствия и более плавные обновления',
         body: 'Новый экран приветствия даёт новым и возвращающимся игрокам отдельный вход, а при регистрации имя пользователя проверяется прямо при вводе. Когда обновление готово, появляется окно с кнопкой «Обновить сейчас», а в настройках — строка «У вас последняя версия». Перед первой онлайн-игрой нужно пройти короткое обучение, а в обучении Spy Sketch появились две новые подсказки про инструменты. Короткие подсказки в Тайнике объясняют, что такое перехваты и «Улучшение». Веб-версия тоже получила новый экран приветствия.',
       },
+      es: {
+        title: 'Actualización de la app: nueva pantalla de bienvenida y actualizaciones más fluidas',
+        body: 'Una nueva pantalla de bienvenida da a los jugadores nuevos y a los que vuelven su propia entrada, y el registro ahora comprueba tu nombre de usuario mientras escribes. Cuando hay una actualización lista, una ventana ofrece Actualizar ahora, y Ajustes muestra “Tienes la última versión”. Antes de tu primera partida en línea juegas un tutorial corto, y el tutorial de Spy Sketch tiene dos consejos nuevos sobre las herramientas. Consejos breves en la Bóveda explican las intercepciones y el canje. La versión web también tiene la nueva pantalla de bienvenida.',
+      },
+      fr: {
+        title: 'Mise à jour de l’app : nouvel écran de bienvenue et mises à jour plus fluides',
+        body: 'Un nouvel écran de bienvenue donne aux nouveaux joueurs et à ceux qui reviennent leur propre entrée, et l’inscription vérifie maintenant ton nom d’utilisateur pendant que tu le tapes. Quand une mise à jour est prête, une fenêtre propose Mettre à jour, et Réglages affiche « Ton appli est à jour ». Avant ta première partie en ligne, tu joues un court tutoriel, et le tutoriel de Spy Sketch a deux nouvelles astuces sur les outils. De courtes astuces dans le Coffre expliquent les interceptions et la fusion. La version web a aussi le nouvel écran de bienvenue.',
+      },
+      'pt-BR': {
+        title: 'Atualização do app: nova tela de boas-vindas e atualizações mais suaves',
+        body: 'Uma nova tela de boas-vindas dá a quem chega e a quem volta uma entrada própria, e o cadastro agora confere seu nome de usuário enquanto você digita. Quando uma atualização está pronta, uma janela oferece Atualizar agora, e Configurações mostra “Você está com a versão mais recente”. Antes da sua primeira partida online você joga um tutorial curto, e o tutorial do Spy Sketch ganhou duas dicas novas sobre as ferramentas. Dicas curtas no Cofre explicam as interceptações e a fusão. A versão web também tem a nova tela de boas-vindas.',
+      },
+      id: {
+        title: 'Pembaruan aplikasi: layar sambutan baru dan pembaruan yang lebih mulus',
+        body: 'Layar sambutan baru memberi pemain baru dan pemain yang kembali pintu masuk masing-masing, dan pendaftaran sekarang memeriksa nama penggunamu saat kamu mengetik. Saat pembaruan siap, jendela pop-up menawarkan Perbarui sekarang, dan Pengaturan menampilkan “Aplikasimu sudah versi terbaru”. Sebelum permainan online pertamamu, kamu memainkan tutorial singkat, dan tutorial Spy Sketch punya dua tips alat baru. Tips singkat di Brankas menjelaskan sadapan dan tukar tambah. Versi web juga punya layar sambutan baru.',
+      },
+      'zh-Hans': {
+        title: '应用更新：全新欢迎界面，更新更顺畅',
+        body: '全新的欢迎界面为新玩家和回归玩家各自准备了入口，注册时也会在你输入的同时检查用户名。有更新可用时，会弹出“立即更新”的提示，设置里会显示“已是最新版本”。第一次在线对局前，你会先玩一个简短的教程；Spy Sketch 教程新增了两条工具提示。宝库里的简短提示会解释密函和合成升级。网页版也换上了新的欢迎界面。',
+      },
+      hi: {
+        title: 'ऐप अपडेट: नई वेलकम स्क्रीन और आसान अपडेट',
+        body: 'नई वेलकम स्क्रीन नए और लौटने वाले खिलाड़ियों को अपना-अपना रास्ता देती है, और साइन-अप अब टाइप करते समय ही आपका यूज़रनेम जाँचता है। अपडेट तैयार होने पर एक पॉप-अप “अभी अपडेट करें” दिखाता है, और सेटिंग्स में “आपका ऐप अप-टू-डेट है” दिखता है। पहले ऑनलाइन गेम से पहले आप एक छोटा ट्यूटोरियल खेलते हैं, और Spy Sketch ट्यूटोरियल में टूल के दो नए टिप हैं। तिजोरी में छोटे टिप इंटरसेप्ट और ट्रेड-अप समझाते हैं। वेब वर्ज़न में भी नई वेलकम स्क्रीन है।',
+      },
+      ar: {
+        title: 'تحديث التطبيق: شاشة ترحيب جديدة وتحديثات أسلس',
+        body: 'تمنح شاشة الترحيب الجديدة اللاعبين الجدد والعائدين مدخلًا خاصًا بكل منهم، ويتحقق التسجيل الآن من اسم المستخدم أثناء الكتابة. عندما يجهز تحديث، تعرض نافذة منبثقة «التحديث الآن»، وتُظهر الإعدادات «لديكم أحدث إصدار». قبل أول لعبة عبر الإنترنت تلعبون درسًا تعليميًا قصيرًا، وفي الدرس التعليمي لـ Spy Sketch نصيحتان جديدتان عن الأدوات. وتشرح نصائح قصيرة في الخزنة الملفات والمقايضة. ونسخة الويب فيها شاشة الترحيب الجديدة أيضًا.',
+      },
+      bn: {
+        title: 'অ্যাপ আপডেট: নতুন ওয়েলকাম স্ক্রিন আর আরও মসৃণ আপডেট',
+        body: 'নতুন ওয়েলকাম স্ক্রিন নতুন আর ফিরে আসা খেলোয়াড়দের আলাদা পথ দেয়, আর সাইন-আপ এখন টাইপ করার সময়ই আপনার ইউজারনেম যাচাই করে। আপডেট তৈরি হলে একটি পপ-আপ “এখনই আপডেট করুন” দেখায়, আর সেটিংসে দেখা যায় “আপনার অ্যাপ আপ-টু-ডেট আছে”। প্রথম অনলাইন গেমের আগে আপনি একটি ছোট টিউটোরিয়াল খেলেন, আর Spy Sketch টিউটোরিয়ালে টুলের দুটি নতুন টিপ আছে। ভল্টের ছোট টিপগুলো ইন্টারসেপ্ট আর ট্রেড-আপ বোঝায়। ওয়েব ভার্সনেও নতুন ওয়েলকাম স্ক্রিন আছে।',
+      },
     },
   },
   {
@@ -79,6 +111,38 @@ export const NEWS: NewsEntry[] = [
       ru: {
         title: 'Тренировочные игры входят в подписку',
         body: 'Тренировочные игры теперь входят в каждую подписку. Оттачивайте навыки когда угодно.',
+      },
+      es: {
+        title: 'Las partidas de práctica vienen con la membresía',
+        body: 'Las partidas de práctica ahora están incluidas en todas las membresías. Entrena tus habilidades cuando quieras.',
+      },
+      fr: {
+        title: 'Les parties d’entraînement viennent avec le statut de membre',
+        body: 'Les parties d’entraînement sont maintenant incluses avec chaque statut de membre. Entraîne-toi quand tu veux.',
+      },
+      'pt-BR': {
+        title: 'As partidas de treino vêm com o plano de membro',
+        body: 'As partidas de treino agora estão incluídas em todos os planos de membro. Treine suas habilidades quando quiser.',
+      },
+      id: {
+        title: 'Permainan Latihan kini termasuk dalam keanggotaan',
+        body: 'Permainan Latihan sekarang termasuk dalam setiap keanggotaan. Latih kemampuanmu kapan saja.',
+      },
+      'zh-Hans': {
+        title: '练习赛现已包含在会员中',
+        body: '练习赛现已包含在所有会员方案中。随时都能练练手。',
+      },
+      hi: {
+        title: 'प्रैक्टिस गेम अब मेंबरशिप के साथ',
+        body: 'प्रैक्टिस गेम अब हर मेंबरशिप में शामिल हैं। जब चाहें, अपना हुनर निखारें।',
+      },
+      ar: {
+        title: 'ألعاب التدريب مع العضوية',
+        body: 'أصبحت ألعاب التدريب مشمولة في كل عضوية. درّبوا مهاراتكم متى شئتم.',
+      },
+      bn: {
+        title: 'প্র্যাকটিস গেম এখন সদস্যপদের সঙ্গে',
+        body: 'প্র্যাকটিস গেম এখন প্রতিটি সদস্যপদে অন্তর্ভুক্ত। যখন খুশি নিজের দক্ষতা ঝালিয়ে নিন।',
       },
     },
   },
@@ -122,7 +186,7 @@ export const NEWS: NewsEntry[] = [
       },
       ru: {
         title: 'Обновления этой недели',
-        body: 'На этой неделе приложение получило несколько небольших обновлений. Они приходят сами: нажмите «Обновить сейчас», когда приложение предложит, или полосу обновления на главном экране.',
+        body: 'На этой неделе приложение получило несколько небольших обновлений. Они приходят сами: нажмите «Обновить сейчас», когда приложение предложит, или на полосу обновления на главном экране.',
         points: [
           'Окно «Пора обновиться» теперь ждёт конца игры, обучения или тренировочной игры, так что обновление не прервёт раунд.',
           'Пока обновление ждёт установки, онлайн-игра закрыта, а понятная полоса обновления на главном экране ведёт прямо к нему.', // S14
@@ -520,6 +584,38 @@ export const NEWS: NewsEntry[] = [
       ru: {
         title: 'Большое обновление приложения',
         body: 'Новый главный экран, свежий вид «Соревнований» и меню, более красивое раскрытие ролей и аккуратная шапка Spy Talk. «Игровой вечер», «Тайник», «Чёрный рынок» и обмены тоже стали лучше, а тренировочные игры теперь гораздо ближе к настоящей игре. Обновление приходит само: закройте и снова откройте приложение.',
+      },
+      es: {
+        title: 'Una gran actualización de la app',
+        body: 'Una pantalla de Inicio renovada, un nuevo aspecto para Competir y los menús, revelaciones de rol más vistosas y una cabecera de Spy Talk más ordenada. La Noche de Juegos, la Bóveda, el Mercado Negro y los intercambios también se pulieron, y las partidas de práctica ahora se parecen mucho más a una partida real. Llega sola: cierra la app y vuelve a abrirla.',
+      },
+      fr: {
+        title: 'Une grosse mise à jour de l’app',
+        body: 'Un nouvel accueil, un nouveau look pour Compétition et les menus, des révélations de rôle plus belles et un en-tête de Spy Talk plus net. La Soirée jeux, le Coffre, le Marché noir et les échanges ont aussi été peaufinés, et les parties d’entraînement ressemblent maintenant beaucoup plus à une vraie partie. Elle arrive toute seule : ferme l’app et rouvre-la.',
+      },
+      'pt-BR': {
+        title: 'Uma grande atualização do app',
+        body: 'Uma tela de Início renovada, um visual novo para Competir e os menus, revelações de papel mais bonitas e um cabeçalho do Spy Talk mais organizado. Noite de Jogos, Cofre, Mercado Negro e trocas também foram refinados, e as partidas de treino agora ficam muito mais parecidas com uma partida de verdade. Ela chega sozinha: feche e abra o app de novo.',
+      },
+      id: {
+        title: 'Pembaruan besar untuk aplikasi',
+        body: 'Beranda yang segar, tampilan baru untuk Kompetisi dan menu, pengungkapan peran yang lebih keren, dan header Spy Talk yang lebih rapi. Malam Permainan, Brankas, Pasar Gelap, dan perdagangan juga dipoles, dan Permainan Latihan sekarang jauh lebih mirip permainan sungguhan. Pembaruan datang sendiri: tutup aplikasi lalu buka lagi.',
+      },
+      'zh-Hans': {
+        title: '应用大更新',
+        body: '全新的主页、竞技和菜单的新外观、更好看的身份揭晓，以及更整洁的 Spy Talk 顶栏。游戏之夜、宝库、黑市和交易也都经过打磨，练习赛现在也更接近真实对局。更新会自动到来：关闭应用后重新打开即可。',
+      },
+      hi: {
+        title: 'ऐप का बड़ा अपडेट',
+        body: 'नई होम स्क्रीन, मुकाबला और मेन्यू का नया लुक, बेहतर रोल रिवील, और Spy Talk का ज़्यादा साफ़ हेडर। गेम नाइट, तिजोरी, काला बाज़ार और ट्रेड भी निखारे गए हैं, और प्रैक्टिस गेम अब असली गेम के काफ़ी क़रीब हैं। यह अपने आप आता है: ऐप बंद करके फिर से खोलें।',
+      },
+      ar: {
+        title: 'تحديث كبير للتطبيق',
+        body: 'شاشة رئيسية جديدة، ومظهر جديد للمنافسة والقوائم، وكشف أجمل للأدوار، وترويسة أرتب لـ Spy Talk. ونالت ليلة الألعاب والخزنة والسوق السوداء والمبادلات تحسينات أيضًا، وصارت ألعاب التدريب أقرب بكثير إلى اللعب الحقيقي. يصل التحديث تلقائيًا: أغلقوا التطبيق ثم افتحوه من جديد.',
+      },
+      bn: {
+        title: 'অ্যাপের বড় আপডেট',
+        body: 'নতুন হোম স্ক্রিন, প্রতিযোগিতা আর মেনুর নতুন চেহারা, আরও সুন্দর রোল প্রকাশ, আর আরও গোছানো Spy Talk হেডার। গেম নাইট, ভল্ট, কালোবাজার আর ট্রেডও আরও ভালো হয়েছে, আর প্র্যাকটিস গেম এখন আসল গেমের অনেক কাছাকাছি। এটি নিজে থেকেই আসে: অ্যাপ বন্ধ করে আবার খুলুন।',
       },
     },
   },

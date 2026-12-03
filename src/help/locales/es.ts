@@ -1026,7 +1026,7 @@ const es: HelpText = {
           q: 'No puedo iniciar sesión',
           a: [
             ...(o.passwordless ? ['Puedes iniciar sesión con Apple, con Google o con un código de 6 dígitos que te enviamos por correo. Ya no hay contraseñas: si la app aún te pide una, actualízala en el App Store o Google Play.'] : []),
-            "En la pantalla de bienvenida, toca <b>Already have an account? Log in</b> e inicia sesión como antes.",
+            "En la pantalla de bienvenida, toca <b>¿Ya tienes cuenta? Inicia sesión</b> e inicia sesión como antes.",
             'Entra de la misma forma que antes. Otro correo, o Ocultar mi correo de Apple, abre una cuenta nueva y vacía en lugar de la tuya.',
             'Si la app se abre en la pantalla de inicio de sesión con <b>Se cerró tu sesión en este dispositivo</b>, cerramos tu sesión ahí desde nuestro lado, normalmente porque se cerró la sesión de la cuenta en todos los dispositivos. Vuelve a entrar de la misma forma: tu progreso está guardado. Una cuenta de invitado no puede volver a entrar.',
             'Si la app dice «Esta cuenta no puede iniciar sesión», escribe a <email/> desde el correo de la cuenta y lo miramos.',

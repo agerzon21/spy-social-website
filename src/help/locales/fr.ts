@@ -1022,7 +1022,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Je n'arrive pas à me connecter",
         a: [
           ...(o.passwordless ? ["Tu peux te connecter avec Apple, Google ou un code à 6 chiffres envoyé par e-mail. Il n'y a plus de mot de passe : si l'appli en demande encore un, mets-la à jour dans l'App Store ou Google Play."] : []),
-          "Sur l’écran d’accueil, touche <b>Already have an account? Log in</b>, puis connecte-toi comme avant.",
+          "Sur l’écran d’accueil, touche <b>Tu as déjà un compte ? Connecte-toi</b>, puis connecte-toi comme avant.",
           "Connecte-toi de la même façon qu'avant. Un autre e-mail, ou Masquer mon adresse e-mail d'Apple, ouvre un nouveau compte vide à la place du tien.",
           "Si l'appli s'ouvre sur l'écran de connexion avec <b>Session fermée sur cet appareil</b>, ta connexion y a été fermée de notre côté, en général parce que le compte a été déconnecté partout. Reconnecte-toi de la même façon : ta progression est sauvegardée. Un compte invité ne peut pas se reconnecter.",
           "Si l'appli affiche « Ce compte ne peut pas se connecter », écris à <email/> depuis l'adresse du compte et nous regarderons.",

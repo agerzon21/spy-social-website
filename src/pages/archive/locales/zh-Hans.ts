@@ -5,7 +5,7 @@ import type { ArchiveStrings } from '../strings'
  * 档案馆, 账本, 铸造, 销毁, 透明度; tiers 绝密 / 恩尼格玛 as public/archive/data/zh-Hans.json.
  */
 const zh: ArchiveStrings = {
-  nav: { archive: '档案馆', browse: '全部唯一物品', ledger: '账本', transparency: '透明度' },
+  nav: { archive: '档案馆', browse: '唯一物品', ledger: '账本', transparency: '透明度' },
   beta: '测试链：这里的每件唯一物品都是测试副本，会在上线前清除。正式档案馆在上线时启动，编号从 #1 开始。',
   busy: '档案馆暂时无法连接账本，请一分钟后再试。',
   soon: '档案馆将随下一次服务器更新开放。',
