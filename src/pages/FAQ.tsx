@@ -25,6 +25,7 @@ const OPTS: HelpOpts = {
   launch: LIVE.launchSite,
   resetDone: RESET_DONE,
   browserPlay: false, // site-fresh-1130: no web play at launch; sign-in links use LIVE.webSignIn
+  browserOpen: LIVE.browserLinks, // site-p1-1202: the 'open until Monday, Dec 7' lines flip with the Monday push (browserLinks off), no text edit
   purchases: LIVE.purchases,
   passwordless: LIVE.passwordless,
   onePool: LIVE.onePool,
