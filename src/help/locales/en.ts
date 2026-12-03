@@ -519,7 +519,7 @@ const en: HelpText = {
           a: [
             'You trade with friends, in the app or at play.spysocial.app when you’re signed in. You need an account at least 7 days old, a confirmed email and 3 counted games (finished games that lasted at least 2 minutes and count toward your stats, with at least 2 other saved accounts on other phones).',
             "The 7 days count from when the account was saved: time as a guest doesn’t count.",
-            ...(o.resetDone ? [] : ['Trading is off until the reset on Thursday, Dec 3.']),
+            ...(o.resetDone ? [] : ['Trading is off until the reset on Friday, Dec 4.']),
             ...(o.resetDone ? ["Testers who played 3 counted games during the beta test don’t need 3 more."] : ["Testers who play 3 counted games during the beta test won’t need 3 more after launch."]),
             'Each side offers up to 10 items, and both confirm before the trade happens. Big trades ask for a code we email you.',
             ...(o.interceptsInTrades ? ['Adults can also put unopened Intercepts in a trade: choose how many of each tier. Each one counts as one of the 10.'] : []),
@@ -782,7 +782,7 @@ const en: HelpText = {
               id: 'shops-closed',
               q: 'Why are the shops closed?',
               a: [
-                'On Thursday, Dec 3 the shops close for the reset. The app says <b>Shops are closed while the economy resets</b>.',
+                'On Friday, Dec 4 the shops close for the reset. The app says <b>Shops are closed while the economy resets</b>.',
                 'They open again as soon as the reset is done, about 2 hours after they close.',
               ],
             },
@@ -853,7 +853,7 @@ const en: HelpText = {
               q: "The app says everything resets before launch. What does that mean?",
               a: [
                 "You’re playing in early access, while SpySocial is still being finished. At the launch reset the economy starts from scratch: Intel goes to 0 and your daily streak starts again, all Intercepts and the items from them are wiped (gift and code ones too), open trades and Black Market listings are cancelled, and collectible numbers start over.",
-                "<b>When?</b> Intel and items reset on Thursday, Dec 3.",
+                "<b>When?</b> Intel and items reset on Friday, Dec 4.",
                 "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
                 `Membership time given for the test ends at the reset. ${o.purchases ? '' : 'Memberships open for sale at full launch. '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
