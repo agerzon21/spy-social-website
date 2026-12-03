@@ -25,7 +25,14 @@ import { LIVE } from './legalRelease'
  */
 export const BETA_UNTIL_TOLD: boolean = !LIVE.launchSite
 
-const LEDGER_URL = `${String(import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '')}/functions/v1/ledger`
+/**
+ * site-ledger-cache-1203: on archive.* and market.* the read goes through our own /api/ledger (vercel.json rewrites it to
+ * the ledger function), so Vercel's CDN keeps each answer 60 s (+ 300 s stale-while-revalidate) instead of every visitor
+ * reaching the database. Keep in step with vite.config.ts earlyScript, whose head start must ask for the same address.
+ */
+const LEDGER_DIRECT = `${String(import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '')}/functions/v1/ledger`
+const LEDGER_URL =
+  typeof location !== 'undefined' && /^(archive|market)\./.test(location.hostname) ? '/api/ledger' : LEDGER_DIRECT
 
 export type CopyStatus = 'held' | 'listed' | 'burned'
 export type CopySource = 'intercept' | 'trade_up' | 'other'
@@ -153,7 +160,7 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 /**
  * One read of the ledger function (the Archive's and the Market's). 404: null (nothing there). A busy answer (429, 5xx)
- * or a dropped connection is tried again twice; then ArchiveBusy ("archive 400" when the function doesn't know the op yet).
+ * or a dropped connection is tried again once (after a random pause, so a crowd doesn't return together); then ArchiveBusy ("archive 400" when the function doesn't know the op yet).
  */
 export async function ledgerGet<T>(query: string): Promise<T | null> {
   for (let attempt = 0; ; attempt++) {
@@ -166,9 +173,9 @@ export async function ledgerGet<T>(query: string): Promise<T | null> {
     if (r?.ok) return (await r.json()) as T
     if (r?.status === 404) return null
     const retry = !r || r.status === 429 || r.status >= 500
-    if (!retry || attempt >= 2) throw new ArchiveBusy(r ? `archive ${r.status}` : 'archive unreachable')
+    if (!retry || attempt >= 1) throw new ArchiveBusy(r ? `archive ${r.status}` : 'archive unreachable')
     const after = Number(r?.headers.get('retry-after'))
-    await wait(Number.isFinite(after) && after > 0 ? Math.min(after, 8) * 1000 : 1500 * (attempt + 1))
+    await wait(Number.isFinite(after) && after > 0 ? Math.min(after, 8) * 1000 : 1000 + Math.random() * 1500)
   }
 }
 

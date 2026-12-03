@@ -575,7 +575,7 @@ async function hostHtml(outDir: string, home: string, host: string, bundle: Reco
     const files = closure(page, own)
     return [re.source, files, [...own].filter((c) => !css.has(c))] as [string, string[], string[]]
   })
-  const early = earlyScript(host, ledger ? `${ledger.replace(/\/+$/, '')}/functions/v1/ledger` : '', langChunks(chunks), routes)
+  const early = earlyScript(host, ledger ? '/api/ledger' : '', langChunks(chunks), routes)
   const earlyName = `static/early-${host}-${createHash('sha256').update(early).digest('hex').slice(0, 8)}.js`
   await writeFile(resolve(outDir, earlyName), early)
   // async, high priority: it runs as soon as it arrives (lang.js, before it, has set the page's language).

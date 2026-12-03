@@ -117,6 +117,15 @@
       ]
     },
     {
+      "source": "/api/ledger",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
       "source": "/images/(.*)",
       "headers": [
         {
@@ -380,6 +389,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/ledger",
+      "destination": "https://ajobkfasquywiawjfdxg.supabase.co/functions/v1/ledger"
+    },
     {
       "source": "/archive/:dir(art|item|motion|scene|worn)/:file",
       "destination": "https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/:dir/:file"
