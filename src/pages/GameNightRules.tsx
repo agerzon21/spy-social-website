@@ -24,7 +24,9 @@ const UPDATED_BEFORE_ODDS = LIVE.gnRewardsRules && LIVE.gnTiers4_1120 ? GN_TIERS
 const UPDATED_BEFORE_1126 = LIVE.gnRewardsRules && LIVE.oddsPublic1120 && Date.parse(ODDS_PUBLIC_1120_DAY) > Date.parse(UPDATED_BEFORE_ODDS) ? ODDS_PUBLIC_1120_DAY : UPDATED_BEFORE_ODDS
 // November 26, 2026 (846d50a5): Saturday nights run from 2 to 4 PM; the After Hours sentence reads "Game Night Intel, not Intel". The page's last text change, when later (ru-legal-1201).
 const TEXT_1126_DAY = 'November 26, 2026'
-const UPDATED_BEFORE_RESET = Date.parse(TEXT_1126_DAY) > Date.parse(UPDATED_BEFORE_1126) ? TEXT_1126_DAY : UPDATED_BEFORE_1126
+// site-content-1202: Tier 4 odds on this page corrected to the server's (Nov 22 change; Transparency lists it).
+const TEXT_1202_DAY = 'December 2, 2026'
+const UPDATED_BEFORE_RESET = TEXT_1202_DAY
 // reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later.
 const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(UPDATED_BEFORE_RESET) ? RESET_DONE_DAY : UPDATED_BEFORE_RESET
 
@@ -165,7 +167,7 @@ const GameNightRules: React.FC = () => (
           {LIVE.gnTiers4_1120 ? (
             <>
               <li><B>Tier 3</B>: Rare 45%, Epic 33%, Mythic 17.7%, Legendary 4.3%. No Unique.</li>
-              <li><B>Tier 4</B>: Epic 58.8%, Mythic 32%, Legendary 7.5%, Unique 1.7%. The Unique is only in Tier 4.</li>
+              <li><B>Tier 4</B>: Epic 57.5%, Mythic 32%, Legendary 10%, Unique 0.5%. The Unique is only in Tier 4.</li>
             </>
           ) : (
             <li><B>Tier 3</B>: Epic 65.7%, Mythic 28.8%, Legendary 5%, Unique 0.5%.</li>
