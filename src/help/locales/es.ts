@@ -306,9 +306,9 @@ const es: HelpText = {
           id: 'browser-play',
           q: "¿Puedo jugar a SpySocial en un ordenador?",
           a: [
-            "Puedes iniciar sesión en play.spysocial.app con la cuenta que creaste en la app. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
+            "Puedes iniciar sesión en play.spysocial.app con tu cuenta de SpySocial. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
             o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
-            "¿Aún no tienes cuenta? Descarga la app desde la App Store o Google Play y créala allí.",
+            "¿Aún no tienes cuenta? Puedes crearla aquí, en la web, o en la app. Por ahora, las partidas se juegan en la app.",
           ],
         },
         {

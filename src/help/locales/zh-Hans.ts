@@ -301,9 +301,9 @@ const zh: HelpText = {
           id: 'browser-play',
           q: "我可以在电脑上玩 SpySocial 吗？",
           a: [
-            "你可以用在应用里创建的账号登录 play.spysocial.app。在那里能看到你的特工、宝库、黑市和你的交易。",
+            "你可以用你的 SpySocial 账号登录 play.spysocial.app。在那里能看到你的特工、宝库、黑市和你的交易。",
             o.browserPlay ? "房间、在线游戏和游戏之夜在浏览器里也能用。" : "play.spysocial.app 上的浏览器游戏在 12 月 7 日（周一）00:00 ET 之前对所有人开放。之后只对我们邀请的测试者和创作者开放，日后会随 PC 版向所有人开放，届时我们会公布。",
-            "还没有账号？请从 App Store 或 Google Play 下载应用，在应用里创建。",
+            "还没有账号？可以在本网站或应用里创建。目前游戏在应用里进行。",
           ],
         },
         {
