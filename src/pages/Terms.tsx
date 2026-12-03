@@ -730,10 +730,13 @@ const Terms: React.FC = () => {
             announcing each change. When a closed fair-play case shows that Intel or items came from cheating, farming,
             bots or several accounts run by one person, we may follow them through trades and the Black Market and take
             them back, freeze them or make them untradable, on any account of that person and on any other account
-            that knowingly took part. If you got such an item in good faith, we tell you, remove the item and give back
-            the Intel you paid for it (for an item you got in a trade, we give back what you gave for it where we can).
-            The cheater's balance pays for that refund and can go below 0. You can appeal a take-back within 30 days by
-            writing to <SupportEmail />.
+            that knowingly took part. We never decide that accounts belong together only because they share a Wi-Fi
+            network. If you got such an item in good faith, we tell you, remove the item and give back the Intel you
+            paid for it (for an item you got in a trade, what you gave for it, where we can). That refund is in Intel,
+            not money: Intel and items have no cash value, and we sell only membership. It is a line in your Intel
+            ledger, and the account that cheated pays for it, so its balance can go below 0. You can appeal a
+            take-back within 30 days by writing to <SupportEmail />; if we uphold your appeal, we give back what it
+            took.
           </li>
         )}
         {/* FUTURE (Sealed, app server 20270101001660, SEALED-VERIFY-1203): uncomment, with a LIVE.sealed1660 switch and
