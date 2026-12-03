@@ -489,7 +489,7 @@ const es: HelpText = {
           a: [
             'Intercambias con amigos, en la app o en play.spysocial.app con tu sesión iniciada. Necesitas una cuenta de al menos 7 días, el correo confirmado y 3 partidas que cuenten (partidas terminadas que duraron al menos 2 minutos y suman a tus estadísticas, con al menos otras 2 cuentas guardadas en otros teléfonos).',
             "Los 7 días cuentan desde que se guardó la cuenta: el tiempo como invitado no cuenta.",
-            ...(o.resetDone ? [] : ['Los intercambios están desactivados hasta el reinicio del jueves 3 de diciembre.']),
+            ...(o.resetDone ? [] : ['Los intercambios están desactivados hasta el reinicio del viernes 4 de diciembre.']),
             ...(o.resetDone ? ["Los testers que jugaron 3 partidas que cuentan durante la prueba beta no necesitan otras 3."] : ["Los testers que jueguen 3 partidas que cuenten durante la prueba beta no necesitarán otras 3 después del lanzamiento."]),
             'Cada lado ofrece hasta 10 objetos, y los dos confirman antes de que se haga. Los intercambios grandes piden un código que te enviamos por correo.',
             ...(o.interceptsInTrades ? ['Los adultos también pueden poner intercepciones sin abrir en un intercambio: eligen cuántas de cada nivel. Cada una cuenta como uno de los 10.'] : []),
@@ -752,7 +752,7 @@ const es: HelpText = {
               id: 'shops-closed',
               q: '¿Por qué están cerradas las tiendas?',
               a: [
-                'El jueves 3 de diciembre las tiendas cierran por el reinicio. La app dice <b>Las tiendas están cerradas mientras se reinicia la economía</b>.',
+                'El viernes 4 de diciembre las tiendas cierran por el reinicio. La app dice <b>Las tiendas están cerradas mientras se reinicia la economía</b>.',
                 'Vuelven a abrir en cuanto termina el reinicio, unas 2 horas después de cerrar.',
               ],
             },
@@ -823,7 +823,7 @@ const es: HelpText = {
               q: "La app dice que todo se reinicia antes del lanzamiento. ¿Qué significa?",
               a: [
                 "Estás en acceso anticipado, mientras SpySocial se sigue terminando. En el reinicio del lanzamiento la economía empieza de cero: el Intel pasa a 0 y tu racha vuelve a empezar, se borran todas las intercepciones y los objetos que salieron de ellas (también las de regalo y de códigos), se cancelan los intercambios abiertos y las ofertas del Mercado Negro, y los números de coleccionista empiezan de nuevo.",
-                "<b>¿Cuándo?</b> Los Intel y objetos se reinician el jueves 3 de diciembre.",
+                "<b>¿Cuándo?</b> Los Intel y objetos se reinician el viernes 4 de diciembre.",
                 "Conservas tu cuenta, tus amigos y tus paquetes, tu XP y tu nivel, tus logros, tus estadísticas, las notas de las partidas de práctica, todo lo que compraste en una tienda (membresías y compras incluidas) y los regalos y títulos de creadores. Los testers conservan el <b>Pin beta</b> y sus títulos de tester.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste jugando, aunque lo hayas gastado. El que conseguiste triturando no se devuelve.` : "Tus títulos ★ de Noche de Juegos se quedan, y recuperas todo el Intel de Noche de Juegos que ganaste, aunque lo hayas gastado."] : []),
                 `El tiempo de membresía dado para la prueba termina en el reinicio. ${o.purchases ? '' : 'Las membresías salen a la venta en el lanzamiento completo. '}Los testers que jugaron una partida con otros reciben un mes de membresía de agradecimiento: mira «¿Dónde están mis recompensas de la beta?».`,

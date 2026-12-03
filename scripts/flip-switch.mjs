@@ -112,9 +112,9 @@ const SWITCHES = {
   archiveOrigins: { live: [['archiveOrigins', true]], day: null, step: 'B12 Dec 6' },
   // site-storeswitch-1126: release day, after BOTH stores show the app publicly (STORES_OPEN: store buttons on, /hello goes home).
   // Website only, no legal text, no date. --undo if a store pulls the app.
-  // reset-done-1128: Thursday's site push after RESET GREEN (the reset ran). Legal text (Terms, Privacy, Game Night Rules, Help): --day = that day.
-  // THU-SITE-TEXT-1202 (M1): the same flip turns on intelZero1117 (Terms/Privacy: Intel from games went to 0 too; INTEL_ZERO_1117_DAY is already December 3, 2026).
-  resetDone: { live: [['resetDone', true], ['intelZero1117', true]], day: 'RESET_DONE_DAY', step: 'Thu Dec 3, after RESET GREEN' },
+  // reset-done-1128: Friday's (Dec 4) site push after RESET GREEN (the reset ran). Legal text (Terms, Privacy, Game Night Rules, Help): --day = that day.
+  // THU-SITE-TEXT-1202 (M1): the same flip turns on intelZero1117 (Terms/Privacy: Intel from games went to 0 too; INTEL_ZERO_1117_DAY is already December 4, 2026).
+  resetDone: { live: [['resetDone', true], ['intelZero1117', true]], day: 'RESET_DONE_DAY', step: 'Fri Dec 4, after RESET GREEN' },
   storesLive: { live: [['storesLive', true]], day: null, step: 'release day, both stores public' },
   // site-origin-faq-1202: Help #item-origin. Thursday after the reset, once app stack-19 (item origins) is on phones. Help only, no date.
   originFaq: { live: [['originFaq', true]], day: null, step: 'Thu reset + stack-19' },

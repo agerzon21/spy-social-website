@@ -489,7 +489,7 @@ const ptBR: HelpText = {
           a: [
             'Você troca com amigos, no app ou em play.spysocial.app, com a sessão iniciada. Precisa de uma conta com pelo menos 7 dias, e-mail confirmado e 3 partidas contadas (partidas terminadas que duraram pelo menos 2 minutos e entram nas suas estatísticas, com pelo menos outras 2 contas salvas em outros celulares).',
             "Os 7 dias contam a partir de quando a conta foi salva: o tempo como visitante não conta.",
-            ...(o.resetDone ? [] : ['As trocas ficam desativadas até o reset de quinta-feira, 3 de dezembro.']),
+            ...(o.resetDone ? [] : ['As trocas ficam desativadas até o reset de sexta-feira, 4 de dezembro.']),
             ...(o.resetDone ? ["Testadores que jogaram 3 partidas contadas durante o teste beta não precisam de mais 3."] : ["Testadores que jogarem 3 partidas contadas durante o teste beta não vão precisar de mais 3 depois do lançamento."]),
             'Cada lado oferece até 10 itens, e os dois confirmam antes da troca. Trocas grandes pedem um código que mandamos por e-mail.',
             ...(o.interceptsInTrades ? ['Adultos também podem colocar Interceptações fechadas numa troca: escolha quantas de cada nível. Cada uma conta como um dos 10 itens.'] : []),
@@ -752,7 +752,7 @@ const ptBR: HelpText = {
               id: 'shops-closed',
               q: 'Por que as lojas estão fechadas?',
               a: [
-                'Na quinta-feira, 3 de dezembro, as lojas fecham para o reset. O app mostra <b>As lojas estão fechadas enquanto a economia é zerada</b>.',
+                'Na sexta-feira, 4 de dezembro, as lojas fecham para o reset. O app mostra <b>As lojas estão fechadas enquanto a economia é zerada</b>.',
                 'Elas reabrem assim que o reset termina, cerca de 2 horas depois de fechar.',
               ],
             },
@@ -823,7 +823,7 @@ const ptBR: HelpText = {
               q: "O app diz que tudo será zerado antes do lançamento. O que isso significa?",
               a: [
                 "Você está jogando em acesso antecipado, enquanto o SpySocial ainda está sendo finalizado. No reset do lançamento a economia recomeça do zero: o Intel vai a 0 e sua sequência recomeça, todas as interceptações e os itens delas são apagados (as de presente e de códigos também), trocas abertas e anúncios do Mercado Negro são cancelados, e os números de colecionável recomeçam.",
-                "<b>Quando?</b> Intel e itens são reiniciados na quinta-feira, 3 de dezembro.",
+                "<b>Quando?</b> Intel e itens são reiniciados na sexta-feira, 4 de dezembro.",
                 "Você mantém sua conta, seus amigos e seus pacotes, seu XP e seu nível, suas conquistas, suas estatísticas, suas notas nas partidas de treino, tudo o que comprou numa loja (planos e compras incluídos) e os presentes e títulos de criadores. Quem testou mantém o <b>Pin beta</b> e os títulos de testador.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou jogando, mesmo se gastou. O que veio de trituração não volta.` : "Seus títulos ★ da Noite de Jogos continuam, e você recebe de volta todo o Intel da Noite de Jogos que ganhou, mesmo se gastou."] : []),
                 `O tempo de plano dado para o teste termina no reset. ${o.purchases ? '' : 'Os planos de membro abrem para venda no lançamento completo. '}Quem testou e jogou uma partida com outras pessoas ganha um mês de plano de agradecimento: veja “Onde estão minhas recompensas do beta?”.`,
