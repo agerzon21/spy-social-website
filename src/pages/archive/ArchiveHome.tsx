@@ -20,6 +20,13 @@ const PILLAR_ICONS = [FaFingerprint, FaHashtag, FaLink]
 
 /** The float page's example: a real Spy Cat's float, read digit by digit. */
 const EXAMPLE_ITEM = 'accessory_spy_cat'
+/**
+ * The example copy, fixed (site-unique-explain-1203, owner Thu Dec 3: a float with varied digits, no 888 or 77 runs):
+ * Spy Cat #00021 of the beta ledger (op=uniques, Thu Dec 3), its float as minted. Fixed, so the beta wipe and the
+ * launch chain's first mints never swap it for another; its codename and attributes are read from it as the app
+ * reads any copy's (codenameOf, attributesOf).
+ */
+const EXAMPLE = { serial: 21, float: '0.2973710159219552' } as const
 
 /** The odds an Enigma Intercept draws from (crate_tier_rarities, tier 5): out of 10,000. */
 const ENIGMA = [
@@ -85,9 +92,8 @@ const ArchiveHome = () => {
   // The Legendaries a first Unique can be (15 at launch), before the app's tables load: never "one of the 0".
   const legendaries = stats.items || 15
 
-  const example = copies.find((c) => c.item_code === EXAMPLE_ITEM) ?? null
-  const exampleFloat = example?.float ?? '0.4808210000000000'
-  const exampleCode = example ? codenameOf(data, EXAMPLE_ITEM, example.serial) : null
+  const exampleFloat = EXAMPLE.float
+  const exampleCode = codenameOf(data, EXAMPLE_ITEM, EXAMPLE.serial)
   const cats = copies.filter((c) => c.item_code === EXAMPLE_ITEM)
   const breed = data?.items[EXAMPLE_ITEM]?.attrs.find((a) => a.place === 1)
 
@@ -202,8 +208,17 @@ const ArchiveHome = () => {
               <>
                 {/* The copy's codename first, its Legendary and number after it (codename-1118, as the app's uniqueFullName),
                     the two kept whole so a phone wraps between them, not inside "Spy Cat #00022". */}
-                {h.float.example}: {exampleCode ? <>{exampleCode} · </> : null}
-                <span className={s.floatBase}>{nameOf(data, EXAMPLE_ITEM)}{example ? ` ${serialText(example.serial)}` : ''}</span>
+                {h.float.example}:{' '}
+                {exampleCode ? (
+                  <>
+                    {/* The codename answers pointing and taps like the digits: a card says where it comes from. */}
+                    <Tip label={t.more.replace('{t}', exampleCode)} text={t.tips.codename}>
+                      {exampleCode}
+                    </Tip>
+                    {' · '}
+                  </>
+                ) : null}
+                <span className={s.floatBase}>{nameOf(data, EXAMPLE_ITEM)} {serialText(EXAMPLE.serial)}</span>
               </>
             }
           />
