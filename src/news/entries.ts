@@ -58,6 +58,54 @@ const DISCORD = 'https://www.spysocial.app/discord'
 
 const ALL_ENTRIES: NewsEntry[] = [
   {
+    // Browser play closes (NEWS-ENTRIES-LAUNCHWEEK-1203 draft C): www links only, no launch-day date. The anchor is Help's browser-play question.
+    id: 'browser-play-closes',
+    date: 'December 7, 2026',
+    links: [{ to: '/support#browser-play', label: { en: 'Browser play: Help' } }],
+    text: {
+      en: {
+        title: 'Playing in the browser closes on Monday, Dec 7',
+        body: 'Playing SpySocial in a web browser closes at 12:00 AM Eastern, the start of Monday, December 7. Play in the iPhone or Android app instead: your account, level and membership come with you.',
+      },
+    },
+  },
+  {
+    // Thursday app update (draft A). Comes by itself (OTA).
+    id: 'update-dec-3',
+    date: 'December 3, 2026',
+    links: [
+      {
+        to: DISCORD,
+        label: {
+          en: 'Questions? Ask on Discord',
+          ru: 'Вопросы? Спросите в Discord',
+          es: '¿Dudas? Pregunta en Discord',
+          fr: 'Des questions ? Sur Discord',
+          'pt-BR': 'Dúvidas? Pergunte no Discord',
+          id: 'Ada pertanyaan? Tanya di Discord',
+          'zh-Hans': '有问题？到 Discord 提问',
+          hi: 'सवाल? Discord पर पूछें',
+          ar: 'للأسئلة: Discord',
+          bn: 'প্রশ্ন? Discord-এ জিজ্ঞাসা করুন',
+        },
+      },
+    ],
+    text: {
+      en: {
+        title: 'App update: tutorials that never get stuck, and calmer pop-ups',
+        body: 'Thursday’s app update comes by itself: tap Update now when the app asks, or the update bar on Home.',
+        points: [
+          'Tutorials can no longer get stuck: if a step waits too long, it moves on by itself.',
+          'Practice now shows a Back button if loading takes a while.',
+          'After a game, pop-ups like Save Your Account and Play Online Unlocked wait for a calmer moment on Home.',
+          'The Discord logo’s eyes are fixed.',
+          'Translations are polished in Russian, Spanish, French, Portuguese, Hindi and Bengali.',
+          'On tutorial cards with one button, End Tutorial is now a small “End tutorial” link.',
+        ],
+      },
+    },
+  },
+  {
     // App 2.2.1 on the stores (store What's New: WHATSNEW-221-1201). Dated the day it went out; one entry for the store version.
     id: 'app-221-dec-2',
     date: 'December 2, 2026',
