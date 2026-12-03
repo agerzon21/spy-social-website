@@ -1,6 +1,6 @@
 import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, P, PageLink, SupportEmail } from '../components/legal/LegalText'
-import { GN_REWARDS_RULES_DAY, GN_TIERS4_1120_DAY, LIVE, ODDS_PUBLIC_1120_DAY, RESET_DONE, RESET_DONE_DAY } from '../lib/legalRelease'
+import { LIVE, RESET_DONE, RESET_DONE_DAY } from '../lib/legalRelease'
 
 // The Game Night rules (www.spysocial.app/game-night-rules): the Game Night's official rules, in English
 // like the other legal pages. The route, the footer's link and the sitemap entry exist only while
@@ -19,11 +19,6 @@ import { GN_REWARDS_RULES_DAY, GN_TIERS4_1120_DAY, LIVE, ODDS_PUBLIC_1120_DAY, R
  * October 25, 2026: the tables' safety tools corrected (Play Online tables have no vote to remove a player; the
  * developer's actions).
  */
-const UPDATED_BEFORE_ODDS = LIVE.gnRewardsRules && LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : LIVE.gnRewardsRules ? GN_REWARDS_RULES_DAY : LIVE.giftsTradable ? 'November 7, 2026' : 'November 26, 2026' // (was December 7) (U0, giftsTradable off): the developer's bonus title is a gift that stays with its account (gift-rules-1108); before it, titles trade and sell as Terms 9 says, Intercepts earned or given (site-full-1106); before it, November 5, 2026: the card's titles button is PRIZES (was "the trophy button"; gamenight-fixes-1105); "online play SpySocial hosts", not "online event" (help-truth-4: Game Night, never event); before it, November 2, 2026: the night's packs and settings (Community Packs in the picker, the (i) sheet; 20261207850000 live) and volunteer moderators at Game Night tables; before it, October 30, 2026: the no-purchase line (memberships only, LIVE.membershipsOnly), joining (PLAY NOW on Home's Game Night card, titles under its trophy button) and the schedule (the nights we announce)
-// legal-1120: the odds section's day, when later.
-const UPDATED_BEFORE_1126 = LIVE.gnRewardsRules && LIVE.oddsPublic1120 && Date.parse(ODDS_PUBLIC_1120_DAY) > Date.parse(UPDATED_BEFORE_ODDS) ? ODDS_PUBLIC_1120_DAY : UPDATED_BEFORE_ODDS
-// November 26, 2026 (846d50a5): Saturday nights run from 2 to 4 PM; the After Hours sentence reads "Game Night Intel, not Intel". The page's last text change, when later (ru-legal-1201).
-const TEXT_1126_DAY = 'November 26, 2026'
 // site-content-1202: Tier 4 odds on this page corrected to the server's (Nov 22 change; Transparency lists it).
 const TEXT_1202_DAY = 'December 2, 2026'
 const UPDATED_BEFORE_RESET = TEXT_1202_DAY
