@@ -140,7 +140,11 @@ export function TraitList({ traits, lang, onActive, children }: { traits: Trait[
                 aria-describedby={open?.key === t.key && !open.all ? popId : undefined}
                 aria-label={t.descs ? `${t.label}: ${t.value}` : `${pw.seeAll(t.label)}. ${t.value}`}
                 onFocus={(e) => e.currentTarget.matches(':focus-visible') && place(t.key, false)}
-                onBlur={closeSoon}
+                onBlur={(e) => {
+                  // A keyboard-pinned scale closes when focus leaves the traits (review: it stayed open after Tab).
+                  if (!wrap.current?.contains(e.relatedTarget as Node)) close()
+                  else closeSoon()
+                }}
                 onClick={() => (open?.key === t.key && open.pinned && !open.all ? close() : place(t.key, true))}
               >
                 <span className={p.traitValue}>{t.value}</span>
@@ -351,10 +355,10 @@ function AnimModal({ src, label, lang, onClose }: { src: string; label: string; 
           </button>
         </div>
         <div className={p.frameBox}>
-          {state !== 'error' ? <iframe ref={frame} src={src} title={label} allow="autoplay" loading="eager" tabIndex={-1} className={p.frame} /> : null}
+          {state !== 'error' ? <iframe ref={frame} src={src} title={label} allow="autoplay" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin" loading="eager" tabIndex={-1} className={p.frame} /> : null}
           {state === 'loading' ? <span className={p.spinner} aria-hidden /> : null}
           {state === 'error' ? (
-            <p className={p.frameError} role="status">
+            <p className={p.frameError} role="alert">
               {pw.animError}
             </p>
           ) : null}
