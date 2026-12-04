@@ -167,7 +167,7 @@ const PLATFORMS: Record<PlatformKey, Platform> = {
   discord: {
     name: 'Discord',
     account: <OutLink href={DISCORD_URL}>SpySocial Discord server</OutLink>,
-    where: 'the [CHANNEL] channel of the SpySocial Discord server',
+    where: 'the #giveaways channel of the SpySocial Discord server',
     ends: 'December 14, 2026', // owner 21:30 Dec 3: every giveaway ends Dec 14, 11:59 PM ET
     draw: 'December 15, 2026',
     release:
@@ -180,7 +180,7 @@ const PLATFORMS: Record<PlatformKey, Platform> = {
           winners are drawn); and
         </li>
         <li>
-          React with <B>🕵️</B> on the Giveaway post in the [CHANNEL] channel.
+          React with <B>🕵️</B> on the Giveaway post in the #giveaways channel.
         </li>
       </>
     ),
@@ -193,13 +193,12 @@ const PLATFORMS: Record<PlatformKey, Platform> = {
     ),
     contact: (
       <>
-        a direct message on Discord from <B>[WHO DMs WINNERS]</B> (the server's Owner or a Moderator who has the Moderator
-        role in the server; we'll also post the winners in the server, and you can check the post to see who will contact
-        you). If your messages are closed, we'll mention you in the winners post in the server, and the 72 hours start
+        a direct message on Discord from <B>the SpySocial account (server owner)</B> (we'll also post the winners in the
+        server, and you can check the post to see who will contact you). If your messages are closed, we'll mention you in the winners post in the server, and the 72 hours start
         then
       </>
     ),
-    announce: 'in the [CHANNEL] channel of the SpySocial Discord server',
+    announce: 'in the #giveaways channel of the SpySocial Discord server',
     accountWord: 'Discord account',
     eligibility: (
       <>
