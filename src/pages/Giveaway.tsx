@@ -42,11 +42,11 @@ const Giveaway: React.FC = () => (
         Each comment with a tag is one entry, up to <B>10 entries</B> per account.
       </li>
       <li>
-        <B>When:</B> from the moment the giveaway post goes live on December 3, 2026 until{' '}
+        <B>When:</B> from the moment the giveaway post goes live on <B>@spysocial.game</B> (on or about December 3, 2026, as shown by the post's time on Instagram) until{' '}
         <B>December 10, 2026 at 11:59 PM Eastern Time</B>. Winners are drawn and announced on December 11, 2026.
       </li>
       <li>
-        <B>Who:</B> legal residents of the 50 United States and the District of Columbia, 18 or older.
+        <B>Who:</B> legal residents of the 50 United States and the District of Columbia, 18 or older (or the age of majority in their state, if higher).
       </li>
       <li>
         <B>Free:</B> no purchase necessary. Buying anything does not improve your chances.
@@ -78,7 +78,7 @@ const Giveaway: React.FC = () => (
     <H2>4. Who can enter</H2>
     <P>
       The Giveaway is open only to legal residents of the 50 United States and the District of Columbia who are{' '}
-      <B>18 years of age or older</B> when they enter. The Sponsor's employees, contractors and owners, and their
+      <B>18 years of age or older</B> (or the age of majority where they live, if higher) when they enter. The Sponsor's employees, contractors and owners, and their
       immediate family members (spouse, parents, children, siblings and their spouses) and people living in the same
       household, may not enter. You need a public or otherwise visible Instagram account, so we can see your entries.
       One prize per person and per household.
@@ -86,8 +86,8 @@ const Giveaway: React.FC = () => (
 
     <H2>5. When</H2>
     <P>
-      The Giveaway starts when the giveaway post goes live on <B>@spysocial.game</B> on December 3, 2026, and ends on{' '}
-      <B>December 10, 2026 at 11:59 PM Eastern Time</B> (the "Entry Period"). Comments posted after the Entry Period
+      The Giveaway starts from the moment the giveaway post goes live on <B>@spysocial.game</B> (on or about December 3, 2026, as shown by the post's time on Instagram), and ends on{' '}
+      <B>December 10, 2026 at 11:59 PM Eastern Time</B> (EST, UTC-5) (the "Entry Period"). Comments posted after the Entry Period
       ends do not count. The Sponsor's clock is the official clock of the Giveaway.
     </P>
 
@@ -106,7 +106,7 @@ const Giveaway: React.FC = () => (
       Each separate comment that tags at least one friend is <B>one entry</B>. You can enter up to{' '}
       <B>10 times per Instagram account</B>, to keep it fair: comments beyond 10 still show on Instagram but don't add
       entries. A comment without a tag, a tag of @spysocial.game itself, or an exact copy of a comment you already
-      posted does not count. Tagged friends don't have to do anything, and being tagged does not enter them. One
+      posted does not count. Only comments on the Giveaway post count (not replies to other comments, messages or Stories). A comment you delete before the draw does not count. Tagged friends don't have to do anything, and being tagged does not enter them. Please only tag people you know, and don't mass-tag or spam; Instagram may limit that, and spam comments may be disqualified. One
       person may enter from one Instagram account only. Entries made with fake, duplicate, spam or automated (bot)
       accounts, bought followers or comments, or any script or tool are void, and every entry of a person who uses
       them may be disqualified.
@@ -125,7 +125,7 @@ const Giveaway: React.FC = () => (
       of {money(MONTHLY_USD)} a month). Total ARV of all prizes: <B>{ARV_TOTAL}</B>.
     </P>
     <P>
-      The membership is added for {MONTHS} months from the day we add it and does not renew or charge anything: no
+      The membership is added for {MONTHS} months (92 days) from the day we add it and does not renew or charge anything: no
       card or store subscription is needed, and nothing is billed when it ends. To receive and keep it, the winner
       needs a <B>saved SpySocial account</B> (signed in with email, Apple or Google), not a guest account, which can be
       lost with the device; a winner who plays as a guest can save their account in the app first. If the winner
@@ -136,7 +136,7 @@ const Giveaway: React.FC = () => (
     <P>
       The prize has no cash value. It can't be exchanged for cash, transferred, sold or given to another person or
       account, and no substitution is allowed, except that the Sponsor may substitute a prize of equal or greater value
-      if the stated prize becomes unavailable. Any taxes on a prize are the winner's own responsibility.
+      if the stated prize becomes unavailable. Each winner is solely responsible for any taxes on the prize. Because each prize is worth less than $600, we don't expect to send a tax form. You don't have to post about the prize. If you do, please say you got it free in a giveaway.
     </P>
 
     <H2>8. How winners are chosen</H2>
@@ -157,7 +157,7 @@ const Giveaway: React.FC = () => (
       method on your account, which is optional and only helps us find it). We may ask you to confirm that you meet the
       rules (for example, your age and state). If a winner doesn't reply in time, can't be confirmed, doesn't follow{' '}
       @spysocial.game, or doesn't meet these rules, the prize is forfeited and goes to the next alternate, in the order
-      drawn. We add the prize as soon as we can after a winner replies, normally within a few days.
+      drawn. We add the prize as soon as we can after a winner replies, normally within a few days. If a winner doesn't have a SpySocial account yet, they can make a free one (it takes a minute in the app) and send us the username within the same 72 hours. If the prize can't be awarded after the alternates, we may leave it unawarded. Announcing your Instagram username is the only publicity use we make of an entry. We won't use a winner's name, photo or likeness in ads or other promotion without separate permission, which is always optional.
     </P>
 
     <H2>10. General conditions</H2>
@@ -186,7 +186,7 @@ const Giveaway: React.FC = () => (
       We use the information we get through the Giveaway (your Instagram username and comments, and what a winner sends
       us) only to run the Giveaway: to count entries, draw and contact winners, add prizes and publish the winners'
       usernames. We don't sell it or use it for marketing. Our <PageLink to="/privacy">Privacy Policy</PageLink>{' '}
-      explains how we handle personal information.
+      explains how we handle personal information. We keep the entry list, the draw record and winners' replies for 12 months after the draw, then delete them, except what the law requires us to keep.
     </P>
 
     <H2>13. Governing law</H2>
@@ -198,7 +198,7 @@ const Giveaway: React.FC = () => (
 
     <H2>14. Winners' names</H2>
     <P>
-      To get the winners' usernames, email <SupportEmail subject="Instagram giveaway winners" /> before January 31, 2027.
+      To get the list of winners (Instagram usernames), email <SupportEmail subject="Instagram giveaway winners" /> before January 31, 2027.
     </P>
 
     <H2>15. Contact</H2>
