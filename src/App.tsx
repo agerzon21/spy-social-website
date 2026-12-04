@@ -53,6 +53,8 @@ const Ledger = page(() => import('./pages/Ledger'))
 const Transparency = page(() => import('./pages/Transparency'))
 // The Beta 2 playtester page (linked from Reddit and Discord), its own chunk.
 const Beta = page(() => import('./pages/Beta'))
+// The Instagram giveaway's official rules (Dec 2026), English only like the legal pages.
+const Giveaway = page(() => import('./pages/Giveaway'))
 
 /**
  * www's pages the build renders to HTML (scripts/prerender.mjs, www-speed-1112), by address, each with its source file
@@ -70,6 +72,7 @@ const PRERENDERED: Record<string, { page: { preload: () => Promise<void> } | nul
   ...(LIVE.mintedCollectibles ? { '/ledger': { page: Ledger, src: 'src/pages/Ledger.tsx' } } : {}),
   ...(LIVE.transparencyPage ? { '/transparency': { page: Transparency, src: 'src/pages/Transparency.tsx' } } : {}),
   '/child-safety': { page: ChildSafety, src: 'src/pages/ChildSafety.tsx' },
+  '/giveaway': { page: Giveaway, src: 'src/pages/Giveaway.tsx' },
   '/contact-us': { page: Support, src: 'src/pages/Support.tsx' },
   '/support': { page: FAQ, src: 'src/pages/FAQ.tsx' },
   '/whats-new': { page: WhatsNew, src: 'src/pages/WhatsNew.tsx' },
@@ -151,6 +154,7 @@ function App({ helmetContext }: { helmetContext?: object } = {}) {
               {LIVE.mintedCollectibles && <Route path="/ledger" element={<Layout><Ledger /></Layout>} />}
               {LIVE.transparencyPage && <Route path="/transparency" element={<Layout><Transparency /></Layout>} />}
               <Route path="/child-safety" element={<Layout><ChildSafety /></Layout>} />
+              <Route path="/giveaway" element={<Layout><Giveaway /></Layout>} />
               <Route path="/contact-us" element={<Layout><Support /></Layout>} />
               <Route path="/support" element={<Layout><FAQ /></Layout>} />
               {/* Help & FAQ is /support (the footer's link, the app's); /help is the address people guess. */}

@@ -40,6 +40,8 @@ const en = {
       transparency: "Transparency report",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "Game Night rules",
+      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
+      giveaway: "Instagram Giveaway rules",
       faq: "Help & FAQ",
       contact: 'Contact us',
       rules: 'Community rules',
@@ -72,6 +74,8 @@ const en = {
       gameNightRules: "The rules for SpySocial's Game Night: when it runs, who can take part, how to get the night's titles, and the developer's bonus title.",
       /** The same page once LIVE.gnRewardsRules is on: Game Night Intel, the ★ titles and Game Night Intercepts replace the night's titles (howto-truth-1117). */
       gameNightRulesRewards: "The rules for SpySocial's Game Night: when it runs, who can take part, and how Game Night Intel, the ★ titles and Game Night Intercepts work.",
+      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
+      giveaway: "The official rules of SpySocial's Instagram giveaway: 5 winners each get 3 months of SpySocial Membership. Who can enter, how to enter, the dates and how winners are picked.",
       faq: "SpySocial help: how to play Spy Talk and Spy Sketch, Play Online, private rooms and Game Night, friends, trading, the Black Market, Intercepts, Intel, membership, your account, safety and troubleshooting.",
       contact: 'Contact the SpySocial team: email support@spysocial.app for help with the app, your account or anything else.',
       rules: "SpySocial's community rules: be kind, bluff but don't cheat, keep personal information private, and what happens when someone breaks the rules.",

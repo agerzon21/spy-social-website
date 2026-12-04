@@ -21,6 +21,8 @@ const ar: Strings = {
       transparency: "تقرير الشفافية",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "قواعد ليلة الألعاب",
+      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
+      giveaway: "قواعد سحب إنستغرام",
       faq: "المساعدة والأسئلة الشائعة",
       contact: 'اتصل بنا',
       rules: 'قواعد المجتمع',
@@ -49,6 +51,8 @@ const ar: Strings = {
       transparency: "كل شهر: كم من الإنتل كُسب وأُنفق وصُحّح في SpySocial، وكل حادثة وكل تغيير في القواعد، دون ذكر اسم أي لاعب.",
       gameNightRules: "قواعد ليلة الألعاب في SpySocial: موعدها، ومن يمكنه المشاركة، وكيف تحصل على ألقاب الليلة، واللقب الإضافي من المطوّر.",
       gameNightRulesRewards: "قواعد ليلة الألعاب في SpySocial: موعدها، ومن يمكنه المشاركة، وكيف يعمل إنتل ليلة الألعاب وألقاب ★ وملفات ليلة الألعاب.",
+      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
+      giveaway: "القواعد الرسمية لسحب SpySocial على إنستغرام: يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. من يمكنه المشاركة، وكيف، والمواعيد، وكيف يُختار الفائزون.",
       faq: "مساعدة SpySocial: طريقة لعب Spy Talk وSpy Sketch، واللعب عبر الإنترنت والغرف الخاصة وليلة الألعاب، والأصدقاء والمبادلات والسوق السوداء والملفات المُعترَضة والإنتل والعضوية وحسابك والأمان وحل المشكلات.",
       contact: 'التواصل مع فريق SpySocial: يمكنك مراسلتنا على support@spysocial.app للحصول على المساعدة في التطبيق أو حسابك أو أي أمر آخر.',
       rules: 'قواعد مجتمع SpySocial: اللطف أولًا، والمراوغة دون غش، والحفاظ على الخصوصية، وما يحدث عند مخالفة القواعد.',

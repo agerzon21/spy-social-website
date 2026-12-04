@@ -21,6 +21,8 @@ const id: Strings = {
       transparency: "Laporan transparansi",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "Aturan Malam Permainan",
+      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
+      giveaway: "Aturan giveaway Instagram",
       faq: "Bantuan & FAQ",
       contact: 'Hubungi kami',
       rules: 'Aturan komunitas',
@@ -49,6 +51,8 @@ const id: Strings = {
       transparency: "Setiap bulan: berapa Intel yang didapat, dibelanjakan, dan dikoreksi di SpySocial, setiap insiden, dan setiap perubahan aturan, tanpa menyebut nama pemain.",
       gameNightRules: "Aturan Malam Permainan SpySocial: kapan diadakan, siapa yang bisa ikut, cara mendapatkan gelar malam itu, dan gelar bonus dari pengembang.",
       gameNightRulesRewards: "Aturan Malam Permainan SpySocial: kapan diadakan, siapa yang bisa ikut, dan cara kerja Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan.",
+      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
+      giveaway: "Aturan resmi giveaway Instagram SpySocial: 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Siapa yang bisa ikut, cara ikut, tanggal, dan cara pemenang dipilih.",
       faq: "Bantuan SpySocial: cara main Spy Talk dan Spy Sketch, Main online, room privat dan Malam Permainan, teman, tukar item, Pasar Gelap, sadapan, Intel, keanggotaan, akunmu, keamanan, dan cara mengatasi masalah.",
       contact: 'Hubungi tim SpySocial: kirim email ke support@spysocial.app kalau kamu butuh bantuan soal aplikasi, akunmu, atau hal lainnya.',
       rules: 'Aturan komunitas SpySocial: bersikap baik, menggertak boleh tapi curang jangan, jaga privasi, dan apa yang terjadi kalau ada yang melanggar aturan.',
