@@ -9,7 +9,7 @@ import { OPERATOR } from '../lib/legalRelease'
 // The prize is membership, the only thing SpySocial sells (Press.tsx PRICES_USD: $3.99 a month), granted on the
 // winner's account by the team (the app's owner_grant, a Monthly Membership for 92 days), never through a store.
 
-const UPDATED = 'December 3, 2026'
+const UPDATED = 'December 4, 2026'
 const WINNERS = 5
 const MONTHLY_USD = 3.99
 const MONTHS = 3
@@ -27,6 +27,10 @@ const InstagramGiveaway: React.FC = () => (
     <P>
       <B>Updated December 3, 2026:</B> the end date was extended to <B>December 14, 2026 at 11:59 PM Eastern Time</B>;
       winners are now drawn and announced on December 15, 2026. Entries already made still count.
+    </P>
+    <P>
+      <B>Updated December 4, 2026:</B> SpySocial moderators and the people living in their households may not enter
+      (section 4). Entries already made by anyone else still count.
     </P>
     <Callout title="Watch out for fake giveaway accounts">
       <P>
@@ -94,7 +98,7 @@ const InstagramGiveaway: React.FC = () => (
       The Giveaway is open only to legal residents of the 50 United States and the District of Columbia who are{' '}
       <B>18 years of age or older</B> (or the age of majority where they live, if higher) when they enter. The Sponsor's employees, contractors and owners, and their
       immediate family members (spouse, parents, children, siblings and their spouses) and people living in the same
-      household, may not enter. You need a public or otherwise visible Instagram account, so we can see your entries.
+      household, may not enter. SpySocial moderators (people with a Moderator role in any SpySocial community), and the people living in their households, may not enter either. You need a public or otherwise visible Instagram account, so we can see your entries.
       One prize per person and per household. <B>Limit: one prize per person across all SpySocial giveaways
       (Instagram, Threads, X, Discord)</B>: a person who has already won a SpySocial giveaway can't win this one,
       and a winner of this one can't win a later one.

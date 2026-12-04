@@ -233,7 +233,7 @@ const PlatformGiveaway = ({ platform }: { platform: PlatformKey }) => {
   const p = PLATFORMS[platform]
   const subject = `${p.name} giveaway`
   return (
-    <LegalPage english title={`SpySocial ${p.name} Giveaway`} updated={<>Last Updated: December 3, 2026</>}>
+    <LegalPage english title={`SpySocial ${p.name} Giveaway`} updated={<>Last Updated: December 4, 2026</>}>
       <Callout title="Watch out for fake giveaway accounts">
         <P>
           We only ever contact winners by {p.contact}. We will <B>never</B> ask you for a payment, a fee, your password,
@@ -303,7 +303,7 @@ const PlatformGiveaway = ({ platform }: { platform: PlatformKey }) => {
         The Giveaway is open only to legal residents of the 50 United States and the District of Columbia who are{' '}
         <B>18 years of age or older</B> (or the age of majority where they live, if higher) when they enter. The
         Sponsor's employees, contractors and owners, and their immediate family members (spouse, parents, children,
-        siblings and their spouses) and people living in the same household, may not enter. {p.eligibility} One prize per
+        siblings and their spouses) and people living in the same household, may not enter. SpySocial moderators (people with a Moderator role in any SpySocial community), and the people living in their households, may not enter either. {p.eligibility} One prize per
         person and per household. <B>Limit: one prize per person across all SpySocial giveaways (Instagram, Threads, X,
         Discord)</B>: a person who has already won a SpySocial giveaway can't win this one, and a winner of this one
         can't win a later one.
