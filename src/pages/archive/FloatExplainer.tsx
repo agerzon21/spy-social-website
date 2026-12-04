@@ -18,7 +18,7 @@ import x from './explainer.module.css'
  *   d       3, 4     its details (a cat's neckwear and headwear)
  *   fx      5        the Vault effect: an Intercepted Unique only (the app's lib/unique/vaultEffect: the first digit the
  *                    look doesn't read, the 5th on the Spy Cat)
- *   rest    6..16    its exact shade (the card lights 5..16: every digit past the fourth shades the colour)
+ *   rest    6..16    its exact shade (the card lights 6..16 only: the 5th is the Vault effect's own, owner Thu Dec 3)
  */
 type Group = 'v' | 'c' | 'd' | 'fx' | 'rest'
 
@@ -40,7 +40,7 @@ const FX_LOOKS = LIVE.archiveVaultEffect
 
 /** The digits a group lights in the number. */
 const lit = (g: Group | null, place: number) =>
-  g === null ? false : g === 'rest' ? place >= 5 : GROUPS.some((x) => x.g === g && place >= x.from && place <= x.to)
+  g === null ? false : GROUPS.some((x) => x.g === g && place >= x.from && place <= x.to)
 
 /** The cat the rows show (the float example's item). */
 const CAT = 'accessory_spy_cat'
