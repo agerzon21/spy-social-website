@@ -1151,10 +1151,10 @@ const ptBR: HelpText = {
           id: 'giveaways',
           q: "Tem algum sorteio rolando? Como participo?",
           a: [
-            "Tem sim: nosso sorteio no Instagram. 5 ganhadores levam 3 meses de Assinatura cada. Termina em 14 de dez. de 2026, às 23h59 (horário do leste dos EUA), e os ganhadores são anunciados em 15 de dez.",
+            "Tem sim: fazemos um sorteio por plataforma, cada um com 5 ganhadores de 3 meses de Assinatura. Veja a página de sorteios para cada um. Terminam em 14 de dez. de 2026, às 23h59 (horário do leste dos EUA), e os ganhadores são anunciados em 15 de dez.",
             "O regulamento oficial e como participar estão em <giveaway>www.spysocial.app/giveaway</giveaway>. Apenas nos EUA, para maiores de 18 anos.",
             "Um prêmio por pessoa em todos os nossos sorteios.",
-            "Cuidado com golpes: só enviamos mensagens de @spysocial.game e nunca pedimos senha, pagamento nem código.",
+            "Cuidado com golpes: só enviamos mensagens de nossas contas oficiais (Instagram @spysocial.game, X @spysocialgame, Threads @spysocial.game e o dono do servidor do Discord do SpySocial) e nunca pedimos senha, pagamento nem código.",
           ],
         },
         {

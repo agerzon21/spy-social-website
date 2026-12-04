@@ -1181,10 +1181,10 @@ const en: HelpText = {
           id: 'giveaways',
           q: "Is there a giveaway running? How do I enter?",
           a: [
-            "Yes: our Instagram giveaway. 5 winners each get 3 months of Membership. It ends Dec 14, 2026 at 11:59 PM ET, and winners are announced Dec 15.",
+            "Yes: we run one giveaway per platform, each with 5 winners and 3 months of Membership. See the Giveaways page for each one. They end Dec 14, 2026 at 11:59 PM ET, and winners are announced Dec 15.",
             "The official rules and how to enter are at <giveaway>www.spysocial.app/giveaway</giveaway>. Open US only, 18 and older.",
             "One prize per person across all our giveaways.",
-            "Beware of scams: we only send messages from @spysocial.game, and we never ask for your password, a payment or a code.",
+            "Beware of scams: we only message from our official accounts (Instagram @spysocial.game, X @spysocialgame, Threads @spysocial.game, and the SpySocial Discord server owner), and we never ask for your password, a payment or a code.",
           ],
         },
         {

@@ -1139,10 +1139,10 @@ const zh: HelpText = {
           id: 'giveaways',
           q: "现在有抽奖活动吗？怎么参加？",
           a: [
-            "有：我们的 Instagram 抽奖。共 5 位获奖者，每人获得 3 个月会员。活动于 2026 年 12 月 14 日美国东部时间 23:59 结束，12 月 15 日公布获奖者。",
+            "有：我们每个平台各办一场抽奖，每场 5 位获奖者，每人获得 3 个月会员。各场详情见抽奖页面。活动于 2026 年 12 月 14 日美国东部时间 23:59 结束，12 月 15 日公布获奖者。",
             "官方规则和参与方式见 <giveaway>www.spysocial.app/giveaway</giveaway>。仅限美国居民，年满 18 岁。",
             "我们所有抽奖活动中，每人只能获得一份奖品。",
-            "谨防诈骗：我们只会通过 @spysocial.game 发私信，绝不会索要密码、付款或验证码。",
+            "谨防诈骗：我们只会通过官方账号发私信（Instagram @spysocial.game、X @spysocialgame、Threads @spysocial.game，以及 SpySocial Discord 服务器所有者），绝不会索要密码、付款或验证码。",
           ],
         },
         {
