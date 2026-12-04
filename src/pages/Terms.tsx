@@ -1059,7 +1059,7 @@ const Terms: React.FC = () => {
             </li>
           )}
           <li>
-            The only things you can buy in SpySocial are three memberships: Agent (the Monthly Membership), Elite (the
+            The only things you can buy in the SpySocial app are three memberships: Agent (the Monthly Membership), Elite (the
             Yearly Membership) and Spymaster (Lifetime). {notSold} aren't sold. Memberships are bought through the Apple
             App Store or Google Play and follow their terms. They handle payment: the price, and how long the membership
             lasts, are shown in the app and on the store's payment sheet before you buy, including any tax where it
@@ -1193,7 +1193,7 @@ const Terms: React.FC = () => {
         ) : (
         <Bullets>
           {LIVE.membershipsOnly ? (
-            <li>The only things you can buy in SpySocial are three memberships: Agent (the Monthly Membership), Elite (the Yearly Membership) and Spymaster (Lifetime). {notSold} aren't sold. Memberships are bought through the Apple App Store or Google Play and follow their terms. They handle payment, and prices are shown before you buy, including any tax where it applies.</li>
+            <li>The only things you can buy in the SpySocial app are three memberships: Agent (the Monthly Membership), Elite (the Yearly Membership) and Spymaster (Lifetime). {notSold} aren't sold. Memberships are bought through the Apple App Store or Google Play and follow their terms. They handle payment, and prices are shown before you buy, including any tax where it applies.</li>
           ) : (
             <li>You can buy premium packs, avatar items{avatarsLive(LIVE) ? ' (celebrations included)' : ''}, and memberships: the Monthly or Yearly Membership and Lifetime. Purchases are made through the Apple App Store or Google Play and follow their terms. They handle payment, and prices are shown before you buy, including any tax where it applies.</li>
           )}

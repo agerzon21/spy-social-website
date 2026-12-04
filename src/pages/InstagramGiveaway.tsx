@@ -6,7 +6,7 @@ import { OPERATOR } from '../lib/legalRelease'
 // The official rules of the December 2026 Instagram giveaway (www.spysocial.app/instagram-giveaway; /giveaway is the
 // giveaways hub since Dec 3 evening, GiveawayHub.tsx; owner GO Thu Dec 3, 2026;
 // app repo .claude/handoff/scratchpad/launch-1208/GIVEAWAY-1203.md). English only, like the other legal pages.
-// The prize is membership, the only thing SpySocial sells (Press.tsx PRICES_USD: $3.99 a month), granted on the
+// The prize is membership, the only thing sold in the SpySocial app (Press.tsx PRICES_USD: $3.99 a month), granted on the
 // winner's account by the team (the app's owner_grant, a Monthly Membership for 92 days), never through a store.
 
 const UPDATED = 'December 4, 2026'
@@ -135,7 +135,7 @@ const InstagramGiveaway: React.FC = () => (
     <H2>7. The prize</H2>
     <P>
       There are <B>{WINNERS} prizes</B>. Each prize is <B>{MONTHS} months of SpySocial Membership</B>, added directly to
-      the winner's SpySocial account by the SpySocial team. Membership is the only thing SpySocial sells. It unlocks
+      the winner's SpySocial account by the SpySocial team. Membership is the only thing sold in the SpySocial app (merch is sold separately by our shop partner at shop.spysocial.app). It unlocks
       every premium pack for everyone in a room the member hosts or at their Play Online table, and adds Pack Creator,
       50% more XP, members-only tables and Practice Games. It works wherever the winner signs in to their SpySocial
       account, on iPhone, iPad and Android. SpySocial itself is a free download on the App Store and Google Play.
