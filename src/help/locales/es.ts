@@ -1216,7 +1216,7 @@ const es: HelpText = {
           q: "¿Por qué la app dice que hay mucha gente?",
           a: [
             "La pantalla <b>Mucha gente ahora mismo</b> dice «SpySocial está muy ocupado ahora mismo. Te dejamos entrar pronto.» Significa que mucha gente intenta entrar a la vez.",
-            "No tienes que hacer nada: la app te deja entrar sola, normalmente en un minuto más o menos.",
+            "No tienes que hacer nada: la app te deja entrar sola en cuanto haya sitio.",
             "Las partidas que ya están en curso siguen.",
             "No reinstales ni borres la app. Tu cuenta está a salvo.",
             "Para ver cómo van las cosas, mira <b>#help</b> en nuestro <discord>Discord</discord>.",

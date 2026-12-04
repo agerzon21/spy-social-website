@@ -1216,7 +1216,7 @@ const ptBR: HelpText = {
           q: "Por que o app diz que está muito cheio?",
           a: [
             "A tela <b>Muita gente agora</b> diz “O SpySocial está muito cheio agora. Deixamos você entrar em breve.” Isso quer dizer que muita gente está tentando entrar ao mesmo tempo.",
-            "Você não precisa fazer nada: o app deixa você entrar sozinho, em geral em cerca de um minuto.",
+            "Você não precisa fazer nada: o app deixa você entrar sozinho assim que houver espaço.",
             "Os jogos que já estão rolando continuam.",
             "Não reinstale nem apague o app. Sua conta está segura.",
             "Para ver como estão as coisas, olhe o <b>#help</b> no nosso <discord>Discord</discord>.",

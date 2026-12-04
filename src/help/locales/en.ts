@@ -1246,7 +1246,7 @@ const en: HelpText = {
           q: "Why does the app say it’s very busy?",
           a: [
             "The <b>Very Busy Right Now</b> screen says “SpySocial is very busy right now. We’ll let you in soon.” It means a lot of people are trying to get in at the same time.",
-            "You don’t need to do anything: the app lets you in by itself, usually within about a minute.",
+            "You don’t need to do anything: the app lets you in by itself as soon as there’s room.",
             "Games already running keep going.",
             "Don’t reinstall or delete the app. Your account is safe.",
             "To check how things are, see <b>#help</b> on our <discord>Discord</discord>.",

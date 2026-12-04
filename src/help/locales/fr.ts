@@ -1217,7 +1217,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Pourquoi l’appli dit-elle qu’il y a trop de monde ?",
         a: [
           "L’écran <b>Très chargé</b> dit « SpySocial est très chargé en ce moment. On te laisse entrer bientôt. » Cela veut dire que beaucoup de monde essaie d’entrer en même temps.",
-          "Tu n’as rien à faire : l’appli te laisse entrer toute seule, en général en une minute environ.",
+          "Tu n’as rien à faire : l’appli te laisse entrer toute seule dès qu’il y a de la place.",
           "Les parties déjà en cours continuent.",
           "Ne réinstalle pas et ne supprime pas l’appli. Ton compte est en sécurité.",
           "Pour savoir où on en est, va voir <b>#help</b> sur notre <discord>Discord</discord>.",

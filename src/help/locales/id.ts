@@ -1218,7 +1218,7 @@ const id: HelpText = {
           q: "Kenapa aplikasi bilang sedang sangat ramai?",
           a: [
             "Layar <b>Sedang Sangat Ramai</b> berbunyi “SpySocial sedang sangat ramai. Kamu bisa segera masuk.” Artinya banyak orang mencoba masuk pada saat yang sama.",
-            "Kamu tidak perlu melakukan apa-apa: aplikasi akan memasukkanmu sendiri, biasanya dalam sekitar satu menit.",
+            "Kamu tidak perlu melakukan apa-apa: aplikasi akan memasukkanmu sendiri begitu ada tempat.",
             "Permainan yang sudah berjalan tetap lanjut.",
             "Jangan instal ulang atau hapus aplikasinya. Akunmu aman.",
             "Untuk melihat keadaannya, cek <b>#help</b> di <discord>Discord</discord> kami.",
