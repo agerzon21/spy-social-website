@@ -21,8 +21,10 @@ const es: Strings = {
       transparency: "Informe de transparencia",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "Reglas de la Noche de Juegos",
-      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
-      giveaway: "Reglas del sorteo de Instagram",
+      /** The giveaways hub (/giveaway): one card per platform's giveaway (Dec 2026; English only). */
+      giveaway: "Sorteos",
+      /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
+      instagramGiveaway: "Reglas del sorteo de Instagram",
       faq: "Ayuda y preguntas frecuentes",
       contact: 'Contacto',
       rules: 'Normas de la comunidad',
@@ -51,8 +53,10 @@ const es: Strings = {
       transparency: "Cada mes, cuánto Intel se ganó, gastó y corrigió en SpySocial, cada incidente y cada cambio de reglas, sin nombrar a ningún jugador.",
       gameNightRules: "Las reglas de la Noche de Juegos de SpySocial: cuándo es, quién puede participar, cómo conseguir los títulos de la noche y el título extra del desarrollador.",
       gameNightRulesRewards: "Las reglas de la Noche de Juegos de SpySocial: cuándo es, quién puede participar y cómo funcionan el Intel de Noche de Juegos, los títulos ★ y las intercepciones de Noche de Juegos.",
-      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
-      giveaway: "Las reglas oficiales del sorteo de SpySocial en Instagram: 5 ganadores reciben 3 meses de membresía de SpySocial cada uno. Quién puede participar, cómo, las fechas y cómo se elige a los ganadores.",
+      /** The giveaways hub (/giveaway; the page itself is English only). */
+      giveaway: "Los sorteos de SpySocial en Instagram, Threads, X y Discord: en cada uno, 5 ganadores reciben 3 meses de membresía de SpySocial. Las fechas y las reglas oficiales de cada sorteo.",
+      /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
+      instagramGiveaway: "Las reglas oficiales del sorteo de SpySocial en Instagram: 5 ganadores reciben 3 meses de membresía de SpySocial cada uno. Quién puede participar, cómo, las fechas y cómo se elige a los ganadores.",
       faq: "Ayuda de SpySocial: cómo jugar Spy Talk y Spy Sketch, Jugar en línea, salas privadas y Noche de Juegos, amigos, intercambios, el Mercado Negro, intercepciones, Intel, membresía, tu cuenta, seguridad y solución de problemas.",
       contact: 'Contacta al equipo de SpySocial: escríbenos a support@spysocial.app para pedir ayuda con la app, tu cuenta o cualquier otra cosa.',
       rules: 'Las normas de la comunidad de SpySocial: sé amable, farolea sin hacer trampa, mantén tus datos en privado y qué pasa cuando alguien rompe las normas.',
@@ -111,6 +115,8 @@ const es: Strings = {
     news: "Noticias",
     roadmap: 'Hoja de ruta',
     press: 'Prensa',
+    /** The link to the giveaways hub (/giveaway). */
+    giveaways: "Sorteos",
     rules: 'Normas',
     support: 'Ayuda',
     contact: 'Contacto',

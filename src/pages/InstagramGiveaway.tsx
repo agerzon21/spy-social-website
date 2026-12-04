@@ -3,7 +3,8 @@ import { Callout } from '../components/legal/Callout'
 import { B, Bullets, H2, OutLink, P, PageLink, SupportEmail } from '../components/legal/LegalText'
 import { OPERATOR } from '../lib/legalRelease'
 
-// The official rules of the December 2026 Instagram giveaway (www.spysocial.app/giveaway, owner GO Thu Dec 3, 2026;
+// The official rules of the December 2026 Instagram giveaway (www.spysocial.app/instagram-giveaway; /giveaway is the
+// giveaways hub since Dec 3 evening, GiveawayHub.tsx; owner GO Thu Dec 3, 2026;
 // app repo .claude/handoff/scratchpad/launch-1208/GIVEAWAY-1203.md). English only, like the other legal pages.
 // The prize is membership, the only thing SpySocial sells (Press.tsx PRICES_USD: $3.99 a month), granted on the
 // winner's account by the team (the app's owner_grant, a Monthly Membership for 92 days), never through a store.
@@ -21,8 +22,8 @@ const Handle = () => <OutLink href={IG}>@spysocial.game</OutLink>
 const sponsor = OPERATOR.legalName ?? 'SpySocial'
 const sponsorShort = OPERATOR.name ?? 'SpySocial'
 
-const Giveaway: React.FC = () => (
-  <LegalPage english title="Instagram Giveaway: Official Rules" updated={<>Last Updated: {UPDATED}</>}>
+const InstagramGiveaway: React.FC = () => (
+  <LegalPage english title="SpySocial Instagram Giveaway" updated={<>Last Updated: {UPDATED}</>}>
     <Callout title="Watch out for fake giveaway accounts">
       <P>
         We only ever contact winners by direct message from our official Instagram account, <Handle />. We will{' '}
@@ -32,6 +33,11 @@ const Giveaway: React.FC = () => (
     </Callout>
 
     <H2>The short version</H2>
+    <P>
+      These are the official rules of the SpySocial <B>Instagram</B> giveaway. This giveaway runs on Instagram only:
+      our giveaways on other platforms are separate, each with its own rules (see{' '}
+      <PageLink to="/giveaway">all SpySocial giveaways</PageLink>).
+    </P>
     <Bullets>
       <li>
         <B>Prize:</B> {WINNERS} winners, each gets <B>{MONTHS} months of SpySocial Membership</B>, added to their
@@ -49,6 +55,9 @@ const Giveaway: React.FC = () => (
         <B>Who:</B> legal residents of the 50 United States and the District of Columbia, 18 or older (or the age of majority in their state, if higher).
       </li>
       <li>
+        <B>Limit:</B> one prize per person across all SpySocial giveaways (Instagram, Threads, X, Discord).
+      </li>
+      <li>
         <B>Free:</B> no purchase necessary. Buying anything does not improve your chances.
       </li>
     </Bullets>
@@ -56,7 +65,8 @@ const Giveaway: React.FC = () => (
     <H2>1. Sponsor</H2>
     <P>
       The giveaway (the "Giveaway") is run by {sponsor}, the operator of SpySocial (the "Sponsor", "we" or "us")
-      {OPERATOR.address ? `, ${OPERATOR.address}` : ''}. Contact: <SupportEmail subject="Instagram giveaway" />.
+      {OPERATOR.address ? `, ${OPERATOR.address}` : ''}. Contact: <SupportEmail subject="Instagram giveaway" />. The Giveaway runs on Instagram only; SpySocial
+      giveaways on other platforms (Threads, X, Discord) are separate promotions with their own rules and draws.
     </P>
 
     <H2>2. Not Instagram, Apple or Google</H2>
@@ -81,7 +91,9 @@ const Giveaway: React.FC = () => (
       <B>18 years of age or older</B> (or the age of majority where they live, if higher) when they enter. The Sponsor's employees, contractors and owners, and their
       immediate family members (spouse, parents, children, siblings and their spouses) and people living in the same
       household, may not enter. You need a public or otherwise visible Instagram account, so we can see your entries.
-      One prize per person and per household.
+      One prize per person and per household. <B>Limit: one prize per person across all SpySocial giveaways
+      (Instagram, Threads, X, Discord)</B>: a person who has already won a SpySocial giveaway can't win this one,
+      and a winner of this one can't win a later one.
     </P>
 
     <H2>5. When</H2>
@@ -143,7 +155,7 @@ const Giveaway: React.FC = () => (
     <P>
       On <B>December 11, 2026</B>, the Sponsor will draw {WINNERS} winners and 3 alternates at random from all eligible
       entries received during the Entry Period, using a random number generator. The draw's seed and the number of
-      eligible entries are recorded so the draw can be checked. Each Instagram account can win only once. Before the
+      eligible entries are recorded so the draw can be checked. Each Instagram account can win only once, and people who have already won another SpySocial giveaway are left out of the draw. Before the
       draw, the Sponsor removes comments that don't count (section 6), entries over 10 per account, and accounts that
       are not eligible. The Sponsor's decisions on eligibility and the draw are final.{' '}
       <B>The odds of winning depend on the number of eligible entries received.</B>
@@ -209,4 +221,4 @@ const Giveaway: React.FC = () => (
   </LegalPage>
 )
 
-export default Giveaway
+export default InstagramGiveaway

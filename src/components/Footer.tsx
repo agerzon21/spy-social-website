@@ -76,6 +76,8 @@ const Footer = () => {
     ...(LIVE.mintedCollectibles && LIVE.uniqueArchive ? [{ label: t.header.siteMenu.archive, to: '/archive' }] : []),
     // The press kit (press-page-1116).
     { label: f.press, to: '/press' },
+    // The giveaways hub (Dec 2026): one card per platform's giveaway, each with its own rules page.
+    { label: f.giveaways, to: '/giveaway' },
     // The community: the site's own /discord redirect (vercel.json), never the raw invite.
     { label: f.discord, href: 'https://www.spysocial.app/discord' },
     ...(LIVE.merchShop ? [{ label: f.shop, href: SHOP_URL }] : []),

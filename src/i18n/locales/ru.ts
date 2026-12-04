@@ -21,8 +21,10 @@ const ru: Strings = {
       transparency: "Отчёт о прозрачности",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "Правила игрового вечера",
-      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
-      giveaway: "Правила розыгрыша в Instagram",
+      /** The giveaways hub (/giveaway): one card per platform's giveaway (Dec 2026; English only). */
+      giveaway: "Розыгрыши",
+      /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
+      instagramGiveaway: "Правила розыгрыша в Instagram",
       faq: "Помощь и вопросы",
       contact: 'Связаться с нами',
       rules: 'Правила сообщества',
@@ -51,8 +53,10 @@ const ru: Strings = {
       transparency: "Каждый месяц: сколько разведданных в SpySocial выдано, потрачено и исправлено, все инциденты и все изменения правил. Без имён игроков.",
       gameNightRules: "Правила игрового вечера SpySocial: когда он проходит, кто может участвовать, как получить титулы вечера и бонусный титул от разработчика.",
       gameNightRulesRewards: "Правила игрового вечера SpySocial: когда он проходит, кто может участвовать и как устроены разведданные игрового вечера, титулы со ★ и перехваты игрового вечера.",
-      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
-      giveaway: "Официальные правила розыгрыша SpySocial в Instagram: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
+      /** The giveaways hub (/giveaway; the page itself is English only). */
+      giveaway: "Розыгрыши SpySocial в Instagram, Threads, X и Discord: в каждом 5 победителей получат по 3 месяца подписки SpySocial. Сроки и официальные правила каждого розыгрыша.",
+      /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
+      instagramGiveaway: "Официальные правила розыгрыша SpySocial в Instagram: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
       faq: "Помощь SpySocial: как играть в Spy Talk и Spy Sketch, «Играть онлайн», приватные комнаты и игровой вечер, друзья, обмен, «Чёрный рынок», перехваты, разведданные, подписка, аккаунт, безопасность и решение проблем.",
       contact: 'Свяжитесь с командой SpySocial: напишите на support@spysocial.app, если нужна помощь с приложением, аккаунтом или чем-то ещё.',
       rules: 'Правила сообщества SpySocial: будьте добры, блефуйте, но не жульничайте, берегите личное — и что бывает за нарушение правил.',
@@ -111,6 +115,8 @@ const ru: Strings = {
     news: "Новости",
     roadmap: 'Дорожная карта',
     press: 'Для прессы',
+    /** The link to the giveaways hub (/giveaway). */
+    giveaways: "Розыгрыши",
     rules: 'Правила',
     support: 'Поддержка',
     contact: 'Контакты',

@@ -21,8 +21,10 @@ const bn: Strings = {
       transparency: "স্বচ্ছতা প্রতিবেদন",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "গেম নাইটের নিয়ম",
-      /** The Instagram giveaway rules page (/giveaway, Dec 2026; English only). */
-      giveaway: "Instagram গিভঅ্যাওয়ের নিয়ম",
+      /** The giveaways hub (/giveaway): one card per platform's giveaway (Dec 2026; English only). */
+      giveaway: "গিভঅ্যাওয়ে",
+      /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
+      instagramGiveaway: "Instagram গিভঅ্যাওয়ের নিয়ম",
       faq: "সহায়তা ও প্রশ্নোত্তর",
       contact: 'যোগাযোগ',
       rules: 'কমিউনিটির নিয়ম',
@@ -51,8 +53,10 @@ const bn: Strings = {
       transparency: "প্রতি মাসে: SpySocial-এ কত ইন্টেল মিলেছে, খরচ ও সংশোধন হয়েছে, প্রতিটি ঘটনা ও নিয়মের প্রতিটি পরিবর্তন, কোনো খেলোয়াড়ের নাম ছাড়া।",
       gameNightRules: "SpySocial-এর গেম নাইটের নিয়ম: কখন হয়, কারা অংশ নিতে পারে, রাতের খেতাবগুলো কীভাবে পাওয়া যায় এবং ডেভেলপারের বোনাস খেতাব।",
       gameNightRulesRewards: "SpySocial-এর গেম নাইটের নিয়ম: কখন হয়, কারা অংশ নিতে পারে, আর গেম নাইট ইন্টেল, ★ খেতাব ও গেম নাইট ইন্টারসেপ্ট কীভাবে কাজ করে।",
-      /** The Instagram giveaway rules (/giveaway, Dec 2026; the page itself is English only). */
-      giveaway: "SpySocial-এর Instagram গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
+      /** The giveaways hub (/giveaway; the page itself is English only). */
+      giveaway: "Instagram, Threads, X আর Discord-এ SpySocial-এর গিভঅ্যাওয়ে: প্রতিটিতে ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। প্রতিটি গিভঅ্যাওয়ের তারিখ আর অফিশিয়াল নিয়ম।",
+      /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
+      instagramGiveaway: "SpySocial-এর Instagram গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
       faq: "SpySocial সহায়তা: Spy Talk ও Spy Sketch কীভাবে খেলবেন, অনলাইনে খেলা, প্রাইভেট রুম ও গেম নাইট, বন্ধু, লেনদেন, কালোবাজার, ইন্টারসেপ্ট, ইন্টেল, সদস্যপদ, আপনার অ্যাকাউন্ট, নিরাপত্তা আর সমস্যার সমাধান।",
       contact: 'SpySocial টিমের সঙ্গে যোগাযোগ করুন: অ্যাপ, আপনার অ্যাকাউন্ট বা অন্য যেকোনো বিষয়ে সাহায্যের জন্য support@spysocial.app-এ ইমেইল করুন।',
       rules: 'SpySocial-এর কমিউনিটির নিয়ম: ভালো ব্যবহার করুন, ধোঁকা দিন কিন্তু প্রতারণা নয়, ব্যক্তিগত তথ্য গোপন রাখুন, আর কেউ নিয়ম ভাঙলে কী হয়।',
@@ -111,6 +115,8 @@ const bn: Strings = {
     news: "খবর",
     roadmap: 'রোডম্যাপ',
     press: 'প্রেস',
+    /** The link to the giveaways hub (/giveaway). */
+    giveaways: "গিভঅ্যাওয়ে",
     rules: 'নিয়ম',
     support: 'সহায়তা',
     contact: 'যোগাযোগ',
