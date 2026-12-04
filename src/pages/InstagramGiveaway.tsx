@@ -159,7 +159,7 @@ const InstagramGiveaway: React.FC = () => (
     <P>
       On <B>December 15, 2026</B>, the Sponsor will draw {WINNERS} winners and 3 alternates at random from all eligible
       entries received during the Entry Period, using a random number generator. The draw's seed and the number of
-      eligible entries are recorded so the draw can be checked. Each Instagram account can win only once, and people who have already won another SpySocial giveaway are left out of the draw. Before the
+      eligible entries are recorded so the draw can be checked. Each Instagram account can win only once, and people who have already won another SpySocial giveaway are left out of the draw. The giveaways are drawn one after another in this order: Instagram, Threads, X, Discord. If the same person is drawn in more than one, they get one prize (from the first draw) and the later prize goes to the next alternate in that draw. Before the
       draw, the Sponsor removes comments that don't count (section 6), entries over 10 per account, and accounts that
       are not eligible. The Sponsor's decisions on eligibility and the draw are final.{' '}
       <B>The odds of winning depend on the number of eligible entries received.</B>
