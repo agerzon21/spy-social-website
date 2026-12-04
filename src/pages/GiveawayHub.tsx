@@ -63,7 +63,10 @@ const Card = ({ g }: { g: Giveaway }) => {
       <p className={live ? `${s.cta} ${s.ctaLive}` : s.cta}>
         {live ? (
           <>
-            How to enter &amp; official rules <span className={s.arrow} aria-hidden="true">→</span>
+            How to enter &amp; official{' '}
+            <span className={s.keep}>
+              rules <span className={s.arrow} aria-hidden="true">→</span>
+            </span>
           </>
         ) : (
           'Rules published when it starts'

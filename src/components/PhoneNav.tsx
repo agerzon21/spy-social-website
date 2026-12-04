@@ -62,23 +62,41 @@ function useFit(ref: RefObject<HTMLElement | null>, max: number, oneLine: number
     const el = ref.current
     if (!el) return
     const set = (px: number) => (el.style.fontSize = `${px}px`)
-    const wide = () => el.scrollWidth > el.clientWidth + 0.5
+    // scrollWidth and clientWidth are whole pixels, so text 0.2 px wider than its box passed as fitting while the
+    // browser still cut it with an ellipsis ("АРХ…" for Архив on a 360 px phone): compare the text's own width too.
+    const textWidth = () => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getBoundingClientRect().width
+    }
+    const wide = () => el.scrollWidth > el.clientWidth + 0.5 || textWidth() > el.getBoundingClientRect().width + 0.05
     const tall = () => lineCount(el) > 2
-    const fit = () => {
-      // Hidden (the computer's row is showing): nothing to measure; the observer fits it once it shows.
-      if (!el.clientWidth) return
+    /** Fits the name at the sizes above; false when even the smallest size doesn't fit. */
+    const place = () => {
       delete el.dataset.wrap
       let size = max
       set(size)
       while (size > oneLine && wide()) set(--size)
-      if (!wide()) return
+      if (!wide()) return true
       // One long word can't take two lines: it shrinks further on its one line (then ellipsis), never breaks mid-word.
       if (!/\s/.test((el.textContent ?? '').trim())) {
         while (size > twoLines && wide()) set(--size)
-        return
+        return !wide()
       }
       el.dataset.wrap = ''
       while (size > twoLines && (wide() || tall())) set(--size)
+      return !wide() && !tall()
+    }
+    const fit = () => {
+      // Hidden (the computer's row is showing): nothing to measure; the observer fits it once it shows.
+      if (!el.clientWidth) return
+      // Still too long at the smallest size (Russian "Все уникальные" on a phone came out "ВСЕ УНИ-", the rest cut
+      // off): the "02/04" count gives its room to the name, as under 360 px; the cut rule still shows the page.
+      const host = el.parentElement
+      if (host) delete host.dataset.tight
+      if (place() || !host) return
+      host.dataset.tight = ''
+      place()
     }
     let live = true
     const refit = () => live && fit()

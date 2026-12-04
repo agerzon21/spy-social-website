@@ -50,6 +50,8 @@
 .count { flex: none; font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; color: var(--ss-muted); }
 /* The narrowest phones: the page's name needs the room more (the cut rule under the header still shows which page). */
 @media (max-width: 359px) { .count { display: none; } }
+/* A name that doesn't fit even at its smallest size (useFit sets data-tight): the count makes room for it too. */
+.trigger[data-tight] .count { display: none; }
 
 /* The header's bottom rule, cut into one segment per page, the current one in the accent. */
 .rule {

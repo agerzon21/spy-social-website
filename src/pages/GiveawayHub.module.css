@@ -140,6 +140,8 @@
   text-transform: var(--ss-display-transform);
   color: var(--ss-link);
 }
+/* The arrow never wraps alone onto its own line (a 360 px phone): it stays with "rules". */
+.keep { white-space: nowrap; }
 .arrow { display: inline-block; transition: transform 0.15s; }
 .cardLive:hover .arrow { transform: translateX(4px); }
 
