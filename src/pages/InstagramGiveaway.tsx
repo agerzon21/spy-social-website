@@ -30,7 +30,7 @@ const InstagramGiveaway: React.FC = () => (
     </P>
     <P>
       <B>Updated December 4, 2026:</B> SpySocial moderators and the people living in their households may not enter
-      (section 4). Entries already made by anyone else still count.
+      (section 4). Each entry must tag a different friend. Entries already made by anyone else still count.
     </P>
     <Callout title="Watch out for fake giveaway accounts">
       <P>
@@ -125,7 +125,7 @@ const InstagramGiveaway: React.FC = () => (
     <P>
       Each separate comment that tags at least one friend is <B>one entry</B>. You can enter up to{' '}
       <B>10 times per Instagram account</B>, to keep it fair: comments beyond 10 still show on Instagram but don't add
-      entries. A comment without a tag, a tag of @spysocial.game itself, or an exact copy of a comment you already
+      entries. Each comment must tag a different friend; tagging the same friend again doesn't add an entry. A comment without a tag, a tag of @spysocial.game itself, or an exact copy of a comment you already
       posted does not count. Only comments on the Giveaway post count (not replies to other comments, messages or Stories). A comment you delete before the draw does not count. Tagged friends don't have to do anything, and being tagged does not enter them. Please only tag people you know, and don't mass-tag or spam; Instagram may limit that, and spam comments may be disqualified. One
       person may enter from one Instagram account only. Entries made with fake, duplicate, spam or automated (bot)
       accounts, bought followers or comments, or any script or tool are void, and every entry of a person who uses

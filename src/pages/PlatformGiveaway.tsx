@@ -63,7 +63,7 @@ const tagCounting = (platform: string, kind: 'reply' | 'comment') => (
   <>
     Each separate {kind} that tags at least one friend is <B>one entry</B>. You can enter up to{' '}
     <B>10 times per {platform} account</B>, to keep it fair: {kind === 'reply' ? 'replies' : 'comments'} beyond 10 still
-    show on {platform} but don't add entries. A {kind} without a tag, a tag of our own account, or an exact copy of a{' '}
+    show on {platform} but don't add entries. Each {kind} must tag a different friend; tagging the same friend again doesn't add an entry. A {kind} without a tag, a tag of our own account, or an exact copy of a{' '}
     {kind} you already posted does not count. Only direct {kind === 'reply' ? 'replies to' : 'comments on'} the Giveaway
     post count (not replies to other replies, reposts, quotes or messages). A {kind} you delete before the draw
     does not count. Tagged friends don't have to do anything, and being tagged does not enter them. Please only tag
