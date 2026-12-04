@@ -183,7 +183,6 @@ export function FloatExplainer({ float, label, data }: { float: string; label: R
             className={`${s.digitCard} ${x.card} ${x[`c_${c.g}`]} ${active === c.g ? x.cardOn : ''}`}
             // A card answers the keyboard too: focusing it lights its digits (archive-home-explainer-1202).
             tabIndex={0}
-            role="group"
             aria-label={`${c.n}: ${c.what}`}
             {...bind(c.g, false)}
           >
