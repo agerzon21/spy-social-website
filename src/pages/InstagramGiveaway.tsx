@@ -24,6 +24,10 @@ const sponsorShort = OPERATOR.name ?? 'SpySocial'
 
 const InstagramGiveaway: React.FC = () => (
   <LegalPage english title="SpySocial Instagram Giveaway" updated={<>Last Updated: {UPDATED}</>}>
+    <P>
+      <B>Updated December 3, 2026:</B> the end date was extended to <B>December 14, 2026 at 11:59 PM Eastern Time</B>;
+      winners are now drawn and announced on December 15, 2026. Entries already made still count.
+    </P>
     <Callout title="Watch out for fake giveaway accounts">
       <P>
         We only ever contact winners by direct message from our official Instagram account, <Handle />. We will{' '}
@@ -49,7 +53,7 @@ const InstagramGiveaway: React.FC = () => (
       </li>
       <li>
         <B>When:</B> from the moment the giveaway post goes live on <B>@spysocial.game</B> (on or about December 3, 2026, as shown by the post's time on Instagram) until{' '}
-        <B>December 10, 2026 at 11:59 PM Eastern Time</B>. Winners are drawn and announced on December 11, 2026.
+        <B>December 14, 2026 at 11:59 PM Eastern Time</B>. Winners are drawn and announced on December 15, 2026.
       </li>
       <li>
         <B>Who:</B> legal residents of the 50 United States and the District of Columbia, 18 or older (or the age of majority in their state, if higher).
@@ -99,7 +103,7 @@ const InstagramGiveaway: React.FC = () => (
     <H2>5. When</H2>
     <P>
       The Giveaway starts from the moment the giveaway post goes live on <B>@spysocial.game</B> (on or about December 3, 2026, as shown by the post's time on Instagram), and ends on{' '}
-      <B>December 10, 2026 at 11:59 PM Eastern Time</B> (EST, UTC-5) (the "Entry Period"). Comments posted after the Entry Period
+      <B>December 14, 2026 at 11:59 PM Eastern Time</B> (EST, UTC-5) (the "Entry Period"). Comments posted after the Entry Period
       ends do not count. The Sponsor's clock is the official clock of the Giveaway.
     </P>
 
@@ -153,7 +157,7 @@ const InstagramGiveaway: React.FC = () => (
 
     <H2>8. How winners are chosen</H2>
     <P>
-      On <B>December 11, 2026</B>, the Sponsor will draw {WINNERS} winners and 3 alternates at random from all eligible
+      On <B>December 15, 2026</B>, the Sponsor will draw {WINNERS} winners and 3 alternates at random from all eligible
       entries received during the Entry Period, using a random number generator. The draw's seed and the number of
       eligible entries are recorded so the draw can be checked. Each Instagram account can win only once, and people who have already won another SpySocial giveaway are left out of the draw. Before the
       draw, the Sponsor removes comments that don't count (section 6), entries over 10 per account, and accounts that
@@ -163,7 +167,7 @@ const InstagramGiveaway: React.FC = () => (
 
     <H2>9. How winners are told</H2>
     <P>
-      The winners' Instagram usernames will be announced on December 11, 2026 in an Instagram story or post on{' '}
+      The winners' Instagram usernames will be announced on December 15, 2026 in an Instagram story or post on{' '}
       <Handle />. Each winner will also get a direct message from <B>@spysocial.game only</B>. To claim the prize, reply
       to that message within <B>72 hours</B> with your SpySocial username (you may also tell us the email or sign-in
       method on your account, which is optional and only helps us find it). We may ask you to confirm that you meet the

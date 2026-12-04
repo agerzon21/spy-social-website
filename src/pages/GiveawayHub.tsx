@@ -31,7 +31,7 @@ const GIVEAWAYS: Giveaway[] = [
     glyph: SiInstagram,
     where: '@spysocial.game',
     rules: '/instagram-giveaway',
-    ends: 'Ends December 10, 2026 · 11:59 PM ET',
+    ends: 'Ends December 14, 2026 · 11:59 PM ET',
   },
   { platform: 'Threads', glyph: SiThreads, where: '@spysocial.game' },
   { platform: 'X', glyph: SiX, where: '@spysocialgame' },
