@@ -34,7 +34,7 @@ const fr: ArchiveStrings = {
         { n: '1er chiffre', what: 'La variante', text: 'Sa famille\u00a0: la race d’un Chat espion, le modèle d’un Avion en papier, le fermoir d’un Diamant noir.' },
         { n: '2e chiffre', what: 'La couleur', text: 'Une des dix couleurs nommées, de Rubis à Argent, appliquée à tout l’objet.' },
         { n: '3e et 4e', what: 'Ses détails', text: 'Les touches propres à l’objet\u00a0: le col et le chapeau d’un chat, le sac et la porte de coffre du Casse.' },
-        { n: 'Les suivants', what: 'Sa nuance exacte', text: 'Les chiffres après le quatrième nuancent la couleur\u00a0: deux exemplaires d’un même objet ne sont jamais identiques.' },
+        { n: 'Les suivants', what: 'Sa nuance exacte', text: 'Les chiffres restants affinent la nuance exacte\u00a0: deux exemplaires d’un même objet ne sont jamais identiques.' },
       ],
       pattern: 'S’y ajoutent une graine de motif de 0 à 999 pour la gravure, et son numéro pour le nom de code.',
       example: 'Exemple',

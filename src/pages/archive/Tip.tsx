@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { FaCircleInfo } from 'react-icons/fa6'
 import x from './explainer.module.css'
@@ -12,8 +12,11 @@ const GUTTER = 16
  * a tap elsewhere or the focus leaving; the keyboard opens it on focus. The card is placed by the button and kept
  * inside the screen (above the button when there is no room below), drawn over the page (a portal, so no card or row
  * clips it). The button is a disclosure: its name says what it explains, aria-expanded says whether it is open.
+ *
+ * With children (site-unique-explain-1203: the example's codename), the words themselves are the button, underlined
+ * as the digits are, instead of the (i); the same card opens the same way.
  */
-export function Tip({ label, text, className }: { label: string; text: string; className?: string }) {
+export function Tip({ label, text, className, children }: { label: string; text: string; className?: string; children?: ReactNode }) {
   const id = useId()
   const btn = useRef<HTMLButtonElement>(null)
   const card = useRef<HTMLDivElement>(null)
@@ -81,7 +84,7 @@ export function Tip({ label, text, className }: { label: string; text: string; c
       <button
         ref={btn}
         type="button"
-        className={`${x.tipBtn} ${open ? x.tipBtnOpen : ''} ${className ?? ''}`}
+        className={`${children ? x.tipText : x.tipBtn} ${open ? (children ? x.tipTextOpen : x.tipBtnOpen) : ''} ${className ?? ''}`}
         aria-label={label}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -109,7 +112,7 @@ export function Tip({ label, text, className }: { label: string; text: string; c
           }
         }}
       >
-        <FaCircleInfo aria-hidden focusable={false} />
+        {children ?? <FaCircleInfo aria-hidden focusable={false} />}
       </button>
       {open && typeof document !== 'undefined'
         ? createPortal(

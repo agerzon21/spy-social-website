@@ -306,9 +306,9 @@ const es: HelpText = {
           id: 'browser-play',
           q: "¿Puedo jugar a SpySocial en un ordenador?",
           a: [
-            "Puedes iniciar sesión en play.spysocial.app con la cuenta que creaste en la app. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
+            "Puedes iniciar sesión en play.spysocial.app con tu cuenta de SpySocial. Ahí ves a tu agente, tu Bóveda, el Mercado Negro y tus intercambios.",
             o.browserPlay ? "Las salas, Jugar en línea y la Noche de Juegos también funcionan en el navegador." : "Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre a las 00:00 ET. Después solo estará abierto a los probadores y creadores que invitamos, y se abrirá a todos más adelante, con la versión para PC; lo avisaremos.",
-            "¿Aún no tienes cuenta? Descarga la app desde la App Store o Google Play y créala allí.",
+            "¿Aún no tienes cuenta? Puedes crearla aquí, en la web, o en la app. Por ahora, las partidas se juegan en la app.",
           ],
         },
         {
@@ -1027,7 +1027,7 @@ const es: HelpText = {
           q: 'No puedo iniciar sesión',
           a: [
             ...(o.passwordless ? ['Puedes iniciar sesión con Apple, con Google o con un código de 6 dígitos que te enviamos por correo. Ya no hay contraseñas: si la app aún te pide una, actualízala en el App Store o Google Play.'] : []),
-            "En la pantalla de bienvenida, toca <b>Already have an account? Log in</b> e inicia sesión como antes.",
+            "En la pantalla de bienvenida, toca <b>¿Ya tienes cuenta? Inicia sesión</b> e inicia sesión como antes.",
             'Entra de la misma forma que antes. Otro correo, o Ocultar mi correo de Apple, abre una cuenta nueva y vacía en lugar de la tuya.',
             'Si la app se abre en la pantalla de inicio de sesión con <b>Se cerró tu sesión en este dispositivo</b>, cerramos tu sesión ahí desde nuestro lado, normalmente porque se cerró la sesión de la cuenta en todos los dispositivos. Vuelve a entrar de la misma forma: tu progreso está guardado. Una cuenta de invitado no puede volver a entrar.',
             'Si la app dice «Esta cuenta no puede iniciar sesión», escribe a <email/> desde el correo de la cuenta y lo miramos.',

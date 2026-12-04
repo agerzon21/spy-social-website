@@ -5,7 +5,8 @@
  * the origin words are the app's own (localization/translations/uniqueOrigin.ts, feat/unique-origin-1202), the ledger's
  * from /ledger, the codenames' from lib/archive codenameOf (128 per item, a round mark after).
  *
- * {n} in tips.rest: the number of possible hues (10^16), formatted for the reader.
+ * {n} in tips.rest: the number of possible hues (10^16), formatted for the reader. tips.codename: the example's codename
+ * (site-unique-explain-1203, owner Thu Dec 3): 128 per item by number, a round mark after; two items can share a name.
  */
 import type { LangCode } from '../../i18n'
 
@@ -29,7 +30,7 @@ export type ExplainerStrings = {
   intercepted: string
   forged: string
   effects: Record<VaultEffect, string>
-  tips: { hue: string; minted: string; numbered: string; ledger: string; rest: string; fifth: string; intercept: string; tradeUp: string }
+  tips: { hue: string; minted: string; numbered: string; ledger: string; rest: string; fifth: string; intercept: string; tradeUp: string; codename: string }
 }
 
 const en: ExplainerStrings = {
@@ -57,11 +58,12 @@ const en: ExplainerStrings = {
     fifth: 'The effect takes the first digit the look doesn’t use: the 5th on most items. On an item whose colour already uses the 5th and 6th, it is the 7th.',
     intercept: 'A Unique pulled straight from an Intercept is marked Intercepted, and its 5th digit gives it a Vault effect.',
     tradeUp: 'A Unique made by a Trade Up is marked Forged. It has no Vault effect.',
+    codename: 'Every Unique also gets its own codename, made from its number. Names almost never repeat, but now and then two Uniques can share one.',
   },
 }
 
 const ru: ExplainerStrings = {
-  hint: 'Наведите на цифру или нажмите на неё, чтобы увидеть, что она решает.',
+  hint: 'Наведите курсор на цифру или нажмите на неё, чтобы увидеть, за что она отвечает.',
   fifth: {
     n: '5-я цифра',
     what: 'Эффект Тайника',
@@ -85,6 +87,7 @@ const ru: ExplainerStrings = {
     fifth: 'Эффект берёт первую цифру, которую не использует внешний вид: у большинства предметов это 5-я. Если цвет предмета уже занимает 5-ю и 6-ю, эффект берёт 7-ю.',
     intercept: 'Уникальный, выпавший прямо из перехвата, помечается «Перехвачен», а его 5-я цифра даёт ему эффект Тайника.',
     tradeUp: 'Уникальный из «Улучшения» помечается «Выкован». Эффекта Тайника у него нет.',
+    codename: 'Каждый уникальный предмет также получает своё кодовое имя, которое выводится из его номера. Имена почти никогда не повторяются, но изредка у двух уникальных может оказаться одно и то же.',
   },
 }
 
@@ -113,6 +116,7 @@ const es: ExplainerStrings = {
     fifth: 'El efecto toma el primer dígito que el aspecto no usa: el 5.º en la mayoría de objetos. En un objeto cuyo color ya usa el 5.º y el 6.º, es el 7.º.',
     intercept: 'Un Único sacado directamente de una intercepción se marca como Interceptado, y su 5.º dígito le da un efecto de la Bóveda.',
     tradeUp: 'Un Único obtenido por canje se marca como Forjado. No tiene efecto de la Bóveda.',
+    codename: 'Cada Único también recibe su propio nombre en clave, que sale de su número. Los nombres casi nunca se repiten, pero de vez en cuando dos Únicos pueden compartir uno.',
   },
 }
 
@@ -141,6 +145,7 @@ const ptBR: ExplainerStrings = {
     fifth: 'O efeito usa o primeiro dígito que o visual não usa: o 5º na maioria dos itens. Num item cuja cor já usa o 5º e o 6º, é o 7º.',
     intercept: 'Um Único tirado direto de uma interceptação é marcado como Interceptado, e o 5º dígito dá a ele um efeito do Cofre.',
     tradeUp: 'Um Único obtido por fusão é marcado como Forjado. Ele não tem efeito do Cofre.',
+    codename: 'Cada Único também ganha um codinome próprio, tirado do seu número. Os nomes quase nunca se repetem, mas de vez em quando dois Únicos podem ter o mesmo.',
   },
 }
 
@@ -169,6 +174,7 @@ const fr: ExplainerStrings = {
     fifth: 'L’effet prend le premier chiffre que le look n’utilise pas : le 5e sur la plupart des objets. Sur un objet dont la couleur utilise déjà le 5e et le 6e, c’est le 7e.',
     intercept: 'Un Unique tiré directement d’une interception est marqué Intercepté, et son 5e chiffre lui donne un effet du Coffre.',
     tradeUp: 'Un Unique obtenu par fusion est marqué Forgé. Il n’a pas d’effet du Coffre.',
+    codename: 'Chaque Unique reçoit aussi son propre nom de code, tiré de son numéro. Les noms ne se répètent presque jamais, mais il arrive que deux Uniques partagent le même.',
   },
 }
 
@@ -197,6 +203,7 @@ const zh: ExplainerStrings = {
     fifth: '特效取外观没有用到的第一位数字：大多数物品是第 5 位。若物品的颜色已经用到第 5、6 位，则取第 7 位。',
     intercept: '直接从密函中开出的唯一物品标为“截获”，它的第 5 位数字赋予它一种宝库特效。',
     tradeUp: '合成升级得到的唯一物品标为“锻造”，没有宝库特效。',
+    codename: '每件唯一物品还会有一个自己的代号，由它的编号生成。代号几乎不会重复，但偶尔也会有两件唯一物品同名。',
   },
 }
 
@@ -225,6 +232,7 @@ const hi: ExplainerStrings = {
     fifth: 'इफ़ेक्ट वह पहला अंक लेता है जिसे रूप इस्तेमाल नहीं करता: ज़्यादातर आइटम पर पाँचवाँ। जिस आइटम का रंग पहले से पाँचवाँ और छठा अंक लेता है, उस पर सातवाँ।',
     intercept: 'सीधे इंटरसेप्ट से निकले अद्वितीय आइटम पर इंटरसेप्टेड लिखा होता है, और उसका पाँचवाँ अंक उसे तिजोरी इफ़ेक्ट देता है।',
     tradeUp: 'ट्रेड-अप से बने अद्वितीय आइटम पर गढ़ा हुआ लिखा होता है। उस पर तिजोरी इफ़ेक्ट नहीं होता।',
+    codename: 'हर अद्वितीय आइटम को उसके नंबर से बना अपना एक कोडनेम भी मिलता है। नाम लगभग कभी नहीं दोहराए जाते, पर कभी-कभार दो अद्वितीय आइटम का नाम एक हो सकता है।',
   },
 }
 
@@ -253,6 +261,7 @@ const ar: ExplainerStrings = {
     fifth: 'يأخذ التأثير أول رقم لا يستخدمه المظهر: الخامس في معظم العناصر. أما العنصر الذي يستخدم لونه الخامس والسادس أصلًا، فيأخذ السابع.',
     intercept: 'القطعة الفريدة المسحوبة مباشرة من ملف تُوسم بـ«مُعترَض»، ويمنحها رقمها الخامس تأثيرًا للخزنة.',
     tradeUp: 'القطعة الفريدة الناتجة عن مقايضة تُوسم بـ«مُصاغ»، ولا تأثير خزنة لها.',
+    codename: 'تحصل كل قطعة فريدة أيضًا على اسم رمزي خاص بها يُشتق من رقمها. نادرًا ما تتكرر الأسماء، لكن قد تحمل قطعتان فريدتان الاسم نفسه أحيانًا.',
   },
 }
 
@@ -281,6 +290,7 @@ const bn: ExplainerStrings = {
     fifth: 'ইফেক্ট সেই প্রথম অঙ্কটি নেয় যা চেহারায় ব্যবহার হয় না: বেশিরভাগ আইটেমে পঞ্চম। যে আইটেমের রং আগেই পঞ্চম ও ষষ্ঠ অঙ্ক নেয়, তাতে সপ্তম।',
     intercept: 'সরাসরি ইন্টারসেপ্ট থেকে পাওয়া অনন্যে ইন্টারসেপ্টেড লেখা থাকে, আর এর পঞ্চম অঙ্ক এটিকে একটি ভল্ট ইফেক্ট দেয়।',
     tradeUp: 'ট্রেড-আপে পাওয়া অনন্যে গড়া লেখা থাকে। এতে কোনো ভল্ট ইফেক্ট নেই।',
+    codename: 'প্রতিটি অনন্য তার নম্বর থেকে তৈরি নিজের একটি কোডনেমও পায়। নাম প্রায় কখনো একই হয় না, তবে মাঝে মাঝে দুটি অনন্যের একই নাম হতে পারে।',
   },
 }
 
@@ -309,6 +319,7 @@ const id: ExplainerStrings = {
     fifth: 'Efek memakai digit pertama yang tidak dipakai tampilan: digit ke-5 pada kebanyakan item. Pada item yang warnanya sudah memakai digit ke-5 dan ke-6, efek memakai digit ke-7.',
     intercept: 'Unik yang didapat langsung dari sadapan ditandai Disadap, dan digit ke-5-nya memberinya Efek Brankas.',
     tradeUp: 'Unik hasil tukar tambah ditandai Ditempa. Unik itu tidak punya Efek Brankas.',
+    codename: 'Setiap Unik juga mendapat nama sandinya sendiri, yang dibuat dari nomornya. Nama hampir tidak pernah sama, tetapi sesekali dua Unik bisa berbagi satu nama.',
   },
 }
 

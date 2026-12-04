@@ -20,6 +20,9 @@ const SWITCHED_PAGES: { path: string; live: string | null }[] = [
   { path: '/roadmap', live: 'roadmap' },
   // News (news-1122): always on; listed here rather than in public/sitemap.xml so its ten addresses are written by `entries`.
   { path: '/news', live: null },
+  // The giveaways hub and the Instagram giveaway's rules (Dec 2026): always on, English only like /terms.
+  { path: '/giveaway', live: null },
+  { path: '/instagram-giveaway', live: null },
   { path: '/game-night-rules', live: 'gameNightRules' },
   { path: '/transparency', live: 'transparencyPage' },
   // The Safety page joins with the launch text (a switch of its own, beside LIVE).
@@ -141,6 +144,8 @@ const PREVIEW_PAGES: { path: string; key: string }[] = [
   { path: '/privacy', key: 'privacy' },
   { path: '/terms', key: 'terms' },
   { path: '/child-safety', key: 'childSafety' },
+  { path: '/giveaway', key: 'giveaway' },
+  { path: '/instagram-giveaway', key: 'instagramGiveaway' },
   { path: '/whats-new', key: 'whatsNew' },
   { path: '/roadmap', key: 'roadmap' },
   { path: '/press', key: 'press' },
