@@ -195,9 +195,12 @@
 .shop { background: radial-gradient(60% 80% at 80% 50%, color-mix(in srgb, var(--ss-accent) 12%, transparent), transparent 70%); }
 .shopGrid { display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .shopText { margin: 0 0 22px; max-width: 30em; font-size: 17px; line-height: 1.55; color: var(--ss-muted); }
-.art { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: center; }
-.art img { width: 100%; height: auto; }
-.art img + img { transform: rotate(4deg) scale(0.9); }
+/* The two garments as the shop photographs them (cut out): the hoodie behind, the tee leaning in front of its right sleeve, on a soft spotlight. */
+.merch { position: relative; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); align-items: end; max-width: 700px; width: 100%; margin-inline: auto; padding-block: 4% 2%; isolation: isolate; }
+.merch::before { content: ''; position: absolute; inset: 2% -4% -2%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ss-accent) 26%, transparent), color-mix(in srgb, var(--ss-accent) 8%, transparent) 62%, transparent); }
+.merch img { grid-row: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1px rgb(255 240 220 / 0.28)) drop-shadow(0 22px 26px rgb(0 0 0 / 0.42)); }
+.merchHoodie { grid-column: 1 / 14; transform: rotate(-4deg); transform-origin: 50% 100%; }
+.merchTee { grid-column: 11 / 21; z-index: 1; margin-bottom: 3%; transform: rotate(5deg); transform-origin: 50% 100%; }
 
 /* ---- final ---- */
 .final { text-align: center; background: radial-gradient(50% 120% at 50% 0%, var(--ss-glow), transparent 70%); }
