@@ -23,7 +23,7 @@ const en = {
     title: 'About SpySocial',
     /** `out` once 2.2 is out. */
     short: (out: boolean): string =>
-      `SpySocial is a free party game of bluffing and deduction for 3 to 21 players, each on their own phone or tablet. Everyone knows the secret except the spies. In Spy Talk the secret is a location, and players take turns asking and answering questions. In Spy Sketch it's a word, and players take turns drawing it on one shared board while the spies fake along. Then the table votes. Version 2.2 ${out ? 'came out' : 'comes out'} on iPhone, iPad and Android, with Spy Sketch, Play Online tables, a guided tutorial, Game Night, friends, trading and 10 languages. There are no ads, and the only thing for sale is an optional membership.`,
+      `SpySocial is a free party game of bluffing and deduction for 3 to 21 players, each on their own phone or tablet. Everyone knows the secret except the spies. In Spy Talk the secret is a location, and players take turns asking and answering questions. In Spy Sketch it's a word, and players take turns drawing it on one shared board while the spies fake along. Then the table votes. Version 2.2 ${out ? 'came out' : 'comes out'} on iPhone, iPad and Android, with Spy Sketch, Play Online tables, a guided tutorial, Game Night, friends, trading and 10 languages. There are no ads, and the only in-app purchase is an optional membership.`,
     moreTitle: 'The longer version',
     /** In this order: the two games, ways to play, languages, progress, what's free. */
     sections: [
@@ -44,8 +44,8 @@ const en = {
         text: "Players build a film-noir agent and earn XP, titles, borders and celebrations by playing. Intercepts, sealed files earned by playing, each open to one random item, and the odds show before a player opens one. Players can swap items with friends, and adults can trade on the Black Market for Intel, the game's own money, which is earned only by playing. Real money never buys items, Intercepts or Intel, and none of them has a cash value. Collectibles are not NFTs, tokens or crypto.",
       },
       {
-        title: 'Free, with one thing for sale',
-        text: 'There are no ads. Spy Talk, Spy Sketch, Game Night, Intercepts, trading and the Black Market are free. The only thing for sale is an optional membership: a Monthly or Yearly Membership, or Lifetime (paid once). It unlocks every premium pack for everyone in a room the member hosts or at their Play Online table, and adds Pack Creator, 50% more XP and members-only tables. No single packs or bundles are sold, and Intercepts and Intel are never sold.',
+        title: 'Free, with one in-app purchase',
+        text: 'There are no ads. Spy Talk, Spy Sketch, Game Night, Intercepts, trading and the Black Market are free. The only in-app purchase is an optional membership: a Monthly or Yearly Membership, or Lifetime (paid once). It unlocks every premium pack for everyone in a room the member hosts or at their Play Online table, and adds Pack Creator, 50% more XP and members-only tables. No single packs or bundles are sold, and Intercepts and Intel are never sold.',
       },
     ],
   },

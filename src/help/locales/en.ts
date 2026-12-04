@@ -59,7 +59,7 @@ const en: HelpText = {
           id: 'from-a-video',
           q: "I came from a video. What is SpySocial?",
           a: [
-            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7; after that it comes with the PC version.",
+            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET; after that it comes with the PC version.",
           ],
         },
         {
@@ -852,9 +852,9 @@ const en: HelpText = {
               id: 'beta-reset',
               q: "The app says everything resets before launch. What does that mean?",
               a: [
-                "You’re playing in early access, while SpySocial is still being finished. At the launch reset the economy starts from scratch: Intel goes to 0 and your daily streak starts again, all Intercepts and the items from them are wiped (gift and code ones too), open trades and Black Market listings are cancelled, and collectible numbers start over.",
+                "You’re playing in early access, while SpySocial is still being finished. At the launch reset the economy starts from scratch: Intel goes to 0 (except the Game Night Intel you earned, which stays) and your daily streak starts again, all Intercepts and the items from them are wiped (gift and code ones too), open trades and Black Market listings are cancelled, and collectible numbers start over.",
                 "<b>When?</b> Intel and items reset on Friday, Dec 4.",
-                "You keep your account, friends and packs, your XP and level, achievements, stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
+                "You keep your account, friends and packs, your XP and level, game achievements (Vault and trading achievements reset with the items), stats, Practice Game grades, anything you bought in a store (memberships and purchases included), and creator gifts and titles. Testers keep the <b>Beta Pin</b> and their tester titles.",
                 ...(o.gnRewards ? [o.gnTiers4 ? `Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned from games, even if you spent it. Game Night Intel from shredding isn’t part of it.` : "Your ★ Game Night titles stay, and you get back all the Game Night Intel you earned, even if you spent it."] : []),
                 `Membership time given for the test ends at the reset. ${o.purchases ? '' : 'Memberships open for sale at full launch. '}Testers who played a game with others get a thank-you month of membership: see “Where are my beta tester rewards?”.`,
 

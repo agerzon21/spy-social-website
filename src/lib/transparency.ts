@@ -205,6 +205,7 @@ const ECONOMY_VALUES_L: { day: string; what: string; from: string; to: string }[
  * its apply day. Rarity odds are the server's (crate_rarities, the app shows the same).
  */
 const GN_TIERS4: { day: string; what: string; from: string; to: string }[] = [
+  { day: 'November 22, 2026', what: "a Game Night Tier 4 Intercept's chances (Epic, Mythic, Legendary, Unique)", from: 'Epic 58.8%, Mythic 32%, Legendary 7.5%, Unique 1.7%', to: 'Epic 57.5%, Mythic 32%, Legendary 10%, Unique 0.5%' },
   { day: GN_TIERS4_1120_DAY, what: 'the price of a Game Night Tier 3 Intercept', from: '10,000 Game Night Intel', to: '1,600 Game Night Intel' },
   { day: GN_TIERS4_1120_DAY, what: "a Game Night Tier 3 Intercept's chances (Rare, Epic, Mythic, Legendary, Unique)", from: 'Epic 65.7%, Mythic 28.8%, Legendary 5%, Unique 0.5%', to: 'Rare 45%, Epic 33%, Mythic 17.7%, Legendary 4.3%, no Unique' },
   { day: GN_TIERS4_1120_DAY, what: 'a Game Night Tier 4 Intercept (the old Tier 3 contents; the Unique is only here)', from: 'none', to: '3,200 Game Night Intel: Epic 58.8%, Mythic 32%, Legendary 7.5%, Unique 1.7%' },
