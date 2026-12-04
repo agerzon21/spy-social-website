@@ -9,7 +9,7 @@ import { DISCORD_URL } from '../lib/social'
 // /discord-giveaway; owner GO Thu Dec 3, 2026 ~21:00 ET: separate giveaways per platform, each with its own entries,
 // draw and 5 winners; app repo .claude/handoff/scratchpad/launch-1208/GIVEAWAY-1203.md). Same structure and terms as
 // the Instagram giveaway's rules (InstagramGiveaway.tsx). English only, like the other legal pages.
-// NOT LINKED from the hub (GiveawayHub.tsx) and not in the sitemap until each giveaway starts (noindex: SiteHead UNLISTED).
+// Live: linked from the hub (GiveawayHub.tsx), indexed, in the sitemap (vite.config SWITCHED_PAGES).
 //
 // Dates (owner 21:30 Dec 3): every giveaway ends December 14, 2026 at 11:59 PM ET; draw + winners announced December 15.
 // A platform whose `ends` is set to null prints the placeholder wording with a visible TODO mark instead.

@@ -23,11 +23,6 @@ const UNLISTED = new Set<PageKey>([
   'notFound',
   // The collectibles ledger is a public record to check, not a page to find in search.
   'ledger',
-  // The Threads, X and Discord giveaways' rules: unlisted until each giveaway starts (then drop them here and add them
-  // to vite.config SWITCHED_PAGES and the hub).
-  'threadsGiveaway',
-  'xGiveaway',
-  'discordGiveaway',
   ...(LIVE.roadmap ? [] : (['roadmap'] as const)),
   // The Beta 2 page is over once LIVE.beta2Off or LIVE.launchSite sends /beta home.
   ...(LIVE.launchSite || LIVE.beta2Off ? (['beta'] as const) : []),

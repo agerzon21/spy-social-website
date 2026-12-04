@@ -21,6 +21,9 @@ const SWITCHED_PAGES = [
     // The giveaways hub and the Instagram giveaway's rules (Dec 2026): always on, English only like /terms.
     { path: '/giveaway', live: null },
     { path: '/instagram-giveaway', live: null },
+    { path: '/threads-giveaway', live: null },
+    { path: '/x-giveaway', live: null },
+    { path: '/discord-giveaway', live: null },
     { path: '/game-night-rules', live: 'gameNightRules' },
     { path: '/transparency', live: 'transparencyPage' },
     // The Safety page joins with the launch text (a switch of its own, beside LIVE).

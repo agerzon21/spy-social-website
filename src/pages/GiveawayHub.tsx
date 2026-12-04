@@ -33,9 +33,9 @@ const GIVEAWAYS: Giveaway[] = [
     rules: '/instagram-giveaway',
     ends: 'Ends December 14, 2026 · 11:59 PM ET',
   },
-  { platform: 'Threads', glyph: SiThreads, where: '@spysocial.game' },
-  { platform: 'X', glyph: SiX, where: '@spysocialgame' },
-  { platform: 'Discord', glyph: SiDiscord, where: 'SpySocial server' },
+  { platform: 'Threads', glyph: SiThreads, where: '@spysocial.game', rules: '/threads-giveaway', ends: 'Ends December 14, 2026 · 11:59 PM ET' },
+  { platform: 'X', glyph: SiX, where: '@spysocialgame', rules: '/x-giveaway', ends: 'Ends December 14, 2026 · 11:59 PM ET' },
+  { platform: 'Discord', glyph: SiDiscord, where: 'SpySocial server', rules: '/discord-giveaway', ends: 'Ends December 14, 2026 · 11:59 PM ET' },
 ]
 
 const PRIZE = '5 winners · 3 months of Membership each'
