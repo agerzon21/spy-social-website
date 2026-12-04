@@ -334,7 +334,7 @@
     {
       "source": "/(download|app|get){/}?",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPad|iPod).*" }],
-      "destination": "https://apps.apple.com/us/app/spysocial-a-party-game/id6746734390",
+      "destination": "https://apps.apple.com/us/app/spysocial-spy-party-game/id6746734390",
       "permanent": false
     },
     {

@@ -736,7 +736,7 @@ export const NEWS: NewsEntry[] = [
     undated: true,
     links: [
       {
-        to: 'https://apps.apple.com/us/app/spysocial-a-party-game/id6746734390',
+        to: 'https://apps.apple.com/us/app/spysocial-spy-party-game/id6746734390',
         label: {
           en: 'App Store',
           ru: 'App Store',
