@@ -26,7 +26,7 @@ const UPDATED_BEFORE_1126 = LIVE.gnRewardsRules && LIVE.oddsPublic1120 && Date.p
 const TEXT_1126_DAY = 'November 26, 2026'
 // site-content-1202: Tier 4 odds on this page corrected to the server's (Nov 22 change; Transparency lists it).
 const TEXT_1202_DAY = 'December 2, 2026'
-const UPDATED_BEFORE_RESET = TEXT_1202_DAY
+const UPDATED_BEFORE_RESET = [UPDATED_BEFORE_1126, TEXT_1126_DAY, TEXT_1202_DAY].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))
 // reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later.
 const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(UPDATED_BEFORE_RESET) ? RESET_DONE_DAY : UPDATED_BEFORE_RESET
 
