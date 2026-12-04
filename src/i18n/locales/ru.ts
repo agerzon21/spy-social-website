@@ -25,6 +25,9 @@ const ru: Strings = {
       giveaway: "Розыгрыши",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Правила розыгрыша в Instagram",
+      threadsGiveaway: "Правила розыгрыша в Threads",
+      xGiveaway: "Правила розыгрыша в X",
+      discordGiveaway: "Правила розыгрыша в Discord",
       faq: "Помощь и вопросы",
       contact: 'Связаться с нами',
       rules: 'Правила сообщества',
@@ -57,6 +60,9 @@ const ru: Strings = {
       giveaway: "Розыгрыши SpySocial в Instagram, Threads, X и Discord: в каждом 5 победителей получат по 3 месяца подписки SpySocial. Сроки и официальные правила каждого розыгрыша.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "Официальные правила розыгрыша SpySocial в Instagram: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
+      threadsGiveaway: "Официальные правила розыгрыша SpySocial в Threads: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
+      xGiveaway: "Официальные правила розыгрыша SpySocial в X: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
+      discordGiveaway: "Официальные правила розыгрыша SpySocial в Discord: 5 победителей получат по 3 месяца подписки SpySocial. Кто может участвовать, как участвовать, сроки и как выбирают победителей.",
       faq: "Помощь SpySocial: как играть в Spy Talk и Spy Sketch, «Играть онлайн», приватные комнаты и игровой вечер, друзья, обмен, «Чёрный рынок», перехваты, разведданные, подписка, аккаунт, безопасность и решение проблем.",
       contact: 'Свяжитесь с командой SpySocial: напишите на support@spysocial.app, если нужна помощь с приложением, аккаунтом или чем-то ещё.',
       rules: 'Правила сообщества SpySocial: будьте добры, блефуйте, но не жульничайте, берегите личное — и что бывает за нарушение правил.',

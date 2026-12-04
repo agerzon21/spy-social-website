@@ -44,6 +44,9 @@ const en = {
       giveaway: "Giveaways",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Instagram Giveaway rules",
+      threadsGiveaway: "Threads Giveaway rules",
+      xGiveaway: "X Giveaway rules",
+      discordGiveaway: "Discord Giveaway rules",
       faq: "Help & FAQ",
       contact: 'Contact us',
       rules: 'Community rules',
@@ -80,6 +83,9 @@ const en = {
       giveaway: "SpySocial's giveaways on Instagram, Threads, X and Discord: in each one, 5 winners get 3 months of SpySocial Membership. The dates and the official rules of every giveaway.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "The official rules of SpySocial's Instagram giveaway: 5 winners each get 3 months of SpySocial Membership. Who can enter, how to enter, the dates and how winners are picked.",
+      threadsGiveaway: "The official rules of SpySocial's Threads giveaway: 5 winners each get 3 months of SpySocial Membership. Who can enter, how to enter, the dates and how winners are picked.",
+      xGiveaway: "The official rules of SpySocial's X giveaway: 5 winners each get 3 months of SpySocial Membership. Who can enter, how to enter, the dates and how winners are picked.",
+      discordGiveaway: "The official rules of SpySocial's Discord giveaway: 5 winners each get 3 months of SpySocial Membership. Who can enter, how to enter, the dates and how winners are picked.",
       faq: "SpySocial help: how to play Spy Talk and Spy Sketch, Play Online, private rooms and Game Night, friends, trading, the Black Market, Intercepts, Intel, membership, your account, safety and troubleshooting.",
       contact: 'Contact the SpySocial team: email support@spysocial.app for help with the app, your account or anything else.',
       rules: "SpySocial's community rules: be kind, bluff but don't cheat, keep personal information private, and what happens when someone breaks the rules.",

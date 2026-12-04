@@ -25,6 +25,9 @@ const ptBR: Strings = {
       giveaway: "Sorteios",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Regras do sorteio no Instagram",
+      threadsGiveaway: "Regras do sorteio no Threads",
+      xGiveaway: "Regras do sorteio no X",
+      discordGiveaway: "Regras do sorteio no Discord",
       faq: "Ajuda e perguntas frequentes",
       contact: 'Fale conosco',
       rules: 'Regras da comunidade',
@@ -57,6 +60,9 @@ const ptBR: Strings = {
       giveaway: "Os sorteios do SpySocial no Instagram, Threads, X e Discord: em cada um, 5 vencedores ganham 3 meses de assinatura de membro do SpySocial. As datas e as regras oficiais de cada sorteio.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "As regras oficiais do sorteio do SpySocial no Instagram: 5 vencedores ganham 3 meses de assinatura de membro do SpySocial cada. Quem pode participar, como, as datas e como os vencedores são sorteados.",
+      threadsGiveaway: "As regras oficiais do sorteio do SpySocial no Threads: 5 vencedores ganham 3 meses de assinatura de membro do SpySocial cada. Quem pode participar, como, as datas e como os vencedores são sorteados.",
+      xGiveaway: "As regras oficiais do sorteio do SpySocial no X: 5 vencedores ganham 3 meses de assinatura de membro do SpySocial cada. Quem pode participar, como, as datas e como os vencedores são sorteados.",
+      discordGiveaway: "As regras oficiais do sorteio do SpySocial no Discord: 5 vencedores ganham 3 meses de assinatura de membro do SpySocial cada. Quem pode participar, como, as datas e como os vencedores são sorteados.",
       faq: "Ajuda do SpySocial: como jogar Spy Talk e Spy Sketch, Jogar online, salas privadas e Noite de Jogos, amigos, trocas, o Mercado Negro, interceptações, Intel, plano de membro, sua conta, segurança e solução de problemas.",
       contact: 'Fale com a equipe do SpySocial: escreva para support@spysocial.app se precisar de ajuda com o app, sua conta ou qualquer outra coisa.',
       rules: 'As regras da comunidade do SpySocial: seja gentil, blefe sem trapacear, mantenha a privacidade e o que acontece quando alguém quebra as regras.',

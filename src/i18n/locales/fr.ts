@@ -25,6 +25,9 @@ const fr: Strings = {
       giveaway: "Concours",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Règlement du concours Instagram",
+      threadsGiveaway: "Règlement du concours Threads",
+      xGiveaway: "Règlement du concours X",
+      discordGiveaway: "Règlement du concours Discord",
       faq: "Aide et FAQ",
       contact: 'Nous contacter',
       rules: 'Règles de la communauté',
@@ -57,6 +60,9 @@ const fr: Strings = {
       giveaway: "Les concours SpySocial sur Instagram, Threads, X et Discord : dans chacun, 5 gagnants reçoivent 3 mois d'abonnement membre SpySocial. Les dates et le règlement officiel de chaque concours.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "Le règlement officiel du concours Instagram de SpySocial : 5 gagnants reçoivent chacun 3 mois d'abonnement membre SpySocial. Qui peut participer, comment, les dates et le tirage des gagnants.",
+      threadsGiveaway: "Le règlement officiel du concours Threads de SpySocial : 5 gagnants reçoivent chacun 3 mois d'abonnement membre SpySocial. Qui peut participer, comment, les dates et le tirage des gagnants.",
+      xGiveaway: "Le règlement officiel du concours X de SpySocial : 5 gagnants reçoivent chacun 3 mois d'abonnement membre SpySocial. Qui peut participer, comment, les dates et le tirage des gagnants.",
+      discordGiveaway: "Le règlement officiel du concours Discord de SpySocial : 5 gagnants reçoivent chacun 3 mois d'abonnement membre SpySocial. Qui peut participer, comment, les dates et le tirage des gagnants.",
       faq: "Aide SpySocial : comment jouer à Spy Talk et Spy Sketch, Jouer en ligne, salons privés et Soirée jeux, amis, échanges, Marché noir, interceptions, Intel, statut de membre, ton compte, sécurité et dépannage.",
       contact: "Contacte l'équipe SpySocial\u00A0: écris à support@spysocial.app pour de l'aide avec l'appli, ton compte ou autre chose.",
       rules: "Les règles de la communauté SpySocial\u00A0: sois sympa, bluffe sans tricher, garde ta vie privée, et ce qui arrive quand quelqu'un enfreint les règles.",

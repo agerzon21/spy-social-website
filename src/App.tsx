@@ -57,6 +57,10 @@ const Beta = page(() => import('./pages/Beta'))
 // (/instagram-giveaway, Dec 2026), English only like the legal pages.
 const GiveawayHub = page(() => import('./pages/GiveawayHub'))
 const InstagramGiveaway = page(() => import('./pages/InstagramGiveaway'))
+// The Threads, X and Discord giveaways' rules (one module, three pages): not linked from the hub until each starts.
+const ThreadsGiveaway = page(() => import('./pages/ThreadsGiveaway'))
+const XGiveaway = page(() => import('./pages/XGiveaway'))
+const DiscordGiveaway = page(() => import('./pages/DiscordGiveaway'))
 
 /**
  * www's pages the build renders to HTML (scripts/prerender.mjs, www-speed-1112), by address, each with its source file
@@ -76,6 +80,9 @@ const PRERENDERED: Record<string, { page: { preload: () => Promise<void> } | nul
   '/child-safety': { page: ChildSafety, src: 'src/pages/ChildSafety.tsx' },
   '/giveaway': { page: GiveawayHub, src: 'src/pages/GiveawayHub.tsx' },
   '/instagram-giveaway': { page: InstagramGiveaway, src: 'src/pages/InstagramGiveaway.tsx' },
+  '/threads-giveaway': { page: ThreadsGiveaway, src: 'src/pages/ThreadsGiveaway.tsx' },
+  '/x-giveaway': { page: XGiveaway, src: 'src/pages/XGiveaway.tsx' },
+  '/discord-giveaway': { page: DiscordGiveaway, src: 'src/pages/DiscordGiveaway.tsx' },
   '/contact-us': { page: Support, src: 'src/pages/Support.tsx' },
   '/support': { page: FAQ, src: 'src/pages/FAQ.tsx' },
   '/whats-new': { page: WhatsNew, src: 'src/pages/WhatsNew.tsx' },
@@ -159,6 +166,9 @@ function App({ helmetContext }: { helmetContext?: object } = {}) {
               <Route path="/child-safety" element={<Layout><ChildSafety /></Layout>} />
               <Route path="/giveaway" element={<Layout><GiveawayHub /></Layout>} />
               <Route path="/instagram-giveaway" element={<Layout><InstagramGiveaway /></Layout>} />
+              <Route path="/threads-giveaway" element={<Layout><ThreadsGiveaway /></Layout>} />
+              <Route path="/x-giveaway" element={<Layout><XGiveaway /></Layout>} />
+              <Route path="/discord-giveaway" element={<Layout><DiscordGiveaway /></Layout>} />
               <Route path="/contact-us" element={<Layout><Support /></Layout>} />
               <Route path="/support" element={<Layout><FAQ /></Layout>} />
               {/* Help & FAQ is /support (the footer's link, the app's); /help is the address people guess. */}

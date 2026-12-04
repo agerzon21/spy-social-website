@@ -25,6 +25,9 @@ const zhHans: Strings = {
       giveaway: "抽奖活动",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Instagram 抽奖规则",
+      threadsGiveaway: "Threads 抽奖规则",
+      xGiveaway: "X 抽奖规则",
+      discordGiveaway: "Discord 抽奖规则",
       faq: "帮助与常见问题",
       contact: '联系我们',
       rules: '社区规则',
@@ -57,6 +60,9 @@ const zhHans: Strings = {
       giveaway: "SpySocial 在 Instagram、Threads、X 和 Discord 上的抽奖活动：每场抽出 5 位获奖者，各获得 3 个月的 SpySocial 会员。每场活动的日期和官方规则。",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "SpySocial Instagram 抽奖的官方规则：5 位获奖者各获得 3 个月的 SpySocial 会员。参与资格、参与方式、日期以及获奖者的抽取方式。",
+      threadsGiveaway: "SpySocial Threads 抽奖的官方规则：5 位获奖者各获得 3 个月的 SpySocial 会员。参与资格、参与方式、日期以及获奖者的抽取方式。",
+      xGiveaway: "SpySocial X 抽奖的官方规则：5 位获奖者各获得 3 个月的 SpySocial 会员。参与资格、参与方式、日期以及获奖者的抽取方式。",
+      discordGiveaway: "SpySocial Discord 抽奖的官方规则：5 位获奖者各获得 3 个月的 SpySocial 会员。参与资格、参与方式、日期以及获奖者的抽取方式。",
       faq: "SpySocial 帮助：如何玩 Spy Talk 和 Spy Sketch、在线游戏、私密房间和游戏之夜、好友、交易、黑市、密函、情报、会员、你的账号、安全和故障排除。",
       contact: '联系 SpySocial 团队：如需应用、账号或其他方面的帮助，请发邮件至 support@spysocial.app。',
       rules: 'SpySocial 社区规则：友善待人，可以唬人但不能作弊，保护隐私，以及违反规则会怎样。',

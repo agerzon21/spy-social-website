@@ -25,6 +25,9 @@ const bn: Strings = {
       giveaway: "গিভঅ্যাওয়ে",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Instagram গিভঅ্যাওয়ের নিয়ম",
+      threadsGiveaway: "Threads গিভঅ্যাওয়ের নিয়ম",
+      xGiveaway: "X গিভঅ্যাওয়ের নিয়ম",
+      discordGiveaway: "Discord গিভঅ্যাওয়ের নিয়ম",
       faq: "সহায়তা ও প্রশ্নোত্তর",
       contact: 'যোগাযোগ',
       rules: 'কমিউনিটির নিয়ম',
@@ -57,6 +60,9 @@ const bn: Strings = {
       giveaway: "Instagram, Threads, X আর Discord-এ SpySocial-এর গিভঅ্যাওয়ে: প্রতিটিতে ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। প্রতিটি গিভঅ্যাওয়ের তারিখ আর অফিশিয়াল নিয়ম।",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "SpySocial-এর Instagram গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
+      threadsGiveaway: "SpySocial-এর Threads গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
+      xGiveaway: "SpySocial-এর X গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
+      discordGiveaway: "SpySocial-এর Discord গিভঅ্যাওয়ের অফিশিয়াল নিয়ম: ৫ জন বিজয়ী প্রত্যেকে SpySocial সদস্যপদের ৩ মাস পাবেন। কারা অংশ নিতে পারে, কীভাবে, তারিখ আর বিজয়ী কীভাবে বাছাই হয়।",
       faq: "SpySocial সহায়তা: Spy Talk ও Spy Sketch কীভাবে খেলবেন, অনলাইনে খেলা, প্রাইভেট রুম ও গেম নাইট, বন্ধু, লেনদেন, কালোবাজার, ইন্টারসেপ্ট, ইন্টেল, সদস্যপদ, আপনার অ্যাকাউন্ট, নিরাপত্তা আর সমস্যার সমাধান।",
       contact: 'SpySocial টিমের সঙ্গে যোগাযোগ করুন: অ্যাপ, আপনার অ্যাকাউন্ট বা অন্য যেকোনো বিষয়ে সাহায্যের জন্য support@spysocial.app-এ ইমেইল করুন।',
       rules: 'SpySocial-এর কমিউনিটির নিয়ম: ভালো ব্যবহার করুন, ধোঁকা দিন কিন্তু প্রতারণা নয়, ব্যক্তিগত তথ্য গোপন রাখুন, আর কেউ নিয়ম ভাঙলে কী হয়।',

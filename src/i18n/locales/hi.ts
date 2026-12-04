@@ -25,6 +25,9 @@ const hi: Strings = {
       giveaway: "गिवअवे",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Instagram गिवअवे के नियम",
+      threadsGiveaway: "Threads गिवअवे के नियम",
+      xGiveaway: "X गिवअवे के नियम",
+      discordGiveaway: "Discord गिवअवे के नियम",
       faq: "सहायता और सवाल-जवाब",
       contact: 'संपर्क करें',
       rules: 'कम्युनिटी नियम',
@@ -57,6 +60,9 @@ const hi: Strings = {
       giveaway: "Instagram, Threads, X और Discord पर SpySocial के गिवअवे: हर गिवअवे में 5 विजेताओं को SpySocial मेंबरशिप के 3-3 महीने मिलेंगे। हर गिवअवे की तारीखें और आधिकारिक नियम।",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "SpySocial के Instagram गिवअवे के आधिकारिक नियम: 5 विजेताओं को SpySocial मेंबरशिप के 3-3 महीने मिलेंगे। कौन हिस्सा ले सकता है, कैसे, तारीखें और विजेता कैसे चुने जाते हैं।",
+      threadsGiveaway: "SpySocial के Threads गिवअवे के आधिकारिक नियम: 5 विजेताओं को SpySocial मेंबरशिप के 3-3 महीने मिलेंगे। कौन हिस्सा ले सकता है, कैसे, तारीखें और विजेता कैसे चुने जाते हैं।",
+      xGiveaway: "SpySocial के X गिवअवे के आधिकारिक नियम: 5 विजेताओं को SpySocial मेंबरशिप के 3-3 महीने मिलेंगे। कौन हिस्सा ले सकता है, कैसे, तारीखें और विजेता कैसे चुने जाते हैं।",
+      discordGiveaway: "SpySocial के Discord गिवअवे के आधिकारिक नियम: 5 विजेताओं को SpySocial मेंबरशिप के 3-3 महीने मिलेंगे। कौन हिस्सा ले सकता है, कैसे, तारीखें और विजेता कैसे चुने जाते हैं।",
       faq: "SpySocial सहायता: Spy Talk और Spy Sketch कैसे खेलें, ऑनलाइन खेलें, प्राइवेट रूम और गेम नाइट, दोस्त, लेन-देन, काला बाज़ार, इंटरसेप्ट, इंटेल, मेंबरशिप, आपका अकाउंट, सुरक्षा और समस्याओं का हल।",
       contact: 'SpySocial टीम से संपर्क करें: ऐप, अपने अकाउंट या किसी और चीज़ में मदद के लिए support@spysocial.app पर ईमेल करें।',
       rules: 'SpySocial के कम्युनिटी नियम: अच्छे से पेश आएँ, झाँसा दें पर धोखा नहीं, निजी बातें निजी रखें, और नियम तोड़ने पर क्या होता है।',

@@ -25,6 +25,9 @@ const ar: Strings = {
       giveaway: "السحوبات",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "قواعد سحب إنستغرام",
+      threadsGiveaway: "قواعد سحب Threads",
+      xGiveaway: "قواعد سحب X",
+      discordGiveaway: "قواعد سحب Discord",
       faq: "المساعدة والأسئلة الشائعة",
       contact: 'اتصل بنا',
       rules: 'قواعد المجتمع',
@@ -57,6 +60,9 @@ const ar: Strings = {
       giveaway: "سحوبات SpySocial على إنستغرام وThreads وX وDiscord: في كل سحب يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. مواعيد كل سحب وقواعده الرسمية.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "القواعد الرسمية لسحب SpySocial على إنستغرام: يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. من يمكنه المشاركة، وكيف، والمواعيد، وكيف يُختار الفائزون.",
+      threadsGiveaway: "القواعد الرسمية لسحب SpySocial على Threads: يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. من يمكنه المشاركة، وكيف، والمواعيد، وكيف يُختار الفائزون.",
+      xGiveaway: "القواعد الرسمية لسحب SpySocial على X: يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. من يمكنه المشاركة، وكيف، والمواعيد، وكيف يُختار الفائزون.",
+      discordGiveaway: "القواعد الرسمية لسحب SpySocial على Discord: يحصل 5 فائزين على 3 أشهر من عضوية SpySocial لكل منهم. من يمكنه المشاركة، وكيف، والمواعيد، وكيف يُختار الفائزون.",
       faq: "مساعدة SpySocial: طريقة لعب Spy Talk وSpy Sketch، واللعب عبر الإنترنت والغرف الخاصة وليلة الألعاب، والأصدقاء والمبادلات والسوق السوداء والملفات المُعترَضة والإنتل والعضوية وحسابك والأمان وحل المشكلات.",
       contact: 'التواصل مع فريق SpySocial: يمكنك مراسلتنا على support@spysocial.app للحصول على المساعدة في التطبيق أو حسابك أو أي أمر آخر.',
       rules: 'قواعد مجتمع SpySocial: اللطف أولًا، والمراوغة دون غش، والحفاظ على الخصوصية، وما يحدث عند مخالفة القواعد.',

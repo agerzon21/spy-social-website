@@ -25,6 +25,9 @@ const id: Strings = {
       giveaway: "Giveaway",
       /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
       instagramGiveaway: "Aturan giveaway Instagram",
+      threadsGiveaway: "Aturan giveaway Threads",
+      xGiveaway: "Aturan giveaway X",
+      discordGiveaway: "Aturan giveaway Discord",
       faq: "Bantuan & FAQ",
       contact: 'Hubungi kami',
       rules: 'Aturan komunitas',
@@ -57,6 +60,9 @@ const id: Strings = {
       giveaway: "Giveaway SpySocial di Instagram, Threads, X, dan Discord: di setiap giveaway, 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Tanggal dan aturan resmi setiap giveaway.",
       /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
       instagramGiveaway: "Aturan resmi giveaway Instagram SpySocial: 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Siapa yang bisa ikut, cara ikut, tanggal, dan cara pemenang dipilih.",
+      threadsGiveaway: "Aturan resmi giveaway Threads SpySocial: 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Siapa yang bisa ikut, cara ikut, tanggal, dan cara pemenang dipilih.",
+      xGiveaway: "Aturan resmi giveaway X SpySocial: 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Siapa yang bisa ikut, cara ikut, tanggal, dan cara pemenang dipilih.",
+      discordGiveaway: "Aturan resmi giveaway Discord SpySocial: 5 pemenang masing-masing mendapat 3 bulan Keanggotaan SpySocial. Siapa yang bisa ikut, cara ikut, tanggal, dan cara pemenang dipilih.",
       faq: "Bantuan SpySocial: cara main Spy Talk dan Spy Sketch, Main online, room privat dan Malam Permainan, teman, tukar item, Pasar Gelap, sadapan, Intel, keanggotaan, akunmu, keamanan, dan cara mengatasi masalah.",
       contact: 'Hubungi tim SpySocial: kirim email ke support@spysocial.app kalau kamu butuh bantuan soal aplikasi, akunmu, atau hal lainnya.',
       rules: 'Aturan komunitas SpySocial: bersikap baik, menggertak boleh tapi curang jangan, jaga privasi, dan apa yang terjadi kalau ada yang melanggar aturan.',
