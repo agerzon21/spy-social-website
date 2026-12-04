@@ -241,7 +241,7 @@ export type LiveCopy = { f?: string; art?: 1; scene?: 1; item?: 1; worn?: 1; mot
 const LIVE_WAIT_MS = 3000
 
 /**
- * The Dec 3 reset (sites-after-reset-1202, coordinator: RESET_AT 2026-12-03T15:00:00Z): the beta chain is archived and
+ * The reset (sites-after-reset-1202; moved Thu Dec 3 to Fri, coordinator RESET-FRI: RESET_AT 2026-12-04T15:00:00Z): the beta chain is archived and
  * serials restart at #1, so a beta copy's picture (u-<item>-<serial>) would stand in for a new copy with the same item
  * and number. From the reset on, every copy the Archive lists was minted after it, so no beta picture is used: the
  * committed u-* pictures (all beta's; scripts/archive-autorender/drop-beta.py removes them in the post-reset push) and
@@ -249,7 +249,7 @@ const LIVE_WAIT_MS = 3000
  * out even when the job drew it again (the committed file would be served at that address). Until its new picture is
  * drawn, a copy shows its own name and colour on the plain card (ownArtOf).
  */
-export const ARCHIVE_RESET_AT = '2026-12-03T15:00:00Z'
+export const ARCHIVE_RESET_AT = '2026-12-04T15:00:00Z'
 const afterReset = () => Date.now() >= Date.parse(ARCHIVE_RESET_AT)
 const isCopyKey = (k: string) => /^u-[a-z0-9_]+-\d+(-[mf])?$/.test(k)
 /** A committed file's key, kept unless the reset has passed (a copy's key: u-<item>-<serial>, worn -m / -f). */

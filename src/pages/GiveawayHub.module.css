@@ -1,0 +1,180 @@
+/*
+ * The giveaways hub (direction B, Film Noir): the Press page's spotlight over a poster title, then one big card per
+ * platform's giveaway (the whole card is the link while it's live; "Coming soon" cards are not links), the scam
+ * warning and the fine print. Colours, faces and rules come from the skin (--ss-*, src/theme), so the light theme
+ * follows. The platform glyphs are one colour: white on the dark theme, black on the light one (brand guidelines).
+ */
+
+.page {
+  flex: 1;
+  padding-bottom: 72px;
+  background: radial-gradient(90% 460px at 50% 0, var(--ss-glow), transparent 70%);
+  --gw-glyph: #fff;
+}
+:root[data-theme='light'] .page { --gw-glyph: #000; }
+
+/* ---- the poster ---- */
+.hero { padding-block: 44px 28px; }
+.title { margin: 0; }
+.accent { color: var(--ss-accent-text); }
+.lede {
+  margin: 18px 0 0;
+  max-width: 34em;
+  font-size: clamp(17px, 4.6vw, 20px);
+  line-height: 1.5;
+  color: var(--ss-muted);
+}
+
+/* ---- the cards: one column on a phone, two from a tablet up ---- */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  border: var(--ss-card-border) solid var(--ss-line);
+  border-radius: var(--ss-radius-card);
+  background: var(--ss-surface);
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.cardLive {
+  border-color: var(--ss-line-strong);
+  background: linear-gradient(180deg, var(--ss-surface-strong), var(--ss-surface));
+}
+/* The live card's gold rule across its top edge, flush with the border. */
+.cardLive::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ss-card-border)) calc(-1 * var(--ss-card-border)) auto;
+  height: 3px;
+  background: var(--ss-accent);
+}
+.cardLink,
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 22px 22px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 720px) {
+  .cardLink,
+  .cardInner { padding: 30px 28px 26px; }
+}
+.cardLive:hover { border-color: var(--ss-accent); background: var(--ss-surface-hover); }
+.cardLive:active { transform: scale(0.995); }
+.cardLink:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.marks { display: flex; align-items: center; gap: 14px; }
+.ssMark { width: 40px; height: 40px; flex: none; display: block; }
+.markRule { width: var(--ss-hairline); height: 30px; background: var(--ss-line-strong); }
+.glyph { width: 36px; height: 36px; flex: none; color: var(--gw-glyph); fill: currentColor; }
+
+.status {
+  flex: none;
+  font: 700 12px/1 var(--ss-font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ss-subtle);
+}
+.statusLive { display: inline-flex; align-items: center; gap: 8px; color: var(--ss-success); }
+.statusLive::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.platform {
+  margin: 0;
+  font-family: var(--ss-font-display);
+  font-weight: var(--ss-display-weight);
+  text-transform: var(--ss-display-transform);
+  letter-spacing: var(--ss-display-tracking);
+  line-height: 0.92;
+  font-size: clamp(40px, 11vw, 56px);
+  color: var(--ss-text);
+}
+.card:not(.cardLive) .platform { color: var(--ss-muted); }
+.where { margin: 6px 0 0; font-size: 15px; color: var(--ss-muted); overflow-wrap: anywhere; }
+.prize {
+  margin: 20px 0 0;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--ss-highlight);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ss-text);
+}
+.card:not(.cardLive) .prize { border-inline-start-color: var(--ss-line-strong); color: var(--ss-body); }
+.ends { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ss-body); }
+.cta {
+  margin: auto 0 0;
+  padding-top: 22px;
+  font-size: 15px;
+  color: var(--ss-subtle);
+}
+.ctaLive {
+  font: 800 19px/1.1 var(--ss-font-display);
+  letter-spacing: 0.08em;
+  text-transform: var(--ss-display-transform);
+  color: var(--ss-link);
+}
+.arrow { display: inline-block; transition: transform 0.15s; }
+.cardLive:hover .arrow { transform: translateX(4px); }
+
+/* ---- the scam warning ---- */
+.warn {
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: var(--ss-card-border) solid var(--ss-warn-line);
+  border-inline-start: 3px solid var(--ss-warn);
+  background: var(--ss-warn-surface);
+  border-radius: var(--ss-radius-card);
+}
+.warnTitle { margin: 0 0 6px; font-weight: 700; font-size: 16px; color: var(--ss-text); }
+.warnText { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ss-body); }
+.warnText b { color: var(--ss-text); }
+
+/* ---- the fine print and the rules links ---- */
+.fine { margin-top: 28px; }
+.fineLine { margin: 0 0 6px; font-size: 14px; line-height: 1.55; color: var(--ss-muted); }
+.rulesTitle {
+  margin: 22px 0 4px;
+  font: 600 13px/1.2 var(--ss-font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ss-highlight);
+}
+.rulesList { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.rulesLink,
+.rulesSoon { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.rulesLink {
+  color: var(--ss-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: var(--ss-hairline);
+  text-underline-offset: 3px;
+}
+.rulesLink:hover { color: var(--ss-link-hover); }
+.rulesSoon { color: var(--ss-subtle); }

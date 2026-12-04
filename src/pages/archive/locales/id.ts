@@ -34,7 +34,7 @@ const id: ArchiveStrings = {
         { n: 'Digit ke-1', what: 'Varian', text: 'Keluarganya: ras Kucing mata-mata, model Pesawat Kertas, kait Berlian Hitam.' },
         { n: 'Digit ke-2', what: 'Warna', text: 'Satu dari sepuluh warna bernama, dari Rubi sampai Perak, di seluruh item.' },
         { n: 'Ke-3 dan ke-4', what: 'Detailnya', text: 'Sentuhan khas item itu: kalung dan topi seekor kucing, tas dan pintu brankas Perampokan.' },
-        { n: 'Sisanya', what: 'Nuansa persisnya', text: 'Digit setelah yang keempat menggeser nuansa warnanya, jadi tidak pernah ada dua salinan item yang sama.' },
+        { n: 'Sisanya', what: 'Nuansa persisnya', text: 'Digit sisanya menyetel nuansa persisnya, jadi tidak pernah ada dua salinan item yang sama.' },
       ],
       pattern: 'Ditambah benih pola dari 0 sampai 999 untuk ukirannya, dan nomor serinya untuk nama sandi.',
       example: 'Contoh',

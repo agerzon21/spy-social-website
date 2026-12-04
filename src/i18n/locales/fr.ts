@@ -21,6 +21,10 @@ const fr: Strings = {
       transparency: "Rapport de transparence",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "Règles de la Soirée jeux",
+      /** The giveaways hub (/giveaway): one card per platform's giveaway (Dec 2026; English only). */
+      giveaway: "Concours",
+      /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
+      instagramGiveaway: "Règlement du concours Instagram",
       faq: "Aide et FAQ",
       contact: 'Nous contacter',
       rules: 'Règles de la communauté',
@@ -49,6 +53,10 @@ const fr: Strings = {
       transparency: "Chaque mois\u00A0: combien d’Intel a été gagné, dépensé et corrigé dans SpySocial, chaque incident et chaque changement de règle, sans nommer aucun joueur.",
       gameNightRules: "Les règles de la Soirée jeux de SpySocial\u00A0: quand elle a lieu, qui peut participer, comment obtenir les titres de la soirée et le titre bonus du développeur.",
       gameNightRulesRewards: "Les règles de la Soirée jeux de SpySocial : quand elle a lieu, qui peut participer, et comment fonctionnent l'Intel de Soirée jeux, les titres ★ et les interceptions de Soirée jeux.",
+      /** The giveaways hub (/giveaway; the page itself is English only). */
+      giveaway: "Les concours SpySocial sur Instagram, Threads, X et Discord : dans chacun, 5 gagnants reçoivent 3 mois d'abonnement membre SpySocial. Les dates et le règlement officiel de chaque concours.",
+      /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
+      instagramGiveaway: "Le règlement officiel du concours Instagram de SpySocial : 5 gagnants reçoivent chacun 3 mois d'abonnement membre SpySocial. Qui peut participer, comment, les dates et le tirage des gagnants.",
       faq: "Aide SpySocial : comment jouer à Spy Talk et Spy Sketch, Jouer en ligne, salons privés et Soirée jeux, amis, échanges, Marché noir, interceptions, Intel, statut de membre, ton compte, sécurité et dépannage.",
       contact: "Contacte l'équipe SpySocial\u00A0: écris à support@spysocial.app pour de l'aide avec l'appli, ton compte ou autre chose.",
       rules: "Les règles de la communauté SpySocial\u00A0: sois sympa, bluffe sans tricher, garde ta vie privée, et ce qui arrive quand quelqu'un enfreint les règles.",
@@ -107,6 +115,8 @@ const fr: Strings = {
     news: "Actualités",
     roadmap: 'Feuille de route',
     press: 'Presse',
+    /** The link to the giveaways hub (/giveaway). */
+    giveaways: "Concours",
     rules: 'Règles',
     support: 'Aide',
     contact: 'Contact',

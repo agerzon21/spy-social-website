@@ -96,7 +96,7 @@ const Party = () => {
         </div>
 
         <p className={s.pin}>
-          <b>Make a free account in the app:</b> your agent gets the Beta Pin, only for people who test before launch.
+          <b>Make a free account on the website or in the app:</b> your agent gets the Beta Pin, only for people who test before launch.
         </p>
 
 

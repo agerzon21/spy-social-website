@@ -50,6 +50,8 @@ function pageOf(path: string): PageKey | null {
     '/privacy': 'privacy',
     '/terms': 'terms',
     '/child-safety': 'childSafety',
+    '/giveaway': 'giveaway',
+    '/instagram-giveaway': 'instagramGiveaway',
     '/whats-new': 'whatsNew',
     '/roadmap': 'roadmap',
     '/press': 'press',

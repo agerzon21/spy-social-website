@@ -21,6 +21,10 @@ const zhHans: Strings = {
       transparency: "透明度报告",
       /** The Game Night rules page (/game-night-rules), live with LIVE.gameNightRules. */
       gameNightRules: "游戏之夜规则",
+      /** The giveaways hub (/giveaway): one card per platform's giveaway (Dec 2026; English only). */
+      giveaway: "抽奖活动",
+      /** The Instagram giveaway rules page (/instagram-giveaway, Dec 2026; English only). */
+      instagramGiveaway: "Instagram 抽奖规则",
       faq: "帮助与常见问题",
       contact: '联系我们',
       rules: '社区规则',
@@ -49,6 +53,10 @@ const zhHans: Strings = {
       transparency: "每月公布 SpySocial 中情报的获得、花费和更正数量，以及每一起事件和每一次规则变更，不点名任何玩家。",
       gameNightRules: "SpySocial 游戏之夜的规则：举办时间、参与资格、如何获得当晚的称号，以及开发者的额外称号。",
       gameNightRulesRewards: "SpySocial 游戏之夜的规则：举办时间、参与资格，以及游戏之夜情报、★ 称号和游戏之夜密函的规则。",
+      /** The giveaways hub (/giveaway; the page itself is English only). */
+      giveaway: "SpySocial 在 Instagram、Threads、X 和 Discord 上的抽奖活动：每场抽出 5 位获奖者，各获得 3 个月的 SpySocial 会员。每场活动的日期和官方规则。",
+      /** The Instagram giveaway rules (/instagram-giveaway, Dec 2026; the page itself is English only). */
+      instagramGiveaway: "SpySocial Instagram 抽奖的官方规则：5 位获奖者各获得 3 个月的 SpySocial 会员。参与资格、参与方式、日期以及获奖者的抽取方式。",
       faq: "SpySocial 帮助：如何玩 Spy Talk 和 Spy Sketch、在线游戏、私密房间和游戏之夜、好友、交易、黑市、密函、情报、会员、你的账号、安全和故障排除。",
       contact: '联系 SpySocial 团队：如需应用、账号或其他方面的帮助，请发邮件至 support@spysocial.app。',
       rules: 'SpySocial 社区规则：友善待人，可以唬人但不能作弊，保护隐私，以及违反规则会怎样。',
@@ -106,6 +114,8 @@ const zhHans: Strings = {
     news: "最新消息",
     roadmap: '路线图',
     press: '媒体',
+    /** The link to the giveaways hub (/giveaway). */
+    giveaways: "抽奖活动",
     rules: '规则',
     support: '帮助',
     contact: '联系我们',
