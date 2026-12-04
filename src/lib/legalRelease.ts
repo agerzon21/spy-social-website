@@ -1650,7 +1650,7 @@ export const LIVE = {
    * then node scripts/flip-switch.mjs resetDone --day "December 4, 2026". Off again the same way if the reset is rolled back.
    * THU-SITE-TEXT-1202 (M1): that flip (and its --undo) also sets intelZero1117, so Terms and Privacy say Intel from games went to 0.
    */
-  resetDone: false,
+  resetDone: true,
   /**
    * The launch reminder form on /hello (RPC launch_reminder_signup, owner Nov 7): Privacy's Launch Reminder section, Resend's item, a Data
    * Retention sentence and Consent. Stays on until the launch email is sent and the addresses are deleted; then off with its own Last Updated.
@@ -2268,7 +2268,7 @@ export const LIVE = {
    * live). The same flip now also turns off Terms 9's I-1 line "so does the Intel you got from games... stay" (it
    * contradicted this text) and turns on one sentence in Privacy's Intel item; INTEL_ZERO_1117_DAY moves PRIVACY_LAST_UPDATED too.
    */
-  intelZero1117: false,
+  intelZero1117: true,
   /**
    * legal-gn-1117: Play Online's gate is passing a game's TUTORIAL (How to Play's Step 1; app update 61 on: Practice is the
    * only tutorial, the Practice Games aren't needed), never "a grade of C or better" in a practice game: Terms 5's line and
