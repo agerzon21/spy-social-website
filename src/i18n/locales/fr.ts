@@ -46,7 +46,7 @@ const fr: Strings = {
       notFound: 'Page introuvable',
     },
     descriptions: {
-      beta: 'La bêta\u00a02 est terminée. Merci à tous ceux qui ont joué\u00a0! La bêta\u00a03, le dernier test de jeu avant la sortie de SpySocial, a lieu le mardi 24\u00a0novembre. Les inscriptions ouvrent bientôt\u00a0: rejoins notre Discord pour l’apprendre en premier.',
+      beta: 'La bêta\u00a03 est terminée. Merci à tous ceux qui ont joué. SpySocial est disponible sur l’App Store et Google Play. Rejoins notre Discord pour les soirées de jeu et les nouvelles.',
       ledger: "Le registre public de chaque objet de collection SpySocial\u00A0: chaque exemplaire et son numéro. Chacun peut le vérifier.",
       archive: "Chaque Unique de SpySocial consigné\u00A0: son image, son numéro, ses attributs, sa frappe et chaque vente, sans nommer aucun joueur.",
       market: "Le prix de chaque objet SpySocial au Marché noir\u00A0: des prix tirés des échanges des joueurs, les plus fortes hausses et baisses, les plus échangés, sans nommer aucun joueur.",
@@ -955,11 +955,11 @@ const fr: Strings = {
     hold: {
       eyebrow: 'Tests de jeu',
       /** The poster line; the page adds home.hero.titleMark after it. */
-      title: 'Bêta\u00a02 terminée',
-      lede: 'Merci à tous ceux qui ont joué à la bêta\u00a02 et nous ont envoyé bugs et idées.',
-      label: 'Prochaine\u00a0: bêta\u00a03',
-      note: 'Le dernier test de jeu avant la sortie.',
-      soon: 'Les inscriptions ouvrent bientôt. Rejoins notre Discord pour l’apprendre en premier.',
+      title: 'Bêta\u00a03 terminée',
+      lede: 'Merci à tous ceux qui ont joué aux bêtas et nous ont envoyé bugs et idées.',
+      label: 'Maintenant\u00a0: dans les stores',
+      note: 'SpySocial est sur l’App Store et Google Play.',
+      soon: 'Rejoins notre Discord pour les soirées de jeu et les nouvelles.',
     },
     eyebrow: 'Bêta\u00a02 · Test en direct',
     title: 'Joue en premier',

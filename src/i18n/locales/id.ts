@@ -46,7 +46,7 @@ const id: Strings = {
       notFound: 'Halaman tidak ditemukan',
     },
     descriptions: {
-      beta: 'Beta 2 sudah selesai. Terima kasih untuk semua yang sudah bermain. Beta 3, playtest terakhir sebelum SpySocial diluncurkan, berlangsung pada Selasa, 24 November. Pendaftaran segera dibuka: gabung ke Discord kami agar jadi yang pertama tahu.',
+      beta: 'Beta 3 sudah selesai. Terima kasih untuk semua yang sudah bermain. SpySocial kini ada di App Store dan Google Play. Gabung ke Discord kami untuk Game Night dan kabar terbaru.',
       ledger: "Catatan publik setiap item koleksi SpySocial: setiap salinan dan nomornya. Siapa saja bisa memeriksanya.",
       archive: "Setiap Unik SpySocial tercatat: gambarnya, nomornya, atributnya, cara dicetak, dan setiap penjualan, tanpa menyebut pemain.",
       market: "Harga setiap item SpySocial di Pasar Gelap: harga dari transaksi pemain, yang paling naik dan turun, dan yang paling banyak diperdagangkan, tanpa menyebut pemain.",
@@ -950,11 +950,11 @@ const id: Strings = {
     hold: {
       eyebrow: 'Playtest',
       /** The poster line; the page adds home.hero.titleMark after it. */
-      title: 'Beta 2 sudah selesai',
-      lede: 'Terima kasih untuk semua yang sudah memainkan Beta 2 dan mengirimi kami bug serta ide.',
-      label: 'Berikutnya: Beta 3',
-      note: 'Playtest terakhir sebelum peluncuran.',
-      soon: 'Pendaftaran segera dibuka. Gabung ke Discord kami agar jadi yang pertama tahu.',
+      title: 'Beta 3 sudah selesai',
+      lede: 'Terima kasih untuk semua yang sudah memainkan beta dan mengirimi kami bug serta ide.',
+      label: 'Sekarang: di toko aplikasi',
+      note: 'SpySocial ada di App Store dan Google Play.',
+      soon: 'Gabung ke Discord kami untuk Game Night dan kabar terbaru.',
     },
     eyebrow: 'Beta 2 · Playtest live',
     title: 'Main duluan',

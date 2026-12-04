@@ -2,134 +2,154 @@
   "_doc": "LIVE-VERSIONS-1202: the Live versions box on /whats-new. Edit with scripts/set-live-versions.mjs on every release (store version, phone update players can see, web deploy).",
   "platforms": {
     "ios": {
-      "version": "2.2.0",
+      "version": "2.2.1",
       "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "A new loading screen: a yellow bar fills while the game starts.",
-          "Clearer colors make text easier to read.",
-          "The early-access note now lists exactly what resets.",
-          "Safer sign-in with Discord and other accounts."
+          "Smoother play: Performance settings, Big moments separate",
+          "Free chat translation on your phone, marked \"Translated by your phone\", with Show original",
+          "Hold a player's card to Report or Block, in any mode",
+          "One Sort & Filter sheet wherever items are listed, with a new Source filter",
+          "Translation fixes and other bugs"
         ],
         "es": [
-          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
-          "Colores más claros hacen el texto más fácil de leer.",
-          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
-          "Inicio de sesión más seguro con Discord y otras cuentas."
-        ],
-        "fr": [
-          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
-          "Des couleurs plus nettes rendent le texte plus lisible.",
-          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
-          "Connexion plus sûre avec Discord et d'autres comptes."
-        ],
-        "pt-BR": [
-          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
-          "Cores mais nítidas deixam o texto mais fácil de ler.",
-          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
-          "Login mais seguro com o Discord e outras contas."
-        ],
-        "id": [
-          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
-          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
-          "Catatan akses awal kini menyebut persis apa yang direset.",
-          "Masuk lebih aman dengan Discord dan akun lain."
-        ],
-        "zh-Hans": [
-          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
-          "更清晰的配色让文字更易读。",
-          "抢先体验说明现在会准确列出哪些内容会被重置。",
-          "使用 Discord 等账号登录更安全。"
-        ],
-        "ar": [
-          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
-          "ألوان أوضح تجعل النص أسهل في القراءة.",
-          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
-          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
+          "Juego más fluido: Rendimiento, con Grandes momentos aparte",
+          "Traducción gratuita del chat en tu teléfono, marcada «Traducido por tu teléfono», con «Ver original»",
+          "Mantén pulsada la tarjeta de un jugador para Denunciar o Bloquear, en cualquier modo",
+          "Una sola hoja de Ordenar y filtrar donde haya objetos, con un nuevo filtro de Origen",
+          "Arreglos de traducción y otros fallos"
         ],
         "ru": [
-          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
-          "Более чёткие цвета сделали текст проще для чтения.",
-          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
-          "Вход через Discord и другие аккаунты стал безопаснее."
+          "Игра плавнее: производительность, «Яркие моменты» отдельно",
+          "Бесплатный перевод чата на телефоне, с пометкой «Перевёл телефон» и кнопкой «Показать оригинал»",
+          "Удерживайте карточку игрока, чтобы пожаловаться или заблокировать, в любом режиме",
+          "Единое окно «Сортировка и фильтр» везде, где есть список предметов, и новый фильтр «Источник»",
+          "Исправлены переводы и другие ошибки"
+        ],
+        "fr": [
+          "Jeu plus fluide : Performances, Grands moments à part",
+          "Traduction gratuite du chat sur ton téléphone, marquée « Traduit par ton téléphone », avec « Voir l'original »",
+          "Appui long sur la carte d'un joueur pour le signaler ou le bloquer, dans tous les modes",
+          "Une seule fenêtre Trier et filtrer pour tous les objets, avec un filtre Provenance",
+          "Traductions et bugs corrigés"
+        ],
+        "pt-BR": [
+          "Jogo mais fluido: Desempenho, com Grandes momentos à parte",
+          "Tradução gratuita do chat no seu celular, marcada \"Traduzido pelo seu celular\", com \"Ver original\"",
+          "Segure o cartão de um jogador para Denunciar ou Bloquear, em qualquer modo",
+          "Uma só tela de Ordenar e filtrar onde houver itens, com novo filtro de Origem",
+          "Correções de tradução e outros bugs"
+        ],
+        "id": [
+          "Permainan lebih lancar: Performa, Momen besar terpisah",
+          "Terjemahan chat gratis di ponselmu, bertanda \"Diterjemahkan oleh ponselmu\", dengan \"Lihat aslinya\"",
+          "Tekan lama kartu pemain untuk Laporkan atau Blokir, di mode apa pun",
+          "Satu lembar Urutkan & filter di semua daftar item, dengan filter Sumber baru",
+          "Perbaikan terjemahan dan bug lainnya"
+        ],
+        "zh-Hans": [
+          "游戏更流畅：“性能”设置，“重要时刻”单独设置",
+          "聊天翻译现可直接在手机上免费完成，标有“由你的手机翻译”，并可“查看原文”",
+          "长按玩家卡片即可举报或拉黑，所有模式通用",
+          "所有物品列表统一使用“排序和筛选”面板，并新增“来源”筛选",
+          "修复翻译问题及其他问题"
         ],
         "hi": [
-          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
-          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
-          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
-          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
+          "गेम ज़्यादा स्मूद: परफ़ॉर्मेंस, “बड़े पल” अलग से",
+          "चैट का मुफ़्त अनुवाद अब आपके फ़ोन पर, “आपके फ़ोन द्वारा अनुवादित” चिह्न और “मूल देखें” के साथ",
+          "किसी भी मोड में खिलाड़ी के कार्ड को देर तक दबाकर रिपोर्ट या ब्लॉक करें",
+          "जहाँ भी आइटम की सूची है, वहाँ एक ही “क्रम और फ़िल्टर” शीट, साथ में नया “स्रोत” फ़िल्टर",
+          "अनुवाद सुधार व अन्य गड़बड़ियाँ ठीक कीं"
+        ],
+        "ar": [
+          "لعب أسلس: الأداء، مع «اللحظات الكبرى» منفصلة",
+          "ترجمة مجانية للدردشة على هاتفكم مباشرةً، بعلامة «تُرجمت بواسطة هاتفكم»، مع «عرض الأصل»",
+          "الضغط مطولًا على بطاقة لاعب للإبلاغ عنه أو حظره في أي وضع",
+          "نافذة «الترتيب والتصفية» واحدة في كل قائمة عناصر، مع تصفية «المصدر» الجديدة",
+          "إصلاحات للترجمة وأخطاء أخرى"
         ],
         "bn": [
-          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
-          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
-          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
-          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
+          "খেলা আরও মসৃণ: পারফরম্যান্স, “বড় মুহূর্ত” আলাদা",
+          "চ্যাটের বিনামূল্যে অনুবাদ এখন আপনার ফোনেই, “আপনার ফোন দিয়ে অনূদিত” চিহ্নসহ, “মূল দেখুন” সহ",
+          "যেকোনো মোডে খেলোয়াড়ের কার্ড চেপে ধরে রিপোর্ট বা ব্লক করুন",
+          "যেখানেই আইটেমের তালিকা, সেখানে একটাই “সাজান ও ফিল্টার” শিট, সঙ্গে নতুন “উৎস” ফিল্টার",
+          "অনুবাদের উন্নতি ও অন্যান্য ত্রুটি ঠিক করা হয়েছে"
         ]
       }
     },
     "android": {
-      "version": "2.2.0",
+      "version": "2.2.1",
       "updated": "December 2, 2026",
       "notes": {
         "en": [
-          "A new loading screen: a yellow bar fills while the game starts.",
-          "Clearer colors make text easier to read.",
-          "The early-access note now lists exactly what resets.",
-          "Safer sign-in with Discord and other accounts."
+          "Smoother play: Performance settings, Big moments separate",
+          "Free chat translation on your phone, marked \"Translated by your phone\", with Show original",
+          "Hold a player's card to Report or Block, in any mode",
+          "One Sort & Filter sheet wherever items are listed, with a new Source filter",
+          "Translation fixes and other bugs"
         ],
         "es": [
-          "Nueva pantalla de carga: una barra amarilla se llena mientras arranca el juego.",
-          "Colores más claros hacen el texto más fácil de leer.",
-          "El aviso de acceso anticipado ahora dice exactamente qué se reinicia.",
-          "Inicio de sesión más seguro con Discord y otras cuentas."
-        ],
-        "fr": [
-          "Nouvel écran de chargement : une barre jaune se remplit pendant le lancement du jeu.",
-          "Des couleurs plus nettes rendent le texte plus lisible.",
-          "La note d'accès anticipé liste maintenant exactement ce qui est réinitialisé.",
-          "Connexion plus sûre avec Discord et d'autres comptes."
-        ],
-        "pt-BR": [
-          "Nova tela de carregamento: uma barra amarela se enche enquanto o jogo abre.",
-          "Cores mais nítidas deixam o texto mais fácil de ler.",
-          "O aviso de acesso antecipado agora lista exatamente o que será zerado.",
-          "Login mais seguro com o Discord e outras contas."
-        ],
-        "id": [
-          "Layar memuat baru: bilah kuning terisi saat permainan dimulai.",
-          "Warna yang lebih jelas membuat teks lebih mudah dibaca.",
-          "Catatan akses awal kini menyebut persis apa yang direset.",
-          "Masuk lebih aman dengan Discord dan akun lain."
-        ],
-        "zh-Hans": [
-          "全新加载画面：游戏启动时黄色进度条逐渐填满。",
-          "更清晰的配色让文字更易读。",
-          "抢先体验说明现在会准确列出哪些内容会被重置。",
-          "使用 Discord 等账号登录更安全。"
-        ],
-        "ar": [
-          "شاشة تحميل جديدة: شريط أصفر يمتلئ بينما تبدأ اللعبة.",
-          "ألوان أوضح تجعل النص أسهل في القراءة.",
-          "ملاحظة الوصول المبكر تذكر الآن بدقة ما الذي سيُعاد ضبطه.",
-          "تسجيل دخول أكثر أمانًا عبر Discord والحسابات الأخرى."
+          "Juego más fluido: Rendimiento, con Grandes momentos aparte",
+          "Traducción gratuita del chat en tu teléfono, marcada «Traducido por tu teléfono», con «Ver original»",
+          "Mantén pulsada la tarjeta de un jugador para Denunciar o Bloquear, en cualquier modo",
+          "Una sola hoja de Ordenar y filtrar donde haya objetos, con un nuevo filtro de Origen",
+          "Arreglos de traducción y otros fallos"
         ],
         "ru": [
-          "Новый экран загрузки: жёлтая полоса заполняется, пока игра запускается.",
-          "Более чёткие цвета сделали текст проще для чтения.",
-          "В заметке о раннем доступе теперь точно перечислено, что будет сброшено.",
-          "Вход через Discord и другие аккаунты стал безопаснее."
+          "Игра плавнее: производительность, «Яркие моменты» отдельно",
+          "Бесплатный перевод чата на телефоне, с пометкой «Перевёл телефон» и кнопкой «Показать оригинал»",
+          "Удерживайте карточку игрока, чтобы пожаловаться или заблокировать, в любом режиме",
+          "Единое окно «Сортировка и фильтр» везде, где есть список предметов, и новый фильтр «Источник»",
+          "Исправлены переводы и другие ошибки"
+        ],
+        "fr": [
+          "Jeu plus fluide : Performances, Grands moments à part",
+          "Traduction gratuite du chat sur ton téléphone, marquée « Traduit par ton téléphone », avec « Voir l'original »",
+          "Appui long sur la carte d'un joueur pour le signaler ou le bloquer, dans tous les modes",
+          "Une seule fenêtre Trier et filtrer pour tous les objets, avec un filtre Provenance",
+          "Traductions et bugs corrigés"
+        ],
+        "pt-BR": [
+          "Jogo mais fluido: Desempenho, com Grandes momentos à parte",
+          "Tradução gratuita do chat no seu celular, marcada \"Traduzido pelo seu celular\", com \"Ver original\"",
+          "Segure o cartão de um jogador para Denunciar ou Bloquear, em qualquer modo",
+          "Uma só tela de Ordenar e filtrar onde houver itens, com novo filtro de Origem",
+          "Correções de tradução e outros bugs"
+        ],
+        "id": [
+          "Permainan lebih lancar: Performa, Momen besar terpisah",
+          "Terjemahan chat gratis di ponselmu, bertanda \"Diterjemahkan oleh ponselmu\", dengan \"Lihat aslinya\"",
+          "Tekan lama kartu pemain untuk Laporkan atau Blokir, di mode apa pun",
+          "Satu lembar Urutkan & filter di semua daftar item, dengan filter Sumber baru",
+          "Perbaikan terjemahan dan bug lainnya"
+        ],
+        "zh-Hans": [
+          "游戏更流畅：“性能”设置，“重要时刻”单独设置",
+          "聊天翻译现可直接在手机上免费完成，标有“由你的手机翻译”，并可“查看原文”",
+          "长按玩家卡片即可举报或拉黑，所有模式通用",
+          "所有物品列表统一使用“排序和筛选”面板，并新增“来源”筛选",
+          "修复翻译问题及其他问题"
         ],
         "hi": [
-          "नई लोडिंग स्क्रीन: गेम शुरू होते समय पीली पट्टी भरती है।",
-          "साफ़ रंगों से टेक्स्ट पढ़ना आसान हुआ है।",
-          "अर्ली एक्सेस नोट अब ठीक-ठीक बताता है कि क्या रीसेट होगा।",
-          "Discord और दूसरे अकाउंट से साइन-इन अब ज़्यादा सुरक्षित है।"
+          "गेम ज़्यादा स्मूद: परफ़ॉर्मेंस, “बड़े पल” अलग से",
+          "चैट का मुफ़्त अनुवाद अब आपके फ़ोन पर, “आपके फ़ोन द्वारा अनुवादित” चिह्न और “मूल देखें” के साथ",
+          "किसी भी मोड में खिलाड़ी के कार्ड को देर तक दबाकर रिपोर्ट या ब्लॉक करें",
+          "जहाँ भी आइटम की सूची है, वहाँ एक ही “क्रम और फ़िल्टर” शीट, साथ में नया “स्रोत” फ़िल्टर",
+          "अनुवाद सुधार व अन्य गड़बड़ियाँ ठीक कीं"
+        ],
+        "ar": [
+          "لعب أسلس: الأداء، مع «اللحظات الكبرى» منفصلة",
+          "ترجمة مجانية للدردشة على هاتفكم مباشرةً، بعلامة «تُرجمت بواسطة هاتفكم»، مع «عرض الأصل»",
+          "الضغط مطولًا على بطاقة لاعب للإبلاغ عنه أو حظره في أي وضع",
+          "نافذة «الترتيب والتصفية» واحدة في كل قائمة عناصر، مع تصفية «المصدر» الجديدة",
+          "إصلاحات للترجمة وأخطاء أخرى"
         ],
         "bn": [
-          "নতুন লোডিং স্ক্রিন: গেম চালু হওয়ার সময় একটি হলুদ বার ভরে ওঠে।",
-          "আরও পরিষ্কার রঙে লেখা পড়া সহজ হয়েছে।",
-          "আর্লি অ্যাক্সেস নোট এখন ঠিক কী রিসেট হবে তা জানায়।",
-          "Discord ও অন্য অ্যাকাউন্টে সাইন-ইন এখন আরও নিরাপদ।"
+          "খেলা আরও মসৃণ: পারফরম্যান্স, “বড় মুহূর্ত” আলাদা",
+          "চ্যাটের বিনামূল্যে অনুবাদ এখন আপনার ফোনেই, “আপনার ফোন দিয়ে অনূদিত” চিহ্নসহ, “মূল দেখুন” সহ",
+          "যেকোনো মোডে খেলোয়াড়ের কার্ড চেপে ধরে রিপোর্ট বা ব্লক করুন",
+          "যেখানেই আইটেমের তালিকা, সেখানে একটাই “সাজান ও ফিল্টার” শিট, সঙ্গে নতুন “উৎস” ফিল্টার",
+          "অনুবাদের উন্নতি ও অন্যান্য ত্রুটি ঠিক করা হয়েছে"
         ]
       }
     },

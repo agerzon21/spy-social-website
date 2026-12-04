@@ -20,6 +20,8 @@ const SWITCHES = {
   archiveBetaBanner: { live: [['archiveBetaBanner', false]], day: null, step: 'Dec 3 post-reset site push' },
   // archive-item-plus-1202: the Unique page's origin read, once unique_origin_public answers live (Fri Dec 4).
   archiveOriginRead: { live: [['archiveOriginRead', true]], day: null, step: 'unique_origin_public live (Fri)' },
+  // site-news-releases-1202: the News entry for store app 2.2.2, the day the stores show it (set the entry's date to that day).
+  news222: { live: [['news222', true]], day: null, step: '2.2.2 on the stores' },
   codes: { live: [['membershipCodes', false], ['codesNoMembership', true]], day: 'CODES_NO_MEMBERSHIP_DAY', step: '11S' },
   // guest-save-before-buy-1120: the day round 14 is PUBLISHED (a guest saves before buying a membership); --day = that day.
   // safety-g6g8-1120: the day 20261231999727 cs_auto_preserve_1120 is applied live; --day = that day. Privacy only.

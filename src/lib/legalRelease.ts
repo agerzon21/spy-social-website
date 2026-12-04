@@ -2441,6 +2441,11 @@ export const LIVE = {
    * stack-19 is on phones: node scripts/flip-switch.mjs originFaq.
    */
   originFaq: true,
+  /**
+   * site-news-releases-1202, OFF: the News entry 'app-222' (App update 2.2.2 is in the stores). Flip on the day the stores show 2.2.2
+   * (after approval): node scripts/flip-switch.mjs news222, and set that entry's date to the day. News only; no legal date moves.
+   */
+  news222: false,
 }
 
 /**

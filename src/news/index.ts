@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { NEWS as ALL_NEWS, type NewsEntry, type NewsLang, type NewsLink, type NewsText } from './entries'
 
-import { STORES_OPEN } from '../lib/legalRelease'
+import { LIVE, STORES_OPEN } from '../lib/legalRelease'
 
-/** The entries on the site now: one gated 'stores' shows only while STORES_OPEN is on (the same switch as every store button). */
-export const NEWS: NewsEntry[] = ALL_NEWS.filter((e) => e.gate !== 'stores' || STORES_OPEN)
+/** The entries on the site now: one gated 'stores' shows only while STORES_OPEN is on (the same switch as every store button), one gated 'news222' only while LIVE.news222 is on. */
+export const NEWS: NewsEntry[] = ALL_NEWS.filter((e) => (e.gate !== 'stores' || STORES_OPEN) && (e.gate !== 'news222' || LIVE.news222))
 export type { NewsEntry, NewsLink }
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
