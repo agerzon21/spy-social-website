@@ -1149,6 +1149,16 @@ const sections = (o: HelpOpts): HelpSection[] => [
         ],
       },
       {
+        id: 'giveaways',
+        q: "Y a-t-il un concours en cours ? Comment participer ?",
+        a: [
+          "Oui : notre concours Instagram. 5 gagnants reçoivent chacun 3 mois d’abonnement. Il se termine le 14 déc. 2026 à 23 h 59 (heure de l’Est des États-Unis) et les gagnants sont annoncés le 15 déc.",
+          "Le règlement officiel et la façon de participer se trouvent sur <giveaway>www.spysocial.app/giveaway</giveaway>. Réservé aux résidents des États-Unis, 18 ans et plus.",
+          "Un seul lot par personne, tous concours confondus.",
+          "Méfiez-vous des arnaques : nous n’écrivons que depuis @spysocial.game et ne demandons jamais de mot de passe, de paiement ni de code.",
+        ],
+      },
+      {
         id: 'under-18',
         q: 'Quelles règles pour les moins de 18 ans ?',
         a: [

@@ -1150,6 +1150,16 @@ const id: HelpText = {
           ],
         },
         {
+          id: 'giveaways',
+          q: "Apakah ada giveaway yang sedang berjalan? Bagaimana cara ikut?",
+          a: [
+            "Ada: giveaway Instagram kami. 5 pemenang masing-masing mendapat 3 bulan Keanggotaan. Giveaway berakhir 14 Des 2026 pukul 23.59 ET (waktu Timur AS), dan pemenang diumumkan 15 Des.",
+            "Aturan resmi dan cara ikut ada di <giveaway>www.spysocial.app/giveaway</giveaway>. Hanya untuk peserta di AS, usia 18 tahun ke atas.",
+            "Satu hadiah per orang untuk semua giveaway kami.",
+            "Waspada penipuan: kami hanya mengirim pesan dari @spysocial.game dan tidak pernah meminta kata sandi, pembayaran, atau kode.",
+          ],
+        },
+        {
           id: 'under-18',
           q: 'Apa aturan untuk pemain di bawah 18 tahun?',
           a: [
