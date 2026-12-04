@@ -1147,6 +1147,16 @@ const es: HelpText = {
           ],
         },
         {
+          id: 'giveaways',
+          q: "¿Hay un sorteo en marcha? ¿Cómo participo?",
+          a: [
+            "Sí: nuestro sorteo de Instagram. 5 ganadores reciben cada uno 3 meses de Membresía. Termina el 14 de dic. de 2026 a las 11:59 p. m. (hora del Este de EE. UU.) y los ganadores se anuncian el 15 de dic.",
+            "Las reglas oficiales y cómo participar están en <giveaway>www.spysocial.app/giveaway</giveaway>. Solo para residentes en EE. UU., mayores de 18 años.",
+            "Un solo premio por persona entre todos nuestros sorteos.",
+            "Cuidado con las estafas: solo escribimos desde @spysocial.game y nunca pedimos contraseñas, pagos ni códigos.",
+          ],
+        },
+        {
           id: 'under-18',
           q: '¿Qué reglas hay para menores de 18?',
           a: [

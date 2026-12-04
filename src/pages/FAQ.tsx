@@ -107,6 +107,7 @@ const PARTS: Parts = {
   delete: (c) => <Link to="/delete-account">{c}</Link>,
   archive: (c) => <SiteLink to="/archive">{c}</SiteLink>, // site-origin-faq-1202: archive.spysocial.app
   safety: (c) => <Link to="/safety">{c}</Link>,
+  giveaway: (c) => <Link to="/giveaway">{c}</Link>,
   whatsnew: (c) => <Link to="/whats-new#live-versions">{c}</Link>, // LIVE-VERSIONS-1202: #which-version
   discord: (c) => (
     <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
