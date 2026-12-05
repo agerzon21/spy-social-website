@@ -3,7 +3,7 @@
 // database's row once it's published there, and never changes after (the database refuses to). Add a new one the day
 // it's published in the Owner Console.
 
-import { ECONOMY_VALUES_L_DAY, GN_TIERS4_1120_DAY, INTERCEPTS_IN_TRADES_DAY, LIVE } from './legalRelease'
+import { ECONOMY_VALUES_L_DAY, GN_TIERS4_1120_DAY, INTERCEPTS_IN_TRADES_DAY, LIVE, RESET_DONE, RESET_DONE_DAY } from './legalRelease'
 
 export type PublishedIncident = {
   id: string
@@ -117,7 +117,7 @@ const GIFTS_TRADABLE: { day: string; what: string; from: string; to: string }[] 
  */
 const GIFTS_BOUND_DEC7: { day: string; what: string; from: string; to: string }[] = [
   // stale-help-1118: no Developer's Pick once LIVE.gnRewardsRules is on (row 83 ends the developer's bonus title).
-  { day: 'November 26, 2026', what: `when items we or our staff give${LIVE.gnRewardsRules ? '' : " (a Developer's Pick included)"} and items from a code can be traded (opened or not, with what comes out of them)`, from: 'at once', to: `never: they stay with the account (for new gifts and codes from this day; ${LIVE.launchSite ? 'copies from before it could be traded until the pre-launch reset, which removed them' : 'copies from before it can still be traded until the pre-launch reset, which removes them'})` },
+  { day: 'November 26, 2026', what: `when items we or our staff give${LIVE.gnRewardsRules ? '' : " (a Developer's Pick included)"} and items from a code can be traded (opened or not, with what comes out of them)`, from: 'at once', to: `never: they stay with the account (for new gifts and codes from this day; ${RESET_DONE ? 'copies from before it could be traded until the pre-launch reset, which removed them' : 'copies from before it can still be traded until the pre-launch reset, which removes them'})` },
   { day: 'November 26, 2026', what: 'when Intel we add ourselves (a bug refund to one player, an outage make-good) can be traded', from: 'never: it was locked', to: 'like any other Intel' },
 ]
 
@@ -179,9 +179,19 @@ const ECONOMY_NOV3: { day: string; what: string; from: string; to: string }[] = 
  * The test phase (owner Nov 4 and Nov 6; app server trade_test_phase, trade_intel_test_phase): until the pre-launch reset (owner Nov 26: "cutoff at reset"; was December 7).
  * WT's incident gets its own entry the day it's published. When the phase ends, add the reverse changes with their day.
  */
+const TESTED = RESET_DONE ? 'was' : 'is'
 const TEST_PHASE_NOV: { day: string; what: string; from: string; to: string }[] = [
-  { day: 'November 6, 2026', what: 'whether adults can trade Intel while SpySocial is being tested (every amount traded goes back at the pre-launch reset)', from: 'only from the launch', to: 'yes, until the pre-launch reset' },
-  { day: 'November 4, 2026', what: "the account-age, counted-games, new-device and sign-in-change rules for trades and the Black Market while SpySocial is being tested", from: 'on', to: 'off, until the pre-launch reset' },
+  { day: 'November 6, 2026', what: `whether adults can trade Intel while SpySocial ${TESTED} being tested (every amount traded goes back at the pre-launch reset)`, from: 'only from the launch', to: 'yes, until the pre-launch reset' },
+  { day: 'November 4, 2026', what: `the account-age, counted-games, new-device and sign-in-change rules for trades and the Black Market while SpySocial ${TESTED} being tested`, from: 'on', to: 'off, until the pre-launch reset' },
+]
+
+/**
+ * site-stale-1204: the test phase's end, the reverse changes of TEST_PHASE_NOV (app server, checked live Dec 4 after the
+ * reset: _trade_test_phase() false, get_mint_chain() 'main', trading min_account_days 7 and min_games 3). Shown with RESET_DONE.
+ */
+const TEST_PHASE_END: { day: string; what: string; from: string; to: string }[] = [
+  { day: RESET_DONE_DAY, what: 'whether adults can trade Intel', from: 'yes, until the pre-launch reset (test Intel, taken back at the reset)', to: 'yes' },
+  { day: RESET_DONE_DAY, what: 'the account-age, counted-games, new-device and sign-in-change rules for trades and the Black Market', from: 'off, while SpySocial was being tested', to: 'on' },
 ]
 
 /** The owner's economy calls of Nov 6 (app server market_own_lock, market_min_fee). */
@@ -215,6 +225,7 @@ const GN_TIERS4: { day: string; what: string; from: string; to: string }[] = [
 
 /** Earn-rate, price and odds changes, newest first: the day, what changed, from and to. */
 export const RULE_CHANGES: { day: string; what: string; from: string; to: string }[] = [
+  ...(RESET_DONE ? TEST_PHASE_END : []),
   ...(LIVE.gnTiers4_1120 ? GN_TIERS4 : []),
   ...(LIVE.giftsTradable ? [] : GIFTS_BOUND_DEC7),
   ...(LIVE.economyValuesL ? ECONOMY_VALUES_L : []),

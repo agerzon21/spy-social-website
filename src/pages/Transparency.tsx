@@ -1,6 +1,6 @@
 import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, H3, P, PageLink, SupportEmail } from '../components/legal/LegalText'
-import { LEGAL_LAST_UPDATED, LIVE, RESET_DONE_DAY } from '../lib/legalRelease'
+import { LEGAL_LAST_UPDATED, LIVE, RESET_DONE, RESET_DONE_DAY } from '../lib/legalRelease'
 import { PUBLISHED_INCIDENTS, RULE_CHANGES } from '../lib/transparency'
 import { dayInMonth, MONTHLY_REPORTS } from '../lib/transparencyReports'
 
@@ -102,7 +102,7 @@ const Transparency: React.FC = () => (
 
     <H2>Incidents</H2>
     <P>
-      When something goes wrong with Intel or items (a bug, an outage, or the reset before launch){LIVE.coverage1110 ? ', or we give Intel that will be taken back (the test Intel while SpySocial is being tested)' : ''}, we publish what
+      When something goes wrong with Intel or items (a bug, an outage, or the reset before launch){LIVE.coverage1110 ? (RESET_DONE ? ', or we give Intel that will be taken back (as with the test Intel while SpySocial was being tested)' : ', or we give Intel that will be taken back (the test Intel while SpySocial is being tested)') : ''}, we publish what
       happened and the rule that works out each player's amount here first, and only then {LIVE.coverage1110 ? 'act on it' : 'put it right'}.
       {LIVE.accountNotices ? " The one exception is a bug that cost a single player Intel with no line to reverse: we refund that player with no incident here, and it's counted under Corrections." : ''} A published
       incident is never changed.

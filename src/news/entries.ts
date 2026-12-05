@@ -961,7 +961,7 @@ const ALL_ENTRIES: NewsEntry[] = [
   },
   {
     id: 'reset',
-    date: 'December 7, 2026',
+    date: 'December 4, 2026',
     undated: true,
     links: [
       {

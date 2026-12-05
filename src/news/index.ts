@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { NEWS as ALL_NEWS, type NewsEntry, type NewsLang, type NewsLink, type NewsText } from './entries'
 
-import { LIVE, STORES_OPEN } from '../lib/legalRelease'
+import { LIVE, RESET_DONE, STORES_OPEN } from '../lib/legalRelease'
 
 /** The entries on the site now: one gated 'stores' shows only while STORES_OPEN is on (the same switch as every store button), one gated 'news222' only while LIVE.news222 is on. */
 export const NEWS: NewsEntry[] = ALL_NEWS.filter((e) => (e.gate !== 'stores' || STORES_OPEN) && (e.gate !== 'news222' || LIVE.news222))
@@ -44,7 +44,8 @@ export const useNewsDay = (): string => useSyncExternalStore(none, todayEastern,
 /** The entries still ahead on `today` (soonest first) and the ones behind (newest first). */
 export function newsBy(today: string, entries: NewsEntry[] = NEWS): { upcoming: NewsEntry[]; earlier: NewsEntry[] } {
   const sorted = [...entries].sort((a, b) => isoDay(a.date).localeCompare(isoDay(b.date)))
-  const ahead = (e: NewsEntry) => isoDay(e.endDate ?? e.date) >= today
+  // site-stale-1204: an entry told in the past tense (textDone, once RESET_DONE) is behind, whatever its day.
+  const ahead = (e: NewsEntry) => !(RESET_DONE && e.textDone) && isoDay(e.endDate ?? e.date) >= today
   return { upcoming: sorted.filter(ahead), earlier: sorted.filter((e) => !ahead(e)).reverse() }
 }
 
