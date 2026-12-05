@@ -19,6 +19,8 @@ export interface HelpOpts {
   drawingMinorPeer: boolean
   /** Playing games in the browser (play.spysocial.app) is open to everyone (LIVE.browserLinks, flipped when the server's web_beta gate goes off); off: invited testers only. */
   browserPlay: boolean
+  /** Browser play is closed; the browser is for the account only (LIVE.webPlayClosed). */
+  webPlayClosed: boolean
   /** The 2.2 launch has happened (LIVE.launchSite): Intel moves between players, gift Intercepts stay with you, odds before buying an Intercept. */
   launch: boolean
   /** The reset at the store release has run (LIVE.resetDone, or the launch): the reset lines are told in the past tense (RESET_DONE, src/lib/legalRelease.ts). */

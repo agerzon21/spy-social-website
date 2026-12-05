@@ -307,7 +307,7 @@ const id: HelpText = {
           q: "Bisakah saya main SpySocial di komputer?",
           a: [
             "Kamu bisa masuk di play.spysocial.app dengan akun SpySocial-mu. Di sana kamu melihat agenmu, Brankasmu, Pasar Gelap, dan pertukaranmu.",
-            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember pukul 00.00 ET. Setelah itu hanya terbuka untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
+            o.browserPlay ? "Ruangan, Main Online, dan Malam Permainan juga berjalan di browser." : o.webPlayClosed ? "Bermain di browser sudah ditutup. Browser dipakai untuk akunmu: Brankas, profil, dan pengaturanmu. Permainan dimainkan di aplikasi." : "Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember pukul 00.00 ET. Setelah itu hanya terbuka untuk penguji dan kreator yang kami undang, lalu dibuka untuk semua orang nanti, bersama versi PC; kami akan mengumumkannya.",
             "Belum punya akun? Kamu bisa membuatnya di situs ini atau di aplikasi. Untuk sekarang, permainan dimainkan di aplikasi.",
           ],
         },
