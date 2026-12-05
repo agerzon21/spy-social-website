@@ -204,3 +204,9 @@
 }
 /* Scripts with no capitals: the labels need no tracking. */
 :global(html:is([lang='zh-Hans'], [lang='hi'], [lang='bn'], [lang='ar'])) :is(.fact dt, .n) { letter-spacing: 0; }
+
+/* ---- press release (press-page-1205): plain text on a card, full-size shots, ZIP ---- */
+.release { max-width: 46em; padding: 22px 22px 8px; border: var(--ss-hairline) solid var(--ss-line-strong); border-radius: 14px; background: var(--ss-surface, transparent); user-select: text; }
+.release p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--ss-body); }
+.releaseHead { margin: 0 0 14px; font: 800 19px/1.3 var(--ss-font-display); color: var(--ss-text); }
+.zip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 22px 0 0; font-size: 16px; line-height: 1.5; color: var(--ss-muted); }

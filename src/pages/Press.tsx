@@ -11,10 +11,11 @@ import Eyebrow from '../components/ui/Eyebrow'
 import ui from '../components/ui/ui.module.css'
 import { useLang, useT } from '../i18n'
 import { rich } from '../i18n/rich'
-import { LIVE, ONLINE_SAFETY_TEXT, OPERATOR, STORES_OPEN, avatarsLive } from '../lib/legalRelease'
+import { ONLINE_SAFETY_TEXT, OPERATOR, STORES_OPEN } from '../lib/legalRelease'
 import { SHOTS, shot } from '../lib/shots22'
 import { PRESS_EMAIL } from '../lib/social'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
+import { pressExtras } from './press/extras'
 import { pressStrings } from './press/strings'
 import s from './Press.module.css'
 
@@ -64,6 +65,9 @@ const ASSETS: { key: 'logoInk' | 'logoCream' | 'icon' | 'banner'; preview: strin
   },
 ]
 
+/** The full-size store shots in /public/press (English set, JPG), in the store's order. */
+const FULL_SHOTS = ['01-home', '02-talk', '05-sketch', '06-gamenight', '08-blackmarket', '09-vote']
+
 /** A download link: an icon, the format, and a name for screen readers that says what the file is. */
 const FileLink = ({ file, what, label }: { file: PressFile; what: string; label: (what: string, format: string) => string }) => (
   <a href={file.href} download={file.name} className={s.file} aria-label={label(what, file.format)}>
@@ -90,8 +94,7 @@ const Press = () => {
   const t = useT()
   const { lang, language } = useLang()
   const p = pressStrings(lang)
-  // Out from the launch, as the Roadmap reads it.
-  const out = avatarsLive(LIVE) || LIVE.launchSite || STORES_OPEN
+  const x = pressExtras(lang)
   const money = (n: number) => {
     try {
       return new Intl.NumberFormat(language.locale, { style: 'currency', currency: 'USD' }).format(n)
@@ -135,7 +138,7 @@ const Press = () => {
           <Eyebrow>{p.about.eyebrow}</Eyebrow>
           <DisplayHeading id="press-about">{p.about.title}</DisplayHeading>
           <p className={s.short} suppressHydrationWarning>
-            {p.about.short(out)}
+            {p.about.short()}
           </p>
           <DisplayHeading as="h3" size={4} className={s.subhead}>
             {p.about.moreTitle}
@@ -165,7 +168,7 @@ const Press = () => {
             <Fact label={p.facts.labels.platforms}>{p.facts.platforms}</Fact>
             <Fact label={p.facts.labels.players}>{p.facts.players}</Fact>
             <Fact label={p.facts.labels.release}>
-              <span suppressHydrationWarning>{p.facts.release(out)}</span>
+              <span suppressHydrationWarning>{p.facts.release()}</span>
             </Fact>
             <Fact label={p.facts.labels.price}>{p.facts.price}</Fact>
             <Fact label={p.facts.labels.membership}>
@@ -195,6 +198,22 @@ const Press = () => {
             </Fact>
             <Fact label={p.facts.labels.press}>{rich(p.facts.press, email)}</Fact>
           </dl>
+        </section>
+
+        <section className={s.section} aria-labelledby="press-release">
+          <Eyebrow>{x.release.eyebrow}</Eyebrow>
+          <DisplayHeading id="press-release">{x.release.title}</DisplayHeading>
+          <p className={s.sub}>{x.release.sub}</p>
+          <article className={s.release}>
+            <h3 className={s.releaseHead}>{x.release.headline}</h3>
+            {x.release.body({ month: money(PRICES_USD.month), year: money(PRICES_USD.year), life: money(PRICES_USD.life) }).map((para) => (
+              <p key={para}>{rich(para, email)}</p>
+            ))}
+          </article>
+          <DisplayHeading as="h3" size={4} className={s.subhead}>
+            {x.review.title}
+          </DisplayHeading>
+          <p className={s.text}>{rich(x.review.text, email)}</p>
         </section>
 
         <section className={s.section} aria-labelledby="press-assets-title" id="press-assets">
@@ -250,6 +269,32 @@ const Press = () => {
               )
             })}
           </ul>
+          <DisplayHeading as="h3" size={3} className={s.subhead}>
+            {x.kit.fullTitle}
+          </DisplayHeading>
+          <p className={s.sub}>{x.kit.fullSub}</p>
+          <ul className={s.shots}>
+            {FULL_SHOTS.map((name) => {
+              const what = `${x.kit.fullTitle}: ${name.replace(/^\d+-/, '')}`
+              return (
+                <li key={name} className={s.shot}>
+                  <img
+                    src={`/press/spysocial-shot-${name}.jpg`}
+                    alt=""
+                    width={300}
+                    height={652}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <FileLink file={{ format: 'JPG · 1320 × 2868', href: `/press/spysocial-shot-${name}.jpg`, name: `spysocial-shot-${name}.jpg` }} what={what} label={x.kit.file} />
+                </li>
+              )
+            })}
+          </ul>
+          <p className={s.zip}>
+            <FileLink file={{ format: x.kit.zipFormat, href: '/press/spysocial-press-kit.zip', name: 'spysocial-press-kit.zip' }} what={x.kit.zip} label={x.kit.file} />
+            <span>{x.kit.zip}. {x.kit.zipSub}</span>
+          </p>
         </section>
 
         <section className={s.section} aria-labelledby="press-safety">
