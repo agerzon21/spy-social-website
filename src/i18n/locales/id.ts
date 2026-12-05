@@ -121,7 +121,7 @@ const id: Strings = {
     signIn: 'Masuk',
     whatsNew: 'Yang baru',
     news: "Kabar",
-    roadmap: 'Roadmap',
+    roadmap: 'Peta jalan',
     press: 'Pers',
     /** The link to the giveaways hub (/giveaway). */
     giveaways: "Giveaway",

@@ -121,7 +121,7 @@ const ptBR: Strings = {
     signIn: 'Fazer login',
     whatsNew: 'Novidades',
     news: "Notícias",
-    roadmap: 'Roadmap',
+    roadmap: 'Roteiro',
     press: 'Imprensa',
     /** The link to the giveaways hub (/giveaway). */
     giveaways: "Sorteios",
