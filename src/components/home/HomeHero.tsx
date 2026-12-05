@@ -62,7 +62,7 @@ const HomeHero = () => {
           <div className={s.alt}>
             {showBrowser && (
               <IconLink href={PLAY_URL} icon={<ScreenIcon />}>
-                {t.browser}
+                {LIVE.webPlayClosed ? t.browserAccount : t.browser}
               </IconLink>
             )}
             {LIVE.webSignIn && (

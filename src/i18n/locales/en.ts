@@ -150,6 +150,8 @@ const en = {
     discord: 'Discord',
     legal: 'Legal & Safety',
     browser: 'Play in Your Browser',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Your account in the browser',
     signIn: 'Sign in',
     whatsNew: "What's New",
     /** The link to the news page (/news). */
@@ -229,6 +231,8 @@ const en = {
       lede: '<b>Find the spy — or fool everyone trying.</b> One of your friends is the spy. Everyone else knows the secret location. Ask questions or draw clues, then vote before the spy works out where you are.',
       facts: ['3–21 players', 'Real-time multiplayer', 'Free to play'],
       browser: 'Play in your browser',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Your account in the browser',
       joinCode: 'Join with a room code',
       signIn: 'Sign in',
     },

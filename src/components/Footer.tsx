@@ -55,7 +55,7 @@ const Footer = () => {
   // Three columns of about six: Play (the game, its rules and help), Explore (what's happening and where to look
   // things up), Legal & Safety.
   const play: FooterLinkItem[] = [
-    ...(showBrowser ? [{ label: f.browser, href: PLAY_URL }] : []),
+    ...(showBrowser ? [{ label: LIVE.webPlayClosed ? f.browserAccount : f.browser, href: PLAY_URL }] : []),
     ...(LIVE.webSignIn ? [{ label: f.signIn, href: SIGN_IN_URL }] : []),
     ...(betaClosed || LIVE.launchSite || LIVE.beta2Off ? [] : [{ label: f.beta, to: '/beta' }]),
     { label: f.rules, to: '/rules' },

@@ -116,6 +116,8 @@ const es: Strings = {
     discord: 'Discord',
     legal: 'Legal y seguridad',
     browser: 'Juega en tu navegador',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Tu cuenta en el navegador',
     signIn: 'Iniciar sesión',
     whatsNew: 'Novedades',
     news: "Noticias",
@@ -180,6 +182,8 @@ const es: Strings = {
       lede: '<b>Encuentra al espía, o engáñalos a todos.</b> Uno de tus amigos es el espía. Todos los demás conocen la ubicación secreta. Haz preguntas o dibuja pistas, y vota antes de que el espía descubra dónde están.',
       facts: ['De 3 a 21 jugadores', 'Multijugador en tiempo real', 'Gratis'],
       browser: 'Juega en tu navegador',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Tu cuenta en el navegador',
       joinCode: 'Únete con un código de sala',
       signIn: 'Iniciar sesión',
     },

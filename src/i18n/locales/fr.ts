@@ -116,6 +116,8 @@ const fr: Strings = {
     discord: 'Discord',
     legal: 'Mentions légales et sécurité',
     browser: 'Jouer dans le navigateur',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Ton compte dans le navigateur',
     signIn: 'Se connecter',
     whatsNew: 'Nouveautés',
     news: "Actualités",
@@ -179,6 +181,8 @@ const fr: Strings = {
       lede: "<b>Démasque l'espion, ou bluffe tout le monde.</b> L'un de tes amis est l'espion. Tous les autres connaissent le lieu secret. Posez des questions ou dessinez des indices, puis votez avant que l'espion ne devine où vous êtes.",
       facts: ['3–21 joueurs', 'Multijoueur en temps réel', 'Gratuit'],
       browser: 'Jouer dans le navigateur',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Ton compte dans le navigateur',
       joinCode: 'Entrer avec un code de salon',
       signIn: 'Se connecter',
     },

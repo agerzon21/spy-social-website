@@ -116,6 +116,8 @@ const ru: Strings = {
     discord: 'Discord',
     legal: 'Право и безопасность',
     browser: 'Играть в браузере',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Ваш аккаунт в браузере',
     signIn: 'Войти в аккаунт',
     whatsNew: 'Что нового',
     news: "Новости",
@@ -180,6 +182,8 @@ const ru: Strings = {
       lede: '<b>Найдите шпиона — или обманите всех.</b> Один из ваших друзей — шпион. Все остальные знают секретное место. Задавайте вопросы или рисуйте подсказки и голосуйте, пока шпион не понял, где вы.',
       facts: ['от 3 до 21 игрока', 'Мультиплеер в реальном времени', 'Бесплатно'],
       browser: 'Играть в браузере',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Ваш аккаунт в браузере',
       joinCode: 'Войти по коду комнаты',
       signIn: 'Войти в аккаунт',
     },
