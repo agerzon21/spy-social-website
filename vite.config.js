@@ -167,7 +167,7 @@ const INVITE_PREVIEWS = [
     },
 ];
 /** The store listings (src/lib/stores.ts) and the social accounts (components/SocialLinks), for the structured data. */
-const APP_STORE_URL = 'https://apps.apple.com/us/app/spysocial-a-party-game/id6746734390';
+const APP_STORE_URL = 'https://apps.apple.com/us/app/spysocial-spy-party-game/id6746734390';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.gerz.spysocial';
 const SAME_AS = [
     'https://www.instagram.com/spysocial.game',
