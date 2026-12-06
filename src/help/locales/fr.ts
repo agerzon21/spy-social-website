@@ -25,7 +25,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'from-a-video',
         q: "Je viens d'une vidéo. C'est quoi, SpySocial ?",
         a: [
-          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre ; ensuite il reviendra avec la version PC.",
+          "SpySocial est un jeu d'ambiance gratuit de déduction sociale, de 3 à 21 joueurs, sur iPhone et Android. Télécharge-le sur l'App Store ou Google Play, crée un compte et joue avec tes amis dans un salon privé ou en ligne. Jouer dans le navigateur est fermé pour le moment ; le navigateur sert à ton compte. On joue dans l'appli.",
         ],
       },
       {

@@ -28,7 +28,7 @@ const zh: HelpText = {
           id: 'from-a-video',
           q: "我是看了视频来的。SpySocial 是什么？",
           a: [
-            "SpySocial 是一款免费的社交推理派对游戏，3 到 21 人，支持 iPhone 和 Android。请在 App Store 或 Google Play 下载，创建账号，然后和朋友在私密房间或在线游玩。play.spysocial.app 上的浏览器游戏在 12 月 7 日（周一）之前对所有人开放，之后会随 PC 版推出。",
+            "SpySocial 是一款免费的社交推理派对游戏，3 到 21 人，支持 iPhone 和 Android。请在 App Store 或 Google Play 下载，创建账号，然后和朋友在私密房间或在线游玩。浏览器游戏目前已关闭；浏览器用于管理你的账号。游戏请在应用中玩。",
           ],
         },
         {

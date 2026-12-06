@@ -29,7 +29,7 @@ const id: HelpText = {
           id: 'from-a-video',
           q: "Saya datang dari sebuah video. Apa itu SpySocial?",
           a: [
-            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser di play.spysocial.app terbuka untuk semua orang sampai Senin, 7 Desember; setelah itu hadir bersama versi PC.",
+            "SpySocial adalah game pesta tipu-tipuan sosial gratis untuk 3 sampai 21 pemain, di iPhone dan Android. Unduh di App Store atau Google Play, buat akun, lalu main bersama teman di room privat atau online. Bermain di browser ditutup untuk sementara; browser untuk akunmu. Game dimainkan di aplikasi.",
           ],
         },
         {

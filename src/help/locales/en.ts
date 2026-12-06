@@ -59,7 +59,7 @@ const en: HelpText = {
           id: 'from-a-video',
           q: "I came from a video. What is SpySocial?",
           a: [
-            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET; after that it comes with the PC version.",
+            "SpySocial is a free party game of social deception for 3 to 21 players, on iPhone and Android. Download it from the App Store or Google Play, make an account, and play with friends in a private room or online. Browser play is closed for now; the browser is for your account. Games are played in the app.",
           ],
         },
         {

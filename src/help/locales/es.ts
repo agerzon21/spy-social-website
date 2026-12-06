@@ -29,7 +29,7 @@ const es: HelpText = {
           id: 'from-a-video',
           q: "Vengo de un vídeo. ¿Qué es SpySocial?",
           a: [
-            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. Jugar en el navegador en play.spysocial.app está abierto a todos hasta el lunes 7 de diciembre; después llegará con la versión para PC.",
+            "SpySocial es un juego de fiesta gratuito de engaño social para 3 a 21 jugadores, en iPhone y Android. Descárgalo de la App Store o Google Play, crea una cuenta y juega con amigos en una sala privada o en línea. Jugar en el navegador está cerrado por ahora; el navegador es para tu cuenta. Las partidas se juegan en la app.",
           ],
         },
         {
