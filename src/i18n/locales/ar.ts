@@ -117,7 +117,7 @@ const ar: Strings = {
     legal: 'القانون والسلامة',
     browser: 'اللعب في المتصفح',
     /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
-    browserAccount: 'حسابكم في المتصفح',
+    browserAccount: 'حسابك في المتصفح',
     signIn: 'تسجيل الدخول',
     whatsNew: 'الجديد',
     news: "الأخبار",
@@ -182,7 +182,7 @@ const ar: Strings = {
       facts: ['من 3 إلى 21 لاعبًا', 'لعب جماعي في الوقت الفعلي', 'مجانية'],
       browser: 'اللعب في المتصفح',
       /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
-      browserAccount: 'حسابكم في المتصفح',
+      browserAccount: 'حسابك في المتصفح',
       joinCode: 'الانضمام برمز الغرفة',
       signIn: 'تسجيل الدخول',
     },
