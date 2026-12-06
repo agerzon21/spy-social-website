@@ -212,11 +212,9 @@ const ALL_ENTRIES: NewsEntry[] = [
     },
   },
   {
-    // App 2.2.2 on the stores (STORE-NOTES-222-1202). Hidden until LIVE.news222 is flipped on (node scripts/flip-switch.mjs news222 --day) once
-    // the stores show 2.2.2; set the date to that day (Eastern Time). The Intercepted/Forged origin names are in 'item-origin-dec-2'.
-    id: 'app-222',
-    date: 'December 3, 2026',
-    gate: 'news222',
+    id: 'store-2-2-2',
+    gate: 'stores',
+    date: 'December 5, 2026',
     links: [
       {
         to: DISCORD,
@@ -236,111 +234,121 @@ const ALL_ENTRIES: NewsEntry[] = [
     ],
     text: {
       en: {
-        title: 'App update 2.2.2 is in the stores',
-        body: 'Version 2.2.2 is out on iPhone and Android. It has everything from our recent app updates built in.',
+        title: 'Version 2.2.2 is in the stores',
+        body: 'Version 2.2.2 is now on the App Store and Google Play. Update SpySocial from your store to get it.',
         points: [
-          'Smoother updates: if a download stalls, the app retries by itself.',
+          'Each item shows where it came from, and the Vault and Rare Finds can filter by origin.', // O
+          'Smoother updates: if a download stalls, the app tries again by itself.',
           'A clearer hint to tap the gift and claim your streak day.',
-          'A tip when you pick a shape tool while drawing.',
+          'A tip the first time you pick a shape tool while drawing.',
           'Easier-to-read text on the blue screens.',
           'Other fixes and polish.',
         ],
       },
       ru: {
-        title: 'Приложение 2.2.2 вышло в магазинах',
-        body: 'Версия 2.2.2 уже доступна на iPhone и Android. В неё уже встроено всё из недавних обновлений приложения.',
+        title: 'Версия 2.2.2 уже в магазинах',
+        body: 'Версия 2.2.2 вышла в App Store и Google Play. Чтобы её получить, обновите SpySocial в своём магазине приложений.',
         points: [
+          'У каждого предмета указано, откуда он взялся, а в «Тайнике» и «Редких находках» можно фильтровать по происхождению.', // O
           'Обновления стали надёжнее: если загрузка зависла, приложение само повторяет попытку.',
-          'Понятнее подсказка: нажмите на подарок, чтобы забрать награду за серию.',
-          'Подсказка для рисующего при выборе фигуры.',
+          'Понятнее подсказка: нажмите на подарок, чтобы забрать награду за день серии.',
+          'Подсказка при первом выборе фигуры во время рисования.',
           'Текст на синих экранах читается легче.',
           'Другие исправления и улучшения.',
         ],
       },
       es: {
-        title: 'La actualización 2.2.2 de la app ya está en las tiendas',
-        body: 'La versión 2.2.2 ya está en iPhone y Android. Incluye todo lo de las últimas actualizaciones de la app.',
+        title: 'La versión 2.2.2 ya está en las tiendas',
+        body: 'La versión 2.2.2 ya está en el App Store y en Google Play. Actualiza SpySocial desde tu tienda para tenerla.',
         points: [
-          'Actualizaciones más fiables: si una descarga se detiene, la app reintenta sola.',
+          'Cada objeto muestra su procedencia, y en la Bóveda y Rarezas puedes filtrar por ella.', // O
+          'Actualizaciones más fiables: si una descarga se detiene, la app lo vuelve a intentar sola.',
           'Una pista más clara para tocar el regalo y reclamar el día de tu racha.',
-          'Un consejo para quien dibuja al elegir una forma.',
+          'Un consejo la primera vez que eliges una forma mientras dibujas.',
           'Texto más fácil de leer en las pantallas azules.',
           'Otros arreglos y mejoras.',
         ],
       },
       fr: {
-        title: 'La mise à jour 2.2.2 de l’appli est dans les stores',
-        body: 'La version 2.2.2 est disponible sur iPhone et Android. Elle contient déjà tout ce qu’ont apporté nos dernières mises à jour.',
+        title: 'La version 2.2.2 est sur les stores',
+        body: 'La version 2.2.2 est disponible sur l’App Store et Google Play. Mets SpySocial à jour depuis ton store pour l’avoir.',
         points: [
-          'Mises à jour plus fiables : si un téléchargement bloque, l’appli réessaie toute seule.',
+          'Chaque objet indique son origine, et tu peux filtrer par origine dans le Coffre et les Trouvailles rares.', // O
+          'Mises à jour plus fiables : si un téléchargement bloque, l’app réessaie toute seule.',
           'Un indice plus clair pour toucher le cadeau et récupérer ton jour de série.',
-          'Un conseil quand tu choisis une forme pendant ton tour de dessin.',
+          'Un conseil la première fois que tu choisis une forme pendant ton tour de dessin.',
           'Texte plus lisible sur les écrans bleus.',
           'Autres corrections et améliorations.',
         ],
       },
       'pt-BR': {
-        title: 'A atualização 2.2.2 do app já está nas lojas',
-        body: 'A versão 2.2.2 já está no iPhone e no Android. Ela já traz tudo das últimas atualizações do app.',
+        title: 'A versão 2.2.2 chegou às lojas',
+        body: 'A versão 2.2.2 já está na App Store e no Google Play. Atualize o SpySocial pela sua loja para receber.',
         points: [
+          'Cada item mostra sua procedência, e no Cofre e nos Achados raros você pode filtrar por ela.', // O
           'Atualizações mais confiáveis: se um download travar, o app tenta de novo sozinho.',
           'Uma dica mais clara para tocar no presente e resgatar o dia da sua sequência.',
-          'Uma dica para quem desenha ao escolher uma forma.',
+          'Uma dica na primeira vez que você escolhe uma forma enquanto desenha.',
           'Texto mais fácil de ler nas telas azuis.',
           'Outras correções e melhorias.',
         ],
       },
       id: {
-        title: 'Pembaruan aplikasi 2.2.2 sudah ada di toko',
-        body: 'Versi 2.2.2 kini tersedia di iPhone dan Android. Isinya sudah mencakup semua pembaruan aplikasi terbaru.',
+        title: 'Versi 2.2.2 sudah ada di toko',
+        body: 'Versi 2.2.2 kini ada di App Store dan Google Play. Perbarui SpySocial dari tokomu untuk mendapatkannya.',
         points: [
+          'Setiap item menunjukkan asalnya, dan di Brankas serta Temuan Langka kamu bisa memfilter menurut asal.', // O
           'Pembaruan lebih andal: jika unduhan macet, aplikasi mencoba lagi sendiri.',
           'Petunjuk lebih jelas untuk mengetuk hadiah dan mengambil hari Rentetan-mu.',
-          'Tips untuk penggambar saat memilih alat bentuk.',
+          'Tips saat pertama kali kamu memilih alat bentuk ketika menggambar.',
           'Teks lebih mudah dibaca di layar biru.',
           'Perbaikan dan penyempurnaan lainnya.',
         ],
       },
       'zh-Hans': {
-        title: '应用 2.2.2 版已上架',
-        body: '2.2.2 版已在 iPhone 和 Android 上架，已包含近期应用更新的全部内容。',
+        title: '2.2.2 版已上架',
+        body: '2.2.2 版现已登陆 App Store 和 Google Play。在你的应用商店中更新 SpySocial 即可获取。',
         points: [
+          '每件物品都会显示来历，在宝库和稀有珍品中还可按来历筛选。', // O
           '更新更稳：下载卡住时，应用会自动重试。',
           '更清晰的提示：点按礼物即可领取当天的连续游玩奖励。',
-          '画画的人选择形状工具时会看到小提示。',
+          '画画时第一次选择形状工具，会看到一条小提示。',
           '蓝色界面上的文字更易阅读。',
           '其他修复和优化。',
         ],
       },
       hi: {
-        title: 'ऐप का अपडेट 2.2.2 स्टोर में आ गया है',
-        body: 'वर्शन 2.2.2 iPhone और Android पर आ गया है। इसमें हाल के ऐप अपडेट की सारी चीज़ें पहले से शामिल हैं।',
+        title: 'वर्ज़न 2.2.2 स्टोर में आ गया',
+        body: 'वर्ज़न 2.2.2 अब App Store और Google Play पर है। इसे पाने के लिए अपने स्टोर से SpySocial अपडेट करें।',
         points: [
+          'हर चीज़ अब बताती है कि वह कहाँ से आई, और तिजोरी व दुर्लभ चीज़ों में आप मूल के हिसाब से फ़िल्टर कर सकते हैं।', // O
           'अपडेट ज़्यादा भरोसेमंद: डाउनलोड अटक जाए तो ऐप खुद दोबारा कोशिश करता है।',
-          'स्ट्रीक का दिन पाने के लिए तोहफ़ा दबाने का संकेत अब साफ़ है।',
-          'ड्रॉ करने वाले के लिए शेप टूल चुनते समय एक सुझाव।',
+          'स्ट्रीक का दिन पाने के लिए गिफ़्ट पर टैप करने का संकेत अब ज़्यादा साफ़ है।',
+          'ड्रॉ करते समय पहली बार शेप टूल चुनने पर एक सुझाव।',
           'नीली स्क्रीन पर टेक्स्ट पढ़ना आसान।',
           'अन्य सुधार और बेहतर अनुभव।',
         ],
       },
       ar: {
-        title: 'تحديث التطبيق 2.2.2 متاح في المتاجر',
-        body: 'الإصدار 2.2.2 متاح الآن على iPhone وAndroid، ويضم كل ما جاءت به تحديثات التطبيق الأخيرة.',
+        title: 'الإصدار 2.2.2 في المتجرين',
+        body: 'أصبح الإصدار 2.2.2 متاحًا على App Store وGoogle Play. حدّثوا SpySocial من متجركم للحصول عليه.',
         points: [
+          'تعرض كل قطعة أصلها، ويمكنكم التصفية بحسب الأصل في الخزنة والنوادر.', // O
           'تحديثات أكثر موثوقية: إن تعثّر التنزيل، يعيد التطبيق المحاولة تلقائيًا.',
           'تلميح أوضح للضغط على الهدية والحصول على يوم السلسلة.',
-          'نصيحة للرسّام عند اختيار أداة الأشكال.',
+          'نصيحة عند اختيار أداة الأشكال أول مرة أثناء الرسم.',
           'نص أسهل قراءةً على الشاشات الزرقاء.',
           'إصلاحات وتحسينات أخرى.',
         ],
       },
       bn: {
-        title: 'অ্যাপের আপডেট 2.2.2 স্টোরে এসেছে',
-        body: 'ভার্সন 2.2.2 এখন iPhone ও Android-এ পাওয়া যাচ্ছে। সাম্প্রতিক অ্যাপ আপডেটের সবকিছু এতে আগে থেকেই আছে।',
+        title: 'ভার্সন 2.2.2 এখন স্টোরে',
+        body: 'ভার্সন 2.2.2 এখন App Store ও Google Play-তে আছে। পেতে আপনার স্টোর থেকে SpySocial আপডেট করুন।',
         points: [
+          'প্রতিটি জিনিস এখন তার উৎস দেখায়, আর ভল্ট ও দুর্লভ জিনিসে আপনি উৎস ধরে ফিল্টার করতে পারেন।', // O
           'আপডেট আরও নির্ভরযোগ্য: ডাউনলোড আটকে গেলে অ্যাপ নিজেই আবার চেষ্টা করে।',
           'টানা খেলার দিনের পুরস্কার নিতে উপহারে চাপার ইঙ্গিত এখন আরও স্পষ্ট।',
-          'যিনি আঁকছেন, শেপ টুল বেছে নেওয়ার সময় তাঁর জন্য একটি টিপ।',
+          'আঁকার সময় প্রথমবার শেপ টুল বেছে নিলে একটি টিপ।',
           'নীল স্ক্রিনে লেখা পড়া আরও সহজ।',
           'অন্যান্য ত্রুটি সংশোধন ও উন্নতি।',
         ],
