@@ -447,7 +447,7 @@ const fr: Strings = {
         '<b>Niveau 1</b> : Commun 63 %, Peu commun 25 %, Rare 9 %, Épique 2,2 %, Mythique 0,7 %, Légendaire 0,1 %.',
         '<b>Niveau 2</b> : Peu commun 62 %, Rare 31 %, Épique 5 %, Mythique 1,7 %, Légendaire 0,3 %.',
         "<b>Niveau 3</b> : Rare 45 %, Épique 33 %, Mythique 17,7 %, Légendaire 4,3 %. Pas d'Unique.",
-        "<b>Niveau 4</b> : Épique 58,8 %, Mythique 32 %, Légendaire 7,5 %, Unique 1,7 %. L'Unique n'existe que dans le Niveau 4.",
+        "<b>Niveau 4</b> : Épique 57,5 %, Mythique 32 %, Légendaire 10 %, Unique 0,5 %. L'Unique n'existe que dans le Niveau 4.",
       ],
       text: "L'objet que tu obtiens dans une rareté est tiré au hasard, et chaque objet de cette rareté dans After Hours a la même chance. After Hours n'a qu'un Légendaire, Black-out, donc un Unique tiré d'une interception de Soirée jeux est toujours un Black-out Unique. Ses quatre détails (sa lumière, sa couleur, ses yeux et sa sortie) viennent chacun d'un nombre tiré au hasard à sa création : chacun est l'un de dix, tous aussi probables, et environ 1 Black-out Unique sur 100 est l'Éclipse (sa lumière, ses yeux et sa sortie concordent). Aucune formule, aucun achat ni rien d'autre ne change ces chances. L'appli affiche toujours les chances en vigueur, avec la date de leur dernier changement ; si nous les changeons, nous mettons cette page à jour le jour même et indiquons le changement sur notre page <link>Transparence</link>.",
     },

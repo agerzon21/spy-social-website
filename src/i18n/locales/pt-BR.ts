@@ -448,7 +448,7 @@ const ptBR: Strings = {
         '<b>Nível 1</b>: Comum 63%, Incomum 25%, Raro 9%, Épico 2,2%, Mítico 0,7%, Lendário 0,1%.',
         '<b>Nível 2</b>: Incomum 62%, Raro 31%, Épico 5%, Mítico 1,7%, Lendário 0,3%.',
         '<b>Nível 3</b>: Raro 45%, Épico 33%, Mítico 17,7%, Lendário 4,3%. Sem Único.',
-        '<b>Nível 4</b>: Épico 58,8%, Mítico 32%, Lendário 7,5%, Único 1,7%. O Único só existe no Nível 4.',
+        '<b>Nível 4</b>: Épico 57,5%, Mítico 32%, Lendário 10%, Único 0,5%. O Único só existe no Nível 4.',
       ],
       text: 'Qual item de uma raridade você recebe é aleatório, e todos os itens dessa raridade no After Hours têm a mesma chance. O After Hours tem um só Lendário, Apagão, então um Único de uma interceptação da Noite de Jogos é sempre um Apagão Único. Cada um dos quatro detalhes dele (a luz, a cor, os olhos e a saída) vem de um número sorteado quando ele é criado: cada um é um de dez, todos com a mesma chance, e cerca de 1 em cada 100 Apagões Únicos é o Eclipse (a luz, os olhos e a saída combinam). Nenhum plano, compra ou qualquer outra coisa muda essas chances. O app sempre mostra as chances em uso, com a data da última mudança; se as mudarmos, atualizamos esta página no mesmo dia e registramos a mudança na nossa página de <link>Transparência</link>.',
     },

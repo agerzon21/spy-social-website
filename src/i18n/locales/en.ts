@@ -521,7 +521,7 @@ const en = {
         '<b>Tier 1</b>: Common 63%, Uncommon 25%, Rare 9%, Epic 2.2%, Mythic 0.7%, Legendary 0.1%.',
         '<b>Tier 2</b>: Uncommon 62%, Rare 31%, Epic 5%, Mythic 1.7%, Legendary 0.3%.',
         '<b>Tier 3</b>: Rare 45%, Epic 33%, Mythic 17.7%, Legendary 4.3%. No Unique.',
-        '<b>Tier 4</b>: Epic 58.8%, Mythic 32%, Legendary 7.5%, Unique 1.7%. The Unique is only in Tier 4.',
+        '<b>Tier 4</b>: Epic 57.5%, Mythic 32%, Legendary 10%, Unique 0.5%. The Unique is only in Tier 4.',
       ],
       /** <link>: the Transparency page. */
       text: "Which item of a rarity you get is random, and every item of that rarity in After Hours is equally likely. After Hours has one Legendary, Blackout, so a Unique from a Game Night Intercept is always a Unique Blackout. Its four details (its light, colour, eyes and exit) each come from a number drawn at random when it's made: each is one of ten, all equally likely, and about 1 Unique Blackout in 100 is the Eclipse (its light, eyes and exit match). No membership, purchase or anything else changes these odds. The app always shows the odds in use, with the date they last changed; if we change them, we update this page the same day and list the change on our <link>Transparency</link> page.",

@@ -448,7 +448,7 @@ const id: Strings = {
         '<b>Tingkat 1</b>: Biasa 63%, Tak Biasa 25%, Langka 9%, Epik 2,2%, Mitis 0,7%, Legendaris 0,1%.',
         '<b>Tingkat 2</b>: Tak Biasa 62%, Langka 31%, Epik 5%, Mitis 1,7%, Legendaris 0,3%.',
         '<b>Tingkat 3</b>: Langka 45%, Epik 33%, Mitis 17,7%, Legendaris 4,3%. Tidak ada Unik.',
-        '<b>Tingkat 4</b>: Epik 58,8%, Mitis 32%, Legendaris 7,5%, Unik 1,7%. Unik hanya ada di Tingkat 4.',
+        '<b>Tingkat 4</b>: Epik 57,5%, Mitis 32%, Legendaris 10%, Unik 0,5%. Unik hanya ada di Tingkat 4.',
       ],
       text: 'Item mana dari suatu kelangkaan yang kamu dapat itu acak, dan setiap item dengan kelangkaan itu di After Hours punya peluang yang sama. After Hours punya satu item Legendaris, Mati Lampu, jadi item Unik dari sadapan Malam Permainan selalu berupa Mati Lampu Unik. Empat detailnya (cahaya, warna, mata, dan cara keluarnya) masing-masing berasal dari angka yang diundi saat item itu dibuat: masing-masing satu dari sepuluh, semuanya berpeluang sama, dan sekitar 1 dari 100 Mati Lampu Unik adalah Gerhana (cahaya, mata, dan cara keluarnya cocok). Tidak ada keanggotaan, pembelian, atau hal lain yang mengubah peluang ini. Aplikasi selalu menampilkan peluang yang berlaku, beserta tanggal terakhir peluang itu berubah; jika kami mengubahnya, kami memperbarui halaman ini di hari yang sama dan mencatat perubahannya di halaman <link>Transparansi</link> kami.',
     },

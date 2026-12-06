@@ -2,7 +2,7 @@ import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, P, PageLink, SupportEmail } from '../components/legal/LegalText'
 import { useLang, useT } from '../i18n'
 import { formatDate, rich, type Parts } from '../i18n/rich'
-import { LIVE } from '../lib/legalRelease'
+import { LIVE, RESET_DONE, RESET_DONE_DAY } from '../lib/legalRelease'
 import GameNightRulesEnglish from './GameNightRulesEnglish'
 
 // The Game Night rules (www.spysocial.app/game-night-rules), part of the Terms of Service, translated like the Community
@@ -18,7 +18,9 @@ import GameNightRulesEnglish from './GameNightRulesEnglish'
  * night may end early or pause new sign-ups; a spare After Hours item shreds for Game Night Intel "(not regular Intel)".
  * Set it to the day this ships, if later. Before it, November 26, 2026 (Saturday nights 2 to 4 PM).
  */
-const UPDATED = 'December 2, 2026'
+const TEXT_DAY = 'December 2, 2026'
+// reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later (as the English page).
+const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(TEXT_DAY) ? RESET_DONE_DAY : TEXT_DAY
 
 const GameNightRules: React.FC = () => {
   const { language } = useLang()
@@ -28,7 +30,7 @@ const GameNightRules: React.FC = () => {
 
   const b: Parts['b'] = (c) => <B>{c}</B>
   const terms: Parts = { b, link: (c) => <PageLink to="/terms">{c}</PageLink> }
-  const launch = LIVE.launchSite
+  const launch = RESET_DONE
 
   return (
     <LegalPage translated title={t.title} updated={strings.common.lastUpdated(formatDate(UPDATED, language.locale))}>

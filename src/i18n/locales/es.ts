@@ -448,7 +448,7 @@ const es: Strings = {
         '<b>Nivel 1</b>: Común 63 %, Poco común 25 %, Raro 9 %, Épico 2,2 %, Mítico 0,7 %, Legendario 0,1 %.',
         '<b>Nivel 2</b>: Poco común 62 %, Raro 31 %, Épico 5 %, Mítico 1,7 %, Legendario 0,3 %.',
         '<b>Nivel 3</b>: Raro 45 %, Épico 33 %, Mítico 17,7 %, Legendario 4,3 %. Sin Único.',
-        '<b>Nivel 4</b>: Épico 58,8 %, Mítico 32 %, Legendario 7,5 %, Único 1,7 %. El Único solo está en el Nivel 4.',
+        '<b>Nivel 4</b>: Épico 57,5 %, Mítico 32 %, Legendario 10 %, Único 0,5 %. El Único solo está en el Nivel 4.',
       ],
       text: 'Qué objeto de una rareza te toca es aleatorio, y todos los objetos de esa rareza en After Hours tienen la misma probabilidad. After Hours tiene un solo Legendario, Apagón, así que un Único de una intercepción de Noche de Juegos siempre es un Apagón Único. Cada uno de sus cuatro detalles (su luz, su color, sus ojos y su salida) sale de un número elegido al azar cuando se crea: cada uno es uno de diez, todos con la misma probabilidad, y aproximadamente 1 de cada 100 Apagones Únicos es el Eclipse (su luz, sus ojos y su salida coinciden). Ninguna membresía, compra ni nada más cambia estas probabilidades. La app siempre muestra las probabilidades vigentes, con la fecha de su último cambio; si las cambiamos, actualizamos esta página el mismo día y anotamos el cambio en nuestra página de <link>Transparencia</link>.',
     },
