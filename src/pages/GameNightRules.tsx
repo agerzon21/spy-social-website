@@ -18,7 +18,8 @@ import GameNightRulesEnglish from './GameNightRulesEnglish'
  * night may end early or pause new sign-ups; a spare After Hours item shreds for Game Night Intel "(not regular Intel)".
  * Set it to the day this ships, if later. Before it, November 26, 2026 (Saturday nights 2 to 4 PM).
  */
-const TEXT_DAY = 'December 2, 2026'
+// Opening Night prizes (owner pick B): the day the prize section ships (Thu Dec 10, PRIZES B BUILD); set it to the real push day if later.
+const TEXT_DAY = 'December 10, 2026'
 // reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later (as the English page).
 const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(TEXT_DAY) ? RESET_DONE_DAY : TEXT_DAY
 
@@ -63,6 +64,11 @@ const GameNightRules: React.FC = () => {
 
       <H2>{t.titles.title}</H2>
       <P>{rich(t.titles.text(launch), { b })}</P>
+
+      <H2>{t.prizes.title}</H2>
+      {t.prizes.text.map((para) => (
+        <P key={para}>{rich(para, { b })}</P>
+      ))}
 
       <H2>{t.intercepts.title}</H2>
       <P>{rich(t.intercepts.text, terms)}</P>
