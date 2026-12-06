@@ -619,6 +619,7 @@ const ar: Strings = {
       web: "الويب",
       latest: "دائمًا أحدث إصدار",
       later: "لاحقًا",
+      orNewer: (v: string) => `v${v} أو أحدث`,
     },
     releases: [
       {

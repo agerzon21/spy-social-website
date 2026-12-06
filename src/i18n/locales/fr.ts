@@ -619,6 +619,7 @@ const fr: Strings = {
       web: "Web",
       latest: "Toujours la dernière version",
       later: "À venir",
+      orNewer: (v: string) => `v${v} ou plus récente`,
     },
     releases: [
       {

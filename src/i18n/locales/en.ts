@@ -690,6 +690,8 @@ const en = {
       web: "Web",
       latest: "Always the newest version",
       later: "Coming later",
+      /** SITE-WHATSNEW-FIX-1206: the version badge when liveVersions.json says orNewer (a store may already have a newer build). */
+      orNewer: (v: string) => `v${v} or newer`,
     },
     /** The release notes, newest first, in players' words: what changed for a player, never a library, file or error name. Keep every array's length and order. */
     releases: [

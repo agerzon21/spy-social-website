@@ -5,12 +5,14 @@
  * Run it on EVERY release a player can see: a store version going live (App Store / Google Play), a phone update
  * that changes what players see, a play.spysocial.app deploy. Then build, commit as Alex and push site main.
  *
- *   node scripts/set-live-versions.mjs --platform ios,android [--version 2.2.1] [--date 2026-12-03] [--notes notes.json]
+ *   node scripts/set-live-versions.mjs --platform ios,android [--version 2.2.1] [--or-newer yes|no] [--date 2026-12-03] [--notes notes.json]
  *   node scripts/set-live-versions.mjs --platform web [--date 2026-12-03] [--notes notes.json]
  *   node scripts/set-live-versions.mjs --platform steam --version 1.0.0 --notes notes.json   (Steam: shows "Coming later" while it has no version)
  *   node scripts/set-live-versions.mjs --check        (validate the file only)
  *
- * --version  the store version (x.y.z); left out = unchanged; "none" clears it (web never has one).
+ * --version  the store version (x.y.z); left out = unchanged; "none" clears it (web never has one). Setting it clears or-newer.
+ * --or-newer yes: the card says "v<version> or newer" and shows no day (SITE-WHATSNEW-FIX-1206: a store may already have
+ *            a newer build, e.g. Play on 2.2.3 while Apple holds 2.2.3 for a manual release). no: back to the exact version.
  * --date     the day it went live, YYYY-MM-DD; left out = today in New York.
  * --notes    a JSON file {"en": [...], "es": [...], ... all 10 languages}, 3-5 short lines each, players' words:
  *            no commit ids, no "OTA", no claude.ai links, never "Dec 8". Left out = the platform keeps its lines.
@@ -59,6 +61,7 @@ function checkFile(data) {
     const row = data.platforms?.[p]
     if (!row) fail(`platform ${p} missing`)
     if (row.version != null && !/^\d+\.\d+\.\d+$/.test(row.version)) fail(`${p}: version ${row.version} is not x.y.z`)
+    if (row.orNewer !== undefined && (row.orNewer !== true || row.version == null)) fail(`${p}: orNewer must be true and needs a version (or be left out)`)
     if (row.updated != null && !/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(row.updated)) fail(`${p}: updated ${row.updated} is not "December 2, 2026"`)
     if (p === 'steam' && row.version == null) continue // "Coming later"
     if (row.updated == null) fail(`${p}: updated missing`)
@@ -87,10 +90,16 @@ for (const t of targets) {
   if (opts.version !== undefined) {
     if (opts.version !== 'none' && !/^\d+\.\d+\.\d+$/.test(opts.version)) fail(`--version ${opts.version} is not x.y.z`)
     row.version = opts.version === 'none' ? null : opts.version
+    delete row.orNewer
+  }
+  if (opts['or-newer'] !== undefined) {
+    if (!['yes', 'no'].includes(opts['or-newer'])) fail('--or-newer takes yes or no')
+    if (opts['or-newer'] === 'yes') row.orNewer = true
+    else delete row.orNewer
   }
   row.updated = updated
   if (notes) row.notes = notes
 }
 checkFile(data)
 writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n')
-for (const t of targets) console.log(`${t}: ${data.platforms[t].version ?? '-'} · Updated ${data.platforms[t].updated}`)
+for (const t of targets) console.log(`${t}: ${data.platforms[t].version ?? '-'}${data.platforms[t].orNewer ? ' or newer' : ''} · Updated ${data.platforms[t].updated}`)

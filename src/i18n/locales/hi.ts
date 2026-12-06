@@ -619,6 +619,7 @@ const hi: Strings = {
       web: "वेब",
       latest: "हमेशा सबसे नया वर्ज़न",
       later: "बाद में आएगा",
+      orNewer: (v: string) => `v${v} या उससे नया`,
     },
     releases: [
       {

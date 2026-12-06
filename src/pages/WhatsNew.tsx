@@ -223,6 +223,8 @@ const ReleaseBlock = ({ release, isFirst }: { release: Release; isFirst: boolean
 type LivePlatform = 'ios' | 'android' | 'web' | 'steam'
 interface LiveRow {
   version: string | null
+  /** SITE-WHATSNEW-FIX-1206: "v<version> or newer" and no day, so the card stays true while a store moves ahead of the file. */
+  orNewer?: boolean
   updated: string | null
   notes: Record<string, string[]> | null
 }
@@ -273,8 +275,8 @@ const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lan
                 {card.name(t)}
               </Text>
               {row.version && (
-                <Badge bg="ss.accent" color="ss.onAccent" fontSize="14px" px={2} py={0.5} borderRadius="var(--ss-radius-control)" fontWeight="700" textTransform="none" dir="ltr">
-                  v{row.version}
+                <Badge bg="ss.accent" color="ss.onAccent" fontSize="14px" px={2} py={0.5} borderRadius="var(--ss-radius-control)" fontWeight="700" textTransform="none" dir={row.orNewer ? undefined : 'ltr'}>
+                  {row.orNewer ? t.orNewer(row.version) : `v${row.version}`}
                 </Badge>
               )}
               {later && (
@@ -293,8 +295,8 @@ const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lan
                   ) : (
                     card.where
                   )}
-                  {' · '}
-                  {row.version ? t.updated(formatDate(row.updated ?? '', locale, { year: false })) : `${t.latest} · ${t.updated(formatDate(row.updated ?? '', locale, { year: false }))}`}
+                  {row.orNewer ? null : ' · '}
+                  {row.orNewer ? null : row.version ? t.updated(formatDate(row.updated ?? '', locale, { year: false })) : `${t.latest} · ${t.updated(formatDate(row.updated ?? '', locale, { year: false }))}`}
                 </Text>
                 <Stack spacing={2}>
                   {lines.map((line, idx) => (

@@ -621,6 +621,7 @@ const ru: Strings = {
       web: "Веб",
       latest: "Всегда самая новая версия",
       later: "Появится позже",
+      orNewer: (v: string) => `v${v} или новее`,
     },
     releases: [
       {

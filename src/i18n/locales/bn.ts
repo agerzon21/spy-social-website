@@ -619,6 +619,7 @@ const bn: Strings = {
       web: "ওয়েব",
       latest: "সবসময় সবচেয়ে নতুন সংস্করণ",
       later: "পরে আসছে",
+      orNewer: (v: string) => `v${v} বা আরও নতুন`,
     },
     releases: [
       {

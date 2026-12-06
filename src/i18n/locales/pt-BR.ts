@@ -620,6 +620,7 @@ const ptBR: Strings = {
       web: "Web",
       latest: "Sempre a versão mais nova",
       later: "Mais tarde",
+      orNewer: (v: string) => `v${v} ou mais recente`,
     },
     releases: [
       {

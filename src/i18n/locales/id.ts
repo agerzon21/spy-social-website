@@ -620,6 +620,7 @@ const id: Strings = {
       web: "Web",
       latest: "Selalu versi terbaru",
       later: "Menyusul",
+      orNewer: (v: string) => `v${v} atau lebih baru`,
     },
     releases: [
       {

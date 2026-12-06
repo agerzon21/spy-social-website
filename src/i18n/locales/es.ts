@@ -620,6 +620,7 @@ const es: Strings = {
       web: "Web",
       latest: "Siempre la versión más nueva",
       later: "Más adelante",
+      orNewer: (v: string) => `v${v} o posterior`,
     },
     releases: [
       {

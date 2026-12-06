@@ -618,6 +618,7 @@ const zhHans: Strings = {
       web: "网页版",
       latest: "始终是最新版本",
       later: "稍后推出",
+      orNewer: (v: string) => `v${v} 或更高版本`,
     },
     releases: [
       {
