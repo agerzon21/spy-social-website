@@ -22,7 +22,7 @@
  * center already says; the app's own words for its screens (see src/i18n/locales).
  */
 
-import { RESET_DONE } from '../lib/legalRelease'
+import { LIVE, RESET_DONE } from '../lib/legalRelease'
 
 /** The site's ten languages (src/i18n/languages.ts). */
 export type NewsLang = 'en' | 'es' | 'ru' | 'zh-Hans' | 'hi' | 'ar' | 'fr' | 'bn' | 'pt-BR' | 'id'
@@ -52,6 +52,8 @@ export interface NewsEntry {
   text: { en: NewsText } & Partial<Record<NewsLang, NewsText>>
   /** reset-done-1128: the same entry told in the past tense once the reset has run (RESET_DONE, LIVE.resetDone): NEWS below swaps it in. A language missing here keeps its `text`. */
   textDone?: { en: NewsText } & Partial<Record<NewsLang, NewsText>>
+  /** SITE-WEBCLOSE-GAPS-1206: the text shown until the launch flip (LIVE.launchSite), so a Coming up card never says "is out". NEWS below swaps it in while launchSite is off. A language missing here keeps its `text`. */
+  textAhead?: { en: NewsText } & Partial<Record<NewsLang, NewsText>>
 }
 
 const DISCORD = 'https://www.spysocial.app/discord'
@@ -1239,6 +1241,18 @@ const ALL_ENTRIES: NewsEntry[] = [
         },
       },
     ],
+    textAhead: {
+      en: { title: 'Full launch', body: 'The full launch of the new SpySocial (version 2.2) on iPhone and Android: Play Online, Spy Sketch, your own agent and more.' },
+      ru: { title: 'Официальный запуск', body: 'Официальный запуск нового SpySocial (версия 2.2) на iPhone и Android: «Играть онлайн», Spy Sketch, собственный агент и многое другое.' },
+      es: { title: 'Lanzamiento completo', body: 'El lanzamiento completo del nuevo SpySocial (versión 2.2) en iPhone y Android: Jugar en línea, Spy Sketch, tu propio agente y más.' },
+      fr: { title: 'Lancement complet', body: 'Le lancement complet du nouveau SpySocial (version 2.2) sur iPhone et Android : Jouer en ligne, Spy Sketch, ton propre agent et plus encore.' },
+      'pt-BR': { title: 'Lançamento completo', body: 'O lançamento completo do novo SpySocial (versão 2.2) no iPhone e no Android: Jogar online, Spy Sketch, seu próprio agente e mais.' },
+      id: { title: 'Peluncuran penuh', body: 'Peluncuran penuh SpySocial baru (versi 2.2) di iPhone dan Android: Main online, Spy Sketch, agenmu sendiri, dan lainnya.' },
+      'zh-Hans': { title: '正式上线', body: '全新 SpySocial（2.2 版）在 iPhone 和 Android 上的正式上线：在线游戏、Spy Sketch、属于你自己的特工，还有更多。' },
+      hi: { title: 'पूर्ण लॉन्च', body: 'नए SpySocial (वर्ज़न 2.2) का iPhone और Android पर पूर्ण लॉन्च: ऑनलाइन खेलें, Spy Sketch, आपका अपना एजेंट और भी बहुत कुछ।' },
+      ar: { title: 'الإطلاق الكامل', body: 'الإطلاق الكامل للنسخة الجديدة من SpySocial (الإصدار 2.2) على iPhone وAndroid: اللعب عبر الإنترنت وSpy Sketch وعميلك الخاص والمزيد.' },
+      bn: { title: 'অফিশিয়াল লঞ্চ', body: 'iPhone ও Android-এ নতুন SpySocial (ভার্সন 2.2)-এর অফিশিয়াল লঞ্চ: অনলাইনে খেলা, Spy Sketch, আপনার নিজের এজেন্ট এবং আরও অনেক কিছু।' },
+    },
     text: {
       en: {
         title: 'Full launch',
@@ -1411,4 +1425,7 @@ const ALL_ENTRIES: NewsEntry[] = [
 ]
 
 /** Every entry, with the past-tense text of an entry that has one (textDone) once the reset has run (RESET_DONE, reset-done-1128). Off = the entries as written. */
-export const NEWS: NewsEntry[] = RESET_DONE ? ALL_ENTRIES.map((e) => (e.textDone ? { ...e, text: { ...e.text, ...e.textDone } } : e)) : ALL_ENTRIES
+const NEWS_DONE: NewsEntry[] = RESET_DONE ? ALL_ENTRIES.map((e) => (e.textDone ? { ...e, text: { ...e.text, ...e.textDone } } : e)) : ALL_ENTRIES
+
+/** SITE-WEBCLOSE-GAPS-1206: before the launch flip (LIVE.launchSite off), an entry's textAhead (the launch card: no "is out" while it is still under Coming up). */
+export const NEWS: NewsEntry[] = LIVE.launchSite ? NEWS_DONE : NEWS_DONE.map((e) => (e.textAhead ? { ...e, text: { ...e.text, ...e.textAhead } } : e))
