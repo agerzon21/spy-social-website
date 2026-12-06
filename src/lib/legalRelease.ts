@@ -2863,7 +2863,7 @@ export const AUTO_SUSPEND_1128_DAY = 'November 30, 2026'
 export const PURCHASES_ON_DAY = 'December 2, 2026'
 
 /** anticheat-terms-1203: LIVE.antiCheat1203's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). */
-export const ANTI_CHEAT_1203_DAY = 'December 3, 2026'
+export const ANTI_CHEAT_1203_DAY = 'December 6, 2026'
 
 export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.purchases ? PURCHASES_ON_DAY : null, sinceLlc(
   LIVE.tournaments
