@@ -618,7 +618,7 @@ export const LIVE = {
    * Creator Short's "Play free in your browser" button goes, and /join/<code> offers no browser room (the stores only).
    * Flip with (right after) the server's web_beta gate: Mon Dec 7 00:00 ET sitting. No legal text reads it.
    */
-  webPlayClosed: false,
+  webPlayClosed: true,
   /**
    * "Sign in" on the site (header, footer, home hero), to the app's /login on play.spysocial.app (lib/playUrl).
    * Separate from browserLinks, so the "Play in Browser" invitations stay off. Launch: flip at the web release on
