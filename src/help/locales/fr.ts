@@ -305,7 +305,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Puis-je jouer à SpySocial sur ordinateur ?",
         a: [
           "Tu peux te connecter sur play.spysocial.app avec ton compte SpySocial. Tu y retrouves ton agent, ton Coffre, le Marché noir et tes échanges.",
-          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre à 00 h 00 (heure de l'Est). Ensuite, il ne sera ouvert qu'aux testeurs et aux créateurs que nous invitons, puis à tous plus tard, avec la version PC ; nous l'annoncerons.",
+          o.browserPlay ? "Les salons, Jouer en ligne et la Soirée jeux fonctionnent aussi dans le navigateur." : o.webPlayClosed ? "Le jeu dans le navigateur est fermé. Le navigateur sert pour ton compte : ton Coffre, ton profil et tes réglages. Les parties se jouent dans l'appli." : "Jouer dans le navigateur sur play.spysocial.app est ouvert à tous jusqu'au lundi 7 décembre à 00 h 00 (heure de l'Est). Ensuite, il ne sera ouvert qu'aux testeurs et aux créateurs que nous invitons, puis à tous plus tard, avec la version PC ; nous l'annoncerons.",
           "Pas encore de compte ? Tu peux en créer un ici, sur le site, ou dans l'appli. Pour l'instant, les parties se jouent dans l'appli.",
         ],
       },

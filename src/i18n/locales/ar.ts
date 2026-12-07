@@ -116,6 +116,8 @@ const ar: Strings = {
     discord: 'Discord',
     legal: 'القانون والسلامة',
     browser: 'اللعب في المتصفح',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'حسابكم في المتصفح',
     signIn: 'تسجيل الدخول',
     whatsNew: 'الجديد',
     news: "الأخبار",
@@ -179,6 +181,8 @@ const ar: Strings = {
       lede: '<b>اكشفوا الجاسوس، أو اخدعوا الجميع.</b> أحد أصدقائكم هو الجاسوس، والبقية يعرفون المكان السري. اطرحوا الأسئلة أو ارسموا التلميحات، ثم صوّتوا قبل أن يكتشف الجاسوس أين أنتم.',
       facts: ['من 3 إلى 21 لاعبًا', 'لعب جماعي في الوقت الفعلي', 'مجانية'],
       browser: 'اللعب في المتصفح',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'حسابكم في المتصفح',
       joinCode: 'الانضمام برمز الغرفة',
       signIn: 'تسجيل الدخول',
     },

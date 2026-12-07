@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { LegalPage } from '../components/legal/LegalPage'
 import { B, Bullets, H2, H3, InlineCode, LegalButton, Numbered, OutLink, P, PageLink, SupportEmail, TextLink } from '../components/legal/LegalText'
 import { InfoTable, type InfoRow } from '../components/legal/InfoTable'
-import { LIVE } from '../lib/legalRelease'
+import { LIVE, RESET_DONE } from '../lib/legalRelease'
 import legal from '../components/legal/legal.module.css'
 import s from './Ledger.module.css'
 import {
@@ -108,7 +108,7 @@ const Ledger: React.FC = () => {
 
   // The beta box from the first paint until the files name another chain, as the Archive's notice does (lib/archive
   // BETA_UNTIL_TOLD): it used to arrive with current.json and push the whole page down (archive-qa-1114: CLS 0.23 at 390 px).
-  const beta = chain === null ? !missing && !LIVE.launchSite : chain === 'beta'
+  const beta = chain === null ? !missing && !RESET_DONE : chain === 'beta'
   const days = summary ? [...summary.days].reverse() : []
   const newest = days[0]
   const shownDays = allDays ? days : days.slice(0, WINDOW)

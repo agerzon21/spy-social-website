@@ -613,6 +613,13 @@ export const LIVE = {
    */
   browserLinks: true,
   /**
+   * Playing in the browser is closed (owner Dec 3: no web play at launch; the browser keeps sign-up and the account side).
+   * WEBPLAY-COPY-1204: the site's browser links say "Your account in the browser" instead of "Play in your browser", the
+   * Creator Short's "Play free in your browser" button goes, and /join/<code> offers no browser room (the stores only).
+   * Flip with (right after) the server's web_beta gate: Mon Dec 7 00:00 ET sitting. No legal text reads it.
+   */
+  webPlayClosed: false,
+  /**
    * "Sign in" on the site (header, footer, home hero), to the app's /login on play.spysocial.app (lib/playUrl).
    * Separate from browserLinks, so the "Play in Browser" invitations stay off. Launch: flip at the web release on
    * Dec 8 (web = sign-in, Vault, Black Market, trading; no web play). No legal text reads it.

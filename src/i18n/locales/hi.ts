@@ -116,6 +116,8 @@ const hi: Strings = {
     discord: 'Discord',
     legal: 'कानूनी और सुरक्षा',
     browser: 'ब्राउज़र में खेलें',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'ब्राउज़र में आपका अकाउंट',
     signIn: 'साइन इन करें',
     whatsNew: 'नया क्या है',
     news: "समाचार",
@@ -179,6 +181,8 @@ const hi: Strings = {
       lede: '<b>जासूस को ढूँढें, या सबको झाँसा दें।</b> आपके दोस्तों में से एक जासूस है। बाकी सबको गुप्त जगह पता है। सवाल पूछें या ड्रॉ करके इशारे दें, और जासूस के यह समझने से पहले वोट करें कि आप कहाँ हैं।',
       facts: ['3–21 खिलाड़ी', 'रियल-टाइम मल्टीप्लेयर', 'खेलना मुफ़्त'],
       browser: 'ब्राउज़र में खेलें',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'ब्राउज़र में आपका अकाउंट',
       joinCode: 'रूम कोड से जुड़ें',
       signIn: 'साइन इन करें',
     },

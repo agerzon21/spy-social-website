@@ -337,7 +337,7 @@ const en: HelpText = {
           q: "Can I play SpySocial on a computer?",
           a: [
             "You can sign in at play.spysocial.app with your SpySocial account. There you see your agent, your Vault, the Black Market and your trades.",
-            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it.",
+            o.browserPlay ? "Rooms, Play Online and Game Night work in the browser too." : o.webPlayClosed ? "Browser play is closed. The browser is for your account: your Vault, your profile and your settings. Games are played in the app." : "Browser play at play.spysocial.app is open to everyone until Monday, Dec 7 at 00:00 ET. After that it is only for testers and creators we invite, and it opens to everyone later, with the PC version; we will announce it.",
             "No account yet? You can create one here on the website or in the app. Games are played in the app for now.",
           ],
         },

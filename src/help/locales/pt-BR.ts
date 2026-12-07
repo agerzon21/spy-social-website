@@ -307,7 +307,7 @@ const ptBR: HelpText = {
           q: "Posso jogar SpySocial no computador?",
           a: [
             "Você pode entrar em play.spysocial.app com sua conta SpySocial. Lá você vê seu agente, seu Cofre, o Mercado Negro e suas trocas.",
-            o.browserPlay ? "Salas, Jogar online e a Noite de Jogos também funcionam no navegador." : "Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro, às 00h00 ET. Depois disso, fica aberto só a testadores e criadores que convidamos, e abre para todos mais tarde, com a versão para PC; avisaremos.",
+            o.browserPlay ? "Salas, Jogar online e a Noite de Jogos também funcionam no navegador." : o.webPlayClosed ? "Jogar no navegador está fechado. O navegador é para a sua conta: seu Cofre, seu perfil e suas configurações. As partidas são jogadas no app." : "Jogar no navegador em play.spysocial.app está aberto a todos até segunda-feira, 7 de dezembro, às 00h00 ET. Depois disso, fica aberto só a testadores e criadores que convidamos, e abre para todos mais tarde, com a versão para PC; avisaremos.",
             "Ainda não tem conta? Você pode criar uma aqui no site ou no app. Por enquanto, as partidas são jogadas no app.",
           ],
         },

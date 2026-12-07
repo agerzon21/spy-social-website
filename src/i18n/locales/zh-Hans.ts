@@ -115,6 +115,8 @@ const zhHans: Strings = {
     discord: 'Discord',
     legal: '法律与安全',
     browser: '在浏览器中玩',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: '在浏览器中管理账号',
     signIn: '登录',
     whatsNew: '更新内容',
     news: "最新消息",
@@ -178,6 +180,8 @@ const zhHans: Strings = {
       lede: '<b>找出卧底，或者骗过所有人。</b>你的朋友中有一个是卧底。其他人都知道秘密地点。大家轮流提问或画出线索，赶在卧底猜出你们身在何处之前投票。',
       facts: ['3–21 名玩家', '实时多人', '免费畅玩'],
       browser: '在浏览器中玩',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: '在浏览器中管理账号',
       joinCode: '用房间码加入',
       signIn: '登录',
     },

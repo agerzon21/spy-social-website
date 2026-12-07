@@ -116,10 +116,12 @@ const ptBR: Strings = {
     discord: 'Discord',
     legal: 'Legal e segurança',
     browser: 'Jogue no navegador',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Sua conta no navegador',
     signIn: 'Fazer login',
     whatsNew: 'Novidades',
     news: "Notícias",
-    roadmap: 'Roadmap',
+    roadmap: 'Roteiro',
     press: 'Imprensa',
     /** The link to the giveaways hub (/giveaway). */
     giveaways: "Sorteios",
@@ -180,6 +182,8 @@ const ptBR: Strings = {
       lede: '<b>Descubra o espião — ou engane todo mundo.</b> Um dos seus amigos é o espião. Todos os outros sabem qual é o lugar secreto. Façam perguntas ou desenhem pistas e votem antes que o espião descubra onde vocês estão.',
       facts: ['De 3 a 21 jogadores', 'Multijogador em tempo real', 'Grátis para jogar'],
       browser: 'Jogue no navegador',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Sua conta no navegador',
       joinCode: 'Entre com um código da sala',
       signIn: 'Fazer login',
     },

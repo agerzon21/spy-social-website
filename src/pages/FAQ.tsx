@@ -25,6 +25,7 @@ const OPTS: HelpOpts = {
   launch: LIVE.launchSite,
   resetDone: RESET_DONE,
   browserPlay: false, // site-fresh-1130: no web play at launch; LIVE.browserLinks stays on for the sign-in links
+  webPlayClosed: LIVE.webPlayClosed,
   purchases: LIVE.purchases,
   passwordless: LIVE.passwordless,
   onePool: LIVE.onePool,

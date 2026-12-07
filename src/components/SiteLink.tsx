@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
-import { siteTarget } from '../lib/siteHost'
+import { useLang } from '../i18n'
+import { siteTarget, withLang } from '../lib/siteHost'
 
 /**
  * A link to one of the site's pages by its canonical path ('/ledger', '/archive/uniques', '/market/item/<code>'):
@@ -8,11 +9,12 @@ import { siteTarget } from '../lib/siteHost'
  * (archive.spysocial.app, market.spysocial.app, www.spysocial.app; lib/siteHost).
  */
 const SiteLink = forwardRef<HTMLAnchorElement, Omit<LinkProps, 'to'> & { to: string }>(({ to, replace, state, reloadDocument, preventScrollReset, relative, ...rest }, ref) => {
+  const { lang } = useLang()
   const target = siteTarget(to)
   return 'to' in target ? (
     <Link ref={ref} to={target.to} replace={replace} state={state} reloadDocument={reloadDocument} preventScrollReset={preventScrollReset} relative={relative} {...rest} />
   ) : (
-    <a ref={ref} href={target.href} {...rest} />
+    <a ref={ref} href={withLang(target.href, lang)} {...rest} />
   )
 })
 SiteLink.displayName = 'SiteLink'

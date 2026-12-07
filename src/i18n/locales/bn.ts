@@ -116,6 +116,8 @@ const bn: Strings = {
     discord: 'Discord',
     legal: 'আইনি তথ্য ও নিরাপত্তা',
     browser: 'ব্রাউজারে খেলুন',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'ব্রাউজারে আপনার অ্যাকাউন্ট',
     signIn: 'সাইন ইন করুন',
     whatsNew: 'নতুন কী',
     news: "খবর",
@@ -179,6 +181,8 @@ const bn: Strings = {
       lede: '<b>গুপ্তচরকে খুঁজে বের করুন — নয়তো সবাইকে বোকা বানান।</b> আপনার বন্ধুদের একজন গুপ্তচর। বাকি সবাই গোপন জায়গাটি জানে। প্রশ্ন করুন বা এঁকে সূত্র দিন, তারপর গুপ্তচর আপনাদের জায়গা ধরে ফেলার আগেই ভোট দিন।',
       facts: ['3–21 জন খেলোয়াড়', 'রিয়েল-টাইম মাল্টিপ্লেয়ার', 'খেলা ফ্রি'],
       browser: 'ব্রাউজারে খেলুন',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'ব্রাউজারে আপনার অ্যাকাউন্ট',
       joinCode: 'রুম কোড দিয়ে যোগ দিন',
       signIn: 'সাইন ইন করুন',
     },

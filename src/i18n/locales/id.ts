@@ -116,10 +116,12 @@ const id: Strings = {
     discord: 'Discord',
     legal: 'Hukum & keamanan',
     browser: 'Main di browser',
+    /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+    browserAccount: 'Akunmu di browser',
     signIn: 'Masuk',
     whatsNew: 'Yang baru',
     news: "Kabar",
-    roadmap: 'Roadmap',
+    roadmap: 'Peta jalan',
     press: 'Pers',
     /** The link to the giveaways hub (/giveaway). */
     giveaways: "Giveaway",
@@ -180,6 +182,8 @@ const id: Strings = {
       lede: '<b>Temukan mata-matanya, atau kelabui semua orang.</b> Salah satu temanmu adalah mata-mata. Semua yang lain tahu lokasi rahasianya. Ajukan pertanyaan atau gambar petunjuk, lalu voting sebelum si mata-mata tahu kalian ada di mana.',
       facts: ['3–21 pemain', 'Multipemain real-time', 'Gratis dimainkan'],
       browser: 'Main di browser',
+      /** Once LIVE.webPlayClosed is on (WEBPLAY-COPY-1204): the browser link says the account, not play. */
+      browserAccount: 'Akunmu di browser',
       joinCode: 'Gabung dengan kode room',
       signIn: 'Masuk',
     },

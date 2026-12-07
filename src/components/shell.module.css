@@ -87,6 +87,10 @@
 @media (max-width: 359px) {
   :global(html:is([lang='ru'], [lang='fr'])) .navLink { font-size: 14px; letter-spacing: 0; padding: 0 4px; }
 }
+/* French's BOUTIQUE touched the language pill at 390 px (SITE-LANGS-1205): no tracking and a little less padding on phones only. */
+@media (max-width: 559px) {
+  :global(html[lang='fr']) .navLink { letter-spacing: 0; padding: 0 5px; }
+}
 /* Scripts with no capitals (and Cyrillic, set wide) need no tracking to read as a label. */
 :global(html:not([lang='en']):not([lang='es']):not([lang='fr']):not([lang='pt-BR']):not([lang='id'])) .navLink { letter-spacing: 0.02em; }
 /* Arabic letters sit small at the Latin labels' size: a step up so the header reads like the other languages' (sitewalk 1119). */

@@ -107,3 +107,16 @@ export function canonicalPath(pathname: string, host: SiteHost = HOST): string {
 
 /** Whether a canonical path's page belongs on this host (App.tsx routes only those), SHARED pages included. */
 export const onThisHost = (to: string) => placeOf(to).host === HOST || sharedHere(to)
+
+/**
+ * A link to another host of the site with the visitor's language (SITE-LANGS-1205): the choice lives in localStorage, which
+ * each host keeps apart, so www.spysocial.app's Russian would open archive. / market. in English. public/lang.js reads
+ * ?lang= on every host. English (the default) adds nothing; an address that already names a language is left alone.
+ */
+export function withLang(href: string, lang: string): string {
+  if (lang === 'en' || /[?&]lang=/.test(href)) return href
+  const hash = href.indexOf('#')
+  const head = hash < 0 ? href : href.slice(0, hash)
+  const tail = hash < 0 ? '' : href.slice(hash)
+  return `${head}${head.includes('?') ? '&' : '?'}lang=${encodeURIComponent(lang)}${tail}`
+}

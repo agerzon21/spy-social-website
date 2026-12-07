@@ -28,7 +28,7 @@ export const PLAY_URL: string = (() => {
  * the browser version is off or without a code.
  */
 export function playJoinUrl(code: string, passcode = ''): string | null {
-  if (!LIVE.browserLinks || !code) return null
+  if (!LIVE.browserLinks || LIVE.webPlayClosed || !code) return null
   return `${PLAY_URL}/join/${encodeURIComponent(code)}${passcode ? `?p=${encodeURIComponent(passcode)}` : ''}`
 }
 
