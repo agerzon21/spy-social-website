@@ -290,17 +290,6 @@
       "permanent": false
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "spysocial.app"
-        }
-      ],
-      "destination": "https://www.spysocial.app/hello",
-      "permanent": false
-    },
-    {
       "source": "/((?!\\.well-known/).*)",
       "has": [
         {
