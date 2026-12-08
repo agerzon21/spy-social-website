@@ -60,6 +60,27 @@ const DISCORD = 'https://www.spysocial.app/discord'
 
 const ALL_ENTRIES: NewsEntry[] = [
   {
+    // Full launch (RELEASE-POSTS 12:45, `release drafts ok` GIVEN): DISCORD-RELEASE-DRAFTS-1204 Entry A, English verbatim; RU = the draft's RU line. No AI chat translation, no browser-play point (TUE-DRYREAD #22). Undated: no launch date in player text.
+    id: 'full-launch',
+    date: 'December 8, 2026',
+    undated: true,
+    text: {
+      en: {
+        title: 'SpySocial is out now',
+        body: 'The full launch is here. Play online, climb the ranks and make your agent yours.',
+        points: [
+          'Play online in public rooms or with friends',
+          'Membership unlocks Practice Games and more',
+          'Trade items in the Black Market',
+        ],
+      },
+      ru: {
+        title: 'SpySocial вышла',
+        body: 'SpySocial вышла: играйте онлайн, обменивайтесь предметами на «Чёрном рынке» и занимайтесь в «Тренировке» с подпиской.',
+      },
+    },
+  },
+  {
     // S28 app update (OTA Mon Dec 7). Owner word `news ok` (MON-LOG 00:15) on the Open Items card "Update: fixes and polish" = S28-PLAYER-NOTE-DRAFT-1206 (a), English verbatim. Push only after S28 R1 is published and only if the R1 tip holds g10 320d68fd4d + d5747dfa85 (bullets 2-3). No body line on the approved card.
     id: 'update-dec-7',
     date: 'December 7, 2026',
