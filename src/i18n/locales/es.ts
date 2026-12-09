@@ -937,7 +937,7 @@ const es: Strings = {
       `En <b>Cuenta e inicio de sesión</b>, toca <b>Eliminar cuenta</b> (la última fila, en rojo) y luego <b>Enviar código</b>.${
         o.oldApps ? ' (En las versiones anteriores a la 2.2, Eliminar cuenta está en la Zona de peligro, al final de Cuenta.)' : ''
       }`,
-      'Escribe el código de 6 dígitos que te enviamos por correo. Tu cuenta se elimina en cuanto lo introduces.',
+      'Escribe el código de 6 dígitos que te enviamos por correo. Tu cuenta se elimina en cuanto lo introduces. Si inicias sesión con Apple o Google, puede que la app te pida confirmar con Apple o Google en lugar de con un código.',
     ],
     atOnce: 'Tu cuenta se elimina de inmediato.',
     guestTitle: 'Cuentas de invitado',

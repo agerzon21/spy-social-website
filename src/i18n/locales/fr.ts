@@ -945,7 +945,7 @@ const fr: Strings = {
       `Sous <b>Compte et connexion</b>, appuie sur <b>Supprimer le compte</b> (la dernière ligne, en rouge), puis sur <b>Envoyer le code</b>.${
         o.oldApps ? ' (Dans les versions antérieures à 2.2, Supprimer le compte se trouve dans la Zone dangereuse, en bas de Compte.)' : ''
       }`,
-      "Saisis le code à 6 chiffres que nous t'envoyons par e-mail. Ton compte est supprimé dès que le code est saisi.",
+      "Saisis le code à 6 chiffres que nous t'envoyons par e-mail. Ton compte est supprimé dès que le code est saisi. Si tu te connectes avec Apple ou Google, l'appli peut te demander de confirmer avec Apple ou Google au lieu d'un code.",
     ],
     atOnce: 'Ton compte est supprimé immédiatement.',
     guestTitle: 'Comptes invités',

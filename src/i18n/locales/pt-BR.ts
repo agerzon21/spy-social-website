@@ -940,7 +940,7 @@ const ptBR: Strings = {
       `Em <b>Conta e acesso</b>, toque em <b>Excluir conta</b> (a última linha, em vermelho) e depois em <b>Enviar código</b>.${
         o.oldApps ? ' (Em versões anteriores à 2.2, Excluir conta fica na Zona de perigo, no fim de Conta.)' : ''
       }`,
-      'Digite o código de 6 dígitos que enviamos por e-mail. Sua conta é excluída assim que o código é digitado.',
+      'Digite o código de 6 dígitos que enviamos por e-mail. Sua conta é excluída assim que o código é digitado. Se você entra com a Apple ou o Google, o app pode pedir que você confirme com a Apple ou o Google em vez de um código.',
     ],
     atOnce: 'Sua conta é excluída na hora.',
     guestTitle: 'Contas de visitante',

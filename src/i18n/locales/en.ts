@@ -1038,7 +1038,7 @@ const en = {
       `Under <b>Account & Sign-In</b>, tap <b>Delete Account</b> (the last row, in red), then <b>Send Code</b>.${
         o.oldApps ? ' (In versions before 2.2, Delete Account is in the Danger Zone at the bottom of Account.)' : ''
       }`,
-      'Enter the 6-digit code we email you. Your account is deleted as soon as the code is entered.',
+      'Enter the 6-digit code we email you. Your account is deleted as soon as the code is entered. If you sign in with Apple or Google, the app may ask you to confirm with Apple or Google instead of a code.',
     ],
     atOnce: 'Your account is deleted at once.',
     guestTitle: 'Guest accounts',

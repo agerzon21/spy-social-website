@@ -1356,7 +1356,7 @@ export const LIVE = {
    * site, then apply the file (Window W, Mon Dec 7, 2026); set PRIVACY_LAST_UPDATED's date for it to the deploy day. A server
    * switch: set in LIVE, never in PRIVACY_AHEAD. No Terms or Rules text reads it.
    */
-  banTombstone: false,
+  banTombstone: true,
   /**
    * Passwordless sign-in (app repo feat/email-code-signin): passwords go away; a saved account with an email signs in
    * with a one-time code we email (Apple / Google sign-in unchanged). Turns the password lines into code lines:
@@ -2564,6 +2564,8 @@ export const COMMUNITY_SEARCH_DAY = 'November 18, 2026'
 export const INTEL_ZERO_1117_DAY = 'December 4, 2026' // THU-SITE-TEXT-1202: goes on with resetDone (flip-switch resetDone sets both)
 /** reset-done-1128: LIVE.resetDone's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (the day the reset ran and the site went up with the past tense; set by flip-switch --day). */
 export const RESET_DONE_DAY = 'December 4, 2026'
+/** privacy-bantomb-1209: LIVE.banTombstone's day in PRIVACY_LAST_UPDATED (the server keeps tombstones since about Dec 5; the site went up with the text on this day). */
+export const BAN_TOMBSTONE_DAY = 'December 9, 2026'
 /** howto-truth-1117: LIVE.gnRewardsRules's day, the Game Night Rules' Last Updated (row 83's apply day; set by flip-switch --day). Never earlier than November 20, 2026. legal-gn-1117: also in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED. */
 export const GN_REWARDS_RULES_DAY = 'November 18, 2026'
 /** legal-gn-1117: LIVE.tutorialGate1117's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (the publish day; set by flip-switch --day). Never earlier than November 18, 2026. */
@@ -3197,7 +3199,7 @@ export const PRIVACY_LAST_UPDATED: string = latestOf(sinceLlc(
       : LIVE.intelLedger
       ? 'October 30, 2026' // the Intel ledger kept for good without the account, its client part 2 years (E0): set to the day the site goes up with it on
       : 'October 28, 2026' // the Intercepts item, AI Players (spybots), Test Versions, the packs' Post Anonymously / Show My Name and Studio facts, the pack review notices' push, child-safety preservation, every pack translated by OpenAI (Microsoft only as the fallback: translate-pack v4), the AI pre-review of Community submissions and the reviewer's edits told to the creator (app server 20261201860000; policy first, the same day); before it, October 27, 2026 (Custom, Community and featured Packs, pack auto-translate), October 25 (owner live moderation), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY, LIVE.resetDone ? RESET_DONE_DAY : null)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, SENTRY_SESSIONS_1119_DAY, IDLE_LINE_1124_DAY, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.testerOnboard ? TESTER_ONBOARD_DAY : null, LIVE.intelZero1117 ? INTEL_ZERO_1117_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && PRIVACY.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.csAutoPreserve ? CS_AUTO_PRESERVE_DAY : null, LIVE.browserLegal ? BROWSER_LIST_1123_DAY : null, LIVE.appU62 ? APP_U62_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.savedLooks1122 ? SAVED_LOOKS_1122_DAY : null, LIVE.marketWatch1122 ? MARKET_WATCH_1122_DAY : null, LIVE.drawingMinorLeft1122 ? DRAWING_MINOR_LEFT_1122_DAY : null, LIVE.drawingMinorLeft1122 && LIVE.exportMinorLeftSkip ? EXPORT_MINOR_LEFT_SKIP_DAY : null, LIVE.gnRecap1124 ? GN_RECAP_1124_DAY : null, LIVE.gameDeviceChecks ? ONEDEVICE_DAY : null, PRIVACY_1201_DAY, LIVE.resetDone ? RESET_DONE_DAY : null, LIVE.banTombstone ? BAN_TOMBSTONE_DAY : null)
 
 /**
  * The launch text that no feature switch covers: the UK online safety text (Terms section 7's line on suicide,

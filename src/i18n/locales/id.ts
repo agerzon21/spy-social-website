@@ -940,7 +940,7 @@ const id: Strings = {
       `Di bagian <b>Akun & masuk</b>, ketuk <b>Hapus akun</b> (baris terakhir, berwarna merah), lalu <b>Kirim Kode</b>.${
         o.oldApps ? ' (Di versi sebelum 2.2, Hapus akun ada di Zona bahaya di bagian bawah Akun.)' : ''
       }`,
-      'Masukkan kode 6 digit yang kami kirim lewat email. Akunmu dihapus begitu kodenya dimasukkan.',
+      'Masukkan kode 6 digit yang kami kirim lewat email. Akunmu dihapus begitu kodenya dimasukkan. Kalau kamu masuk dengan Apple atau Google, aplikasi mungkin memintamu mengonfirmasi lewat Apple atau Google, bukan dengan kode.',
     ],
     atOnce: 'Akunmu langsung dihapus.',
     guestTitle: 'Akun tamu',
