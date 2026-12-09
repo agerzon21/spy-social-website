@@ -13,14 +13,14 @@ import s from './home.module.css'
 /**
  * What stands under the hero's Short (owner pick, Dec 9, 2026). A: the Short and its credit only. B: also one compact
  * Opening Night line (Eastern time, plus the visitor's own times) and a Join our Discord button; the line leaves by
- * itself once Saturday's night is over (ONIGHT_END).
+ * itself once Saturday's hour is over (3 PM ET, ONIGHT_END).
  */
 export const HERO_SHORT_VARIANT: 'A' | 'B' = 'B'
 
-/** Opening Night: Fri Dec 11, 2026, 8 PM ET and Sat Dec 12, 2 PM ET (EST, UTC-5), 2 hours each. */
+/** Opening Night: Fri Dec 11, 2026, 8 PM ET and Sat Dec 12, 2 PM ET (EST, UTC-5), one hour each (the news entry 'opening-night'). */
 const ONIGHT_FRI = Date.UTC(2026, 11, 12, 1, 0)
 const ONIGHT_SAT = Date.UTC(2026, 11, 12, 19, 0)
-const ONIGHT_END = Date.UTC(2026, 11, 12, 21, 0)
+const ONIGHT_END = Date.UTC(2026, 11, 12, 20, 0)
 
 /** "Sat 2 AM", "сб, 02:00": a moment in the visitor's own zone, in the page's language. */
 const at = (ms: number, lang: string, timeZone: string): string => {
