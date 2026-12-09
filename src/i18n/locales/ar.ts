@@ -194,6 +194,11 @@ const ar: Strings = {
       play: (creator: string) => `تشغيل فيديو ${creator}`,
       consent: 'عند الضغط على تشغيل، يُحمَّل الفيديو من YouTube، الذي قد يستخدم ملفات تعريف الارتباط. <link>سياسة الخصوصية</link>',
     },
+    heroShort: {
+      openingNight: 'ليلة الافتتاح',
+      when: 'الجمعة 11 ديسمبر، 8 مساءً · السبت 12 ديسمبر، 2 بعد الظهر (بتوقيت شرق الولايات المتحدة)',
+      yourTime: (fri: string, sat: string) => `بتوقيتك: ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'صف من خمسة عملاء. يكفي لمس أحدهم لاتهامه.',
       accuse: (n: number) => `اتهام المشتبه به رقم ${n}`,

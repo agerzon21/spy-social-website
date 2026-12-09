@@ -236,14 +236,20 @@ const en = {
       joinCode: 'Join with a room code',
       signIn: 'Sign in',
     },
-    /** A creator's YouTube Short under the hero (LIVE.creatorShort). The page fills in the creator's name. */
+    /** A creator's YouTube Short in the home hero (LIVE.creatorShort, components/home/HeroShort). The page fills in the creator's name. */
     creatorShort: {
       eyebrow: 'Creator spotlight',
       title: (creator: string) => `Watch ${creator} play Spy Sketch`,
-      credit: (creator: string) => `Video by <link>${creator}</link>`,
+      credit: (creator: string) => `Video: <link>${creator}</link>`,
       cta: 'Play free in your browser',
       play: (creator: string) => `Play ${creator}'s video`,
       consent: 'Pressing play loads the video from YouTube, which may set cookies. <link>Privacy Policy</link>',
+    },
+    /** Variant B of the home hero's Short (components/home/HeroShort): Opening Night's two days in Eastern time; the page adds the visitor's own times (Intl, the page's language) when they differ. */
+    heroShort: {
+      openingNight: 'Opening Night',
+      when: 'Fri Dec 11, 8 PM ET · Sat Dec 12, 2 PM ET',
+      yourTime: (fri: string, sat: string) => `Your time: ${fri} · ${sat}`,
     },
     lineup: {
       group: 'A line-up of five agents. Tap one to accuse them.',

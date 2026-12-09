@@ -195,6 +195,11 @@ const id: Strings = {
       play: (creator: string) => `Putar video ${creator}`,
       consent: 'Saat diputar, video dimuat dari YouTube, yang mungkin menyimpan cookie. <link>Kebijakan Privasi</link>',
     },
+    heroShort: {
+      openingNight: 'Malam Pembukaan',
+      when: 'Jum 11 Des, 20.00 · Sab 12 Des, 14.00 (waktu bagian timur AS)',
+      yourTime: (fri: string, sat: string) => `Waktu kamu: ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'Barisan lima agen. Ketuk satu untuk menuduhnya.',
       accuse: (n: number) => `Tuduh tersangka ${n}`,

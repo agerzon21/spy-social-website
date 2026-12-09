@@ -194,6 +194,11 @@ const hi: Strings = {
       play: (creator: string) => `${creator} का वीडियो चलाएँ`,
       consent: 'चलाने पर वीडियो YouTube से लोड होता है, जो कुकी रख सकता है। <link>गोपनीयता नीति</link>',
     },
+    heroShort: {
+      openingNight: 'ओपनिंग नाइट',
+      when: 'शुक्र 11 दिसं., रात 8 बजे · शनि 12 दिसं., दोपहर 2 बजे (अमेरिकी ईस्टर्न टाइम)',
+      yourTime: (fri: string, sat: string) => `आपके समय से: ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'पाँच एजेंटों की कतार। किसी पर इल्ज़ाम लगाने के लिए उस पर टैप करें।',
       accuse: (n: number) => `संदिग्ध ${n} पर इल्ज़ाम लगाएँ`,

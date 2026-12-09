@@ -195,6 +195,11 @@ const es: Strings = {
       play: (creator: string) => `Reproducir el video de ${creator}`,
       consent: 'Al darle a reproducir, el video se carga desde YouTube, que puede usar cookies. <link>Política de privacidad</link>',
     },
+    heroShort: {
+      openingNight: 'Noche de Estreno',
+      when: 'vie 11 dic, 8 p. m. · sáb 12 dic, 2 p. m. (hora del Este de EE. UU.)',
+      yourTime: (fri: string, sat: string) => `Tu hora: ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'Una rueda de cinco agentes. Toca uno para acusarlo.',
       accuse: (n: number) => `Acusar al sospechoso ${n}`,

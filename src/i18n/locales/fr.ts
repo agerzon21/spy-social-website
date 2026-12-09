@@ -194,6 +194,11 @@ const fr: Strings = {
       play: (creator: string) => `Lire la vidéo de ${creator}`,
       consent: 'La lecture charge la vidéo depuis YouTube, qui peut déposer des cookies. <link>Politique de confidentialité</link>',
     },
+    heroShort: {
+      openingNight: 'Soirée de première',
+      when: 'ven. 11 déc., 20 h · sam. 12 déc., 14 h (heure de l’Est américain)',
+      yourTime: (fri: string, sat: string) => `Chez toi : ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'Une rangée de cinq agents. Appuie sur l\'un d\'eux pour l\'accuser.',
       accuse: (n: number) => `Accuser le suspect ${n}`,

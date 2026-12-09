@@ -107,14 +107,22 @@
   user-select: all;
 }
 
-/* ---- creator short: the poster stands in for YouTube's player until the visitor presses play ---- */
-.short { padding-top: 40px; border-top: var(--ss-hairline) solid var(--ss-line); }
-.shortGrid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
-.shortCredit { margin: 0 0 22px; font-size: 17px; line-height: 1.55; color: var(--ss-muted); }
-.shortCredit a { font-weight: 700; color: var(--ss-text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.shortCredit a:hover { color: var(--ss-highlight); }
-.shortPlayer { width: min(100%, 340px); justify-self: center; }
-.shortPlayer iframe, .shortPoster {
+/* ---- hero with the creator's Short (creatorShortLive; HeroShort): the Short front and centre ----
+ * The copy's parts become the grid's own cells (display: contents), so a phone reads title, Short, store badges, lede,
+ * and a desk puts the Short beside the copy; the line-up moves below on both. */
+.withShort { grid-template-areas: 'head' 'short' 'badges' 'lede' 'facts' 'alt' 'lineup'; gap: 0; }
+.withShort .heroCopy { display: contents; }
+.withShort .heroHead { grid-area: head; }
+.withShort .heroShort { grid-area: short; width: 100%; max-width: 560px; margin-top: 14px; }
+.withShort .heroBadges { grid-area: badges; margin-top: 18px; }
+.withShort .heroLede { grid-area: lede; margin: 22px 0 0; }
+.withShort .facts { grid-area: facts; }
+.withShort .alt { grid-area: alt; }
+.withShort .lineupWrap { grid-area: lineup; margin-top: 40px; }
+
+/* the Short and its caption, side by side on every screen (only the scale changes) */
+.shortUnit { display: grid; grid-template-columns: 56% minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.shortFrame iframe, .shortPoster {
   display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--ss-radius-card);
   background: var(--ss-surface); box-shadow: 0 0 0 var(--ss-hairline) var(--ss-line-strong), var(--ss-shadow-card);
 }
@@ -123,14 +131,32 @@
 .shortPoster:hover img, .shortPoster:focus-visible img { filter: none; }
 .shortPoster::after { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 40%, color-mix(in srgb, var(--ss-page) 55%, transparent)); }
 .shortPlay {
-  position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px;
+  position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 68px; height: 68px;
   border-radius: 50%; background: var(--ss-accent); color: var(--ss-on-accent); box-shadow: var(--ss-shadow-button);
   transform: translate(-50%, -50%); transition: transform 0.15s;
 }
-.shortPlay svg { width: 34px; height: 34px; margin-inline-start: 4px; }
+.shortPlay svg { width: 30px; height: 30px; margin-inline-start: 4px; }
 .shortPoster:hover .shortPlay { transform: translate(-50%, -50%) scale(1.06); }
-.shortNote { margin: 10px 0 0; font-size: 14px; line-height: 1.45; text-align: center; color: var(--ss-muted); }
+.shortSide { display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 100%; padding-bottom: 2px; }
+.shortKicker { margin: auto 0 -4px; font: 700 12px/1.3 var(--ss-font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ss-highlight); }
+.shortTitle {
+  margin: 0; font-family: var(--ss-font-display); font-weight: var(--ss-display-weight); font-stretch: var(--ss-display-stretch);
+  text-transform: var(--ss-display-transform); letter-spacing: var(--ss-display-tracking); line-height: 0.98;
+  font-size: clamp(24px, 7vw, 40px); color: var(--ss-text); overflow-wrap: break-word;
+}
+.shortCredit { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ss-muted); }
+.shortCredit a { font-weight: 700; color: var(--ss-text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.shortCredit a:hover { color: var(--ss-highlight); }
+.shortNote { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--ss-muted); }
 .shortNote a { color: var(--ss-text); text-decoration: underline; text-underline-offset: 2px; }
+
+/* variant B: Opening Night in one compact line under the Short; the visitor's own times beside the Discord button */
+.onight { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.onightLine { flex: 1 1 100%; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ss-muted); text-wrap: balance; }
+.onightLine strong { color: var(--ss-highlight); font-weight: 700; }
+.onightYours { flex: 1 1 9em; margin: 0; font-size: 14.5px; line-height: 1.35; font-weight: 600; color: var(--ss-text); }
+.onightDiscord { flex: none; min-height: 40px; padding-block: 6px; padding-inline: 14px; font-size: 15px; }
+.onightDiscord svg { flex: none; width: 20px; height: 18px; }
 
 /* ---- how it plays ---- */
 .modes { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr); }
@@ -219,12 +245,11 @@
   .waysSingle .howJoin { margin-bottom: 0; }
   .langs { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
   .shopGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .shortGrid { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; }
 }
 /* Tablets: the two-column cards and the languages' title share the width, so their poster lines come down a size. */
 @media (min-width: 760px) and (max-width: 999px) {
   .modes .mode div h3 { font-size: clamp(28px, 4.6vw, 44px); }
-  .langs h2, .shopGrid h2, .shortGrid h2 { font-size: 8.8vw; }
+  .langs h2, .shopGrid h2 { font-size: 8.8vw; }
 }
 @media (min-width: 1000px) {
   .hero { padding-top: 20px; }
@@ -237,12 +262,26 @@
   .mode { align-items: center; }
   .section { padding-block: 110px; }
   .flushTop { padding-top: 20px; }
+  /* the Short beside the copy, the copy centred against it; the line-up below, at its own width */
+  .withShort {
+    grid-template-columns: minmax(0, 1fr) auto; gap: 0 56px;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas: 'head short' 'lede short' 'badges short' 'facts short' 'alt short' 'lineup lineup';
+  }
+  .withShort .heroShort { align-self: start; margin-top: 4px; width: clamp(420px, 40vw, 560px); }
+  .withShort .heroLede { margin: 18px 0 0; }
+  .withShort .shortUnit { grid-template-columns: 54% minmax(0, 1fr); gap: clamp(16px, 1.7vw, 24px); }
+  .withShort .shortTitle { font-size: clamp(28px, 2.8vw, 40px); }
+  .withShort .lineupWrap { width: min(100%, 820px); justify-self: center; margin-top: 56px; }
 }
 /* The other scripts (see ui.module.css): the hero line on a desk. */
 @media (min-width: 1000px) {
   :global(html[lang='ru']) .heroCopy h1 { font-size: clamp(88px, 8.4vw, 132px); }
   :global(html[lang='zh-Hans']) .heroCopy h1 { font-size: clamp(80px, 7.6vw, 116px); }
   :global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .heroCopy h1 { font-size: clamp(80px, 7.6vw, 116px); }
+  /* beside the Short the copy column is narrower: the longer hero lines come down a size so they keep two lines */
+  :global(html[lang='ru']) .withShort .heroCopy h1 { font-size: clamp(62px, 6.4vw, 100px); }
+  :global(html:is([lang='zh-Hans'], [lang='hi'], [lang='bn'], [lang='ar'])) .withShort .heroCopy h1 { font-size: clamp(58px, 6vw, 92px); }
 }
 :global(html:is([lang='hi'], [lang='bn'], [lang='ar'], [lang='zh-Hans'])) :is(.stepTitle, .verdict) { line-height: 1.25; }
 

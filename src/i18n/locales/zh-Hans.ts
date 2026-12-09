@@ -193,6 +193,11 @@ const zhHans: Strings = {
       play: (creator: string) => `播放 ${creator} 的视频`,
       consent: '点击播放后才会从 YouTube 加载视频，YouTube 可能会设置 Cookie。<link>隐私政策</link>',
     },
+    heroShort: {
+      openingNight: '首映之夜',
+      when: '12月11日周五晚上 8 点 · 12月12日周六下午 2 点（美国东部时间）',
+      yourTime: (fri: string, sat: string) => `你的时间：${fri} · ${sat}`,
+    },
     lineup: {
       group: '五名特工排成一排。点击其中一人来指认。',
       accuse: (n: number) => `指认嫌疑人 ${n}`,

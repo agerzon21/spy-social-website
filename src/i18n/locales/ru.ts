@@ -195,6 +195,11 @@ const ru: Strings = {
       play: (creator: string) => `Смотреть видео: ${creator}`,
       consent: 'Видео загрузится с YouTube только после нажатия, и YouTube может сохранить файлы cookie. <link>Политика конфиденциальности</link>',
     },
+    heroShort: {
+      openingNight: 'Вечер открытия',
+      when: 'пт, 11\u00a0дек., 20:00 и сб, 12\u00a0дек., 14:00 по восточному времени США',
+      yourTime: (fri: string, sat: string) => `По вашему времени: ${fri} · ${sat}`,
+    },
     lineup: {
       group: 'Пятеро агентов в ряд. Нажмите на любого, чтобы обвинить.',
       accuse: (n: number) => `Обвинить подозреваемого ${n}`,
