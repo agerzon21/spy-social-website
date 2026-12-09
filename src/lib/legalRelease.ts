@@ -2368,7 +2368,7 @@ export const LIVE = {
    * POLICY FIRST: deploy the site with it on BEFORE app_config.report_triage.enabled goes true (even in shadow); then
    * node scripts/flip-switch.mjs reportTriage1127 --day "<publish day>". Privacy only (no Terms text). Off again (--undo) if the tool is dropped.
    */
-  reportTriage1127: false,
+  reportTriage1127: true,
   /**
    * gn-tiers4-1120 (owner's final Game Night economy, Nov 21; app server row 20261231999719 gn_tiers4_1120 variant P + client
    * feat/gn-tiers4-1120; plan gn-tiers4-1120/PLAN.md, PRICE-OPTIONS.md): Game Night Intercepts become FOUR tiers, 400 / 800 /
@@ -2519,7 +2519,7 @@ export const EXPORT_MINOR_LEFT_SKIP_DAY = 'November 24, 2026'
 /** LIVE.gnRecap1124's day in PRIVACY_LAST_UPDATED only: the day 20261231999699 is applied and the site goes up with it (set by flip-switch --day). */
 export const GN_RECAP_1124_DAY = 'December 2, 2026'
 /** LIVE.reportTriage1127's day in PRIVACY_LAST_UPDATED only: the day the site goes up with it on, before the triage tool is switched on (set by flip-switch --day). */
-export const REPORT_TRIAGE_1127_DAY = 'November 27, 2026'
+export const REPORT_TRIAGE_1127_DAY = 'December 9, 2026'
 /**
  * gn-tiers4-1120: LIVE.gnTiers4_1120's day in both Last Updated dates and the Game Night Rules' (set by flip-switch --day to the
  * day the row is applied and the site goes up with it). The placeholder is refused at build time while the switch is on.
