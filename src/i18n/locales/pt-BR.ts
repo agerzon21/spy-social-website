@@ -196,8 +196,8 @@ const ptBR: Strings = {
       consent: 'Ao dar play, o vídeo é carregado do YouTube, que pode usar cookies. <link>Política de privacidade</link>',
     },
     heroShort: {
-      openingNight: 'Noite de Estreia',
-      when: 'sex 11 dez, 20h · sáb 12 dez, 14h (horário do leste dos EUA)',
+      openingNight: 'Noite de Abertura',
+      when: 'sex 11 dez, 20h–21h · sáb 12 dez, 14h–15h (horário do leste dos EUA)',
       yourTime: (fri: string, sat: string) => `No seu horário: ${fri} · ${sat}`,
     },
     lineup: {

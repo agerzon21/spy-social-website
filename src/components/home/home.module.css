@@ -154,6 +154,8 @@
 .onight { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
 .onightLine { flex: 1 1 100%; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ss-muted); text-wrap: balance; }
 .onightLine strong { color: var(--ss-highlight); font-weight: 700; }
+.onightLink { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.onightLink:hover, .onightLink:focus-visible { color: var(--ss-text); text-decoration-color: currentColor; }
 .onightYours { flex: 1 1 9em; margin: 0; font-size: 14.5px; line-height: 1.35; font-weight: 600; color: var(--ss-text); }
 .onightDiscord { flex: none; min-height: 40px; padding-block: 6px; padding-inline: 14px; font-size: 15px; }
 .onightDiscord svg { flex: none; width: 20px; height: 18px; }

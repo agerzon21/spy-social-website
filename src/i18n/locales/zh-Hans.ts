@@ -194,8 +194,8 @@ const zhHans: Strings = {
       consent: '点击播放后才会从 YouTube 加载视频，YouTube 可能会设置 Cookie。<link>隐私政策</link>',
     },
     heroShort: {
-      openingNight: '首映之夜',
-      when: '12月11日周五晚上 8 点 · 12月12日周六下午 2 点（美国东部时间）',
+      openingNight: '开幕之夜',
+      when: '12月11日周五晚上 8–9 点 · 12月12日周六下午 2–3 点（美国东部时间）',
       yourTime: (fri: string, sat: string) => `你的时间：${fri} · ${sat}`,
     },
     lineup: {

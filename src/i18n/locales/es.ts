@@ -196,8 +196,8 @@ const es: Strings = {
       consent: 'Al darle a reproducir, el video se carga desde YouTube, que puede usar cookies. <link>Política de privacidad</link>',
     },
     heroShort: {
-      openingNight: 'Noche de Estreno',
-      when: 'vie 11 dic, 8 p. m. · sáb 12 dic, 2 p. m. (hora del Este de EE. UU.)',
+      openingNight: 'Noche de Apertura',
+      when: 'vie 11 dic, 8–9 p. m. · sáb 12 dic, 2–3 p. m. (hora del Este de EE. UU.)',
       yourTime: (fri: string, sat: string) => `Tu hora: ${fri} · ${sat}`,
     },
     lineup: {

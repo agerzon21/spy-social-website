@@ -197,7 +197,7 @@ const id: Strings = {
     },
     heroShort: {
       openingNight: 'Malam Pembukaan',
-      when: 'Jum 11 Des, 20.00 · Sab 12 Des, 14.00 (waktu bagian timur AS)',
+      when: 'Jum 11 Des, 20.00–21.00 · Sab 12 Des, 14.00–15.00 (waktu bagian timur AS)',
       yourTime: (fri: string, sat: string) => `Waktu kamu: ${fri} · ${sat}`,
     },
     lineup: {

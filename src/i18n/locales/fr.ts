@@ -195,8 +195,8 @@ const fr: Strings = {
       consent: 'La lecture charge la vidéo depuis YouTube, qui peut déposer des cookies. <link>Politique de confidentialité</link>',
     },
     heroShort: {
-      openingNight: 'Soirée de première',
-      when: 'ven. 11 déc., 20 h · sam. 12 déc., 14 h (heure de l’Est américain)',
+      openingNight: 'Soirée d’ouverture',
+      when: 'ven. 11 déc., 20 h–21 h · sam. 12 déc., 14 h–15 h (heure de l’Est américain)',
       yourTime: (fri: string, sat: string) => `Chez toi : ${fri} · ${sat}`,
     },
     lineup: {

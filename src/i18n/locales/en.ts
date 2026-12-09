@@ -248,7 +248,7 @@ const en = {
     /** Variant B of the home hero's Short (components/home/HeroShort): Opening Night's two days in Eastern time; the page adds the visitor's own times (Intl, the page's language) when they differ. */
     heroShort: {
       openingNight: 'Opening Night',
-      when: 'Fri Dec 11, 8 PM ET · Sat Dec 12, 2 PM ET',
+      when: 'Fri Dec 11, 8–9 PM ET · Sat Dec 12, 2–3 PM ET',
       yourTime: (fri: string, sat: string) => `Your time: ${fri} · ${sat}`,
     },
     lineup: {
