@@ -219,7 +219,7 @@ const ptBR: HelpText = {
           id: 'game-night',
           q: 'O que é a Noite de Jogos?',
           a: [
-            o.launch ? "Partidas online que organizamos, nas noites que anunciamos no app, normalmente na sexta das 20h às 22h e no sábado das 14h às 16h, no horário do leste dos EUA. No início, abra <b>Competir</b>, depois a aba <b>Noite de Jogos</b> e toque em <b>Jogar agora</b>." : 'Partidas online que organizamos, nas noites que anunciamos no app, normalmente na sexta das 20h às 22h e no sábado das 14h às 16h, no horário do leste dos EUA. Toque em <b>Jogar agora</b> no cartão da Noite de Jogos no início.',
+            o.launch ? "Partidas online que organizamos, nas noites que anunciamos no app, normalmente na sexta das 20h às 21h e no sábado das 14h às 15h, no horário do leste dos EUA. No início, abra <b>Competir</b>, depois a aba <b>Noite de Jogos</b> e toque em <b>Jogar agora</b>." : 'Partidas online que organizamos, nas noites que anunciamos no app, normalmente na sexta das 20h às 21h e no sábado das 14h às 15h, no horário do leste dos EUA. Toque em <b>Jogar agora</b> no cartão da Noite de Jogos no início.',
             "A Noite de Jogos pede uma conta salva: o visitante salva a dele primeiro.",
             o.gnRewards
               ? 'Cada noite tem seus pacotes e ajustes: o (i) ao lado da noite mostra tudo. <b>Prêmios</b>, no cartão, mostra o que você ganha: Intel da Noite de Jogos e os títulos ★.'
@@ -248,7 +248,7 @@ const ptBR: HelpText = {
               id: 'game-night-weekly',
               q: 'Quando é a Noite de Jogos?',
               a: [
-                'Uma vez por semana: na sexta, normalmente das 20h às 22h, e a mesma Noite de Jogos é jogada de novo no sábado das 14h às 16h, no horário do leste dos EUA.',
+                'Uma vez por semana: na sexta, normalmente das 20h às 21h, e a mesma Noite de Jogos é jogada de novo no sábado das 14h às 15h, no horário do leste dos EUA.',
                 'Venha em qualquer uma das noites, ou jogue nas duas.',
                 o.launch ? "Anunciamos cada noite no app, no início, em Competir, na aba Noite de Jogos." : 'Anunciamos cada noite no app, no cartão da Noite de Jogos no início.',
               ],

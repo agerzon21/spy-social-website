@@ -219,7 +219,7 @@ const id: HelpText = {
           id: 'game-night',
           q: 'Apa itu Malam Permainan?',
           a: [
-            o.launch ? "Permainan online yang kami adakan, di malam yang kami umumkan di aplikasi, biasanya Jumat pukul 20.00–22.00 dan Sabtu pukul 14.00–16.00 waktu bagian timur AS. Di Beranda, buka <b>Kompetisi</b>, lalu tab <b>Malam Permainan</b>, dan ketuk <b>Main Sekarang</b>." : 'Permainan online yang kami adakan, di malam yang kami umumkan di aplikasi, biasanya Jumat pukul 20.00–22.00 dan Sabtu pukul 14.00–16.00 waktu bagian timur AS. Ketuk <b>Main Sekarang</b> di kartu Malam Permainan di Beranda.',
+            o.launch ? "Permainan online yang kami adakan, di malam yang kami umumkan di aplikasi, biasanya Jumat pukul 20.00–21.00 dan Sabtu pukul 14.00–15.00 waktu bagian timur AS. Di Beranda, buka <b>Kompetisi</b>, lalu tab <b>Malam Permainan</b>, dan ketuk <b>Main Sekarang</b>." : 'Permainan online yang kami adakan, di malam yang kami umumkan di aplikasi, biasanya Jumat pukul 20.00–21.00 dan Sabtu pukul 14.00–15.00 waktu bagian timur AS. Ketuk <b>Main Sekarang</b> di kartu Malam Permainan di Beranda.',
             "Malam Permainan butuh akun tersimpan: tamu menyimpan akunnya dulu.",
             o.gnRewards
               ? 'Setiap malam punya paket dan pengaturannya sendiri: tombol (i) di samping malam itu menampilkannya. Tombol <b>Hadiah</b> di kartunya menampilkan apa yang bisa kamu dapat: Intel Malam Permainan dan gelar ★.'
@@ -248,7 +248,7 @@ const id: HelpText = {
               id: 'game-night-weekly',
               q: 'Kapan Malam Permainan diadakan?',
               a: [
-                'Seminggu sekali: hari Jumat, biasanya pukul 20.00–22.00, lalu Malam Permainan yang sama dimainkan lagi hari Sabtu pukul 14.00–16.00, waktu bagian timur AS.',
+                'Seminggu sekali: hari Jumat, biasanya pukul 20.00–21.00, lalu Malam Permainan yang sama dimainkan lagi hari Sabtu pukul 14.00–15.00, waktu bagian timur AS.',
                 'Datang di salah satu malam, atau main di keduanya.',
                 o.launch ? "Kami mengumumkan setiap malam di aplikasi, di Beranda, di Kompetisi, tab Malam Permainan." : 'Kami mengumumkan setiap malam di aplikasi, di kartu Malam Permainan di Beranda.',
               ],

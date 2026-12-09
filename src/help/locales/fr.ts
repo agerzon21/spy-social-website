@@ -216,7 +216,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'game-night',
         q: "C'est quoi, la Soirée jeux ?",
         a: [
-          o.launch ? "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Sur l’accueil, ouvre <b>Compétition</b>, puis l’onglet <b>Soirée jeux</b> et touche <b>Jouer</b>." : "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 22 h et le samedi de 14 h à 16 h, heure de l'Est des États-Unis. Touche <b>Jouer</b> sur la carte de la Soirée jeux, sur l'accueil.",
+          o.launch ? "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 21 h et le samedi de 14 h à 15 h, heure de l'Est des États-Unis. Sur l’accueil, ouvre <b>Compétition</b>, puis l’onglet <b>Soirée jeux</b> et touche <b>Jouer</b>." : "Des parties en ligne que nous organisons, les soirs annoncés dans l'appli, en général le vendredi de 20 h à 21 h et le samedi de 14 h à 15 h, heure de l'Est des États-Unis. Touche <b>Jouer</b> sur la carte de la Soirée jeux, sur l'accueil.",
           "La Soirée jeux demande un compte sauvegardé : un invité sauvegarde d’abord le sien.",
           o.gnRewards
             ? "Chaque soirée a ses packs et ses réglages : le (i) à côté de la soirée les affiche. <b>Prix</b>, sur la carte, montre ce que tu gagnes : l'Intel de Soirée jeux et les titres ★."
@@ -245,7 +245,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
             id: 'game-night-weekly',
             q: "C'est quand, la Soirée jeux ?",
             a: [
-              "Une fois par semaine : le vendredi, en général de 20 h à 22 h, puis la même Soirée jeux à nouveau le samedi de 14 h à 16 h, heure de l'Est des États-Unis.",
+              "Une fois par semaine : le vendredi, en général de 20 h à 21 h, puis la même Soirée jeux à nouveau le samedi de 14 h à 15 h, heure de l'Est des États-Unis.",
               "Viens à l'une des deux, ou joue aux deux.",
               o.launch ? "Nous annonçons chaque soirée dans l’appli, sur l’accueil, dans Compétition, sur l’onglet Soirée jeux." : "Nous annonçons chaque soirée dans l'appli, sur la carte de la Soirée jeux de l'accueil.",
             ],
