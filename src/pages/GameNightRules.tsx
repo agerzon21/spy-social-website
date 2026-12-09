@@ -27,6 +27,7 @@ const TEXT_1126_DAY = 'November 26, 2026'
 // site-content-1202: Tier 4 odds on this page corrected to the server's (Nov 22 change; Transparency lists it).
 const TEXT_1202_DAY = 'December 2, 2026'
 // onight-terms-1209: nights are 1 hour (Friday 8 to 9 PM, Saturday 2 to 3 PM ET; owner word onight 1 hour, RULING ONIGHT-1H COORD 10:58).
+// site-qa-fixes-1209 (FUNNEL-QA-1209 P2-1, P3-3): Game Night tables are 4 seats (no 'bigger tables first'); joining is Compete > Game Night tab > PLAY NOW, as Help and /join say (the store app 2.2.3's path). Same day.
 const TEXT_1209_DAY = 'December 9, 2026'
 const UPDATED_BEFORE_RESET = [UPDATED_BEFORE_1126, TEXT_1126_DAY, TEXT_1202_DAY, TEXT_1209_DAY].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))
 // reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later.
@@ -37,12 +38,12 @@ const GameNightRules: React.FC = () => (
     <H2>What Game Night is</H2>
     <P>
       Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 9 PM
-      Eastern Time, and Saturday from 2 to 3 PM). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
-      seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and
-      smaller ones if not enough players are waiting.{' '}
+      Eastern Time, and Saturday from 2 to 3 PM). While it runs, open <B>Compete</B> on Home, then the <B>Game Night</B> tab,
+      and press <B>PLAY NOW</B> to be seated with other Game Night players. Tables of 4 start by themselves as players
+      arrive.{' '}
       {LIVE.gnRewardsRules
-        ? <>Each night has its own game. <B>PRIZES</B> on the card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.</>
-        : <>Each night has its own game and its own titles: <B>PRIZES</B> on the card shows them. A themed night (a holiday night, for example) may have themed titles.</>}
+        ? <>Each night has its own game. <B>PRIZES</B> on the night's card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.</>
+        : <>Each night has its own game and its own titles: <B>PRIZES</B> on the night's card shows them. A themed night (a holiday night, for example) may have themed titles.</>}
     </P>
 
     <H2>Who can take part</H2>
