@@ -698,7 +698,7 @@ const en = {
       {
         tag: "Weekend Update",
         summary:
-          "Three updates to the new SpySocial this weekend, ahead of its launch: easier reading, clearer help for new players, a faster start in the browser and room links that take you to the room.",
+          "Three updates to the new SpySocial this weekend, ahead of its launch: easier reading, clearer help for new players, faster loading on the web and room links that take you to the room.",
         sections: [
           {
             label: "Improvements",
@@ -710,7 +710,7 @@ const en = {
               { title: "Friend Code", text: "The scans left on your code count down as soon as a friend scans it." },
               { title: "Room links", text: "If a friend sends you their room’s address from the browser, opening it now takes you to the room’s join screen instead of “Lobby Not Available”." },
               { title: "Small phones", text: "On the narrowest phones, the tag you see while you answer now says that you ask next." },
-              { title: "Playing in a browser", text: "The game loads faster. On a phone, turning it sideways during a game shows a “Turn your phone upright” card, and your game keeps going while you turn." },
+              { title: "On the web", text: "play.spysocial.app loads faster. It’s for your account: sign in with the account you made in the app to see your agent, your Vault, the Black Market and your trades. Games are played in the app; browser play comes later, with the PC version." },
               { title: "Languages", text: "Arabic, Hindi, Bengali, Chinese and Indonesian text looks better: no more cut-off words, odd line breaks or words out of order. In French and Portuguese, the app now says “membre” and “membro” for membership everywhere, not “subscription”." },
             ],
           },
@@ -1227,7 +1227,7 @@ const en = {
       tag: "Launch",
       summary: "Our biggest update yet: Spy Sketch, Play Online, Game Night, the Practice Game, trading, the Black Market and memberships.",
       /** The entry's own lines, in this order: Practice Game, My Clues, Private Room rules, Friends and parties, Intercepts,
-       * Intel and trading, Community packs, 10 languages, Notifications (pages/WhatsNew places them among the cards and
+       * Intel and trading, Community packs, 10 languages, Notifications, Role reveal, Your account on the web (pages/WhatsNew places them among the cards and
        * the Roadmap's 2.2 features by position). Words true to 2.2 and to the store's What's New (whatsnew-22-1105). */
       items: [
         { title: "Practice Game", text: "Learn Spy Talk and Spy Sketch in a real game with AI agents, as a Local or as the Spy. We coach every move and grade your game from A to F." },
@@ -1239,6 +1239,8 @@ const en = {
         { title: "Community packs", text: "Browse packs made by players in Community. Members write their own in Pack Creator and share them." },
         { title: "10 languages", text: "English, Spanish and Russian, plus French, Portuguese (Brazil), Chinese (Simplified), Hindi, Arabic, Bengali and Indonesian in beta. Everyone sees the game in their own language." },
         { title: "Notifications", text: "For friends' invites and requests, trades, Black Market offers, and Game Nights you tapped Remind Me on." },
+        { title: "Role reveal", text: "In games played online, tap your card: the lights go down and a spotlight shows your role. Around one table? Pick Same Room when you create a private room, and Poker Face keeps the cards from giving anything away at a glance." },
+        { title: "Your account on the web", text: "Sign in at play.spysocial.app with the account you made in the app to see your agent, your Vault, the Black Market and your trades. Games are played in the app." },
       ],
       /** items[0] (Practice Game) once LIVE.practiceMembers is on (NEXT-BATCH row 95): the tutorial free, Practice Games included with every membership (howto-truth-1117, Dec 1 2026). */
       practiceMembers: { title: "Practice Game", text: "Learn Spy Talk and Spy Sketch with AI agents, as a Local or as the Spy: a free guided tutorial for each game, then full Practice Games, included with every membership, graded from A to F." },

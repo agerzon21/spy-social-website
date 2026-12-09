@@ -626,7 +626,7 @@ const id: Strings = {
       {
         tag: "Pembaruan akhir pekan",
         summary:
-          "Tiga pembaruan untuk SpySocial yang baru akhir pekan ini, menjelang peluncuran: teks lebih mudah dibaca, panduan lebih jelas untuk pemain baru, lebih cepat dimuat di browser, dan tautan room yang langsung membawamu ke room.",
+          "Tiga pembaruan untuk SpySocial yang baru akhir pekan ini, menjelang peluncuran: teks lebih mudah dibaca, panduan lebih jelas untuk pemain baru, web lebih cepat dimuat, dan tautan room yang langsung membawamu ke room.",
         sections: [
           {
             label: "Peningkatan",
@@ -638,7 +638,7 @@ const id: Strings = {
               { title: "Kode Teman", text: "Sisa jatah pindai kodemu langsung berkurang begitu teman memindainya." },
               { title: "Tautan room", text: "Kalau teman mengirim alamat room-nya dari browser, membukanya kini membawamu ke layar untuk bergabung ke room, bukan ke pesan “Lobi tidak tersedia”." },
               { title: "Ponsel kecil", text: "Di ponsel yang paling sempit, label yang muncul saat kamu menjawab kini menunjukkan bahwa kamu yang bertanya berikutnya." },
-              { title: "Bermain di browser", text: "Game dimuat lebih cepat. Di ponsel, kalau kamu memiringkan ponsel saat bermain, muncul kartu “Putar ponselmu ke posisi tegak”, dan permainanmu tetap berjalan selagi kamu memutarnya." },
+              { title: "Di web", text: "play.spysocial.app kini lebih cepat dimuat. Situs ini untuk akunmu: masuk dengan akun yang kamu buat di aplikasi untuk melihat agenmu, Brankasmu, Pasar Gelap, dan pertukaranmu. Permainan dimainkan di aplikasi; bermain di browser hadir nanti, bersama versi PC." },
               { title: "Bahasa", text: "Teks bahasa Arab, Hindi, Bengali, Mandarin, dan Indonesia tampil lebih rapi: tidak ada lagi kata terpotong, pindah baris yang aneh, atau urutan kata yang tertukar. Di aplikasi berbahasa Prancis dan Portugis, keanggotaan kini disebut “membre” dan “membro” di mana pun, bukan lagi “langganan”." },
             ],
           },
@@ -1100,6 +1100,8 @@ const id: Strings = {
         { title: "Paket komunitas", text: "Jelajahi paket buatan pemain di Komunitas. Anggota menulis paket sendiri di pembuat paket lalu membagikannya." },
         { title: "10 bahasa", text: "Inggris, Spanyol, dan Rusia, ditambah Prancis, Portugis (Brasil), Mandarin (Sederhana), Hindi, Arab, Bengali, dan Indonesia dalam versi beta. Semua orang melihat game dalam bahasanya sendiri." },
         { title: "Notifikasi", text: "Untuk undangan dan permintaan teman, pertukaran, penawaran Pasar Gelap, dan Malam Permainan yang kamu ketuk Ingatkan aku." },
+        { title: "Pengungkapan peran", text: "Di permainan online, ketuk kartumu: lampu padam dan lampu sorot menunjukkan peranmu. Main di satu meja? Saat membuat room privat, pilih “Satu ruangan”, dan “Muka datar” membuat kartu tidak membocorkan apa pun sekilas pandang." },
+        { title: "Akunmu di web", text: "Masuk di play.spysocial.app dengan akun yang kamu buat di aplikasi untuk melihat agenmu, Brankasmu, Pasar Gelap, dan pertukaranmu. Permainan dimainkan di aplikasi." },
       ],
       practiceMembers: { title: "Permainan latihan", text: "Pelajari Spy Talk dan Spy Sketch bersama agen AI, sebagai warga atau sebagai mata-mata: tutorial terpandu gratis untuk tiap game, lalu permainan latihan penuh, termasuk dalam setiap keanggotaan, dengan nilai A sampai F." },
       more: "Plus statistik, level hingga 100 dengan prestise, pencapaian, gelar, bingkai, dan selebrasi, mention dengan @, mini-game di Arkade, mikrofon yang lebih cepat, kembali ke game dengan mulus setelah ponsel tidur, dan tampilan baru di setiap layar.",

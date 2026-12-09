@@ -5,7 +5,8 @@
       {
         "appID": "GZHMFT3JNF.com.gerz.spysocial",
         "paths": [
-          "/join/*"
+          "/join/*",
+          "/profile/*"
         ]
       }
     ]

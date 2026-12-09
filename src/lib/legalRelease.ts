@@ -1641,7 +1641,7 @@ export const LIVE = {
    * Terms' and Game Night rules' odds sentence say "open or buy" with it (the offer sheet's odds, Nov 10 store build).
    * A website fact: set in LIVE, never in PRIVACY_AHEAD.
    */
-  launchSite: false,
+  launchSite: true,
   /**
    * Store buttons switch (website only; no legal or Help text, no Last Updated date). Off: the home page, /join, /join/e,
    * the password page, Support and Press show the launch reminder; the page description and structured data omit the stores.
