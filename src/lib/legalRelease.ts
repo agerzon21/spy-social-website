@@ -1883,6 +1883,17 @@ export const LIVE = {
    */
   launchTesterMail: false,
   /**
+   * News email to account holders (app repo .claude/handoff/scratchpad/launch-1208/EMAIL-UNSUB-1209.md, WINBACK-EMAIL-1209.md,
+   * ONIGHT-EMAIL-1209.md and PRIVACY-NEWS-EMAIL-1209.md): now and then an email of news about SpySocial (a Game Night or another
+   * big event), through Resend, to the address on a saved account (never to accounts known to be under 18, or under a ban).
+   * Opt-out as it is TODAY: reply "stop", the mail's mailto List-Unsubscribe header (the email app's unsubscribe option), or
+   * Discord; the sender's stop list (COMMS/email/stop.txt) keeps the address. The one-click link and the hashed stop table
+   * (email-stop, email_news_stop) are NOT live: when they go live, add them to the sentence (branch
+   * privacy-news-email-1209-unsub-link has the /unsubscribe rewrite). Turns on: an Account Information sentence, a How We Use
+   * line, Legitimate Interests and Resend's item. Live since NEWS_MAIL_DAY. A website fact: set in LIVE.
+   */
+  newsMail: true,
+  /**
    * Reputation (app repo feat/reputation-1110, server file 20261231970000_reputation_1110, STAGED; spec
    * .claude/handoff/scratchpad/reputation-1110/SPEC.md in the app repo): every account has a reputation (Excellent,
    * Good, Poor, At Risk or Banned) worked out on the server from what it already keeps (account age, level and games;
@@ -2844,6 +2855,9 @@ export const ONEDEVICE_DAY = 'November 30, 2026'
 /** LIVE.launchTesterMail's day in PRIVACY_LAST_UPDATED (store-privacy-1108): the day the site goes up with it on, just before the launch email to the 2.2 testers, never after. */
 export const LAUNCH_TESTER_MAIL_DAY = 'November 30, 2026' // set to the push day when launchTesterMail goes on
 
+/** LIVE.newsMail's day in PRIVACY_LAST_UPDATED (EMAIL-UNSUB-1209): the day the site goes up with it on, before the first news email, never after (flip-switch.mjs --day sets it). */
+export const NEWS_MAIL_DAY = 'December 9, 2026'
+
 /** LIVE.emailCodes22's day (Terms 3, Privacy's sign-in lines): the day the site went up with it on. */
 export const EMAIL_CODES_22_DAY = 'November 11, 2026'
 
@@ -3010,7 +3024,9 @@ export const SENTRY_SESSIONS_1119_DAY = 'November 19, 2026'
 export const IDLE_LINE_1124_DAY = 'November 24, 2026'
 
 export const PRIVACY_LAST_UPDATED: string = latestOf(sinceLlc(
-  LIVE.tournaments
+  LIVE.newsMail
+    ? NEWS_MAIL_DAY // Account Information: news email to account holders, opt out by a "stop" reply or the unsubscribe option (PRIVACY-NEWS-EMAIL-1209)
+  : LIVE.tournaments
   ? 'December 4, 2026' // the Tournaments item: set to the day the site goes up with it on
   : LIVE.bonusByPayPal1122
     ? BONUS_BY_PAYPAL_DAY // Test Versions: the one $50 bonus is sent by PayPal, not a gift card (policy-sync-1122, owner pick Nov 22)

@@ -22,6 +22,8 @@ const SWITCHES = {
   archiveOriginRead: { live: [['archiveOriginRead', true]], day: null, step: 'unique_origin_public live (Fri)' },
   // site-news-releases-1202: the News entry for store app 2.2.2, the day the stores show it (set the entry's date to that day).
   news222: { live: [['news222', true]], day: null, step: '2.2.2 on the stores' },
+  // privacy-news-email-1209 (EMAIL-UNSUB-1209): the push before the first news email (win-back, Game Night news); --day = that day.
+  newsMail: { live: [['newsMail', true]], day: 'NEWS_MAIL_DAY', step: 'before the first news email' },
   codes: { live: [['membershipCodes', false], ['codesNoMembership', true]], day: 'CODES_NO_MEMBERSHIP_DAY', step: '11S' },
   // guest-save-before-buy-1120: the day round 14 is PUBLISHED (a guest saves before buying a membership); --day = that day.
   // safety-g6g8-1120: the day 20261231999727 cs_auto_preserve_1120 is applied live; --day = that day. Privacy only.

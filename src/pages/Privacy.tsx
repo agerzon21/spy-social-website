@@ -178,6 +178,9 @@ const Privacy: React.FC = () => {
             " When you change your username, we keep a record of your past usernames and when you changed them, so we can apply the limit of one change every 30 days (a new account's first changes don't count); it's deleted with your account."}
           {PRIVACY.socialSignIn &&
             ' If you sign in with Apple or Google, we receive the email address they share with us (with Apple, this can be a relay address that forwards to you), an ID for your Apple or Google account and, the first time you sign in with Apple, the name you choose to share (your display name is still made from the username you choose, not from that name). With Google, we also receive the name on your Google account and a link to its profile picture; our sign-in service keeps them with your account, and the app doesn\'t use them. On iPhone and iPad, Google\'s sign-in may also use your device\'s IP address to estimate a general location, and collect a device identifier and usage information for Google\'s own analytics, under Google\'s privacy policy.'}
+          {/* LIVE.newsMail (EMAIL-UNSUB-1209): news email to account holders. Opt-out today: a "stop" reply, the mail's mailto List-Unsubscribe, or Discord (no one-click link yet). */}
+          {PRIVACY.newsMail &&
+            ' Now and then we may email you news about SpySocial, such as a Game Night or another big event, at the address on your account (never to accounts we know are under 18, or under a ban). You can opt out at any time: reply "stop" to one of these emails, use the unsubscribe option your email app shows for it, or tell us on Discord, and we won\'t send you news like this again. We keep the address of everyone who asked us to stop, only so that we never email them such news again. Emails about your account, such as sign-in codes, still reach you.'}
         </Item>
         <Item label="Profile Preferences">
           Your interface language (one of the ten languages the app offers), your colors (a 1st, 2nd and 3rd choice: each room gives you the first one that's free) and similar settings, so the app
@@ -1148,6 +1151,7 @@ const Privacy: React.FC = () => {
         <li>Create and manage your account</li>
         {PRIVACY.launchReminder && <li>Send the one launch email you asked for</li>}
         {PRIVACY.launchTesterMail && <li>Tell the players who tested version 2.2 by email that it's out and what they received for testing</li>}
+        {PRIVACY.newsMail && <li>Now and then, email account holders news about SpySocial, such as a Game Night or another big event (you can opt out at any time)</li>}
         <li>Enable multiplayer game functionality, chat and translation</li>
         {PRIVACY.purchases && <li>Provide and restore what you buy</li>}
         {PRIVACY.creatorCodes && (
@@ -1230,7 +1234,8 @@ const Privacy: React.FC = () => {
           limits and the protections for players under 18), protect accounts and prevent abuse
           (security logs{PRIVACY.ipVault ? ', and the encrypted IP addresses of new accounts and sign-ins, for safety, fraud and legal requests' : ''}), keep the app working{PRIVACY.crashReports ? ' (crash reports)' : ''}, and improve it (usage
           events{PRIVACY.spybots ? ', and testing the game with our AI players' : ''}){PRIVACY.creatorCodes ? ', and credit and pay the content creators whose codes players enter (creator codes)' : ''}{PRIVACY.creatorInvites ? ', and set up the accounts of content creators we work with, and of the people they play with, when they ask us to (creator invites)' : ''}
-          {PRIVACY.launchTesterMail ? ', and tell the adults who tested version 2.2 that it\'s out (you can reply "stop")' : ''}.
+          {PRIVACY.launchTesterMail ? ', and tell the adults who tested version 2.2 that it\'s out (you can reply "stop")' : ''}
+          {PRIVACY.newsMail ? ', and now and then email account holders news about SpySocial, such as a Game Night or another big event (you can opt out at any time)' : ''}.
           You can object to this processing at any time by emailing <SupportEmail />.
         </Item>
         <Item label="Consent">
@@ -1454,7 +1459,7 @@ const Privacy: React.FC = () => {
           <Item label="Resend">
             (Plus Five Five, Inc., https://resend.com) Sends our account emails, such as
             {PRIVACY.passwordless ? ' sign-in codes' : PRIVACY.emailCodes22 ? ' sign-in codes, sign-up confirmations and password resets' : ' sign-up confirmations and password resets'}, and the emails for agreements signed on our website (the signed agreement and its audit
-            trail){PRIVACY.trading ? `, the codes we email you for big trades` : ''}{PRIVACY.playtestPayPal ? `, the emails about a live playtest's seats` : ''}{PRIVACY.launchReminder ? ', the one launch reminder email' : ''}{PRIVACY.launchTesterMail ? ', the email telling the players who tested version 2.2 that it\'s out' : ''}{PRIVACY.accountNotices ? `, the notice when an account is banned (its reference, reason and, unless the decision is final, how to appeal, in the account's language) with any code you ask for to read it in the app, and the note to an account's old address when we change its email at your request (that address and any code are removed from our records once sent)` : ''}{PRIVACY.intelCorrections ? ', the copy of each Intel correction sent to our own support inbox (the username of the account it affects, the amounts and the record\'s fingerprint)' : ''}{PRIVACY.testerOnboard ? ', the welcome email with how to install a test version' : ''}, and the developer's own alerts when none of his phones can get them (the same words as the push, see Reminders and Notifications), so it receives the email addresses and the emails it delivers.
+            trail){PRIVACY.trading ? `, the codes we email you for big trades` : ''}{PRIVACY.playtestPayPal ? `, the emails about a live playtest's seats` : ''}{PRIVACY.launchReminder ? ', the one launch reminder email' : ''}{PRIVACY.launchTesterMail ? ', the email telling the players who tested version 2.2 that it\'s out' : ''}{PRIVACY.newsMail ? ', the occasional news email about SpySocial, such as a Game Night or another big event' : ''}{PRIVACY.accountNotices ? `, the notice when an account is banned (its reference, reason and, unless the decision is final, how to appeal, in the account's language) with any code you ask for to read it in the app, and the note to an account's old address when we change its email at your request (that address and any code are removed from our records once sent)` : ''}{PRIVACY.intelCorrections ? ', the copy of each Intel correction sent to our own support inbox (the username of the account it affects, the amounts and the record\'s fingerprint)' : ''}{PRIVACY.testerOnboard ? ', the welcome email with how to install a test version' : ''}, and the developer's own alerts when none of his phones can get them (the same words as the push, see Reminders and Notifications), so it receives the email addresses and the emails it delivers.
           </Item>
         )}
         <Item label="Vercel">
