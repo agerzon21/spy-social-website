@@ -242,7 +242,7 @@ const en: HelpText = {
           a: [
             'Rooms that players create are private, for people you know. Friends join with the room code, the QR code or the invite link. Guests can join too.',
             'The host sets the rules: game, spies, timers, voting and packs. Max Players goes up to 21, and <b>Lock Room</b> stops new players joining.',
-            'Free packs are open to everyone. A premium pack plays for everyone in the room when anyone there has a membership.',
+            'Free packs are open to everyone. In a private room, the host’s membership unlocks every premium pack for the whole room, so nobody else needs one. Another player’s membership doesn’t add packs there. At a Play Online table, premium packs are dealt when anyone seated is a member.',
           ],
         },
         {
@@ -917,7 +917,7 @@ const en: HelpText = {
             '<b>Agent</b> is the Monthly Membership, <b>Elite</b> the Yearly Membership, and <b>Spymaster</b> is Lifetime: one payment, no renewal.',
             'Spymaster adds all three metal borders, the Gold Card title, the Gold Storm celebration and Lifetime-only items for your agent.',
             'Lifetime lasts as long as we offer SpySocial, not for your lifetime. There are no free trials, and memberships aren’t shared through Family Sharing.',
-            ...(o.purchases ? ["The App Store or Google Play shows the price in your own currency before you buy."] : []),
+            ...(o.purchases ? ["In the US, Agent is $3.99 a month, Elite $24.99 a year and Spymaster $59.99 once. The App Store or Google Play shows the price in your own currency before you buy.", "Memberships are sold only in the SpySocial app for iPhone and Android, not on the website. A membership belongs to your account, so it works on any phone you sign in on."] : []),
           ],
         },
         ...(o.membershipSwitch

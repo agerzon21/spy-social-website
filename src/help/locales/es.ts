@@ -212,7 +212,7 @@ const es: HelpText = {
           a: [
             'Las salas que crean los jugadores son privadas, para gente que conoces. Tus amigos entran con el código de la sala, el código QR o el enlace de invitación. Los invitados sin cuenta también pueden entrar.',
             'El anfitrión pone las reglas: juego, espías, tiempos, votación y paquetes. El máximo de jugadores llega a 21, y <b>Cerrar con llave</b> impide que entre gente nueva.',
-            'Los paquetes gratis están abiertos para todos. Si alguien en la sala tiene membresía, los paquetes premium se juegan para todos.',
+            'Los paquetes gratis están abiertos para todos. En una sala privada, la membresía del anfitrión desbloquea todos los paquetes premium para toda la sala, así que nadie más necesita una. La membresía de otro jugador no añade paquetes ahí. En una mesa de Jugar en línea, los paquetes premium entran en juego si alguien sentado a la mesa tiene membresía.',
           ],
         },
         {
@@ -887,7 +887,7 @@ const es: HelpText = {
             '<b>Agente</b> es la membresía mensual, <b>Élite</b> la anual, y <b>Mente maestra</b> es la membresía de por vida: un solo pago, sin renovación.',
             'Mente maestra añade los tres marcos metálicos, el título Tarjeta dorada, la celebración Tormenta dorada y objetos de avatar exclusivos.',
             'La membresía de por vida dura mientras ofrezcamos SpySocial, no toda tu vida. No hay pruebas gratis, y la membresía no se comparte con En familia.',
-            ...(o.purchases ? ["La App Store o Google Play te muestra el precio en tu propia moneda antes de comprar."] : []),
+            ...(o.purchases ? ["En EE. UU., Agente cuesta 3,99 US$ al mes, Élite 24,99 US$ al año y Mente maestra 59,99 US$ en un solo pago. La App Store o Google Play te muestra el precio en tu propia moneda antes de comprar.", "La membresía solo se vende en la app de SpySocial para iPhone y Android, no en la web. Va con tu cuenta, así que funciona en cualquier teléfono donde inicies sesión."] : []),
           ],
         },
         ...(o.membershipSwitch

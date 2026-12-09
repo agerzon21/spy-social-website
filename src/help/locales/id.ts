@@ -212,7 +212,7 @@ const id: HelpText = {
           a: [
             'Room yang dibuat pemain bersifat privat, untuk orang yang kamu kenal. Teman masuk dengan kode room, kode QR, atau link undangan. Tamu tanpa akun juga bisa masuk.',
             'Host mengatur aturannya: game, mata-mata, waktu, voting, dan paket. Pemain maksimal sampai 21, dan <b>Kunci room</b> mencegah pemain baru masuk.',
-            'Paket gratis terbuka untuk semua orang. Kalau ada satu orang di room yang punya keanggotaan, semua paket premium terbuka untuk semua orang di room.',
+            'Paket gratis terbuka untuk semua orang. Di room privat, keanggotaan host membuka semua paket premium untuk seisi room, jadi yang lain tidak perlu keanggotaan. Keanggotaan pemain lain tidak menambah paket di sana. Di meja Main online, paket premium ikut dimainkan kalau ada satu pemain di meja itu yang jadi anggota.',
           ],
         },
         {
@@ -889,7 +889,7 @@ const id: HelpText = {
             '<b>Agen</b> adalah keanggotaan bulanan, <b>Elite</b> keanggotaan tahunan, dan <b>Dalang</b> adalah keanggotaan seumur hidup: sekali bayar, tanpa perpanjangan.',
             'Dalang menambahkan ketiga bingkai logam, gelar Kartu Emas, selebrasi Badai Emas, dan item agen yang hanya ada di keanggotaan seumur hidup.',
             'Seumur hidup berarti selama kami menyediakan SpySocial, bukan seumur hidupmu. Tidak ada uji coba gratis, dan keanggotaan tidak dibagikan lewat Berbagi Keluarga.',
-            ...(o.purchases ? ["App Store atau Google Play menampilkan harga dalam mata uangmu sebelum kamu membeli."] : []),
+            ...(o.purchases ? ["Di AS, Agen seharga US$3,99 per bulan, Elite US$24,99 per tahun, dan Dalang US$59,99 sekali bayar. App Store atau Google Play menampilkan harga dalam mata uangmu sebelum kamu membeli.", "Keanggotaan hanya dijual di aplikasi SpySocial untuk iPhone dan Android, tidak di situs web. Keanggotaan terikat ke akunmu, jadi berlaku di ponsel mana pun tempat kamu masuk."] : []),
           ],
         },
         ...(o.membershipSwitch

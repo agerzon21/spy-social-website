@@ -212,7 +212,7 @@ const ptBR: HelpText = {
           a: [
             'As salas que os jogadores criam são privadas, para quem você conhece. Os amigos entram com o código da sala, o QR code ou o link de convite. Visitantes sem conta também entram.',
             'O anfitrião define as regras: jogo, espiões, tempos, votação e pacotes. O máximo vai até 21 jogadores, e <b>Trancar sala</b> impede que gente nova entre.',
-            'Os pacotes grátis ficam abertos para todos. Se alguém na sala for membro, todos os pacotes premium ficam liberados para todo mundo.',
+            'Os pacotes grátis ficam abertos para todos. Numa sala privada, o plano de membro do anfitrião libera todos os pacotes premium para a sala inteira, então ninguém mais precisa de um. O plano de outro jogador não acrescenta pacotes ali. Numa mesa de Jogar online, os pacotes premium entram no jogo quando alguém sentado à mesa é membro.',
           ],
         },
         {
@@ -887,7 +887,7 @@ const ptBR: HelpText = {
             '<b>Agente</b> é o plano mensal, <b>Elite</b> o plano anual, e <b>Mestre-espião</b> é o Vitalício: um pagamento só, sem renovação.',
             'Mestre-espião acrescenta as três molduras de metal, o título Cartão ouro, a comemoração Tempestade dourada e itens do Vitalício para o seu agente.',
             'Vitalício dura enquanto oferecermos o SpySocial, não a sua vida toda. Não há teste grátis, e o plano de membro não é compartilhado pelo Compartilhamento Familiar.',
-            ...(o.purchases ? ["A App Store ou o Google Play mostra o preço na sua moeda antes de você comprar."] : []),
+            ...(o.purchases ? ["Nos EUA, o Agente custa US$ 3,99 por mês, o Elite US$ 24,99 por ano e o Mestre-espião US$ 59,99 em um pagamento só. A App Store ou o Google Play mostra o preço na sua moeda antes de você comprar.", "O plano de membro só é vendido no app SpySocial para iPhone e Android, não no site. Ele fica na sua conta, então vale em qualquer celular em que você entrar."] : []),
           ],
         },
         ...(o.membershipSwitch

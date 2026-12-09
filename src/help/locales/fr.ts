@@ -209,7 +209,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         a: [
           "Les salons créés par les joueurs sont privés, pour les gens que tu connais. Tes amis entrent avec le code du salon, le QR code ou le lien d'invitation. Les invités sans compte aussi.",
           "L'hôte fixe les règles : jeu, espions, chronos, vote et packs. Le nombre de joueurs monte jusqu'à 21, et <b>Verrouiller le salon</b> bloque les nouveaux venus.",
-          "Les packs gratuits sont ouverts à tous. Si quelqu'un dans le salon est membre, tous les packs premium sont débloqués pour tout le monde.",
+          "Les packs gratuits sont ouverts à tous. Dans un salon privé, le statut de membre de l'hôte débloque tous les packs premium pour tout le salon : personne d'autre n'a besoin d'être membre. Le statut de membre d'un autre joueur n'y ajoute aucun pack. À une table de Jouer en ligne, les packs premium entrent en jeu dès qu'un joueur assis à la table est membre.",
         ],
       },
       {
@@ -888,7 +888,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "<b>Agent</b> est la formule mensuelle, <b>Élite</b> la formule annuelle, et <b>Maître espion</b> l'accès à vie : un seul paiement, sans renouvellement.",
           'Maître espion ajoute les trois cadres métalliques, le titre Carte or, la célébration Tempête dorée et des objets pour ton agent réservés à l\'accès à vie.',
           "L'accès à vie dure tant que nous proposons SpySocial, pas toute ta vie. Pas d'essai gratuit, et le statut de membre ne se partage pas via le Partage familial.",
-          ...(o.purchases ? ["L'App Store ou Google Play affiche le prix dans ta monnaie avant l'achat."] : []),
+          ...(o.purchases ? ["Aux États-Unis, Agent coûte 3,99 $ par mois, Élite 24,99 $ par an et Maître espion 59,99 $ en une fois. L'App Store ou Google Play affiche le prix dans ta monnaie avant l'achat.", "Le statut de membre s'achète uniquement dans l'app SpySocial pour iPhone et Android, pas sur le site. Il est lié à ton compte, donc il marche sur tous les téléphones où tu te connectes."] : []),
         ],
       },
       ...(o.membershipSwitch
