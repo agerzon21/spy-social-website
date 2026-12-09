@@ -618,6 +618,8 @@ const es: Strings = {
   whatsNew: {
     title: 'Novedades',
     sub: 'Notas de versión de SpySocial. Grandes actualizaciones, nuevas funciones y mejoras, a medida que las lanzamos.',
+    onightBanner: "Este fin de semana: Noche de Apertura, viernes de 8 a 9 p. m. y sábado de 2 a 3 p. m. ET.",
+    onightRules: "Reglas de la Noche de Juegos",
     live: {
       title: "Versiones actuales",
       sub: "El SpySocial más nuevo en cada plataforma y lo que trae su última actualización.",
@@ -883,12 +885,14 @@ const es: Strings = {
     onPhone: 'Abre este enlace en tu teléfono para unirte a la sala',
     roomCode: 'Código de sala',
     afterInstall: "Después de instalarla, vuelve a tocar el enlace de invitación.",
+    onightLine: "Noche de Apertura: viernes 11 de diciembre, de 8 a 9 p. m. ET, y sábado 12 de diciembre, de 2 a 3 p. m. ET. Descarga la app, abre Competir > Noche de Juegos y toca Recordarme.",
   },
 
   joinEvent: {
     label: 'Noche de Juegos pública',
     broken: 'Este enlace de Noche de Juegos no funciona',
     brokenHelp: 'Revísalo, o abre SpySocial y explora las salas.',
+    inApp: "La Noche de Juegos se juega en la app de SpySocial en tu teléfono. Instálala ahora y toca Recordarme en la tarjeta de la noche.",
     live: 'En vivo',
     cancelled: 'Cancelada',
     ended: 'Terminada',

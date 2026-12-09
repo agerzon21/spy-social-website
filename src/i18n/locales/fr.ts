@@ -617,6 +617,8 @@ const fr: Strings = {
   whatsNew: {
     title: 'Nouveautés',
     sub: 'Les notes de version de SpySocial\u00A0: grandes mises à jour, nouvelles fonctions et améliorations, au fil des sorties.',
+    onightBanner: "Ce week-end : Soirée d'ouverture, vendredi de 20 h à 21 h et samedi de 14 h à 15 h ET.",
+    onightRules: "Règles de la Soirée jeux",
     live: {
       title: "Versions actuelles",
       sub: "Le SpySocial le plus récent sur chaque plateforme, et ce qu’apporte sa dernière mise à jour.",
@@ -888,12 +890,14 @@ const fr: Strings = {
     onPhone: 'Ouvre ce lien sur ton téléphone pour rejoindre le salon',
     roomCode: 'Code du salon',
     afterInstall: "Après l'installation, appuie à nouveau sur le lien d'invitation.",
+    onightLine: "Soirée d'ouverture : vendredi 11 décembre, de 20 h à 21 h ET, et samedi 12 décembre, de 14 h à 15 h ET (heure de l’Est des États-Unis). Installe l’appli, ouvre Compétition > Soirée jeux et touche Me le rappeler.",
   },
 
   joinEvent: {
     label: 'Soirée jeux publique',
     broken: 'Ce lien de Soirée jeux ne fonctionne pas',
     brokenHelp: 'Vérifie-le, ou ouvre SpySocial et parcours les salons.',
+    inApp: "La Soirée jeux se joue dans l’appli SpySocial sur ton téléphone. Installe-la maintenant, puis touche Me le rappeler sur la carte de la soirée.",
     live: 'En direct',
     cancelled: 'Annulée',
     ended: 'Terminée',

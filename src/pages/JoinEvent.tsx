@@ -169,6 +169,12 @@ const JoinEvent = () => {
             </VStack>
           ) : null}
 
+          {status === 'ok' && event && (event.state === 'scheduled' || event.state === 'live') ? (
+            <Text color="ss.body" fontSize="16px" lineHeight="1.5" textAlign="center">
+              {t.inApp}
+            </Text>
+          ) : null}
+
           <VStack spacing={4} align="stretch">
             {isMobile && linkId ? (
               <Button as="a" href={appLink} size="lg" variant="primary">

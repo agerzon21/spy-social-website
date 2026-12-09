@@ -618,6 +618,8 @@ const id: Strings = {
   whatsNew: {
     title: 'Yang baru',
     sub: 'Catatan rilis SpySocial. Pembaruan besar, fitur baru, dan perbaikan, langsung saat kami merilisnya.',
+    onightBanner: "Akhir pekan ini: Malam Pembukaan, Jumat 20.00–21.00 dan Sabtu 14.00–15.00 ET.",
+    onightRules: "Aturan Malam Permainan",
     live: {
       title: "Versi terbaru",
       sub: "SpySocial terbaru di setiap platform, dan isi pembaruan terakhirnya.",
@@ -886,12 +888,14 @@ const id: Strings = {
     onPhone: 'Buka link ini di HP-mu untuk gabung ke room',
     roomCode: 'Kode room',
     afterInstall: "Setelah instal, ketuk link undangannya lagi.",
+    onightLine: "Malam Pembukaan: Jumat, 11 Desember, pukul 20.00–21.00 ET dan Sabtu, 12 Desember, pukul 14.00–15.00 ET. Unduh aplikasinya, buka Kompetisi > Malam Permainan, lalu ketuk Ingatkan aku.",
   },
 
   joinEvent: {
     label: 'Malam Permainan publik',
     broken: 'Link Malam Permainan ini tidak berlaku',
     brokenHelp: 'Periksa link-nya, atau buka SpySocial dan cari room.',
+    inApp: "Malam Permainan dimainkan di aplikasi SpySocial di ponselmu. Instal sekarang, lalu ketuk Ingatkan aku di kartu malam itu.",
     live: 'Sedang berlangsung',
     cancelled: 'Dibatalkan',
     ended: 'Selesai',

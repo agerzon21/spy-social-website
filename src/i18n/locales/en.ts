@@ -689,6 +689,9 @@ const en = {
     title: "What's New",
     sub: 'Release notes for SpySocial. Major updates, new features, and improvements as we ship them.',
     /** LIVE-VERSIONS-1202: the Live versions box at the top (src/lib/liveVersions.json holds the versions, days and lines). */
+    /** SITE-FUNNEL-1209 (owner word site whatsnew banner ok): the line above Live versions until Opening Night ends (Sat Dec 12, 3 PM ET; lib/openingNight). */
+    onightBanner: "This weekend: Opening Night, Friday 8–9 PM ET and Saturday 2–3 PM ET.",
+    onightRules: "Game Night rules",
     live: {
       title: "Live versions",
       sub: "The newest SpySocial on each platform, and what its latest update brings.",
@@ -983,12 +986,16 @@ const en = {
     roomCode: 'Room Code',
     /** Under the store button on a phone: there is no deferred link, so the invite has to be tapped again. */
     afterInstall: "After installing, tap the invite link again.",
+    /** SITE-FUNNEL-1209 (owner word site join line ok): under the store buttons until Opening Night ends (Sat Dec 12, 3 PM ET; lib/openingNight). */
+    onightLine: "Opening Night: Friday, December 11, 8–9 PM ET and Saturday, December 12, 2–3 PM ET. Get the app, then open Compete > Game Night and tap Remind Me.",
   },
 
   joinEvent: {
     label: 'Public Game Night',
     broken: "This Game Night link doesn't work",
     brokenHelp: 'Check it, or open SpySocial and browse rooms.',
+    /** SITE-FUNNEL-1209 (owner word site gn link ok): above the store buttons while the night is ahead or live. */
+    inApp: "Game Night is played in the SpySocial app on your phone. Install it now, then tap Remind Me on the night's card.",
     live: 'Live now',
     cancelled: 'Cancelled',
     ended: 'Ended',

@@ -6,6 +6,8 @@ import { useLang, useT, type Strings } from '../i18n'
 import { formatDate } from '../i18n/rich'
 import { LIVE, STORES_OPEN } from '../lib/legalRelease'
 import { LaunchLine } from '../components/ui/LaunchReminder'
+import { useOpeningNightAhead } from '../lib/openingNight'
+import { Link as RouterLink } from 'react-router-dom'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { PLAY_URL } from '../lib/playUrl'
 import LIVE_VERSIONS from '../lib/liveVersions.json'
@@ -323,6 +325,7 @@ const WhatsNew = () => {
   const strings = useT()
   const t = strings.whatsNew
   const { language } = useLang()
+  const onightAhead = useOpeningNightAhead()
   const releases = [
     ...(LIVE.launchSite ? [launchRelease(strings)] : []),
     ...releasesIn(t.releases, language.locale, LIVE.launchSite),
@@ -340,6 +343,17 @@ const WhatsNew = () => {
             </Text>
             {!STORES_OPEN && <LaunchLine />}
           </VStack>
+
+          {onightAhead && (
+            <Box px={5} py={4} bg="ss.surface" borderRadius="var(--ss-radius-card)" borderLeft="4px solid" borderLeftColor="ss.accent" textAlign="left">
+              <Text color="ss.text" fontSize="16px" lineHeight="1.5">
+                {t.onightBanner}{' '}
+                <Link as={RouterLink} to="/game-night-rules" color="ss.link" fontWeight="700" whiteSpace="nowrap">
+                  {t.onightRules} →
+                </Link>
+              </Text>
+            </Box>
+          )}
 
           <LiveVersions t={t.live} lang={language.code} locale={language.locale} />
 

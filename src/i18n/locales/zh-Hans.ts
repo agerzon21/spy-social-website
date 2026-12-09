@@ -616,6 +616,8 @@ const zhHans: Strings = {
   whatsNew: {
     title: '更新内容',
     sub: 'SpySocial 的版本说明。每次发布的重大更新、新功能和改进。',
+    onightBanner: "本周末：开幕之夜，美国东部时间周五晚上 8 点至 9 点、周六下午 2 点至 3 点。",
+    onightRules: "游戏之夜规则",
     live: {
       title: "当前版本",
       sub: "各平台上最新的 SpySocial，以及最近一次更新带来的内容。",
@@ -863,12 +865,14 @@ const zhHans: Strings = {
     onPhone: '在手机上打开此链接即可加入房间',
     roomCode: '房间码',
     afterInstall: "安装后，请再次点击邀请链接。",
+    onightLine: "开幕之夜：12 月 11 日周五美国东部时间晚上 8 点至 9 点，以及 12 月 12 日周六美国东部时间下午 2 点至 3 点。下载应用，打开 竞技 > 游戏之夜，点“提醒我”。",
   },
 
   joinEvent: {
     label: '公开游戏之夜',
     broken: '这个游戏之夜链接无效',
     brokenHelp: '检查一下链接，或者打开 SpySocial 浏览房间。',
+    inApp: "游戏之夜在手机上的 SpySocial 应用中进行。现在就安装，然后在当晚的卡片上点“提醒我”。",
     live: '进行中',
     cancelled: '已取消',
     ended: '已结束',

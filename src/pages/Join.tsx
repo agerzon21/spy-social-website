@@ -14,6 +14,7 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { LaunchLine } from '../components/ui/LaunchReminder'
 import { RoomCodePlate } from '../components/ui/RoomCodePlate'
 import { useT } from '../i18n'
+import { useOpeningNightAhead } from '../lib/openingNight'
 
 
 /**
@@ -37,6 +38,7 @@ const Join = () => {
   const strings = useT()
   const t = strings.join
   const c = strings.common
+  const onightAhead = useOpeningNightAhead()
 
   // A private room whose host changed its code carries that code as ?p=.
   // Forward it to the app so the invite still joins in one tap, and show it
@@ -134,6 +136,12 @@ const Join = () => {
           </VStack>
 
           {!STORES_OPEN && <LaunchLine note={storesHere} />}
+
+          {STORES_OPEN && onightAhead && (
+            <Text color="ss.body" fontSize="16px" lineHeight="1.5" textAlign="center">
+              {t.onightLine}
+            </Text>
+          )}
 
           {isMobile && code && (STORES_OPEN || storesHere) && (
             <Text color="ss.muted" fontSize="15px" lineHeight="1.45" textAlign="center" mt={-4}>
