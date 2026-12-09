@@ -828,7 +828,7 @@ const ptBR: Strings = {
           titlePurchases: 'Seu agente',
           textPurchases: "Crie seu próprio avatar de espião e ganhe visuais novos jogando.",
         },
-        { title: 'Noites de jogos', text: 'Partidas online com hora marcada. Toque em “Me avise” e a gente avisa antes de começar.' },
+        { title: 'Noites de Jogos', text: 'Partidas online com hora marcada. Toque em “Me avise” e a gente avisa antes de começar.' },
         {
           title: 'Cores de agente',
           text: 'Nas mesas do Jogar online e nas Noites de Jogos, estranhos veem sua cor de agente, como Agente Turquesa, nunca o seu nome. Escolha suas três cores favoritas.',
@@ -851,7 +851,7 @@ const ptBR: Strings = {
         },
       ],
       more: 'E mais: estatísticas, títulos e molduras para desbloquear, níveis até o 100 com prestígio, XP até nas partidas rápidas, volta ao jogo sem tropeços quando o celular entra em repouso, links de convite que simplesmente funcionam e um visual novo em todas as telas.',
-      launchWeek: 'Noite de Estreia: na primeira sexta depois do lançamento completo, das 20h às 22h, e de novo no primeiro sábado depois dele, das 14h às 16h no horário do leste dos EUA (ET). A mesma noite de Spy Talk duas vezes: venha a uma ou às duas. Depois, uma noite por semana: na sexta, e a mesma noite de novo no sábado.',
+      launchWeek: 'Noite de Abertura: na primeira sexta depois do lançamento completo, das 20h às 22h, e de novo no primeiro sábado depois dele, das 14h às 16h no horário do leste dos EUA (ET). A mesma noite de Spy Talk duas vezes: venha a uma ou às duas. Depois, uma noite por semana: na sexta, e a mesma noite de novo no sábado.',
     },
     next: {
       status: 'Planejado',
@@ -1087,7 +1087,7 @@ const ptBR: Strings = {
     allNotes: "Tudo o que há de novo na 2.2",
     community: {
       title: "Ache sua mesa",
-      text: "Noites de jogos, novidades e jogadores procurando partida: entre no Discord do SpySocial.",
+      text: "Noites de Jogos, novidades e jogadores procurando partida: entre no Discord do SpySocial.",
       discord: "Entrar no Discord",
       pressTitle: "Imprensa e criadores",
       press: "Vai escrever sobre o SpySocial ou quer jogar no seu canal? Mande um e-mail para <email/> com “Imprensa” no assunto.",

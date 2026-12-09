@@ -1660,15 +1660,15 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'Первый игровой вечер после официального запуска пройдёт дважды: в пятницу, 11 декабря, с 20:00 до 21:00 по восточному времени США, и ещё раз в субботу, 12 декабря, с 14:00 до 15:00 по восточному времени. Каждый вечер длится один час. Оба дня — это один и тот же вечер Spy Talk: приходите в любой или на оба.',
       },
       es: {
-        title: 'Noche de Estreno',
+        title: 'Noche de Apertura',
         body: 'La primera Noche de Juegos tras el lanzamiento completo se juega dos veces: el viernes 11 de diciembre, de 8 a 9 p. m., hora del Este de EE. UU., y otra vez el sábado 12 de diciembre, de 2 a 3 p. m., hora del Este. Cada noche dura una hora. Es la misma noche de Spy Talk los dos días: ven a una o a las dos.',
       },
       fr: {
-        title: 'Soirée de première',
+        title: "Soirée d'ouverture",
         body: 'La première Soirée jeux après le lancement complet a lieu deux fois : le vendredi 11 décembre, de 20 h à 21 h, heure de l’Est américain, puis à nouveau le samedi 12 décembre, de 14 h à 15 h, heure de l’Est. Chaque soirée dure une heure. C’est la même soirée Spy Talk les deux jours : viens à l’une ou aux deux.',
       },
       'pt-BR': {
-        title: 'Noite de Estreia',
+        title: 'Noite de Abertura',
         body: 'A primeira Noite de Jogos depois do lançamento completo acontece duas vezes: na sexta-feira, 11 de dezembro, das 20h às 21h no horário do leste dos EUA, e de novo no sábado, 12 de dezembro, das 14h às 15h no horário do leste. Cada noite dura uma hora. É a mesma noite de Spy Talk nos dois dias: venha a uma ou às duas.',
       },
       id: {
@@ -1676,7 +1676,7 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'Malam Permainan pertama setelah peluncuran penuh digelar dua kali: Jumat, 11 Desember, pukul 20.00–21.00 waktu bagian timur AS, dan sekali lagi Sabtu, 12 Desember, pukul 14.00–15.00 waktu bagian timur AS. Setiap malam berlangsung satu jam. Keduanya malam Spy Talk yang sama, jadi pilih salah satu atau main di keduanya.',
       },
       'zh-Hans': {
-        title: '首映之夜',
+        title: '开幕之夜',
         body: '正式上线后的第一场游戏之夜共两场：12 月 11 日周五美国东部时间晚上 8 点至 9 点，以及 12 月 12 日周六美国东部时间下午 2 点至 3 点。每晚时长一小时。两场是同一场 Spy Talk 之夜，任选一场或两场都来。',
       },
       hi: {
@@ -1688,7 +1688,7 @@ const ALL_ENTRIES: NewsEntry[] = [
         body: 'أول ليلة ألعاب بعد الإطلاق الكامل تُقام مرتين: يوم الجمعة 11 ديسمبر، من 8 إلى 9 مساءً بتوقيت شرق الولايات المتحدة، ومرة أخرى يوم السبت 12 ديسمبر، من 2 إلى 3 عصرًا بتوقيت شرق الولايات المتحدة. مدة كل ليلة ساعة واحدة. هي ليلة Spy Talk نفسها في اليومين، فيمكن اختيار إحداهما أو اللعب في الاثنتين.',
       },
       bn: {
-        title: 'উদ্বোধনী রাত',
+        title: 'ওপেনিং নাইট',
         body: 'অফিশিয়াল লঞ্চের পর প্রথম গেম নাইট হবে দুবার: শুক্রবার, 11 ডিসেম্বর, মার্কিন ইস্টার্ন টাইম রাত 8টা থেকে 9টা, আবার শনিবার, 12 ডিসেম্বর, ইস্টার্ন টাইম দুপুর 2টা থেকে 3টা। প্রতিটি রাত এক ঘণ্টার। দুই দিনই একই Spy Talk রাত, তাই যেকোনো একটিতে আসুন বা দুটোতেই খেলুন।',
       },
     },
