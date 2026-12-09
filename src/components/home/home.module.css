@@ -265,8 +265,8 @@
   /* the Short beside the copy, the copy centred against it; the line-up below, at its own width */
   .withShort {
     grid-template-columns: minmax(0, 1fr) auto; gap: 0 56px;
-    grid-template-rows: auto auto auto auto 1fr auto;
-    grid-template-areas: 'head short' 'lede short' 'badges short' 'facts short' 'alt short' 'lineup lineup';
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    grid-template-areas: 'head short' 'lede short' 'badges short' 'facts short' 'alt short' '. short' 'lineup lineup';
   }
   .withShort .heroShort { align-self: start; margin-top: 4px; width: clamp(420px, 40vw, 560px); }
   .withShort .heroLede { margin: 18px 0 0; }
