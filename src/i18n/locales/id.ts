@@ -439,9 +439,9 @@ const id: Strings = {
     },
     /** Opening Night prizes B (owner pick): the top 3 of each night win a free month; no cash. Remove after Dec 13 or when prizes end. */
     prizes: {
-      title: "Hadiah «Opening Night»",
+      title: "Hadiah «Malam Pembukaan»",
       text: [
-        "Di «Opening Night» (Jumat, 11 Desember, pukul 20.00–22.00, dan Sabtu, 12 Desember, pukul 14.00–16.00, waktu bagian timur AS), 3 pemain terbaik tiap malam juga memenangkan <b>keanggotaan SpySocial gratis selama satu bulan</b> (30 hari), di luar apa yang dibayarkan malam itu. <b>Tidak ada hadiah uang tunai</b>.",
+        "Di «Malam Pembukaan» (Jumat, 11 Desember, pukul 20.00–21.00, dan Sabtu, 12 Desember, pukul 14.00–15.00, waktu bagian timur AS), 3 pemain terbaik tiap malam juga memenangkan <b>keanggotaan SpySocial gratis selama satu bulan</b> (30 hari), di luar apa yang dibayarkan malam itu. <b>Tidak ada hadiah uang tunai</b>.",
         "Setiap malam diperingkat sendiri-sendiri, dari semua mejanya: yang paling banyak menang malam itu lebih dulu, lalu persentase kemenangan yang lebih tinggi, lalu kemenangan terakhir yang lebih awal. Hanya kemenangan yang memberi Intel Malam Permainan yang dihitung. Jika setelah itu dua pemain masih seri di peringkat ketiga, keduanya menang. Untuk menang, kamu perlu minimal satu kemenangan yang dihitung dan akun SpySocial yang sudah disimpan (jika bermain sebagai tamu, kami akan meminta kamu menyimpan akun dulu). Staf, akun bot, dan akun yang diblokir tidak bisa menang, begitu juga akun yang ditandai oleh pemeriksaan permainan adil kami. Setiap orang hanya memenangkan satu hadiah dari kedua malam: jika kamu masuk 3 besar hari Jumat, hadiah Sabtu jatuh ke pemain berikutnya. Membeli keanggotaan tidak mengubah siapa yang menang.",
         "Kami memeriksa hasilnya setelah tiap malam dan menambahkan bulan gratis itu ke akun pemenang paling lambat Minggu, 13 Desember. Hadiah itu hanya milik akun tersebut: tidak bisa dipindahkan, diberikan, diperdagangkan, atau dijual, dan tidak bisa ditukar dengan uang atau apa pun. Hadiah itu tidak punya nilai tunai. Jika diberikan karena kesalahan atau didapat dengan melanggar aturan ini, kami bisa menariknya kembali.",
       ],

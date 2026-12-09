@@ -439,9 +439,9 @@ const ptBR: Strings = {
     },
     /** Opening Night prizes B (owner pick): the top 3 of each night win a free month; no cash. Remove after Dec 13 or when prizes end. */
     prizes: {
-      title: "Prêmios da «Opening Night»",
+      title: "Prêmios da «Noite de Abertura»",
       text: [
-        "Na «Opening Night» (sexta, 11 de dezembro, das 20h às 22h, e sábado, 12 de dezembro, das 14h às 16h, no horário do leste dos EUA), os 3 melhores jogadores de cada noite também ganham <b>um mês grátis de plano do SpySocial</b> (30 dias), além do que a noite paga. <b>Não há prêmio em dinheiro</b>.",
+        "Na «Noite de Abertura» (sexta, 11 de dezembro, das 20h às 21h, e sábado, 12 de dezembro, das 14h às 15h, no horário do leste dos EUA), os 3 melhores jogadores de cada noite também ganham <b>um mês grátis de plano do SpySocial</b> (30 dias), além do que a noite paga. <b>Não há prêmio em dinheiro</b>.",
         "Cada noite é classificada separadamente, em todas as suas mesas: primeiro quem tem mais vitórias na noite, depois a maior taxa de vitórias e depois a última vitória mais cedo. Só contam as vitórias que dão Intel da Noite de Jogos. Se, mesmo assim, dois jogadores continuarem empatados em terceiro lugar, os dois ganham. Para ganhar, você precisa de pelo menos uma vitória contada e de uma conta do SpySocial salva (se você joga como convidado, vamos pedir que salve a conta primeiro). A equipe, as contas de bots e as contas banidas não podem ganhar, nem as contas marcadas pelas nossas verificações de jogo justo. Cada pessoa ganha um só prêmio nas duas noites: se você ficar entre os 3 primeiros na sexta, o prêmio de sábado vai para o próximo jogador. Comprar um plano não muda quem ganha.",
         "Conferimos os resultados depois de cada noite e adicionamos o mês grátis à conta do vencedor até domingo, 13 de dezembro. Ele pertence só a essa conta: não pode ser transferido, dado, trocado nem vendido, nem convertido em dinheiro ou em qualquer outra coisa, e não tem valor em dinheiro. Se for dado por engano ou ganho contra estas regras, podemos tirá-lo.",
       ],

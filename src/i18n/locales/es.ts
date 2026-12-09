@@ -439,9 +439,9 @@ const es: Strings = {
     },
     /** Opening Night prizes B (owner pick): the top 3 of each night win a free month; no cash. Remove after Dec 13 or when prizes end. */
     prizes: {
-      title: "Premios de la «Opening Night»",
+      title: "Premios de la «Noche de Apertura»",
       text: [
-        "En la «Opening Night» (el viernes 11 de diciembre de 8 a 10 PM y el sábado 12 de diciembre de 2 a 4 PM, hora del Este de EE. UU.), los 3 mejores jugadores de cada noche ganan además <b>un mes de membresía de SpySocial gratis</b> (30 días), aparte de lo que paga la noche. <b>No hay premio en efectivo</b>.",
+        "En la «Noche de Apertura» (el viernes 11 de diciembre de 8 a 9 PM y el sábado 12 de diciembre de 2 a 3 PM, hora del Este de EE. UU.), los 3 mejores jugadores de cada noche ganan además <b>un mes de membresía de SpySocial gratis</b> (30 días), aparte de lo que paga la noche. <b>No hay premio en efectivo</b>.",
         "Cada noche se clasifica por separado, entre todas sus mesas: primero quien tenga más victorias esa noche, luego el mayor porcentaje de victorias y luego la última victoria más temprana. Solo cuentan las victorias que dan Intel de Noche de Juegos. Si después de eso dos jugadores siguen empatados en el tercer puesto, ganan los dos. Para ganar necesitas al menos una victoria contada y una cuenta de SpySocial guardada (si juegas como invitado, te pediremos que guardes primero tu cuenta). El personal, las cuentas de bots y las cuentas bloqueadas no pueden ganar, ni tampoco las cuentas que marquen nuestras comprobaciones de juego limpio. Cada persona gana un solo premio entre las dos noches: si quedas entre los 3 primeros el viernes, el premio del sábado pasa al siguiente jugador. Comprar una membresía no cambia quién gana.",
         "Revisamos los resultados después de cada noche y añadimos el mes gratis a la cuenta del ganador a más tardar el domingo 13 de diciembre. Pertenece solo a esa cuenta: no se puede transferir, regalar, intercambiar ni vender, ni cambiar por dinero ni por nada más, y no tiene valor en efectivo. Si se da por error o se gana incumpliendo estas reglas, podemos retirarlo.",
       ],

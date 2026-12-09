@@ -511,7 +511,7 @@ const en = {
     prizes: {
       title: "Opening Night prizes",
       text: [
-        "On Opening Night (Friday, December 11, 8 to 10 PM Eastern Time, and Saturday, December 12, 2 to 4 PM Eastern Time), the top 3 players of each night also win <b>a free month of SpySocial Membership</b> (30 days), on top of what the night pays. There is <b>no cash prize</b>.",
+        "On Opening Night (Friday, December 11, 8 to 9 PM Eastern Time, and Saturday, December 12, 2 to 3 PM Eastern Time), the top 3 players of each night also win <b>a free month of SpySocial Membership</b> (30 days), on top of what the night pays. There is <b>no cash prize</b>.",
         "Each night is ranked on its own, across all its tables: most wins that night first, then the higher win rate, then the earlier last win. Only wins that pay Game Night Intel count. If two players are still tied for third place after that, both win. To win you need at least one counted win and a saved SpySocial account (if you play as a guest, we'll ask you to save your account first). Staff, bot accounts and banned accounts can't win, and neither can accounts our fair-play checks flag. Each person wins one prize over both nights, so if you finish in Friday's top 3, Saturday's prize goes to the next player. Buying a membership doesn't change who wins.",
         "We check the results after each night and add the free month to the winner's account by Sunday, December 13. It belongs to that account only: it can't be transferred, given away, traded or sold, and it can't be exchanged for money or anything else. It has no cash value. If it's given by mistake or earned against these rules, we may take it back.",
       ],
