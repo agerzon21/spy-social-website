@@ -1932,7 +1932,7 @@ export const LIVE = {
    * App versions before 2.2 still connect: they had a profile photo (added until 2026-10-20: photosPrivate), and
    * Account is the icon at the bottom right of their home screen. (They have no chat and never call MyMemory.)
    */
-  oldAppsInUse: true,
+  oldAppsInUse: false,
   /**
    * economy-values-1110, ladder L (app repo nov03/economy-values-1110.md; server 20261225200000_economy_values): what an
    * item shreds for, which is also its lowest Black Market price, from 5 / 15 / 40 / 100 / 250 / 600 to 40 / 100 / 250 /
