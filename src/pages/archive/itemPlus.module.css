@@ -109,6 +109,11 @@
 .aboutLinks:empty { display: none; }
 .aboutLinks a { display: inline-flex; align-items: center; min-height: 32px; }
 
+@media (pointer: coarse) {
+  .allBtn { padding-block: 14px; }
+  .aboutLinks a { min-height: 44px; }
+}
+
 .hint { margin: 30px 0 0; font-size: 14px; color: var(--ss-muted); }
 
 @media (prefers-reduced-motion: reduce) {

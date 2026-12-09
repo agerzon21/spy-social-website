@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { useLocation } from 'react-router-dom'
 import { IoCheckmarkCircle, IoGlobeOutline, IoHelpCircleOutline, IoHome, IoLibrary, IoOpenOutline, IoTrendingUp } from 'react-icons/io5'
 import { useT } from '../i18n'
+import { LIVE } from '../lib/legalRelease'
 import { PLAY_URL } from '../lib/playUrl'
 import { sectionOf } from '../lib/siteHost'
 import SiteLink from './SiteLink'
@@ -31,13 +32,13 @@ import s from './LogoMenu.module.css'
  */
 
 type Key = 'game' | 'site' | 'market' | 'archive' | 'help'
-type Row = { key: Key; icon: ReactNode; to?: string; href?: string }
+type Row = { key: Key; icon: ReactNode; to?: string; href?: string; live?: boolean }
 
 const ROWS: readonly Row[] = [
   { key: 'game', icon: <IoHome />, href: `${PLAY_URL}/` },
   { key: 'site', icon: <IoGlobeOutline />, to: '/' },
-  { key: 'market', icon: <IoTrendingUp />, to: '/market' },
-  { key: 'archive', icon: <IoLibrary />, to: '/archive' },
+  { key: 'market', icon: <IoTrendingUp />, to: '/market', live: LIVE.marketSite },
+  { key: 'archive', icon: <IoLibrary />, to: '/archive', live: LIVE.mintedCollectibles && LIVE.uniqueArchive },
   { key: 'help', icon: <IoHelpCircleOutline />, to: '/support' },
 ]
 
@@ -134,7 +135,7 @@ const LogoMenu = ({ section, className = '', markClass = '' }: { section: boolea
       {open && (
         <nav ref={menu} id={menuId} className={s.menu} aria-label={w.menu} onKeyDown={onMenuKey} data-logo-menu="">
           <ul className={s.list}>
-            {ROWS.map((row) => {
+            {ROWS.filter((row) => row.live !== false).map((row) => {
               const on = row.key === here
               const body = (
                 <>
