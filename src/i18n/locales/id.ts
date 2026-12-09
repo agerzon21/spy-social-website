@@ -405,7 +405,7 @@ const id: Strings = {
     title: 'Aturan Malam Permainan',
     what: {
       title: 'Apa itu Malam Permainan',
-      text: 'Malam Permainan adalah permainan online yang diadakan SpySocial di malam yang kami umumkan di aplikasi (biasanya Jumat pukul 20.00–22.00 dan Sabtu pukul 14.00–16.00, waktu bagian timur AS). Selama berlangsung, Beranda menampilkan kartu Malam Permainan. Ketuk <b>Main Sekarang</b> di kartu itu untuk duduk bersama pemain Malam Permainan lainnya. Meja dimulai sendiri saat pemain berdatangan: meja besar lebih dulu, lalu meja yang lebih kecil jika pemain yang menunggu tidak cukup. Setiap malam punya permainannya sendiri. Tombol <b>Hadiah</b> di kartu menampilkan apa yang bisa kamu dapat di sana: Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan yang bisa dibeli dengannya.',
+      text: 'Malam Permainan adalah permainan online yang diadakan SpySocial di malam yang kami umumkan di aplikasi (biasanya Jumat pukul 20.00–21.00 dan Sabtu pukul 14.00–15.00, waktu bagian timur AS). Selama berlangsung, Beranda menampilkan kartu Malam Permainan. Ketuk <b>Main Sekarang</b> di kartu itu untuk duduk bersama pemain Malam Permainan lainnya. Meja dimulai sendiri saat pemain berdatangan: meja besar lebih dulu, lalu meja yang lebih kecil jika pemain yang menunggu tidak cukup. Setiap malam punya permainannya sendiri. Tombol <b>Hadiah</b> di kartu menampilkan apa yang bisa kamu dapat di sana: Intel Malam Permainan, gelar ★, dan sadapan Malam Permainan yang bisa dibeli dengannya.',
     },
     who: {
       title: 'Siapa yang bisa ikut',

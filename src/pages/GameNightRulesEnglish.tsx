@@ -28,7 +28,9 @@ const UPDATED_BEFORE_1126 = LIVE.gnRewardsRules && LIVE.oddsPublic1120 && Date.p
 const TEXT_1126_DAY = 'November 26, 2026'
 // site-content-1202: Tier 4 odds on this page corrected to the server's (Nov 22 change; Transparency lists it).
 const TEXT_1202_DAY = 'December 2, 2026'
-const UPDATED_BEFORE_RESET = [UPDATED_BEFORE_1126, TEXT_1126_DAY, TEXT_1202_DAY].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))
+// onight-terms-1209: nights are 1 hour (Friday 8 to 9 PM, Saturday 2 to 3 PM ET).
+const TEXT_1209_DAY = 'December 9, 2026'
+const UPDATED_BEFORE_RESET = [UPDATED_BEFORE_1126, TEXT_1126_DAY, TEXT_1202_DAY, TEXT_1209_DAY].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))
 // reset-done-1128: the reset lines in the past tense (LIVE.resetDone's day), when later.
 const UPDATED = LIVE.resetDone && Date.parse(RESET_DONE_DAY) > Date.parse(UPDATED_BEFORE_RESET) ? RESET_DONE_DAY : UPDATED_BEFORE_RESET
 
@@ -36,8 +38,8 @@ const GameNightRulesEnglish: React.FC = () => (
   <LegalPage english title="Game Night Rules" updated={<>Last Updated: {UPDATED}</>}>
     <H2>What Game Night is</H2>
     <P>
-      Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 10 PM
-      and Saturday from 2 to 4 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
+      Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 9 PM
+      and Saturday from 2 to 3 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <B>PLAY NOW</B> on the card to be
       seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and
       smaller ones if not enough players are waiting.{' '}
       {LIVE.gnRewardsRules

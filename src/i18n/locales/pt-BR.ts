@@ -405,7 +405,7 @@ const ptBR: Strings = {
     title: 'Regras da Noite de Jogos',
     what: {
       title: 'O que é a Noite de Jogos',
-      text: 'A Noite de Jogos são partidas online que o SpySocial organiza nas noites que anunciamos no app (normalmente na sexta das 20h às 22h e no sábado das 14h às 16h, no horário do leste dos EUA). Enquanto ela acontece, o início mostra um cartão da Noite de Jogos. Toque em <b>Jogar agora</b> no cartão para sentar com outros jogadores da Noite de Jogos. As mesas começam sozinhas conforme os jogadores chegam: primeiro as maiores, e menores se não houver jogadores suficientes esperando. Cada noite tem seu próprio jogo. <b>Prêmios</b>, no cartão, mostra o que você pode ganhar lá: Intel da Noite de Jogos, os títulos ★ e as interceptações da Noite de Jogos que ele compra.',
+      text: 'A Noite de Jogos são partidas online que o SpySocial organiza nas noites que anunciamos no app (normalmente na sexta das 20h às 21h e no sábado das 14h às 15h, no horário do leste dos EUA). Enquanto ela acontece, o início mostra um cartão da Noite de Jogos. Toque em <b>Jogar agora</b> no cartão para sentar com outros jogadores da Noite de Jogos. As mesas começam sozinhas conforme os jogadores chegam: primeiro as maiores, e menores se não houver jogadores suficientes esperando. Cada noite tem seu próprio jogo. <b>Prêmios</b>, no cartão, mostra o que você pode ganhar lá: Intel da Noite de Jogos, os títulos ★ e as interceptações da Noite de Jogos que ele compra.',
     },
     who: {
       title: 'Quem pode participar',
