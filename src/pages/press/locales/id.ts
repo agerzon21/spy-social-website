@@ -20,7 +20,7 @@ const id: PressStrings = {
       },
       {
         title: 'Cara bermain',
-        text: 'Room privat menampung sampai 21 orang dengan aturan dan paket sendiri, dan teman bisa masuk lewat kode QR, link undangan, atau kode room. Main online mendudukkanmu di meja berisi 4 atau 8 orang, di mana orang asing saling melihat sebagai warna Agen, seperti Agen Toska, bukan nama. Malam Permainan adalah acara online terjadwal dengan gelar yang hanya bisa didapat malam itu. Pemain baru mulai dengan tutorial terpandu beberapa menit, lalu permainan latihan melawan agen AI, dengan nilai A sampai F.',
+        text: 'Room privat menampung sampai 21 orang dengan aturan dan paket sendiri, dan teman bisa masuk lewat kode QR, link undangan, atau kode room. Main online mendudukkanmu di meja berisi 4 atau 8 orang, di mana orang asing saling melihat sebagai warna Agen, seperti Agen Toska, bukan nama. Malam Permainan adalah acara online terjadwal dengan gelar yang hanya bisa didapat malam itu. Pemain baru mulai dengan tutorial terpandu beberapa menit.',
       },
       {
         title: '10 bahasa',

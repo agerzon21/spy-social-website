@@ -20,7 +20,7 @@ const es: PressStrings = {
       },
       {
         title: 'Formas de jugar',
-        text: 'Las salas privadas admiten hasta 21 personas con sus propias reglas y paquetes, y los amigos entran con un código QR, un enlace de invitación o el código de la sala. Jugar en línea te sienta en una mesa de 4 u 8, donde los desconocidos se ven como colores de agente, como el Agente Turquesa, no por su nombre. La Noche de Juegos es un evento en línea programado, con títulos que solo se consiguen esa noche. Los jugadores nuevos empiezan con un tutorial guiado de unos pocos minutos y luego juegan partidas de práctica contra agentes de IA, calificadas de la A a la F.',
+        text: 'Las salas privadas admiten hasta 21 personas con sus propias reglas y paquetes, y los amigos entran con un código QR, un enlace de invitación o el código de la sala. Jugar en línea te sienta en una mesa de 4 u 8, donde los desconocidos se ven como colores de agente, como el Agente Turquesa, no por su nombre. La Noche de Juegos es un evento en línea programado, con títulos que solo se consiguen esa noche. Los jugadores nuevos empiezan con un tutorial guiado de unos pocos minutos.',
       },
       {
         title: '10 idiomas',

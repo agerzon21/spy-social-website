@@ -32,7 +32,7 @@ const en = {
       },
       {
         title: 'Ways to play',
-        text: 'Private rooms hold up to 21 people with their own rules and packs, and friends join by QR code, invite link or room code. Play Online seats you at a table of 4 or 8, where strangers see each other as Agent colors, like Agent Teal, not by name. Game Night is a scheduled online event with titles you can only earn that night. New players start with a guided tutorial that takes a few minutes, then Practice games against AI agents, graded from A to F.',
+        text: 'Private rooms hold up to 21 people with their own rules and packs, and friends join by QR code, invite link or room code. Play Online seats you at a table of 4 or 8, where strangers see each other as Agent colors, like Agent Teal, not by name. Game Night is a scheduled online event with titles you can only earn that night. New players start with a guided tutorial that takes a few minutes. Members also play Practice Games against AI agents, graded from A to F.',
       },
       {
         title: '10 languages',
