@@ -2,154 +2,114 @@
   "_doc": "LIVE-VERSIONS-1202: the Live versions box on /whats-new. Edit with scripts/set-live-versions.mjs on every release (store version, phone update players can see, web deploy). orNewer: true shows \"v<version> or newer\" and no day (a store that may already have a newer build); an exact --version clears it.",
   "platforms": {
     "ios": {
-      "version": "2.2.2",
-      "updated": "December 5, 2026",
+      "version": "2.2.3",
+      "updated": "December 6, 2026",
       "notes": {
         "en": [
-          "Each item shows where it came from, and the Vault and Rare Finds can filter by origin.",
-          "Smoother updates: if a download stalls, the app tries again by itself.",
-          "A clearer hint to tap the gift and claim your streak day.",
-          "Easier-to-read text on the blue screens.",
+          "The app now opens faster after the first launch.",
+          "Spy Talk has a new table.",
           "Other fixes and polish."
         ],
         "es": [
-          "Cada objeto muestra su procedencia, y en la Bóveda y Rarezas puedes filtrar por ella.",
-          "Actualizaciones más fiables: si una descarga se detiene, la app lo vuelve a intentar sola.",
-          "Una pista más clara para tocar el regalo y reclamar el día de tu racha.",
-          "Texto más fácil de leer en las pantallas azules.",
+          "La app ahora se abre más rápido después del primer inicio.",
+          "Spy Talk tiene una mesa nueva.",
           "Otros arreglos y mejoras."
         ],
         "ru": [
-          "У каждого предмета указано, откуда он взялся, а в «Тайнике» и «Редких находках» можно фильтровать по происхождению.",
-          "Обновления стали надёжнее: если загрузка зависла, приложение само повторяет попытку.",
-          "Понятнее подсказка: нажмите на подарок, чтобы забрать награду за день серии.",
-          "Текст на синих экранах читается легче.",
+          "Приложение теперь открывается быстрее после первого запуска.",
+          "У Spy Talk новый вид стола.",
           "Другие исправления и улучшения."
         ],
         "fr": [
-          "Chaque objet indique son origine, et tu peux filtrer par origine dans le Coffre et les Trouvailles rares.",
-          "Mises à jour plus fiables : si un téléchargement bloque, l’app réessaie toute seule.",
-          "Un indice plus clair pour toucher le cadeau et récupérer ton jour de série.",
-          "Texte plus lisible sur les écrans bleus.",
+          "L’appli démarre plus vite après le premier lancement.",
+          "Spy Talk a une nouvelle table.",
           "Autres corrections et améliorations."
         ],
         "pt-BR": [
-          "Cada item mostra sua procedência, e no Cofre e nos Achados raros você pode filtrar por ela.",
-          "Atualizações mais confiáveis: se um download travar, o app tenta de novo sozinho.",
-          "Uma dica mais clara para tocar no presente e resgatar o dia da sua sequência.",
-          "Texto mais fácil de ler nas telas azuis.",
+          "O app agora abre mais rápido depois da primeira vez.",
+          "O Spy Talk tem uma mesa nova.",
           "Outras correções e melhorias."
         ],
         "id": [
-          "Setiap item menunjukkan asalnya, dan di Brankas serta Temuan Langka kamu bisa memfilter menurut asal.",
-          "Pembaruan lebih andal: jika unduhan macet, aplikasi mencoba lagi sendiri.",
-          "Petunjuk lebih jelas untuk mengetuk hadiah dan mengambil hari Rentetan-mu.",
-          "Teks lebih mudah dibaca di layar biru.",
+          "Aplikasi kini terbuka lebih cepat setelah peluncuran pertama.",
+          "Spy Talk punya meja baru.",
           "Perbaikan dan penyempurnaan lainnya."
         ],
         "zh-Hans": [
-          "每件物品都会显示来历，在宝库和稀有珍品中还可按来历筛选。",
-          "更新更稳：下载卡住时，应用会自动重试。",
-          "更清晰的提示：点按礼物即可领取当天的连续游玩奖励。",
-          "蓝色界面上的文字更易阅读。",
+          "首次启动后，应用打开更快。",
+          "Spy Talk 换上了新的牌桌。",
           "其他修复和优化。"
         ],
         "hi": [
-          "हर चीज़ अब बताती है कि वह कहाँ से आई, और तिजोरी व दुर्लभ चीज़ों में आप मूल के हिसाब से फ़िल्टर कर सकते हैं।",
-          "अपडेट ज़्यादा भरोसेमंद: डाउनलोड अटक जाए तो ऐप खुद दोबारा कोशिश करता है।",
-          "स्ट्रीक का दिन पाने के लिए गिफ़्ट पर टैप करने का संकेत अब ज़्यादा साफ़ है।",
-          "नीली स्क्रीन पर टेक्स्ट पढ़ना आसान।",
+          "पहली बार के बाद ऐप अब ज़्यादा तेज़ी से खुलता है।",
+          "Spy Talk में अब नई टेबल है।",
           "अन्य सुधार और बेहतर अनुभव।"
         ],
         "ar": [
-          "تعرض كل قطعة أصلها، ويمكنكم التصفية بحسب الأصل في الخزنة والنوادر.",
-          "تحديثات أكثر موثوقية: إن تعثّر التنزيل، يعيد التطبيق المحاولة تلقائيًا.",
-          "تلميح أوضح للضغط على الهدية والحصول على يوم السلسلة.",
-          "نص أسهل قراءةً على الشاشات الزرقاء.",
+          "يبدأ التطبيق الآن بشكل أسرع بعد أول تشغيل.",
+          "طاولة جديدة في Spy Talk.",
           "إصلاحات وتحسينات أخرى."
         ],
         "bn": [
-          "প্রতিটি জিনিস এখন তার উৎস দেখায়, আর ভল্ট ও দুর্লভ জিনিসে আপনি উৎস ধরে ফিল্টার করতে পারেন।",
-          "আপডেট আরও নির্ভরযোগ্য: ডাউনলোড আটকে গেলে অ্যাপ নিজেই আবার চেষ্টা করে।",
-          "টানা খেলার দিনের পুরস্কার নিতে উপহারে চাপার ইঙ্গিত এখন আরও স্পষ্ট।",
-          "নীল স্ক্রিনে লেখা পড়া আরও সহজ।",
+          "প্রথমবারের পর অ্যাপ এখন আরও দ্রুত চালু হয়।",
+          "Spy Talk-এ এখন নতুন টেবিল।",
           "অন্যান্য ত্রুটি সংশোধন ও উন্নতি।"
         ]
       },
       "orNewer": true
     },
     "android": {
-      "version": "2.2.2",
-      "updated": "December 5, 2026",
+      "version": "2.2.3",
+      "updated": "December 6, 2026",
       "notes": {
         "en": [
-          "Each item shows where it came from, and the Vault and Rare Finds can filter by origin.",
-          "Smoother updates: if a download stalls, the app tries again by itself.",
-          "A clearer hint to tap the gift and claim your streak day.",
-          "Easier-to-read text on the blue screens.",
+          "The app now opens faster after the first launch.",
+          "Spy Talk has a new table.",
           "Other fixes and polish."
         ],
         "es": [
-          "Cada objeto muestra su procedencia, y en la Bóveda y Rarezas puedes filtrar por ella.",
-          "Actualizaciones más fiables: si una descarga se detiene, la app lo vuelve a intentar sola.",
-          "Una pista más clara para tocar el regalo y reclamar el día de tu racha.",
-          "Texto más fácil de leer en las pantallas azules.",
+          "La app ahora se abre más rápido después del primer inicio.",
+          "Spy Talk tiene una mesa nueva.",
           "Otros arreglos y mejoras."
         ],
         "ru": [
-          "У каждого предмета указано, откуда он взялся, а в «Тайнике» и «Редких находках» можно фильтровать по происхождению.",
-          "Обновления стали надёжнее: если загрузка зависла, приложение само повторяет попытку.",
-          "Понятнее подсказка: нажмите на подарок, чтобы забрать награду за день серии.",
-          "Текст на синих экранах читается легче.",
+          "Приложение теперь открывается быстрее после первого запуска.",
+          "У Spy Talk новый вид стола.",
           "Другие исправления и улучшения."
         ],
         "fr": [
-          "Chaque objet indique son origine, et tu peux filtrer par origine dans le Coffre et les Trouvailles rares.",
-          "Mises à jour plus fiables : si un téléchargement bloque, l’app réessaie toute seule.",
-          "Un indice plus clair pour toucher le cadeau et récupérer ton jour de série.",
-          "Texte plus lisible sur les écrans bleus.",
+          "L’appli démarre plus vite après le premier lancement.",
+          "Spy Talk a une nouvelle table.",
           "Autres corrections et améliorations."
         ],
         "pt-BR": [
-          "Cada item mostra sua procedência, e no Cofre e nos Achados raros você pode filtrar por ela.",
-          "Atualizações mais confiáveis: se um download travar, o app tenta de novo sozinho.",
-          "Uma dica mais clara para tocar no presente e resgatar o dia da sua sequência.",
-          "Texto mais fácil de ler nas telas azuis.",
+          "O app agora abre mais rápido depois da primeira vez.",
+          "O Spy Talk tem uma mesa nova.",
           "Outras correções e melhorias."
         ],
         "id": [
-          "Setiap item menunjukkan asalnya, dan di Brankas serta Temuan Langka kamu bisa memfilter menurut asal.",
-          "Pembaruan lebih andal: jika unduhan macet, aplikasi mencoba lagi sendiri.",
-          "Petunjuk lebih jelas untuk mengetuk hadiah dan mengambil hari Rentetan-mu.",
-          "Teks lebih mudah dibaca di layar biru.",
+          "Aplikasi kini terbuka lebih cepat setelah peluncuran pertama.",
+          "Spy Talk punya meja baru.",
           "Perbaikan dan penyempurnaan lainnya."
         ],
         "zh-Hans": [
-          "每件物品都会显示来历，在宝库和稀有珍品中还可按来历筛选。",
-          "更新更稳：下载卡住时，应用会自动重试。",
-          "更清晰的提示：点按礼物即可领取当天的连续游玩奖励。",
-          "蓝色界面上的文字更易阅读。",
+          "首次启动后，应用打开更快。",
+          "Spy Talk 换上了新的牌桌。",
           "其他修复和优化。"
         ],
         "hi": [
-          "हर चीज़ अब बताती है कि वह कहाँ से आई, और तिजोरी व दुर्लभ चीज़ों में आप मूल के हिसाब से फ़िल्टर कर सकते हैं।",
-          "अपडेट ज़्यादा भरोसेमंद: डाउनलोड अटक जाए तो ऐप खुद दोबारा कोशिश करता है।",
-          "स्ट्रीक का दिन पाने के लिए गिफ़्ट पर टैप करने का संकेत अब ज़्यादा साफ़ है।",
-          "नीली स्क्रीन पर टेक्स्ट पढ़ना आसान।",
+          "पहली बार के बाद ऐप अब ज़्यादा तेज़ी से खुलता है।",
+          "Spy Talk में अब नई टेबल है।",
           "अन्य सुधार और बेहतर अनुभव।"
         ],
         "ar": [
-          "تعرض كل قطعة أصلها، ويمكنكم التصفية بحسب الأصل في الخزنة والنوادر.",
-          "تحديثات أكثر موثوقية: إن تعثّر التنزيل، يعيد التطبيق المحاولة تلقائيًا.",
-          "تلميح أوضح للضغط على الهدية والحصول على يوم السلسلة.",
-          "نص أسهل قراءةً على الشاشات الزرقاء.",
+          "يبدأ التطبيق الآن بشكل أسرع بعد أول تشغيل.",
+          "طاولة جديدة في Spy Talk.",
           "إصلاحات وتحسينات أخرى."
         ],
         "bn": [
-          "প্রতিটি জিনিস এখন তার উৎস দেখায়, আর ভল্ট ও দুর্লভ জিনিসে আপনি উৎস ধরে ফিল্টার করতে পারেন।",
-          "আপডেট আরও নির্ভরযোগ্য: ডাউনলোড আটকে গেলে অ্যাপ নিজেই আবার চেষ্টা করে।",
-          "টানা খেলার দিনের পুরস্কার নিতে উপহারে চাপার ইঙ্গিত এখন আরও স্পষ্ট।",
-          "নীল স্ক্রিনে লেখা পড়া আরও সহজ।",
+          "প্রথমবারের পর অ্যাপ এখন আরও দ্রুত চালু হয়।",
+          "Spy Talk-এ এখন নতুন টেবিল।",
           "অন্যান্য ত্রুটি সংশোধন ও উন্নতি।"
         ]
       },
