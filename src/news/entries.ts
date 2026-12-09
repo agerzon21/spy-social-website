@@ -1652,43 +1652,43 @@ const ALL_ENTRIES: NewsEntry[] = [
     text: {
       en: {
         title: 'Opening Night',
-        body: 'Game Night opens with two nights of Spy Talk: Friday, December 11, 8 to 9 PM Eastern (5 to 6 PM Pacific), and Saturday, December 12, 2 to 3 PM Eastern (11 AM to noon Pacific). Earn Game Night Intel for every win, and earn the new Opening Night title. Come to either night or both. Each night is one hour. Play it in the SpySocial phone app (iPhone or Android), not in a browser.',
+        body: 'Game Night opens with two nights of Spy Talk at tables of 4: Friday, December 11, 8 to 9 PM Eastern (5 to 6 PM Pacific), and Saturday, December 12, 2 to 3 PM Eastern (11 AM to noon Pacific). Earn Game Night Intel for every win, and earn the new Opening Night title. Come to either night or both. Each night is one hour. Play it in the SpySocial phone app (iPhone or Android), not in a browser.',
       },
       ru: {
         title: 'Вечер открытия',
-        body: 'Первый игровой вечер пройдёт в два дня: в пятницу, 11 декабря, с 20:00 до 21:00 по восточному времени США (с 17:00 до 18:00 по тихоокеанскому), и в субботу, 12 декабря, с 14:00 до 15:00 по восточному времени (с 11:00 до 12:00 по тихоокеанскому). Играйте в Spy Talk, получайте разведданные игрового вечера за каждую победу и новый титул «Вечер открытия». Приходите в любой из дней или в оба. Каждый вечер длится один час. Играть нужно в мобильном приложении SpySocial (iPhone или Android), а не в браузере.',
+        body: 'Первый игровой вечер пройдёт в два дня: в пятницу, 11 декабря, с 20:00 до 21:00 по восточному времени США (с 17:00 до 18:00 по тихоокеанскому), и в субботу, 12 декабря, с 14:00 до 15:00 по восточному времени (с 11:00 до 12:00 по тихоокеанскому). Играйте в Spy Talk за столами на 4 игрока, получайте разведданные игрового вечера за каждую победу и новый титул «Вечер открытия». Приходите в любой из дней или в оба. Каждый вечер длится один час. Играть нужно в мобильном приложении SpySocial (iPhone или Android), а не в браузере.',
       },
       es: {
         title: 'Noche de Apertura',
-        body: 'La Noche de Juegos arranca con dos noches de Spy Talk: el viernes 11 de diciembre, de 8 a 9 p. m., hora del Este de EE. UU. (de 5 a 6 p. m., hora del Pacífico), y el sábado 12 de diciembre, de 2 a 3 p. m., hora del Este (de 11 a. m. a 12 p. m., hora del Pacífico). Gana Intel de Noche de Juegos con cada victoria y consigue el nuevo título Noche de Apertura. Ven a una noche o a las dos. Cada noche dura una hora. Se juega en la app de SpySocial para móvil (iPhone o Android), no en el navegador.',
+        body: 'La Noche de Juegos arranca con dos noches de Spy Talk en mesas de 4: el viernes 11 de diciembre, de 8 a 9 p. m., hora del Este de EE. UU. (de 5 a 6 p. m., hora del Pacífico), y el sábado 12 de diciembre, de 2 a 3 p. m., hora del Este (de 11 a. m. a 12 p. m., hora del Pacífico). Gana Intel de Noche de Juegos con cada victoria y consigue el nuevo título Noche de Apertura. Ven a una noche o a las dos. Cada noche dura una hora. Se juega en la app de SpySocial para móvil (iPhone o Android), no en el navegador.',
       },
       fr: {
         title: "Soirée d'ouverture",
-        body: 'La Soirée jeux commence par deux soirées de Spy Talk : le vendredi 11 décembre, de 20 h à 21 h, heure de l’Est américain (de 17 h à 18 h, heure du Pacifique), et le samedi 12 décembre, de 14 h à 15 h, heure de l’Est (de 11 h à 12 h, heure du Pacifique). Gagne de l’Intel de Soirée jeux à chaque victoire et décroche le nouveau titre Soirée d’ouverture. Viens à l’une ou aux deux. Chaque soirée dure une heure. Elle se joue dans l’appli mobile SpySocial (iPhone ou Android), pas dans un navigateur.',
+        body: 'La Soirée jeux commence par deux soirées de Spy Talk, à des tables de 4 : le vendredi 11 décembre, de 20 h à 21 h, heure de l’Est américain (de 17 h à 18 h, heure du Pacifique), et le samedi 12 décembre, de 14 h à 15 h, heure de l’Est (de 11 h à 12 h, heure du Pacifique). Gagne de l’Intel de Soirée jeux à chaque victoire et décroche le nouveau titre Soirée d’ouverture. Viens à l’une ou aux deux. Chaque soirée dure une heure. Elle se joue dans l’appli mobile SpySocial (iPhone ou Android), pas dans un navigateur.',
       },
       'pt-BR': {
         title: 'Noite de Abertura',
-        body: 'A Noite de Jogos começa com duas noites de Spy Talk: sexta-feira, 11 de dezembro, das 20h às 21h no horário do leste dos EUA (das 17h às 18h no horário do Pacífico), e sábado, 12 de dezembro, das 14h às 15h no horário do leste (das 11h às 12h no horário do Pacífico). Ganhe Intel da Noite de Jogos a cada vitória e conquiste o novo título Noite de Abertura. Venha a uma ou às duas. Cada noite dura uma hora. Joga-se no app do SpySocial para celular (iPhone ou Android), não no navegador.',
+        body: 'A Noite de Jogos começa com duas noites de Spy Talk em mesas de 4: sexta-feira, 11 de dezembro, das 20h às 21h no horário do leste dos EUA (das 17h às 18h no horário do Pacífico), e sábado, 12 de dezembro, das 14h às 15h no horário do leste (das 11h às 12h no horário do Pacífico). Ganhe Intel da Noite de Jogos a cada vitória e conquiste o novo título Noite de Abertura. Venha a uma ou às duas. Cada noite dura uma hora. Joga-se no app do SpySocial para celular (iPhone ou Android), não no navegador.',
       },
       id: {
         title: 'Malam Pembukaan',
-        body: 'Malam Permainan dibuka dengan dua malam Spy Talk: Jumat, 11 Desember, pukul 20.00–21.00 waktu bagian timur AS (17.00–18.00 waktu Pasifik), dan Sabtu, 12 Desember, pukul 14.00–15.00 waktu bagian timur AS (11.00–12.00 waktu Pasifik). Dapatkan Intel Malam Permainan untuk setiap kemenangan dan raih gelar baru Malam Pembukaan. Datang ke salah satu atau keduanya. Setiap malam berlangsung satu jam. Dimainkan di aplikasi SpySocial di ponsel (iPhone atau Android), bukan di browser.',
+        body: 'Malam Permainan dibuka dengan dua malam Spy Talk di meja berisi 4 pemain: Jumat, 11 Desember, pukul 20.00–21.00 waktu bagian timur AS (17.00–18.00 waktu Pasifik), dan Sabtu, 12 Desember, pukul 14.00–15.00 waktu bagian timur AS (11.00–12.00 waktu Pasifik). Dapatkan Intel Malam Permainan untuk setiap kemenangan dan raih gelar baru Malam Pembukaan. Datang ke salah satu atau keduanya. Setiap malam berlangsung satu jam. Dimainkan di aplikasi SpySocial di ponsel (iPhone atau Android), bukan di browser.',
       },
       'zh-Hans': {
         title: '开幕之夜',
-        body: '游戏之夜将以两场 Spy Talk 开幕：12 月 11 日周五美国东部时间晚上 8 点至 9 点（太平洋时间下午 5 点至 6 点），以及 12 月 12 日周六美国东部时间下午 2 点至 3 点（太平洋时间上午 11 点至中午 12 点）。每赢一局都能获得游戏之夜情报，还能赢得全新称号“开幕之夜”。任选一场或两场都来。每晚时长一小时。请在 SpySocial 手机应用（iPhone 或 Android）中游玩，不能在浏览器里玩。',
+        body: '游戏之夜将以两场 Spy Talk（4 人一桌）开幕：12 月 11 日周五美国东部时间晚上 8 点至 9 点（太平洋时间下午 5 点至 6 点），以及 12 月 12 日周六美国东部时间下午 2 点至 3 点（太平洋时间上午 11 点至中午 12 点）。每赢一局都能获得游戏之夜情报，还能赢得全新称号“开幕之夜”。任选一场或两场都来。每晚时长一小时。请在 SpySocial 手机应用（iPhone 或 Android）中游玩，不能在浏览器里玩。',
       },
       hi: {
         title: 'ओपनिंग नाइट',
-        body: 'गेम नाइट की शुरुआत Spy Talk की दो नाइट्स से होगी: शुक्रवार, 11 दिसंबर, अमेरिकी ईस्टर्न टाइम के मुताबिक रात 8 से 9 बजे तक (पैसिफ़िक टाइम शाम 5 से 6 बजे), और शनिवार, 12 दिसंबर, ईस्टर्न टाइम दोपहर 2 से 3 बजे तक (पैसिफ़िक टाइम सुबह 11 से दोपहर 12 बजे)। हर जीत पर गेम नाइट इंटेल पाएँ और नया ओपनिंग नाइट टाइटल कमाएँ। कोई भी एक चुनें या दोनों खेलें। हर रात एक घंटे की है। इसे SpySocial के फ़ोन ऐप (iPhone या Android) में खेलें, ब्राउज़र में नहीं।',
+        body: 'गेम नाइट की शुरुआत Spy Talk की दो नाइट्स से होगी: शुक्रवार, 11 दिसंबर, अमेरिकी ईस्टर्न टाइम के मुताबिक रात 8 से 9 बजे तक (पैसिफ़िक टाइम शाम 5 से 6 बजे), और शनिवार, 12 दिसंबर, ईस्टर्न टाइम दोपहर 2 से 3 बजे तक (पैसिफ़िक टाइम सुबह 11 से दोपहर 12 बजे)। हर जीत पर गेम नाइट इंटेल पाएँ और नया ओपनिंग नाइट टाइटल कमाएँ। कोई भी एक चुनें या दोनों खेलें। हर टेबल पर 4 खिलाड़ी होते हैं। हर रात एक घंटे की है। इसे SpySocial के फ़ोन ऐप (iPhone या Android) में खेलें, ब्राउज़र में नहीं।',
       },
       ar: {
         title: 'ليلة الافتتاح',
-        body: 'تنطلق ليلة الألعاب بليلتين من Spy Talk: الجمعة 11 ديسمبر، من 8 إلى 9 مساءً بتوقيت شرق الولايات المتحدة (من 5 إلى 6 مساءً بتوقيت المحيط الهادئ)، والسبت 12 ديسمبر، من 2 إلى 3 عصرًا بتوقيت شرق الولايات المتحدة (من 11 صباحًا إلى 12 ظهرًا بتوقيت المحيط الهادئ). اربح إنتل ليلة الألعاب مع كل فوز واحصل على لقب «ليلة الافتتاح» الجديد. يمكنك اختيار إحدى الليلتين أو اللعب في الاثنتين. مدة كل ليلة ساعة واحدة. تُلعب في تطبيق SpySocial على الهاتف (iPhone أو Android)، وليس في المتصفح.',
+        body: 'تنطلق ليلة الألعاب بليلتين من Spy Talk: الجمعة 11 ديسمبر، من 8 إلى 9 مساءً بتوقيت شرق الولايات المتحدة (من 5 إلى 6 مساءً بتوقيت المحيط الهادئ)، والسبت 12 ديسمبر، من 2 إلى 3 عصرًا بتوقيت شرق الولايات المتحدة (من 11 صباحًا إلى 12 ظهرًا بتوقيت المحيط الهادئ). اربح إنتل ليلة الألعاب مع كل فوز واحصل على لقب «ليلة الافتتاح» الجديد. يمكنك اختيار إحدى الليلتين أو اللعب في الاثنتين. كل طاولة تضم 4 لاعبين. مدة كل ليلة ساعة واحدة. تُلعب في تطبيق SpySocial على الهاتف (iPhone أو Android)، وليس في المتصفح.',
       },
       bn: {
         title: 'ওপেনিং নাইট',
-        body: 'গেম নাইট শুরু হবে Spy Talk-এর দুটি রাত দিয়ে: শুক্রবার, 11 ডিসেম্বর, মার্কিন ইস্টার্ন টাইম রাত 8টা থেকে 9টা (প্যাসিফিক টাইম বিকেল 5টা থেকে সন্ধ্যা 6টা), এবং শনিবার, 12 ডিসেম্বর, ইস্টার্ন টাইম দুপুর 2টা থেকে 3টা (প্যাসিফিক টাইম সকাল 11টা থেকে দুপুর 12টা)। প্রতিটি জয়ে গেম নাইট ইন্টেল পান এবং নতুন ওপেনিং নাইট টাইটেল অর্জন করুন। যেকোনো একটিতে আসুন বা দুটোতেই খেলুন। প্রতিটি রাত এক ঘণ্টার। এটি খেলুন SpySocial ফোন অ্যাপে (iPhone বা Android), ব্রাউজারে নয়।',
+        body: 'গেম নাইট শুরু হবে Spy Talk-এর দুটি রাত দিয়ে: শুক্রবার, 11 ডিসেম্বর, মার্কিন ইস্টার্ন টাইম রাত 8টা থেকে 9টা (প্যাসিফিক টাইম বিকেল 5টা থেকে সন্ধ্যা 6টা), এবং শনিবার, 12 ডিসেম্বর, ইস্টার্ন টাইম দুপুর 2টা থেকে 3টা (প্যাসিফিক টাইম সকাল 11টা থেকে দুপুর 12টা)। প্রতিটি জয়ে গেম নাইট ইন্টেল পান এবং নতুন ওপেনিং নাইট টাইটেল অর্জন করুন। যেকোনো একটিতে আসুন বা দুটোতেই খেলুন। প্রতিটি টেবিলে 4 জন খেলোয়াড়। প্রতিটি রাত এক ঘণ্টার। এটি খেলুন SpySocial ফোন অ্যাপে (iPhone বা Android), ব্রাউজারে নয়।',
       },
     },
   },
