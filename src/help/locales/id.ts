@@ -858,7 +858,7 @@ const id: HelpText = {
           id: 'pack-creator',
           q: "Bagaimana cara kerja pembuat paket?",
           a: [
-            "Dengan keanggotaan (usia 13 tahun ke atas), buka <b>Paket</b>, lalu pembuat paket. Paket butuh 30 sampai 200 entri agar bisa dimainkan atau dikirim ke <b>Komunitas</b>.",
+            "Dengan keanggotaan (usia 13 tahun ke atas), buka <b>Paket</b>, lalu pembuat paket. Paket butuh 5 sampai 200 entri agar bisa dimainkan atau dikirim ke <b>Komunitas</b>.",
             "Paketmu bisa dimainkan di room privat yang kamu host selama kamu anggota.",
             "Kirim satu ke <b>Komunitas</b> dan kami memeriksanya dalam 72 jam: pemeriksaan otomatis membaca teksnya dulu, lalu seseorang memutuskan. Statusnya <b>Sedang ditinjau</b>, lalu <b>Di komunitas</b>, atau <b>Perlu diperbaiki</b> beserta alasannya: ubah dan kirim lagi.",
             "Paket populer bisa jadi <b>Unggulan</b>. Anggota lain menambahkan paket komunitas ke <b>Paketku</b> untuk dimainkan di room mereka.",

@@ -857,7 +857,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
         id: 'pack-creator',
         q: "Comment marche le créateur de packs ?",
         a: [
-          "Avec le statut de membre (dès 13 ans), ouvre <b>Packs</b>, puis le créateur de packs. Un pack doit compter de 30 à 200 entrées pour être joué ou envoyé à la <b>Communauté</b>.",
+          "Avec le statut de membre (dès 13 ans), ouvre <b>Packs</b>, puis le créateur de packs. Un pack doit compter de 5 à 200 entrées pour être joué ou envoyé à la <b>Communauté</b>.",
           "Tes packs se jouent dans les salons privés dont tu es l'hôte, tant que tu es membre.",
           "Envoie-en un à la <b>Communauté</b> et on le vérifie sous 72 heures : une vérification automatique lit d'abord le texte, puis une personne décide. Il affiche <b>En vérification</b>, puis <b>Dans la communauté</b>, ou <b>À modifier</b> avec la raison : corrige-le et renvoie-le.",
           "Les packs populaires peuvent passer <b>À la une</b>. Les autres membres ajoutent des packs de la communauté à <b>Mes packs</b> pour y jouer dans leurs salons.",

@@ -856,7 +856,7 @@ const es: HelpText = {
           id: 'pack-creator',
           q: "¿Cómo funciona el creador de paquetes?",
           a: [
-            "Con membresía (13 años o más), abre <b>Paquetes</b> y luego el creador de paquetes. Un paquete necesita de 30 a 200 entradas para jugarse o enviarse a la <b>Comunidad</b>.",
+            "Con membresía (13 años o más), abre <b>Paquetes</b> y luego el creador de paquetes. Un paquete necesita de 5 a 200 entradas para jugarse o enviarse a la <b>Comunidad</b>.",
             "Tus paquetes se juegan en las salas privadas que organizas mientras seas miembro.",
             "Envía uno a la <b>Comunidad</b> y lo revisamos en 72 horas: primero una revisión automática lee el texto y luego decide una persona. Muestra <b>En revisión</b>, después <b>En la comunidad</b>, o <b>Necesita cambios</b> con el motivo: cámbialo y vuelve a enviarlo.",
             "Los paquetes populares pueden salir como <b>Destacado</b>. Otros miembros añaden paquetes de la comunidad a <b>Mis paquetes</b> para jugarlos en sus salas.",

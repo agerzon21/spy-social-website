@@ -886,7 +886,7 @@ const en: HelpText = {
           id: 'pack-creator',
           q: "How does Pack Creator work?",
           a: [
-            "With a membership (13 or older), open <b>Packs</b>, then <b>Pack Creator</b>. A pack needs 30 to 200 entries to be played or sent to <b>Community</b>.",
+            "With a membership (13 or older), open <b>Packs</b>, then <b>Pack Creator</b>. A pack needs 5 to 200 entries to be played or sent to <b>Community</b>.",
             "Your packs play in private rooms you host while you’re a member.",
             "Send one to <b>Community</b> and we check it within 72 hours: an automatic check reads the text first, then a person decides. It shows <b>In Review</b>, then <b>In Community</b>, or <b>Needs Changes</b> with the reason: change it and send it again.",
             "Popular packs can be <b>Featured</b>. Other members add Community packs to <b>My Packs</b> to play in their own rooms.",

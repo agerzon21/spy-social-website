@@ -856,7 +856,7 @@ const ptBR: HelpText = {
           id: 'pack-creator',
           q: "Como funciona o criador de pacotes?",
           a: [
-            "Sendo membro (a partir de 13 anos), abra <b>Pacotes</b> e depois o criador de pacotes. Um pacote precisa de 30 a 200 itens para ser jogado ou enviado à <b>Comunidade</b>.",
+            "Sendo membro (a partir de 13 anos), abra <b>Pacotes</b> e depois o criador de pacotes. Um pacote precisa de 5 a 200 itens para ser jogado ou enviado à <b>Comunidade</b>.",
             "Seus pacotes valem nas salas privadas que você comanda enquanto for membro.",
             "Envie um para a <b>Comunidade</b> e nós o analisamos em até 72 horas: primeiro uma verificação automática lê o texto, depois uma pessoa decide. Ele mostra <b>Em análise</b>, depois <b>Na comunidade</b>, ou <b>Precisa de ajustes</b> com o motivo: ajuste e envie de novo.",
             "Pacotes populares podem ficar <b>Em destaque</b>. Outros membros adicionam pacotes da comunidade a <b>Meus pacotes</b> para jogar nas próprias salas.",
