@@ -449,7 +449,7 @@ const es: HelpText = {
             ...(o.partyLeaderLapse ? ['Si la membresía del líder termina, el grupo se cierra para todos; el puesto no pasa a nadie. La partida en curso sigue hasta el final y, después, cada uno busca por su cuenta.'] : []),
             ...(o.partyNoMember ? ['Si el líder se va y nadie de los que quedan tiene membresía, el grupo se cierra para todos.'] : []),
             'En las mesas de Jugar en línea y en la Noche de Juegos, un grupo ocupa como mucho media mesa, y todos lo ven: hasta 2 en una mesa de 4, hasta 4 en una mesa de 8.',
-            'En una mesa de 12 de la Noche de Juegos, hasta 6. Los miembros del grupo que buscan partida por su cuenta también cuentan: entre todos, nunca más de media mesa.',
+            'Los miembros del grupo que buscan partida por su cuenta también cuentan: entre todos, nunca más de media mesa.',
             'Para jugar en la misma mesa, busca desde el grupo: <b>Jugar en línea</b> por tu cuenta es una búsqueda individual. Después de una partida de Jugar en línea, <b>Volver a tu grupo</b> te lleva de vuelta a él.',
             'Si dejas una partida antes de tiempo, recibes la pausa habitual de Jugar en línea, y tu grupo no puede buscar mesa hasta que termine. Mientras tienes asiento en una partida, sigues en el grupo aunque tu teléfono se suspenda.',
             'Cualquier grupo puede abrir una sala privada, y un grupo demasiado grande para una mesa juega ahí.',

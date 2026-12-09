@@ -2901,6 +2901,8 @@ export const PURCHASES_ON_DAY = 'December 2, 2026'
 /** anticheat-terms-1203: LIVE.antiCheat1203's day in LEGAL_LAST_UPDATED (the publish day; set by flip-switch --day). */
 export const ANTI_CHEAT_1203_DAY = 'December 6, 2026'
 
+/** site-sweep-1209 (owner's standing legal-text OK; not a material change: no TERMS_PUBLISHED or terms_version): Terms 4's party line drops '6 at a Game Night table of 12' (Game Night tables are 4 seats). Unconditional text; Last Updated never earlier than this day. */
+export const TERMS_PARTY_GN_1209_DAY = 'December 9, 2026'
 export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.purchases ? PURCHASES_ON_DAY : null, sinceLlc(
   LIVE.tournaments
   ? 'December 4, 2026' // tournaments' Terms section: set to the day the site goes up with it on
@@ -3023,7 +3025,7 @@ export const LEGAL_LAST_UPDATED: string = latestOf(LIVE.membershipsOnly && LIVE.
       : LIVE.intelLedger
       ? 'October 30, 2026' // Terms 9: no Intel by hand, the ledger kept whole, the launch reset's Intel (E0, WI): set to the day the site goes up with it on
       : 'October 28, 2026' // Intercepts on (Terms 9; Safety; Game Night rules) and Terms 6's Post Anonymously / Show My Name (20261201680000) and Packs Studio wording; the Community Rules' swearing line (section 5: fine in private packs, censored in Community, 20261201790000), Terms 6's reviewer edits to a Community submission (a mild swear hidden, an entry taken out, the theme changed; told to the creator; 20261201860000); before it, October 27, 2026 (Custom, Community and featured Packs), October 25 (section 5: no votes at Play Online tables), October 24 (QA 110)
-), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null, LIVE.resetDone ? RESET_DONE_DAY : null, LIVE.antiCheat1203 ? ANTI_CHEAT_1203_DAY : null)
+), POLICY_AUDIT_1123_DAY, PRACTICE_INCLUDED_1201_DAY, WORDING_1125_DAY, !LIVE.giftsTradable ? GIFTS_BOUND_DAY : null, COVERAGE_1119_DAY, NP_1119_DAY, LIVE.helpGooglePassStop ? GOOGLE_PASS_STOP_DAY : null, LIVE.drawingMinorPeer1120 || LIVE.modDrawingsAdult1120 ? DRAWINGS_1120_DAY : null, LIVE.guestSaveBeforeBuy && LIVE.purchases ? GUEST_SAVE_BEFORE_BUY_DAY : null, LIVE.gnTiers4_1120 ? GN_TIERS4_1120_DAY : null, LIVE.oddsPublic1120 ? ODDS_PUBLIC_1120_DAY : null, LIVE.autoSuspend1128 ? AUTO_SUSPEND_1128_DAY : null, LIVE.resetDone ? RESET_DONE_DAY : null, LIVE.antiCheat1203 ? ANTI_CHEAT_1203_DAY : null, TERMS_PARTY_GN_1209_DAY)
 
 /**
  * "Last Updated" on the Privacy Policy and Delete Account, which can run ahead of the Terms (PRIVACY_AHEAD): the

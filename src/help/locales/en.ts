@@ -479,7 +479,7 @@ const en: HelpText = {
             ...(o.partyLeaderLapse ? ['If the leader’s membership ends, the party closes for everyone; the lead isn’t passed on. A game you’re in goes on to the end, and after it each of you searches on your own.'] : []),
             ...(o.partyNoMember ? ['If the leader leaves and nobody left has a membership, the party closes for everyone.'] : []),
             'At Play Online tables and Game Nights, a party takes at most half a table, marked for everyone: up to 2 at a table of 4, up to 4 at a table of 8.',
-            'At a 12-seat Game Night table, up to 6. Party mates searching on their own count too: never more than half a table between them.',
+            'Party mates searching on their own count too: never more than half a table between them.',
             'To sit at one table, search from the party: <b>Play Online</b> on your own is a solo search. After a Play Online game, <b>Back to Your Party</b> takes you back to it.',
             'Leaving a game early gets you the usual break from Play Online, and your party can’t search for a table until it ends. While you’re seated in a game, you stay in the party even if your phone goes to sleep.',
             'Any party can start a private room together, and a party too big for a table plays there.',

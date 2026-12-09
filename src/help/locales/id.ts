@@ -449,7 +449,7 @@ const id: HelpText = {
             ...(o.partyLeaderLapse ? ['Jika keanggotaan ketua berakhir, grup dibubarkan untuk semua; peran ketua tidak pindah ke siapa pun. Permainan yang sedang berjalan tetap sampai selesai, lalu masing-masing mencari sendiri.'] : []),
             ...(o.partyNoMember ? ['Jika ketua pergi dan tidak ada yang tersisa yang punya keanggotaan, grup dibubarkan untuk semua.'] : []),
             'Di meja Main online dan Malam Permainan, grup mengisi paling banyak setengah meja, ditandai untuk semua: sampai 2 orang di meja berisi 4, sampai 4 orang di meja berisi 8.',
-            'Di meja 12 kursi Malam Permainan, sampai 6 orang. Anggota grup yang mencari sendiri juga dihitung: bersama-sama tak pernah lebih dari setengah meja.',
+            'Anggota grup yang mencari sendiri juga dihitung: bersama-sama tak pernah lebih dari setengah meja.',
             'Agar duduk di satu meja, cari dari grup: <b>Main online</b> sendirian adalah pencarian sendiri. Setelah permainan Main online, <b>Kembali ke Grup</b> membawamu kembali ke grup.',
             'Keluar dari permainan sebelum selesai memberimu jeda biasa dari Main online, dan grupmu tidak bisa mencari meja sampai jeda itu berakhir. Selama kamu masih punya kursi di permainan, kamu tetap di grup meski ponselmu tertidur.',
             'Grup mana pun bisa membuka room privat bersama, dan grup yang terlalu besar untuk satu meja main di sana.',
