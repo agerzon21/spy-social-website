@@ -150,7 +150,7 @@
       ]
     },
     {
-      "source": "/(join|reset-password|confirm-success|profile)(.*)",
+      "source": "/(join|reset-password|confirm-success|profile|admin)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

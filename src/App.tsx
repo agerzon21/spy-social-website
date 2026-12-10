@@ -61,6 +61,8 @@ const InstagramGiveaway = page(() => import('./pages/InstagramGiveaway'))
 const ThreadsGiveaway = page(() => import('./pages/ThreadsGiveaway'))
 const XGiveaway = page(() => import('./pages/XGiveaway'))
 const DiscordGiveaway = page(() => import('./pages/DiscordGiveaway'))
+// The owner's live stats (ADMIN-STATS-PAGE-1209): unlisted, noindex, not in the nav; owner-only data on the server.
+const Admin = page(() => import('./pages/Admin'))
 
 /**
  * www's pages the build renders to HTML (scripts/prerender.mjs, www-speed-1112), by address, each with its source file
@@ -182,6 +184,7 @@ function App({ helmetContext }: { helmetContext?: object } = {}) {
               {/* The plain reminder page answers /hello until the launch; from the launch flip its file is this app's, which goes home. */}
               <Route path="/hello" element={<Navigate to="/" replace />} />
               <Route path="/delete-account" element={<Layout><DeleteAccount /></Layout>} />
+              <Route path="/admin" element={<Layout><Admin /></Layout>} />
               <Route path="/join/e/:id" element={<Layout><JoinEvent /></Layout>} />
               {/* /join/e/ with no ID (a link cut short): the event page's "link doesn't work", not a room called E (JOIN-E-FIX-1209). */}
               <Route path="/join/e" element={<Layout><JoinEvent /></Layout>} />
