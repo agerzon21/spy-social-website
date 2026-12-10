@@ -472,7 +472,7 @@ const en = {
     title: 'Game Night Rules',
     what: {
       title: 'What Game Night is',
-      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 9 PM and Saturday from 2 to 3 PM, Eastern Time). While it runs, the Home screen shows a Game Night card. Press <b>PLAY NOW</b> on the card to be seated with other Game Night players. Tables start by themselves as players arrive: bigger tables first, and smaller ones if not enough players are waiting. Each night has its own game. <b>PRIZES</b> on the card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
+      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 9 PM and Saturday from 2 to 3 PM, Eastern Time). While it runs, open <b>Compete</b> on Home, then the <b>Game Night</b> tab, and press <b>PLAY NOW</b> to be seated with other Game Night players. Tables of 4 start by themselves as players arrive. Each night has its own game. <b>PRIZES</b> on the night's card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
     },
     who: {
       title: 'Who can take part',
