@@ -3,7 +3,7 @@ import { FaApple } from 'react-icons/fa'
 import { IoDesktopOutline, IoLogoGooglePlaystore } from 'react-icons/io5'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { useEffect } from 'react'
-import { openAppHref, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
+import { openAppHref, openAppOrStore, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
 import { keepCodeChars } from '../lib/roomCode'
 import { currentPlatform } from '../lib/platform'
 import { useClientValue } from '../lib/clientValue'
@@ -101,7 +101,22 @@ const Join = () => {
             )}
 
             {isMobile && (code || token) && (
-              <Button as="a" href={live ? appLink : undefined} size="lg" variant="primary">
+              <Button
+                as="a"
+                href={live ? appLink : undefined}
+                // iPhone and iPad: spysocial://, then the App Store if the page is still here (lib/appLink openAppOrStore,
+                // JOIN-E-FIX-1209), as Android's intent:// falls back to Google Play; the reminder page where that's the fallback.
+                onClick={
+                  live && platform === 'ios'
+                    ? (e: React.MouseEvent) => {
+                        e.preventDefault()
+                        openAppOrStore(appPath, storesHere ? APP_STORE_URL : `${window.location.origin}${REMINDER_PAGE}`)
+                      }
+                    : undefined
+                }
+                size="lg"
+                variant="primary"
+              >
                 {c.openInApp}
               </Button>
             )}
