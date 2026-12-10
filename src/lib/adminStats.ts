@@ -7,11 +7,14 @@
  * IDLE_MS without activity the page signs out.
  *
  * Data: one RPC, public.owner_stats(p_days), SECURITY DEFINER, which raises 42501 'not_owner' unless is_owner().
- * It returns aggregate counts only (no ids, emails or names). Everything here is shaped by that function.
+ * It returns aggregate counts only (no ids, emails or names). Everything here is shaped by that function. Since
+ * ADMIN-REAL-1210 every number comes three ways: real (test / bot / staff / owner accounts left out), all, test = all - real.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 export const IDLE_MS = 30 * 60_000
+/** localStorage key for the "Real players only" / "Include test accounts" switch ('all' = include; anything else = real only). */
+export const SHOW_KEY = 'ss-owner-stats-show'
 export const RANGES = [7, 14, 30] as const
 export type Range = (typeof RANGES)[number]
 
@@ -65,32 +68,51 @@ export type Sources = {
   country: null
 }
 
-export type OwnerStats = {
-  generated_at: string
-  tz: string
-  days: number
-  today: string
+/** One set of numbers: real players only, everyone, or only the test accounts (everyone minus real). */
+export type StatsSet = {
   new_by_day: Record<string, NewDay>
   activity_by_day: ActivityDay[]
   funnel: Funnel | null
   sources: Sources
+}
+
+export type OwnerStats = StatsSet & {
+  generated_at: string
+  tz: string
+  days: number
+  today: string
+  /** 'admin-real-1210' and later: the answer carries real / all / test (ADMIN-REAL-1210). The top-level set = real. */
+  version?: string
+  real?: StatsSet
+  all?: StatsSet
+  test?: StatsSet
   ms: number
+}
+
+/** The sets the page can show. `all` and `test` are null when the server is older than ADMIN-REAL-1210. */
+export type StatsViews = { real: StatsSet; all: StatsSet | null; test: StatsSet | null }
+
+export function statsViews(s: OwnerStats): StatsViews {
+  const real = s.real ?? { new_by_day: s.new_by_day, activity_by_day: s.activity_by_day, funnel: s.funnel, sources: s.sources }
+  return s.all && s.test ? { real, all: s.all, test: s.test } : { real, all: null, test: null }
 }
 
 /** One row of the daily table: the activity of that day plus its new accounts. */
 export type DayRow = ActivityDay & { fresh: NewDay | null; isToday: boolean; isYesterday: boolean }
 
-export function dayRows(s: OwnerStats): DayRow[] {
-  const yesterday = shiftDay(s.today, -1)
+export function dayRows(s: StatsSet, today: string): DayRow[] {
+  const yesterday = shiftDay(today, -1)
   return s.activity_by_day.map((a) => ({
     ...a,
     fresh: s.new_by_day[a.day] ?? null,
-    isToday: a.day === s.today,
+    isToday: a.day === today,
     isYesterday: a.day === yesterday,
   }))
 }
 
-export function totals(s: OwnerStats) {
+export type Totals = ReturnType<typeof totals>
+
+export function totals(s: StatsSet, today: string) {
   const t = { new_total: 0, new_saved: 0, new_guest: 0, ios: 0, android: 0, web: 0, unknown: 0, d1_back: 0, d1_base: 0 }
   for (const [day, d] of Object.entries(s.new_by_day)) {
     t.new_total += d.new_total
@@ -100,7 +122,7 @@ export function totals(s: OwnerStats) {
     t.android += d.android
     t.web += d.web
     t.unknown += d.unknown
-    if (day < s.today && d.d1_back != null) {
+    if (day < today && d.d1_back != null) {
       t.d1_back += d.d1_back
       t.d1_base += d.new_total
     }

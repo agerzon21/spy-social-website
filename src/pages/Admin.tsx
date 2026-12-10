@@ -1,7 +1,9 @@
 /**
  * /admin: the owner's live stats (ADMIN-STATS-PAGE-1209). Unlisted: not in the nav or the sitemap, noindex here and
  * in vercel.json. The owner signs in with his normal SpySocial account; the numbers come from one owner-only RPC
- * (public.owner_stats), counts only. Test, bot and staff accounts are left out on the server. English only.
+ * (public.owner_stats), counts only. English only.
+ * ADMIN-REAL-1210: the server sends every number as real / all / test. "Real players only" (the default, remembered in
+ * localStorage) shows real; "Include test accounts" shows all, with each number split into real + test.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -11,6 +13,7 @@ import ui from '../components/ui/ui.module.css'
 import {
   IDLE_MS,
   RANGES,
+  SHOW_KEY,
   adminClient,
   dayLabel,
   dayRows,
@@ -18,9 +21,12 @@ import {
   langName,
   loadStats,
   pct,
+  statsViews,
   totals,
+  type Funnel as FunnelData,
   type OwnerStats,
   type Range,
+  type StatsSet,
 } from '../lib/adminStats'
 import s from './Admin.module.css'
 
@@ -34,6 +40,17 @@ const LOSS_WORDS: Record<string, string> = {
 }
 
 const fmt = (n: number) => n.toLocaleString('en-US')
+
+/** What the page shows: `cur` is the set on screen (real, or all when test accounts are included). */
+type View = { cur: StatsSet; real: StatsSet; test: StatsSet | null; mixed: boolean; today: string }
+
+/** The real + test split under a number, shown only while test accounts are included. */
+const Split = ({ v, r, t }: { v: View; r: number | undefined; t: number | undefined }) =>
+  v.mixed ? (
+    <span className={s.split}>
+      real {fmt(r ?? 0)} + <span className={s.testPart}>test {fmt(t ?? 0)}</span>
+    </span>
+  ) : null
 
 const SignIn = ({ onDone }: { onDone: () => void }) => {
   const [email, setEmail] = useState(() => {
@@ -101,8 +118,11 @@ const SignIn = ({ onDone }: { onDone: () => void }) => {
   )
 }
 
-const Funnel = ({ stats }: { stats: OwnerStats }) => {
-  const f = stats.funnel
+const Funnel = ({ v }: { v: View }) => {
+  const f = v.cur.funnel
+  const fr = v.real.funnel
+  const ft = v.test?.funnel ?? null
+  const part = (set: FunnelData | null, k: keyof FunnelData) => (set ? Number(set[k]) : 0)
   if (!f || f.opened === 0) return <p className={s.muted}>No new accounts in these days yet.</p>
   const { steps, worst } = funnelSteps(f)
   return (
@@ -128,6 +148,7 @@ const Funnel = ({ stats }: { stats: OwnerStats }) => {
                 <span>{st.label}</span>
                 <span className={s.stepNum}>
                   {fmt(st.n)} <span className={s.small}>{pct(st.n, f.opened)}</span>
+                  <Split v={v} r={part(fr, st.key)} t={part(ft, st.key)} />
                 </span>
               </div>
               <div className={s.bar} aria-hidden="true">
@@ -141,6 +162,7 @@ const Funnel = ({ stats }: { stats: OwnerStats }) => {
             <span>Came back the next day</span>
             <span className={s.stepNum}>
               {fmt(f.came_back_d1)} <span className={s.small}>{pct(f.came_back_d1, f.opened)}</span>
+              <Split v={v} r={part(fr, 'came_back_d1')} t={part(ft, 'came_back_d1')} />
             </span>
           </div>
           <div className={`${s.bar} ${s.barQuiet}`} aria-hidden="true">
@@ -160,8 +182,10 @@ const Funnel = ({ stats }: { stats: OwnerStats }) => {
   )
 }
 
-const Daily = ({ stats }: { stats: OwnerStats }) => {
-  const rows = dayRows(stats)
+const Daily = ({ v }: { v: View }) => {
+  const rows = dayRows(v.cur, v.today)
+  const realBy = new Map(dayRows(v.real, v.today).map((r) => [r.day, r]))
+  const testBy = new Map((v.test ? dayRows(v.test, v.today) : []).map((r) => [r.day, r]))
   return (
     <div className={s.tableScroll} tabIndex={0} role="region" aria-label="Daily numbers">
       <table className={s.table}>
@@ -201,6 +225,8 @@ const Daily = ({ stats }: { stats: OwnerStats }) => {
         <tbody>
           {rows.map((r) => {
             const n = r.fresh
+            const re = realBy.get(r.day)
+            const te = testBy.get(r.day)
             return (
               <tr key={r.day}>
                 <th scope="row">
@@ -212,24 +238,35 @@ const Daily = ({ stats }: { stats: OwnerStats }) => {
                   <span>
                     {fmt(n?.new_saved ?? 0)} · {fmt(n?.new_guest ?? 0)}
                   </span>
+                  <Split v={v} r={re?.fresh?.new_total} t={te?.fresh?.new_total} />
                 </td>
                 <td>
                   <span className={s.plain}>
                     {fmt(n?.ios ?? 0)} · {fmt(n?.android ?? 0)} · {fmt(n?.web ?? 0)}
                   </span>
                   {n?.unknown ? <span>{fmt(n.unknown)} unknown</span> : null}
+                  {v.mixed ? (
+                    <span className={s.split}>
+                      <span className={s.testPart}>
+                        test {fmt(te?.fresh?.ios ?? 0)} · {fmt(te?.fresh?.android ?? 0)} · {fmt(te?.fresh?.web ?? 0)}
+                      </span>
+                    </span>
+                  ) : null}
                 </td>
                 <td>
                   <b>{fmt(r.active)}</b>
+                  <Split v={v} r={re?.active} t={te?.active} />
                 </td>
                 <td>
                   <b>{fmt(r.played)}</b>
+                  <Split v={v} r={re?.played} t={te?.played} />
                 </td>
                 <td>
                   <b>{fmt(r.games)}</b>
                   <span>
                     {fmt(r.games_talk)} · {fmt(r.games_sketch)}
                   </span>
+                  <Split v={v} r={re?.games} t={te?.games} />
                 </td>
                 <td>
                   {n && n.d1_back != null && !r.isToday ? (
@@ -239,6 +276,7 @@ const Daily = ({ stats }: { stats: OwnerStats }) => {
                         {fmt(n.d1_back)} of {fmt(n.new_total)}
                         {r.isYesterday ? ', so far' : ''}
                       </span>
+                      <Split v={v} r={re?.fresh?.d1_back ?? 0} t={te?.fresh?.d1_back ?? 0} />
                     </>
                   ) : (
                     <span>–</span>
@@ -248,6 +286,13 @@ const Daily = ({ stats }: { stats: OwnerStats }) => {
                   <span className={s.plain}>
                     {fmt(r.member_views)} · {fmt(r.member_taps)} · <b>{fmt(r.purchases)}</b>
                   </span>
+                  {v.mixed ? (
+                    <span className={s.split}>
+                      <span className={s.testPart}>
+                        test {fmt(te?.member_views ?? 0)} · {fmt(te?.member_taps ?? 0)} · {fmt(te?.purchases ?? 0)}
+                      </span>
+                    </span>
+                  ) : null}
                 </td>
               </tr>
             )
@@ -258,7 +303,9 @@ const Daily = ({ stats }: { stats: OwnerStats }) => {
   )
 }
 
-const Bars = ({ items, of }: { items: { label: string; n: number }[]; of: number }) => (
+type BarItem = { label: string; n: number; r?: number; t?: number }
+
+const Bars = ({ items, of, v }: { items: BarItem[]; of: number; v: View }) => (
   <ul className={s.bars}>
     {items.map((it) => (
       <li key={it.label}>
@@ -266,6 +313,7 @@ const Bars = ({ items, of }: { items: { label: string; n: number }[]; of: number
           <span>{it.label}</span>
           <span className={s.stepNum}>
             {fmt(it.n)} <span className={s.small}>{pct(it.n, of)}</span>
+            <Split v={v} r={it.r} t={it.t} />
           </span>
         </div>
         <div className={`${s.bar} ${s.barThin}`} aria-hidden="true">
@@ -276,57 +324,77 @@ const Bars = ({ items, of }: { items: { label: string; n: number }[]; of: number
   </ul>
 )
 
-const SourcesView = ({ stats }: { stats: OwnerStats }) => {
-  const t = totals(stats)
-  const src = stats.sources
+const SourcesView = ({ v }: { v: View }) => {
+  const t = totals(v.cur, v.today)
+  const tr = totals(v.real, v.today)
+  const tt = v.test ? totals(v.test, v.today) : null
+  const src = v.cur.sources
+  const srcR = v.real.sources
+  const srcT = v.test?.sources ?? null
   const langTotal = src.languages.reduce((n, l) => n + l.n, 0)
   const top = src.languages.slice(0, 6)
-  const rest = src.languages.slice(6).reduce((n, l) => n + l.n, 0)
-  const friends = Object.entries(src.friend_adds ?? {}).reduce((n, [, v]) => n + v, 0)
+  const topCodes = new Set(top.map((l) => l.lang))
+  const langOf = (set: typeof src | null, code: string) => set?.languages.find((l) => l.lang === code)?.n ?? 0
+  const restOf = (set: typeof src | null) => (set?.languages ?? []).filter((l) => !topCodes.has(l.lang)).reduce((n, l) => n + l.n, 0)
+  const rest = restOf(src)
+  const friendsOf = (set: typeof src | null) => Object.values(set?.friend_adds ?? {}).reduce((n, x) => n + x, 0)
+  const friends = friendsOf(src)
+  type Fact = 'invite_shares' | 'joins_by_code' | 'joins_from_list' | 'creator_invites_claimed' | 'saved_email' | 'saved_google' | 'saved_apple'
+  const fact = (label: string, k: Fact) => [
+    <dt key={`${k}-t`}>{label}</dt>,
+    <dd key={`${k}-d`}>
+      {fmt(src[k])}
+      <Split v={v} r={srcR[k]} t={srcT?.[k]} />
+    </dd>,
+  ]
   return (
     <div className={s.cards}>
       <section className={s.card}>
         <h3 className={s.cardTitle}>Platform of new accounts</h3>
         <Bars
+          v={v}
           of={t.new_total}
           items={[
-            { label: 'Web (play.spysocial.app)', n: t.web },
-            { label: 'Android', n: t.android },
-            { label: 'iPhone', n: t.ios },
-            ...(t.unknown ? [{ label: 'Unknown', n: t.unknown }] : []),
+            { label: 'Web (play.spysocial.app)', n: t.web, r: tr.web, t: tt?.web },
+            { label: 'Android', n: t.android, r: tr.android, t: tt?.android },
+            { label: 'iPhone', n: t.ios, r: tr.ios, t: tt?.ios },
+            ...(t.unknown ? [{ label: 'Unknown', n: t.unknown, r: tr.unknown, t: tt?.unknown }] : []),
           ]}
         />
       </section>
       <section className={s.card}>
         <h3 className={s.cardTitle}>App language of new accounts</h3>
-        <Bars of={langTotal} items={[...top.map((l) => ({ label: langName(l.lang), n: l.n })), ...(rest ? [{ label: 'Other', n: rest }] : [])]} />
+        <Bars
+          v={v}
+          of={langTotal}
+          items={[
+            ...top.map((l) => ({ label: langName(l.lang), n: l.n, r: langOf(srcR, l.lang), t: langOf(srcT, l.lang) })),
+            ...(rest ? [{ label: 'Other', n: rest, r: restOf(srcR), t: restOf(srcT) }] : []),
+          ]}
+        />
         <p className={s.small}>The closest thing we have to country: the app does not record where people are.</p>
       </section>
       <section className={s.card}>
         <h3 className={s.cardTitle}>Invites and friends</h3>
         <dl className={s.facts}>
-          <dt>Invite links shared</dt>
-          <dd>{fmt(src.invite_shares)}</dd>
-          <dt>Joined a room by its code</dt>
-          <dd>{fmt(src.joins_by_code)}</dd>
-          <dt>Joined from the room list</dt>
-          <dd>{fmt(src.joins_from_list)}</dd>
+          {fact('Invite links shared', 'invite_shares')}
+          {fact('Joined a room by its code', 'joins_by_code')}
+          {fact('Joined from the room list', 'joins_from_list')}
           <dt>Friends added</dt>
-          <dd>{fmt(friends)}</dd>
-          <dt>Creator invites claimed</dt>
-          <dd>{fmt(src.creator_invites_claimed)}</dd>
+          <dd>
+            {fmt(friends)}
+            <Split v={v} r={friendsOf(srcR)} t={friendsOf(srcT)} />
+          </dd>
+          {fact('Creator invites claimed', 'creator_invites_claimed')}
         </dl>
         <p className={s.small}>Opening an invite link (/join/&lt;code&gt;) is not recorded yet; a code typed or opened in the app counts as “by its code”.</p>
       </section>
       <section className={s.card}>
         <h3 className={s.cardTitle}>How accounts were saved</h3>
         <dl className={s.facts}>
-          <dt>Email</dt>
-          <dd>{fmt(src.saved_email)}</dd>
-          <dt>Google</dt>
-          <dd>{fmt(src.saved_google)}</dd>
-          <dt>Apple</dt>
-          <dd>{fmt(src.saved_apple)}</dd>
+          {fact('Email', 'saved_email')}
+          {fact('Google', 'saved_google')}
+          {fact('Apple', 'saved_apple')}
         </dl>
         <p className={s.small}>Country and ad/store source: App Store Connect and Play Console have them for store installs; the web has none.</p>
       </section>
@@ -337,6 +405,22 @@ const SourcesView = ({ stats }: { stats: OwnerStats }) => {
 const Admin = () => {
   const [signedIn, setSignedIn] = useState<boolean | null>(MOCK ? true : null)
   const [range, setRange] = useState<Range>(7)
+  // Default: real players only. "Include test accounts" is remembered on this device.
+  const [includeTest, setIncludeTest] = useState(() => {
+    try {
+      return localStorage.getItem(SHOW_KEY) === 'all'
+    } catch {
+      return false
+    }
+  })
+  const pickShow = (all: boolean) => {
+    setIncludeTest(all)
+    try {
+      localStorage.setItem(SHOW_KEY, all ? 'all' : 'real')
+    } catch {
+      /* private mode: the choice lasts for this visit */
+    }
+  }
   const [stats, setStats] = useState<OwnerStats | null>(null)
   const [state, setState] = useState<'idle' | 'loading' | 'not_owner' | 'error'>('idle')
   const [detail, setDetail] = useState('')
@@ -395,8 +479,22 @@ const Admin = () => {
     if (signedIn) load(range)
   }, [signedIn, range, load])
 
-  const t = stats ? totals(stats) : null
-  const fn = stats?.funnel ? funnelSteps(stats.funnel) : null
+  const views = stats ? statsViews(stats) : null
+  const canSplit = !!views?.all
+  const view: View | null =
+    stats && views
+      ? {
+          cur: includeTest && views.all ? views.all : views.real,
+          real: views.real,
+          test: views.test,
+          mixed: includeTest && !!views.all,
+          today: stats.today,
+        }
+      : null
+  const t = view ? totals(view.cur, view.today) : null
+  const tr = view ? totals(view.real, view.today) : null
+  const tt = view?.test ? totals(view.test, view.today) : null
+  const fn = view?.cur.funnel ? funnelSteps(view.cur.funnel) : null
 
   return (
     <div className={s.page}>
@@ -412,6 +510,21 @@ const Admin = () => {
           </DisplayHeading>
           {signedIn ? (
             <div className={s.controls}>
+              <div className={s.ranges} role="group" aria-label="Which accounts">
+                <button type="button" className={s.range} aria-pressed={!includeTest} onClick={() => pickShow(false)}>
+                  Real players only
+                </button>
+                <button
+                  type="button"
+                  className={`${s.range} ${s.rangeTest}`}
+                  aria-pressed={includeTest}
+                  onClick={() => pickShow(true)}
+                  disabled={!!stats && !canSplit}
+                  title={stats && !canSplit ? 'Needs the server update (ADMIN-REAL-1210)' : undefined}
+                >
+                  Include test accounts
+                </button>
+              </div>
               <div className={s.ranges} role="group" aria-label="Days">
                 {RANGES.map((r) => (
                   <button key={r} type="button" className={s.range} aria-pressed={range === r} onClick={() => setRange(r)}>
@@ -438,17 +551,49 @@ const Admin = () => {
         ) : null}
         {state === 'error' ? <p className={s.callout}>Couldn’t load the numbers. {detail}</p> : null}
 
-        {signedIn && stats && t ? (
+        {signedIn && stats && view && t && tr ? (
           <>
+            {view.mixed && tt ? (
+              <p className={s.testNote} role="status">
+                <strong>Test accounts included.</strong> Every number below is real players + <span className={s.testPart}>test accounts</span> (our
+                QA guests, the test fleet, bots, staff and owner accounts). In these {stats.days} days that adds {fmt(tt.new_total)} test sign-ups and{' '}
+                {fmt(tt.games)} games with no real player.
+              </p>
+            ) : null}
             <p className={s.tldr}>
-              <strong>Last {stats.days} days:</strong> {fmt(t.new_total)} new accounts ({fmt(t.new_saved)} saved, {fmt(t.new_guest)} guests),{' '}
-              {pct(t.d1_back, t.d1_base)} came back the next day, {fmt(t.games)} games, {fmt(t.purchases)}{' '}
-              {t.purchases === 1 ? 'purchase' : 'purchases'}.
+              <strong>
+                Last {stats.days} days, {view.mixed ? 'everyone' : 'real players only'}:
+              </strong>{' '}
+              {fmt(t.new_total)} new accounts{' '}
+              {view.mixed && tt ? (
+                <>
+                  (real {fmt(tr.new_total)} + <span className={s.testPart}>test {fmt(tt.new_total)}</span>; {fmt(t.new_saved)} saved, {fmt(t.new_guest)}{' '}
+                  guests)
+                </>
+              ) : (
+                <>
+                  ({fmt(t.new_saved)} saved, {fmt(t.new_guest)} guests)
+                </>
+              )}
+              , {pct(t.d1_back, t.d1_base)} came back the next day, {fmt(t.games)} games
+              {view.mixed && tt ? (
+                <>
+                  {' '}
+                  (real {fmt(tr.games)} + <span className={s.testPart}>test {fmt(tt.games)}</span>)
+                </>
+              ) : null}
+              , {fmt(t.purchases)} {t.purchases === 1 ? 'purchase' : 'purchases'}.
               {fn?.worst && fn.worst.lost > 0 ? (
                 <>
                   {' '}
                   Biggest drop: {pct(fn.worst.lost, fn.worst.from.n)} of people who {LOSS_WORDS[fn.worst.to.key]}.
                 </>
+              ) : null}
+              {!view.mixed && tt ? (
+                <span className={s.hiddenLine}>
+                  Test accounts hidden: {fmt(tt.new_total)} sign-ups and {fmt(tt.games)} games with no real player. Tap “Include test accounts” to see
+                  them.
+                </span>
               ) : null}
             </p>
 
@@ -456,25 +601,30 @@ const Admin = () => {
               <h2 id="adm-funnel" className={s.h2}>
                 Where people stop
               </h2>
-              <Funnel stats={stats} />
+              <Funnel v={view} />
             </section>
 
             <section className={s.section} aria-labelledby="adm-daily">
               <h2 id="adm-daily" className={s.h2}>
                 Day by day
               </h2>
-              <Daily stats={stats} />
+              <Daily v={view} />
             </section>
 
             <section className={s.section} aria-labelledby="adm-src">
               <h2 id="adm-src" className={s.h2}>
                 Where people come from
               </h2>
-              <SourcesView stats={stats} />
+              <SourcesView v={view} />
             </section>
 
             <p className={s.small}>
-              Test, bot and staff accounts are left out. Days are New York time. “Active” = anyone who used the app that day; “Played” = took a
+              {view.mixed
+                ? 'Test accounts are included and shown as “test” in each number. '
+                : canSplit && tt
+                  ? `Real players only: test, bot, staff and owner accounts are left out (${fmt(tt.new_total)} test sign-ups in these days are hidden). `
+                  : 'Test, bot and staff accounts are left out. '}
+              QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time. “Active” = anyone who used the app that day; “Played” = took a
               seat in a game. Read in {stats.ms} ms{MOCK ? ' (made-up numbers)' : ''}.
             </p>
           </>
