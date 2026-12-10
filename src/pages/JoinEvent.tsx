@@ -167,8 +167,9 @@ const JoinEvent = () => {
                 </Text>
               ) : null}
               <Text color="ss.muted" fontSize="sm">
-                {/* One pool (LIVE.onePool): a game night has no language, every player sees it in their own. */}
-                {[event.game_type, event.format === 'tables' ? null : event.game_mode, LIVE.onePool ? null : event.room_language.toUpperCase(), event.host_name ? t.hostedBy(event.host_name) : null]
+                {/* One pool (LIVE.onePool): a game night has no language, every player sees it in their own. A Game Night
+                    (format 'tables') never names one either: "Spy Talk", not "Spy Talk · EN" (OWNER WORD en label off, Dec 9). */}
+                {[event.game_type, event.format === 'tables' ? null : event.game_mode, LIVE.onePool || event.format === 'tables' ? null : event.room_language.toUpperCase(), event.host_name ? t.hostedBy(event.host_name) : null]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>
