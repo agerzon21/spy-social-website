@@ -882,7 +882,7 @@ const zhHans: Strings = {
     yourTime: '你的时间',
     hostTime: (who: string, when: string) => `${who}的时间：${when}`,
     theHost: '主持人',
-    inNewYork: '（纽约）',
+    inNewYork: '（纽\u2060约）',
     hostedBy: (name: string) => `主持人：${name}`,
   },
 

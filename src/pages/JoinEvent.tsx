@@ -13,7 +13,8 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { useLang, useT } from '../i18n'
 
 
-type I18n = Partial<Record<'en' | 'es' | 'ru', string>>
+/** The event's words by language: en, es, ru, ... and zh-Hans / pt-BR as the site names them. */
+type I18n = Partial<Record<string, string>>
 
 type EventInfo = {
   link_id: string
@@ -38,8 +39,9 @@ type EventInfo = {
 // when in the viewer's own time (and the host's time when it differs), and a
 // way into the app. Reads get_event with the public key; no room codes are
 // returned to signed-out readers.
+// The site's own code first (zh-Hans, pt-BR), then its base language, then English (JOIN-E-FIX-1209: zh and pt got English).
 const pick = (t: I18n | null | undefined, lang: string) =>
-  (t && (t[lang as keyof I18n] || t.en || t.es || t.ru)) || ''
+  (t && (t[lang] || t[lang.slice(0, 2)] || t.en || t.es || t.ru)) || ''
 
 const JoinEvent = () => {
   const { id = '' } = useParams<{ id: string }>()
@@ -47,9 +49,8 @@ const JoinEvent = () => {
   const [event, setEvent] = useState<EventInfo | null>(null)
   const [status, setStatus] = useState<'loading' | 'ok' | 'missing' | 'error'>('loading')
   const appPath = `join/e/${encodeURIComponent(linkId)}`
-  // The event's own words come in English, Spanish and Russian: the site's language when it's one of them.
-  const { lang: siteLang, language } = useLang()
-  const lang = siteLang.slice(0, 2)
+  // The event's own words in the site's language when the event has it (lib pick: exact code, base language, English).
+  const { lang, language } = useLang()
   const strings = useT()
   const t = strings.joinEvent
   const c = strings.common
