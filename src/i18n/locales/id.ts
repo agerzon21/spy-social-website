@@ -905,6 +905,7 @@ const id: Strings = {
     yourTime: 'Waktumu',
     hostTime: (who: string, when: string) => `Waktu ${who}: ${when}`,
     theHost: 'host',
+    inNewYork: '(New York)',
     hostedBy: (name: string) => `dipandu ${name}`,
   },
 

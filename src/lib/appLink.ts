@@ -60,3 +60,29 @@ export function tryAppOnce(path: string): void {
   }
   window.location.href = `${SCHEME}://${path}`
 }
+
+/**
+ * Open in SpySocial on iPhone and iPad, with the App Store when the app isn't there (JOIN-E-FIX-1209): iOS has no
+ * intent:// fallback, and a spysocial:// address without the app only makes Safari say the address is invalid. So the
+ * tap tries the app, and if this page is still on screen after `waitMs` (the app would have taken it over), it goes to
+ * `storeUrl`. The page leaving (the app opened: hidden, pagehide) cancels the store; so does a timer that fires late
+ * (iOS pauses a page's timers while another app is in front).
+ */
+export function openAppOrStore(path: string, storeUrl: string, waitMs = 1800): void {
+  const started = Date.now()
+  let left = false
+  const leave = () => {
+    if (document.visibilityState === 'hidden') left = true
+  }
+  const gone = () => {
+    left = true
+  }
+  document.addEventListener('visibilitychange', leave)
+  window.addEventListener('pagehide', gone)
+  window.setTimeout(() => {
+    document.removeEventListener('visibilitychange', leave)
+    window.removeEventListener('pagehide', gone)
+    if (!left && document.visibilityState === 'visible' && Date.now() - started < waitMs + 1500) window.location.href = storeUrl
+  }, waitMs)
+  window.location.href = `${SCHEME}://${path}`
+}

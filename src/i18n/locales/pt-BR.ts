@@ -905,6 +905,7 @@ const ptBR: Strings = {
     yourTime: 'Seu horário',
     hostTime: (who: string, when: string) => `Horário de ${who}: ${when}`,
     theHost: 'quem organiza',
+    inNewYork: '(Nova York)',
     hostedBy: (name: string) => `organizado por ${name}`,
   },
 

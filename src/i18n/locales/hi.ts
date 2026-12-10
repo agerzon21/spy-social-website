@@ -907,6 +907,7 @@ const hi: Strings = {
     yourTime: 'आपका समय',
     hostTime: (who: string, when: string) => `समय (${who}): ${when}`,
     theHost: 'होस्ट',
+    inNewYork: '(न्यूयॉर्क)',
     hostedBy: (name: string) => `होस्ट: ${name}`,
   },
 

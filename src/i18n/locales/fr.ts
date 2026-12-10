@@ -910,6 +910,7 @@ const fr: Strings = {
       return `Heure ${/^[aeiouyàâäéèêëîïôöùûüh]/i.test(w) ? "d'" : 'de '}${w}\u00A0: ${when}`
     },
     theHost: "L'hôte",
+    inNewYork: '(New York)',
     hostedBy: (name: string) => `organisé par ${name}`,
   },
 

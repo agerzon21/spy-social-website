@@ -907,6 +907,7 @@ const bn: Strings = {
     yourTime: 'আপনার সময়',
     hostTime: (who: string, when: string) => `${who} যেখানে আছেন, সেখানকার সময়: ${when}`,
     theHost: 'হোস্ট',
+    inNewYork: '(নিউ ইয়র্ক)',
     hostedBy: (name: string) => `হোস্ট: ${name}`,
   },
 

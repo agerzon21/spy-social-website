@@ -906,6 +906,7 @@ const ru: Strings = {
     yourTime: 'Ваше время',
     hostTime: (who: string, when: string) => `${who}, местное время: ${when}`,
     theHost: 'Ведущий',
+    inNewYork: 'по\u00a0Нью-\u2060Йорку',
     hostedBy: (name: string) => `ведущий: ${name}`,
   },
 

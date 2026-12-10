@@ -1006,6 +1006,8 @@ const en = {
     /** `who` is the host's name, or `theHost` when there's none. */
     hostTime: (who: string, when: string) => `${who}'s time: ${when}`,
     theHost: 'The host',
+    /** After the host's time when the night is on New York time (America/New_York): JOIN-E-FIX-1209. */
+    inNewYork: '(New York)',
     hostedBy: (name: string) => `hosted by ${name}`,
   },
 

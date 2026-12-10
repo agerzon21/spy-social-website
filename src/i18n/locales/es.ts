@@ -902,6 +902,7 @@ const es: Strings = {
     yourTime: 'Tu hora',
     hostTime: (who: string, when: string) => `Hora ${who.startsWith('el ') ? `del ${who.slice(3)}` : `de ${who}`}: ${when}`,
     theHost: 'el anfitrión',
+    inNewYork: '(Nueva York)',
     hostedBy: (name: string) => `organizado por ${name}`,
   },
 

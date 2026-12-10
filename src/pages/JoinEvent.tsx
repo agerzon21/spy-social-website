@@ -7,7 +7,7 @@ import { LIVE, STORES_OPEN } from '../lib/legalRelease'
 import { REMINDER_PAGE } from '../lib/launchDay'
 import { LaunchLine } from '../components/ui/LaunchReminder'
 import { supabase } from '../lib/supabase'
-import { openAppHref, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
+import { openAppHref, openAppOrStore, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
 import { currentPlatform } from '../lib/platform'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { useLang, useT } from '../i18n'
@@ -95,7 +95,10 @@ const JoinEvent = () => {
     ? `${fmt(event.starts_at, { weekday: 'long', month: 'long', day: 'numeric' })} · ${fmt(event.starts_at, { hour: 'numeric', minute: '2-digit' })} – ${fmt(event.ends_at, { hour: 'numeric', minute: '2-digit' })}`
     : ''
   const hostWhen = event
-    ? `${fmt(event.starts_at, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }, event.author_tz)} (${event.author_tz.split('/').pop()?.replace(/_/g, ' ')})`
+    ? `${fmt(event.starts_at, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }, event.author_tz)} ${
+        // New York in the page's language (RU «по Нью-Йорку», JOIN-E-FIX-1209); another zone keeps its city's own name.
+        event.author_tz === 'America/New_York' ? t.inNewYork : `(${event.author_tz.split('/').pop()?.replace(/_/g, ' ')})`
+      }`
     : ''
   const differs =
     event &&
@@ -113,9 +116,10 @@ const JoinEvent = () => {
     : null
 
   return (
-    <Box flex="1" pt={{ base: 10, md: 16 }} pb={{ base: 16, md: 24 }} bgImage="radial-gradient(70% 320px at 50% 0, var(--ss-glow), transparent 70%)">
+    <Box flex="1" pt={{ base: 3, md: 16 }} pb={{ base: 16, md: 24 }} bgImage="radial-gradient(70% 320px at 50% 0, var(--ss-glow), transparent 70%)">
       <Container maxW="560px" px={{ base: 4, md: 6 }}>
-        <VStack spacing={8} align="stretch">
+        {/* Phones: tighter spacing, so Download / Get it shows on the first screen (iPhone 13, 360x800 Android; RU's longer words). */}
+        <VStack spacing={{ base: 3, md: 8 }} align="stretch">
           <VStack spacing={2} textAlign="center">
             <Text textStyle="label">
               {t.label}
@@ -137,7 +141,7 @@ const JoinEvent = () => {
           </VStack>
 
           {status === 'ok' && event ? (
-            <VStack spacing={4} py={7} px={6} bg="ss.surface" borderRadius="var(--ss-radius-card)" border="var(--ss-card-border) solid" borderColor="ss.lineStrong" boxShadow="var(--ss-shadow-card)" align="stretch">
+            <VStack spacing={{ base: 2, md: 4 }} py={{ base: 4, md: 7 }} px={{ base: 4, md: 6 }} bg="ss.surface" borderRadius="var(--ss-radius-card)" border="var(--ss-card-border) solid" borderColor="ss.lineStrong" boxShadow="var(--ss-shadow-card)" align="stretch">
               <HStack justify="space-between" align="center">
                 {stateBadge ? <Badge colorScheme={stateBadge.scheme}>{stateBadge.label}</Badge> : null}
                 {event.state === 'live' && event.room ? (
@@ -158,7 +162,9 @@ const JoinEvent = () => {
               {event.state === 'cancelled' && event.cancel_reason ? (
                 <Text color="ss.text">“{pick(event.cancel_reason, lang)}”</Text>
               ) : pick(event.description, lang) ? (
-                <Text color="ss.text">{pick(event.description, lang)}</Text>
+                <Text color="ss.text" lineHeight={{ base: 1.5, md: 1.6 }}>
+                  {pick(event.description, lang)}
+                </Text>
               ) : null}
               <Text color="ss.muted" fontSize="sm">
                 {/* One pool (LIVE.onePool): a game night has no language, every player sees it in their own. */}
@@ -170,14 +176,29 @@ const JoinEvent = () => {
           ) : null}
 
           {status === 'ok' && event && (event.state === 'scheduled' || event.state === 'live') ? (
-            <Text color="ss.body" fontSize="16px" lineHeight="1.5" textAlign="center">
+            <Text color="ss.body" fontSize={{ base: '15px', md: '16px' }} lineHeight={{ base: 1.45, md: 1.5 }} textAlign="center">
               {t.inApp}
             </Text>
           ) : null}
 
-          <VStack spacing={4} align="stretch">
+          <VStack spacing={{ base: 3, md: 4 }} align="stretch">
             {isMobile && linkId ? (
-              <Button as="a" href={appLink} size="lg" variant="primary">
+              <Button
+                as="a"
+                href={appLink}
+                // iPhone and iPad: spysocial://, then the App Store if the page is still here (lib/appLink openAppOrStore), as
+                // Android's intent:// falls back to Google Play. Before the stores open, the reminder page instead.
+                onClick={
+                  platform === 'ios'
+                    ? (e: React.MouseEvent) => {
+                        e.preventDefault()
+                        openAppOrStore(appPath, STORES_OPEN ? APP_STORE_URL : `${window.location.origin}${REMINDER_PAGE}`)
+                      }
+                    : undefined
+                }
+                size="lg"
+                variant="primary"
+              >
                 {c.openInApp}
               </Button>
             ) : null}

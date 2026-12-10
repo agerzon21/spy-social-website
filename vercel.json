@@ -435,6 +435,10 @@
       "source": "/join/e/:id",
       "destination": "/join/e/index.html"
     },
+    {
+      "source": "/join/e{/}?",
+      "destination": "/join/e/index.html"
+    },
     { "source": "/join/:code", "has": [{ "type": "query", "key": "lang", "value": "(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:-Hans|-BR)?" }], "destination": "/_pre/join-code/:lang.html" },
     { "source": "/join/:code", "missing": [{ "type": "query", "key": "lang" }], "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:[-_;,].*)?$" }], "destination": "/_pre/join-code/:lang.html" },
     { "source": "/join/:code", "destination": "/_pre/join-code/en.html" },

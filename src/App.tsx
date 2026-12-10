@@ -183,6 +183,8 @@ function App({ helmetContext }: { helmetContext?: object } = {}) {
               <Route path="/hello" element={<Navigate to="/" replace />} />
               <Route path="/delete-account" element={<Layout><DeleteAccount /></Layout>} />
               <Route path="/join/e/:id" element={<Layout><JoinEvent /></Layout>} />
+              {/* /join/e/ with no ID (a link cut short): the event page's "link doesn't work", not a room called E (JOIN-E-FIX-1209). */}
+              <Route path="/join/e" element={<Layout><JoinEvent /></Layout>} />
               <Route path="/join/f/:token" element={<Layout><Join /></Layout>} />
               <Route path="/join/:code" element={<Layout><Join /></Layout>} />
               <Route path="/join" element={<Layout><Join /></Layout>} />

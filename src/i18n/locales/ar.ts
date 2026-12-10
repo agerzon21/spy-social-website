@@ -907,6 +907,7 @@ const ar: Strings = {
     yourTime: 'بتوقيتك',
     hostTime: (who: string, when: string) => `بتوقيت ${who}: ${when}`,
     theHost: 'المضيف',
+    inNewYork: '(نيويورك)',
     hostedBy: (name: string) => `باستضافة ${name}`,
   },
 
