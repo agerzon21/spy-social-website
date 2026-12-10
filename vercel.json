@@ -159,6 +159,15 @@
       ]
     },
     {
+      "source": "/unsubscribe{/}?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/agree/(.*)",
       "headers": [
         {
@@ -369,6 +378,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/unsubscribe{/}?",
+      "destination": "https://ajobkfasquywiawjfdxg.supabase.co/functions/v1/email-stop"
+    },
     {
       "source": "/archive/:dir(art|item|motion|scene|worn)/:file",
       "destination": "https://ajobkfasquywiawjfdxg.supabase.co/storage/v1/object/public/archive-art/live/:dir/:file"
