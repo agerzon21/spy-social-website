@@ -845,9 +845,9 @@ const sections = (o: HelpOpts): HelpSection[] => [
         q: "Que comprend le statut de membre ?",
         a: [
           ...(o.purchases ? [] : ["Le statut de membre sera en vente au lancement officiel."]),
-          'Tous les packs premium, nouveaux compris. Tout le monde y joue dans les salons dont tu es l’hôte et à ta table de Jouer en ligne.',
+          'Tous les packs premium. Tout le monde y joue dans les salons dont tu es l’hôte et à ta table de Jouer en ligne.',
           'Crée tes propres packs avec le créateur et partage-les dans la communauté.',
-          '+50 % d\'XP à chaque partie, et des salons réservés aux membres à Jouer en ligne.',
+          '+50 % d\'XP à chaque partie qui rapporte de l\'XP, et des salons réservés aux membres à Jouer en ligne.',
           ...(o.practiceMembers ? ["Les parties d'entraînement, incluses dans toutes les formules, avec des notes de A à F" + (o.practiceAi ? " et les conseils de l'IA en option (16+)." : ".")] : []),
           "Le cadre, l'étiquette et le titre de ton rang. Tu peux mener un groupe et avoir 8 offres ouvertes au Marché noir au lieu de 4.",
           "Ça ne change jamais ta façon de jouer ni tes points. Les packs gratuits restent gratuits pour tous.",

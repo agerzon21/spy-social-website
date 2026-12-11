@@ -844,9 +844,9 @@ const ptBR: HelpText = {
           q: 'O que o plano de membro inclui?',
           a: [
             ...(o.purchases ? [] : ['O plano de membro começa a ser vendido no lançamento oficial.']),
-            'Todos os pacotes premium, inclusive os novos. Todo mundo joga com eles nas salas em que você é o anfitrião e na sua mesa de Jogar online.',
+            'Todos os pacotes premium. Todo mundo joga com eles nas salas em que você é o anfitrião e na sua mesa de Jogar online.',
             'Crie seus próprios pacotes com o criador e compartilhe na comunidade.',
-            '+50% de XP em toda partida e salas só para membros no Jogar online.',
+            '+50% de XP em toda partida que dá XP e salas só para membros no Jogar online.',
             ...(o.practiceMembers ? ['Partidas de treino, incluídas em todos os planos, com notas de A a F' + (o.practiceAi ? ' e comentários opcionais da IA (16+).' : '.')] : []),
             'A moldura, a etiqueta e o título do seu nível. Você pode liderar um grupo e ter 8 ofertas abertas no Mercado Negro em vez de 4.',
             'Nunca muda como você joga ou pontua. Os pacotes grátis continuam grátis para todos.',

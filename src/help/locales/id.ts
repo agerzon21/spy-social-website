@@ -846,9 +846,9 @@ const id: HelpText = {
           q: 'Apa saja isi keanggotaan?',
           a: [
             ...(o.purchases ? [] : ['Keanggotaan mulai dijual saat peluncuran resmi.']),
-            'Semua paket premium, termasuk yang baru. Semua orang memainkannya di room yang kamu host dan di mejamu di Main online.',
+            'Semua paket premium. Semua orang memainkannya di room yang kamu host dan di mejamu di Main online.',
             'Buat paket sendiri di pembuat paket dan bagikan ke komunitas.',
-            '+50% XP di setiap permainan, dan room khusus anggota di Main online.',
+            '+50% XP di setiap permainan yang memberi XP, dan room khusus anggota di Main online.',
             ...(o.practiceMembers ? ['Permainan latihan, termasuk dalam setiap keanggotaan, dengan nilai huruf' + (o.practiceAi ? ' dan masukan AI opsional (16+).' : '.')] : []),
             'Bingkai, label, dan gelar pangkatmu. Kamu bisa memimpin grup dan punya 8 penawaran terbuka di Pasar Gelap, bukan 4.',
             'Keanggotaan tidak pernah mengubah cara kamu bermain atau skormu. Paket gratis tetap gratis untuk semua.',

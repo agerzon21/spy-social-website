@@ -874,9 +874,9 @@ const en: HelpText = {
           q: 'What does a membership include?',
           a: [
             ...(o.purchases ? [] : ['Memberships go on sale at full launch.']),
-            'Every premium pack, new ones included. Everyone plays them in rooms you host and at your Play Online table.',
+            'Every premium pack. Everyone plays them in rooms you host and at your Play Online table.',
             'Make your own packs in Pack Creator and share them in Community.',
-            '+50% XP on every game, and members-only lobbies in Play Online.',
+            '+50% XP on every game that earns XP, and members-only lobbies in Play Online.',
             ...(o.practiceMembers ? ['Practice Games, included with every membership, with letter grades' + (o.practiceAi ? ' and optional AI feedback (16 and older).' : '.')] : []),
             'Your rank’s border, tag and title. You can lead a party, and have 8 open Black Market offers instead of 4.',
             'It never changes how you play or score. The free packs stay free for everyone.',

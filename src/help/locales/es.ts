@@ -844,9 +844,9 @@ const es: HelpText = {
           q: '¿Qué incluye la membresía?',
           a: [
             ...(o.purchases ? [] : ['La membresía sale a la venta con el lanzamiento oficial.']),
-            'Todos los paquetes premium, incluidos los nuevos. Todos pueden jugarlos en las salas donde eres anfitrión y en tu mesa de Jugar en línea.',
+            'Todos los paquetes premium. Todos pueden jugarlos en las salas donde eres anfitrión y en tu mesa de Jugar en línea.',
             'Crea tus propios paquetes con el creador y compártelos en la comunidad.',
-            '+50 % de XP en cada partida y salas solo para miembros en Jugar en línea.',
+            '+50 % de XP en cada partida que da XP y salas solo para miembros en Jugar en línea.',
             ...(o.practiceMembers ? ['Partidas de práctica, incluidas en todas las membresías, con notas de la A a la F' + (o.practiceAi ? ' y comentarios opcionales de IA (16+).' : '.')] : []),
             'El marco, la etiqueta y el título de tu rango. Puedes liderar un grupo y tener 8 ofertas abiertas en el Mercado Negro en vez de 4.',
             'Nunca cambia cómo juegas ni cómo puntúas. Los paquetes gratis siguen gratis para todos.',
