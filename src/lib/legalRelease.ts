@@ -2478,11 +2478,46 @@ export const LIVE = {
    */
   originFaq: true,
   /**
+   * help-web-steam-1212, OFF: Help's "Playing in your browser" topic (#browser): #browser-play (replaces the old
+   * #browser-play answer, same anchor, so no "closed" or invite-only line is left), #browser-start, #safari-guest
+   * (Safari's 7-day deletion; save the guest, or the Home Screen app with its own storage) and #home-screen (iPhone
+   * Safari, Android Chrome, Chrome/Edge Install). Flip with the browser open for everyone, private rooms first (app_config
+   * web_beta.gate false, webmatch still "private"; WEB-PLAY-OPEN-1211 s.5 step 1), in the same site push as
+   * browser-play-copy-1211's open commit: node scripts/flip-switch.mjs helpWebOpen --day "December 21, 2026".
+   * Help only: no legal date moves (HELP_WEB_OPEN_DAY is the record). #home-screen needs the app's Home Screen manifest
+   * (web-manifest-1212) live on play.spysocial.app first.
+   */
+  helpWebOpen: false,
+  /**
+   * help-web-steam-1212, OFF: Play Online and Game Night in the browser (app_config webmatch "public"; WEB-PLAY-OPEN-1211
+   * s.5 step 2). With helpWebOpen: #browser-start's "private rooms only for now" line becomes the Play Online line. Flip the
+   * hour webmatch goes "public": node scripts/flip-switch.mjs helpWebPublic --day "January 4, 2027". Help only.
+   */
+  helpWebPublic: false,
+  /**
+   * help-web-steam-1212, OFF: Help's #browser-translate (a browser's own translator for non-members; nothing sent to us).
+   * With helpWebOpen, the hour app_config web_beta.browser_translate goes true (WEB-BROWSER-TRANSLATE-1212):
+   * node scripts/flip-switch.mjs helpBrowserTranslate. Help only, no date.
+   */
+  helpBrowserTranslate: false,
+  /**
+   * help-web-steam-1212, OFF: Help's "SpySocial on Steam" topic (#steam: #steam-help, #steam-account, #steam-different),
+   * the support URL for the Steam listing: https://www.spysocial.app/support#steam (email: the page's EMAIL). Flip before the
+   * Steam page is submitted for review (STEAM-STORE-PAGE-1212): node scripts/flip-switch.mjs helpSteam. Help only, no date.
+   * Independent of the browser switches.
+   */
+  helpSteam: false,
+  /**
    * site-news-releases-1202, OFF: the News entry 'app-222' (App update 2.2.2 is in the stores). Flip on the day the stores show 2.2.2
    * (after approval): node scripts/flip-switch.mjs news222, and set that entry's date to the day. News only; no legal date moves.
    */
   news222: false,
 }
+
+/** help-web-steam-1212: the day LIVE.helpWebOpen goes on (browser open to everyone, private rooms first). Not shown in any text. */
+export const HELP_WEB_OPEN_DAY = 'December 21, 2026'
+/** help-web-steam-1212: the day LIVE.helpWebPublic goes on (Play Online and Game Night in the browser). Not shown in any text. */
+export const HELP_WEB_PUBLIC_DAY = 'January 4, 2027'
 
 /**
  * legal-coverage-1119: unconditional text (Terms 9's membership benefits: more XP, Play Online's Members only, leading a

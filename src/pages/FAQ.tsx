@@ -60,6 +60,10 @@ const OPTS: HelpOpts = {
   r21: LIVE.helpR21_1123,
   pasteCode: LIVE.helpPasteCode,
   originFaq: LIVE.originFaq,
+  webOpen: LIVE.helpWebOpen,
+  webPublic: LIVE.helpWebOpen && LIVE.helpWebPublic,
+  browserTranslate: LIVE.helpWebOpen && LIVE.helpBrowserTranslate,
+  steam: LIVE.helpSteam,
 }
 
 // Every language but English, each its own chunk; English is in this page's chunk (the fallback, and no wait).
@@ -134,7 +138,10 @@ const lines = (item: HelpItem) => item.a.filter(keep)
 
 /** AU22: the beta rewards answer is off the site from Nov 15 until the launch version's words bring it back. */
 const BETA_ANSWER_OFF = LIVE.beta2Off && !LIVE.launchSite
-const onSite = (item: HelpItem) => !(BETA_ANSWER_OFF && item.id === 'tester-rewards')
+// help-web-steam-1212: with the browser open, the "Playing in your browser" topic answers #browser-play, so the Ways to play
+// answer of that anchor (written for the closed browser) goes.
+const onSite = (item: HelpItem, sec: HelpSection) =>
+  !(BETA_ANSWER_OFF && item.id === 'tester-rewards') && !(OPTS.webOpen && sec.id === 'ways-to-play' && item.id === 'browser-play')
 
 function matches(item: HelpItem, section: HelpSection, words: string[]): boolean {
   const hay = fold([item.q, section.title, ...lines(item)].map(plain).join(' '))
@@ -163,7 +170,7 @@ const FAQ = () => {
   const { lang } = useLang()
   const help = useHelp(lang)
   const sections = useMemo(
-    () => (help ? help.sections(OPTS).map((sec) => ({ ...sec, items: sec.items.filter(onSite) })) : []),
+    () => (help ? help.sections(OPTS).map((sec) => ({ ...sec, items: sec.items.filter((it) => onSite(it, sec)) })) : []),
     [help],
   )
   // /support?q=refund opens the page on that search (a link support can send).

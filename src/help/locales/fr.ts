@@ -346,6 +346,72 @@ const sections = (o: HelpOpts): HelpSection[] => [
       },
     ],
   },
+  ...(o.webOpen
+    ? [
+        {
+          id: 'browser',
+          title: "Jouer dans le navigateur",
+          items: [
+            {
+              id: 'browser-play',
+              q: "Puis-je jouer à SpySocial dans mon navigateur ?",
+              a: [
+                "Oui. Ouvre play.spysocial.app sur un ordinateur, une tablette ou un téléphone. Rien à télécharger.",
+                "Utilise la dernière version de Chrome, Edge, Firefox ou Safari (Safari 16.4 ou plus récent). Un navigateur trop ancien te le dit : mets-le à jour, ou essaie-en un autre.",
+                "C’est le même jeu et le même compte que dans l’appli : les amis sur téléphone et ceux dans un navigateur jouent dans le même salon.",
+              ],
+            },
+            {
+              id: 'browser-start',
+              q: "Comment commencer à jouer dans le navigateur ?",
+              a: [
+                "<b>Tout de suite :</b> touche <b>Continuer en invité</b>. Un invité peut faire les tutoriels et jouer dans les salons privés.",
+                "<b>Tu as un compte ?</b> Touche <b>Se connecter</b> et connecte-toi comme dans l’appli. Ton agent, ton Coffre et tes amis te suivent.",
+                "<b>Entre amis :</b> touche <b>Salon privé</b>, puis <b>Créer un salon</b>, et partage le code du salon ou le lien d’invitation.",
+                o.webPublic
+                  ? "<b>Avec n’importe qui :</b> touche <b>Jouer en ligne</b>, puis <b>Trouver une partie</b>. Jouer en ligne et la Soirée jeux demandent un compte sauvegardé."
+                  : "Pour l’instant, le navigateur a les salons privés. <b>Jouer en ligne</b> et la <b>Soirée jeux</b> arriveront plus tard dans le navigateur ; d’ici là, joue-les dans l’appli.",
+              ],
+            },
+            {
+              id: 'safari-guest',
+              q: "Comment garder mon compte invité sur iPhone ou dans Safari ?",
+              a: [
+                "Safari efface les données d’un site si tu ne le visites pas pendant 7 jours. Un invité n’existe que dans ces données : après 7 jours d’absence, il est perdu pour de bon.",
+                "<b>Le plus sûr : sauvegarde ton compte.</b> Ouvre la page de ton compte, ou touche <b>Sauvegarde ton compte</b> sur l’accueil, et ajoute un e-mail, Apple ou Google. Tu pourras alors te reconnecter sur n’importe quel téléphone ou navigateur.",
+                "<b>Ou joue depuis ton écran d’accueil</b> (voir la réponse suivante). Safari n’efface pas une appli de l’écran d’accueil au bout de 7 jours. Mais sur iPhone et iPad, elle a son propre stockage : un invité créé dans un onglet Safari ne la suit pas. Sauvegarde d’abord cet invité, ou crée-en un nouveau dans l’appli de l’écran d’accueil.",
+              ],
+            },
+            {
+              id: 'home-screen',
+              q: "Comment ajouter SpySocial à mon écran d’accueil ?",
+              a: [
+                "<b>iPhone ou iPad (Safari) :</b> ouvre play.spysocial.app, touche <b>Partager</b> (le carré avec une flèche ; sur les iPhone récents, il est dans le menu <b>•••</b>), puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.",
+                "<b>Android (Chrome) :</b> ouvre play.spysocial.app, touche le menu <b>⋮</b>, puis <b>Ajouter à l’écran d’accueil</b>, puis <b>Installer</b>.",
+                "<b>Ordinateur (Chrome ou Edge) :</b> ouvre play.spysocial.app, clique sur l’icône d’installation au bout de la barre d’adresse, puis sur <b>Installer</b>. Tu peux aussi chercher <b>Installer SpySocial</b> dans le menu du navigateur.",
+                "SpySocial s’ouvre alors dans sa propre fenêtre, avec sa propre icône, comme une appli.",
+                "Sur iPhone et iPad, l’appli de l’écran d’accueil a son propre stockage, à part de Safari. Connecte-toi dedans, ou sauvegarde d’abord ton invité Safari.",
+              ],
+            },
+            ...(o.browserTranslate
+              ? [
+                  {
+                    id: 'browser-translate',
+                    q: "Mon navigateur peut-il traduire le chat ?",
+                    a: [
+                      "Oui, dans Chrome sur ordinateur et sur certains téléphones Android. Si tu n’es pas membre, le traducteur intégré de Chrome traduit les messages des autres joueurs, avec la mention <b>Traduit par ton navigateur</b>.",
+                      "La première fois pour chaque langue, touche <b>Traduire les chats dans ce navigateur</b> : Chrome télécharge cette langue une fois, gratuitement.",
+                      "La traduction se fait dans ton navigateur, sur ton appareil. Rien ne nous est envoyé, ni à personne d’autre, pour la traduire.",
+                      "Safari et Firefox ne l’ont pas encore. Tu y vois <b>La traduction gratuite n’est pas disponible dans ce navigateur</b>.",
+                      "Les membres ont une traduction par IA plus intelligente, qui comprend le jeu, dans n’importe quel navigateur.",
+                    ],
+                  },
+                ]
+              : []),
+          ],
+        },
+      ]
+    : []),
   {
     id: 'in-game',
     title: 'Pendant la partie',
@@ -1182,6 +1248,41 @@ const sections = (o: HelpOpts): HelpSection[] => [
       },
     ],
   },
+  ...(o.steam
+    ? [
+        {
+          id: 'steam',
+          title: "SpySocial sur Steam",
+          items: [
+            {
+              id: 'steam-help',
+              q: "Comment obtenir de l’aide pour SpySocial sur Steam ?",
+              a: [
+                "Écris à <email/>. Dis que tu joues sur Steam, et ajoute ton nom d’utilisateur SpySocial, ce qui s’est passé et quand (avec ton fuseau horaire). Une personne lit chaque message.",
+                "Pour les nouvelles et les joueurs qui cherchent une partie, rejoins notre <discord>Discord</discord>.",
+              ],
+            },
+            {
+              id: 'steam-account',
+              q: "Faut-il un compte pour jouer sur Steam ?",
+              a: [
+                "Oui, un compte SpySocial. Crée-le dans le jeu avec un code envoyé par e-mail, ou connecte-toi avec Apple ou Google. Sur Steam, on ne joue pas en invité.",
+                "C’est le même compte que dans l’appli et dans le navigateur : ton agent, ton Coffre et tes amis te suivent.",
+              ],
+            },
+            {
+              id: 'steam-different',
+              q: "La version Steam est-elle différente ?",
+              a: [
+                "C’est le même jeu, avec le même compte que sur téléphone et dans le navigateur.",
+                "Rien n’est en vente dans la version Steam, et il n’y a pas de pub.",
+                "Il n’y a pas de bouton micro sur Steam : écris tes questions et tes réponses dans le chat.",
+              ],
+            },
+          ],
+        },
+      ]
+    : []),
   {
     id: 'troubleshooting',
     title: 'Dépannage',
