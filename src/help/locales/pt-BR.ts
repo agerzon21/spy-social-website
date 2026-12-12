@@ -371,8 +371,8 @@ const ptBR: HelpText = {
                   "<b>Já tem conta?</b> Toque em <b>Entrar</b> e entre do mesmo jeito que no app. Seu agente, seu Cofre e seus amigos vêm junto.",
                   "<b>Com amigos:</b> toque em <b>Sala privada</b>, depois em <b>Criar sala</b>, e compartilhe o código da sala ou o link de convite.",
                   o.webPublic
-                    ? "<b>Com qualquer pessoa:</b> toque em <b>Jogar online</b> e depois em <b>Buscar partida</b>. Jogar online e a Noite de Jogos exigem uma conta salva."
-                    : "Por enquanto, o navegador tem salas privadas. <b>Jogar online</b> e a <b>Noite de Jogos</b> chegam ao navegador mais tarde; até lá, jogue no app.",
+                    ? "<b>Com qualquer pessoa:</b> toque em <b>Jogar online</b> e depois em <b>Buscar partida</b>. Jogar online exige uma conta salva."
+                    : "Por enquanto, o navegador tem salas privadas. <b>Jogar online</b> chega ao navegador mais tarde; até lá, jogue no app.",
                 ],
               },
               {

@@ -371,8 +371,8 @@ const es: HelpText = {
                   "<b>¿Ya tienes cuenta?</b> Toca <b>Iniciar sesión</b> y entra como lo haces en la app. Tu agente, tu Bóveda y tus amigos vienen contigo.",
                   "<b>Con amigos:</b> toca <b>Sala privada</b>, luego <b>Crear sala</b>, y comparte el código de la sala o el enlace de invitación.",
                   o.webPublic
-                    ? "<b>Con cualquiera:</b> toca <b>Jugar en línea</b> y luego <b>Buscar partida</b>. Jugar en línea y la Noche de Juegos necesitan una cuenta guardada."
-                    : "Por ahora, el navegador tiene salas privadas. <b>Jugar en línea</b> y la <b>Noche de Juegos</b> llegarán al navegador más adelante; mientras tanto, juega en la app.",
+                    ? "<b>Con cualquiera:</b> toca <b>Jugar en línea</b> y luego <b>Buscar partida</b>. Jugar en línea necesita una cuenta guardada."
+                    : "Por ahora, el navegador tiene salas privadas. <b>Jugar en línea</b> llegará al navegador más adelante; mientras tanto, juega en la app.",
                 ],
               },
               {

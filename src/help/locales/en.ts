@@ -401,8 +401,8 @@ const en: HelpText = {
                   "<b>Have an account?</b> Tap <b>Log In</b> and sign in the way you do in the app. Your agent, your Vault and your friends come with you.",
                   "<b>With friends:</b> tap <b>Private Room</b>, then <b>Create Room</b>, and share the room code or the invite link.",
                   o.webPublic
-                    ? "<b>With anyone:</b> tap <b>Play Online</b>, then <b>Find a Game</b>. Play Online and Game Night need a saved account."
-                    : "For now, the browser has private rooms. <b>Play Online</b> and <b>Game Night</b> come to the browser later; until then, play them in the app.",
+                    ? "<b>With anyone:</b> tap <b>Play Online</b>, then <b>Find a Game</b>. Play Online needs a saved account."
+                    : "For now, the browser has private rooms. <b>Play Online</b> comes to the browser later; until then, play it in the app.",
                 ],
               },
               {

@@ -371,8 +371,8 @@ const id: HelpText = {
                   "<b>Sudah punya akun?</b> Ketuk <b>Masuk</b> dan masuk seperti di aplikasi. Agen, Brankas, dan temanmu ikut bersamamu.",
                   "<b>Dengan teman:</b> ketuk <b>Room privat</b>, lalu <b>Buat room</b>, dan bagikan kode room atau link undangan.",
                   o.webPublic
-                    ? "<b>Dengan siapa saja:</b> ketuk <b>Main online</b>, lalu <b>Cari permainan</b>. Main online dan Malam Permainan butuh akun tersimpan."
-                    : "Untuk sekarang, browser punya room privat. <b>Main online</b> dan <b>Malam Permainan</b> akan hadir di browser nanti; sampai saat itu, mainkan di aplikasi.",
+                    ? "<b>Dengan siapa saja:</b> ketuk <b>Main online</b>, lalu <b>Cari permainan</b>. Main online butuh akun tersimpan."
+                    : "Untuk sekarang, browser punya room privat. <b>Main online</b> akan hadir di browser nanti; sampai saat itu, mainkan di aplikasi.",
                 ],
               },
               {

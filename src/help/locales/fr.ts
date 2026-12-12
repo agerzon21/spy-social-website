@@ -369,8 +369,8 @@ const sections = (o: HelpOpts): HelpSection[] => [
                 "<b>Tu as un compte ?</b> Touche <b>Se connecter</b> et connecte-toi comme dans l’appli. Ton agent, ton Coffre et tes amis te suivent.",
                 "<b>Entre amis :</b> touche <b>Salon privé</b>, puis <b>Créer un salon</b>, et partage le code du salon ou le lien d’invitation.",
                 o.webPublic
-                  ? "<b>Avec n’importe qui :</b> touche <b>Jouer en ligne</b>, puis <b>Trouver une partie</b>. Jouer en ligne et la Soirée jeux demandent un compte sauvegardé."
-                  : "Pour l’instant, le navigateur propose les salons privés. <b>Jouer en ligne</b> et la <b>Soirée jeux</b> arriveront plus tard dans le navigateur ; d’ici là, retrouve-les dans l’appli.",
+                  ? "<b>Avec n’importe qui :</b> touche <b>Jouer en ligne</b>, puis <b>Trouver une partie</b>. Jouer en ligne demande un compte sauvegardé."
+                  : "Pour l’instant, le navigateur propose les salons privés. <b>Jouer en ligne</b> arrivera plus tard dans le navigateur ; d’ici là, joue en ligne dans l’appli.",
               ],
             },
             {
