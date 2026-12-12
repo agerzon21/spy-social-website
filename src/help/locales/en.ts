@@ -419,7 +419,7 @@ const en: HelpText = {
                 q: "How do I add SpySocial to my Home Screen?",
                 a: [
                   "<b>iPhone or iPad (Safari):</b> open play.spysocial.app, tap <b>Share</b> (the square with an arrow; on newer iPhones it’s in the <b>•••</b> menu), then <b>Add to Home Screen</b>, then <b>Add</b>.",
-                  "<b>Android (Chrome):</b> open play.spysocial.app, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>, then <b>Install</b>.",
+                  "<b>Android (Chrome):</b> open play.spysocial.app, tap the <b>⋮</b> menu, then <b>Install and create shortcut</b>, then <b>Install</b>.",
                   "<b>Computer (Chrome or Edge):</b> open play.spysocial.app, click the install icon at the right end of the address bar, then <b>Install</b>. Or open the browser’s menu and choose <b>Install SpySocial</b> (in Chrome it’s under <b>Cast, save and share</b>; in Edge, under <b>Apps</b>).",
                   "SpySocial then opens in its own window, with its own icon, like an app.",
                   "On iPhone and iPad, the Home Screen app keeps its own storage, apart from Safari. Log in there, or save a Safari guest first.",
