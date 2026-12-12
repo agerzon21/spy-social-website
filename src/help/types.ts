@@ -146,7 +146,8 @@ export interface HelpOpts {
   /**
    * help-web-steam-1212: the browser is open to everyone, private rooms first (LIVE.helpWebOpen): the "Playing in your browser"
    * topic (#browser), whose #browser-play replaces the Ways to play answer of the same anchor (FAQ.tsx onSite).
-   * TRANSLATIONS UNREVIEWED: every language but English and Russian is an agent's, in the app's own words for each button.
+   * TRANSLATIONS: every language but English and Russian is an agent's, in the app's own words for each button; reviewed by a
+   * second agent against the app's terms and the iOS / Chrome labels (HELP-WEB-STEAM-1212 Review), still no native speaker.
    */
   webOpen: boolean
   /** help-web-steam-1212: Play Online and Game Night in the browser too (LIVE.helpWebPublic): #browser-start's last line. */

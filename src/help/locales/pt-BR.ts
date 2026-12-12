@@ -359,19 +359,19 @@ const ptBR: HelpText = {
                 q: "Posso jogar SpySocial no navegador?",
                 a: [
                   "Sim. Abra play.spysocial.app num computador, tablet ou celular. Não precisa baixar nada.",
-                  "Use a versão mais recente do Chrome, Edge, Firefox ou Safari (Safari 16.4 ou mais novo). Um navegador antigo avisa que está velho demais: atualize ou tente outro.",
-                  "É o mesmo jogo e a mesma conta do app, então amigos no celular e amigos no navegador jogam na mesma sala.",
+                  "Use a versão mais recente do Chrome, Edge, Firefox ou Safari (Safari 16.4 ou mais novo). Se o seu navegador for antigo demais, ele avisa: atualize ou tente outro.",
+                  "É o mesmo jogo e a mesma conta do app, então quem está no celular e quem está no navegador joga na mesma sala.",
                 ],
               },
               {
                 id: 'browser-start',
                 q: "Como começo a jogar no navegador?",
                 a: [
-                  "<b>Na hora:</b> toque em <b>Continuar como visitante</b>. Um visitante pode fazer os tutoriais e jogar em salas privadas.",
+                  "<b>Agora mesmo:</b> toque em <b>Continuar como visitante</b>. Um visitante pode fazer os tutoriais e jogar em salas privadas.",
                   "<b>Já tem conta?</b> Toque em <b>Entrar</b> e entre do mesmo jeito que no app. Seu agente, seu Cofre e seus amigos vêm junto.",
-                  "<b>Com amigos:</b> toque em <b>Sala privada</b> e depois em <b>Criar sala</b>, e compartilhe o código da sala ou o link de convite.",
+                  "<b>Com amigos:</b> toque em <b>Sala privada</b>, depois em <b>Criar sala</b>, e compartilhe o código da sala ou o link de convite.",
                   o.webPublic
-                    ? "<b>Com qualquer pessoa:</b> toque em <b>Jogar online</b> e depois em <b>Buscar partida</b>. Jogar online e a Noite de Jogos pedem uma conta salva."
+                    ? "<b>Com qualquer pessoa:</b> toque em <b>Jogar online</b> e depois em <b>Buscar partida</b>. Jogar online e a Noite de Jogos exigem uma conta salva."
                     : "Por enquanto, o navegador tem salas privadas. <b>Jogar online</b> e a <b>Noite de Jogos</b> chegam ao navegador mais tarde; até lá, jogue no app.",
                 ],
               },
@@ -379,7 +379,7 @@ const ptBR: HelpText = {
                 id: 'safari-guest',
                 q: "Como não perder minha conta de visitante no iPhone ou no Safari?",
                 a: [
-                  "O Safari apaga os dados de um site se você não entra nele por 7 dias. Um visitante existe só nesses dados, então depois de 7 dias sem entrar ele some para sempre.",
+                  "O Safari apaga os dados de um site se você fica 7 dias sem entrar nele. Um visitante existe só nesses dados, então, depois de 7 dias sem entrar, ele some para sempre.",
                   "<b>O jeito seguro: salve sua conta.</b> Abra a página da sua conta, ou toque em <b>Salve sua conta</b> no Início, e adicione um e-mail, Apple ou Google. Aí você pode entrar de novo em qualquer celular ou navegador.",
                   "<b>Ou jogue pela Tela de Início</b> (veja a próxima resposta). O Safari não apaga um app da Tela de Início depois de 7 dias. Mas no iPhone e no iPad ele tem armazenamento próprio: um visitante de uma aba do Safari não vai junto. Salve esse visitante antes, ou comece um novo no app da Tela de Início.",
                 ],
@@ -389,8 +389,8 @@ const ptBR: HelpText = {
                 q: "Como adiciono o SpySocial à Tela de Início?",
                 a: [
                   "<b>iPhone ou iPad (Safari):</b> abra play.spysocial.app, toque em <b>Compartilhar</b> (o quadrado com uma seta; nos iPhones mais novos fica no menu <b>•••</b>), depois em <b>Adicionar à Tela de Início</b> e em <b>Adicionar</b>.",
-                  "<b>Android (Chrome):</b> abra play.spysocial.app, toque no menu <b>⋮</b>, depois em <b>Adicionar à tela inicial</b> e em <b>Instalar</b>.",
-                  "<b>Computador (Chrome ou Edge):</b> abra play.spysocial.app, clique no ícone de instalar no fim da barra de endereço e depois em <b>Instalar</b>. Ou procure <b>Instalar SpySocial</b> no menu do navegador.",
+                  "<b>Android (Chrome):</b> abra play.spysocial.app, toque no menu <b>⋮</b>, depois em <b>Instalar e criar atalho</b> e em <b>Instalar</b>.",
+                  "<b>Computador (Chrome ou Edge):</b> abra play.spysocial.app, clique no ícone de instalar no canto direito da barra de endereço e depois em <b>Instalar</b>. Ou procure <b>Instalar SpySocial</b> no menu do navegador.",
                   "O SpySocial passa a abrir na própria janela, com o próprio ícone, como um app.",
                   "No iPhone e no iPad, o app da Tela de Início tem armazenamento próprio, separado do Safari. Entre nele, ou salve antes seu visitante do Safari.",
                 ],
@@ -401,11 +401,11 @@ const ptBR: HelpText = {
                       id: 'browser-translate',
                       q: "Meu navegador pode traduzir o chat?",
                       a: [
-                        "Sim, no Chrome no computador e em alguns celulares Android. Se você não é membro, o tradutor embutido do Chrome traduz as mensagens dos outros jogadores, marcadas <b>Traduzido pelo seu navegador</b>.",
+                        "Sim, no Chrome para computador e em alguns celulares Android. Se você não é membro, o tradutor embutido do Chrome traduz as mensagens dos outros jogadores, com o aviso <b>Traduzido pelo seu navegador</b>.",
                         "Na primeira vez para cada idioma, toque em <b>Traduzir chats neste navegador</b>: o Chrome baixa esse idioma uma vez, de graça.",
-                        "A tradução acontece dentro do navegador, no seu aparelho. Nada é enviado para nós, nem para mais ninguém, para traduzir.",
-                        "Safari e Firefox ainda não têm isso. Neles você vê <b>A tradução grátis não está disponível neste navegador</b>.",
-                        "Membros têm uma tradução com IA mais esperta, que entende o jogo, em qualquer navegador.",
+                        "A tradução acontece dentro do navegador, no seu aparelho. Para traduzir, nada é enviado para nós nem para mais ninguém.",
+                        "Safari e Firefox ainda não têm isso. Neles, você vai ver <b>A tradução grátis não está disponível neste navegador</b>.",
+                        "Membros têm uma tradução com IA mais inteligente, que entende o jogo, em qualquer navegador.",
                       ],
                     },
                   ]
@@ -1257,7 +1257,7 @@ const ptBR: HelpText = {
                 id: 'steam-help',
                 q: "Como consigo ajuda com o SpySocial na Steam?",
                 a: [
-                  "Escreva para <email/>. Diga que joga na Steam e inclua seu nome de usuário do SpySocial, o que aconteceu e quando (com seu fuso horário). Uma pessoa lê cada mensagem.",
+                  "Escreva para <email/>. Diga que joga na Steam e inclua seu nome de usuário do SpySocial, o que aconteceu e quando (com seu fuso horário). Cada mensagem é lida por uma pessoa de verdade.",
                   "Para novidades e jogadores procurando partida, entre no nosso <discord>Discord</discord>.",
                 ],
               },
@@ -1265,7 +1265,7 @@ const ptBR: HelpText = {
                 id: 'steam-account',
                 q: "Preciso de uma conta para jogar na Steam?",
                 a: [
-                  "Sim, uma conta SpySocial. Crie no jogo com um código que mandamos por e-mail, ou entre com Apple ou Google. Na Steam não dá para jogar como visitante.",
+                  "Sim, uma conta SpySocial. Crie uma no jogo com um código que enviamos por e-mail, ou entre com Apple ou Google. Na Steam não dá para jogar como visitante.",
                   "É a mesma conta do app e do navegador, então seu agente, seu Cofre e seus amigos vêm junto.",
                 ],
               },
@@ -1274,7 +1274,7 @@ const ptBR: HelpText = {
                 q: "A versão da Steam é diferente?",
                 a: [
                   "É o mesmo jogo, com a mesma conta do celular e do navegador.",
-                  "Nada é vendido na versão da Steam, e não há anúncios.",
+                  "Nada é vendido na versão da Steam e não há anúncios.",
                   "Na Steam não há botão de microfone: escreva suas perguntas e respostas no chat.",
                 ],
               },

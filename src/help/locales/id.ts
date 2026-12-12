@@ -359,8 +359,8 @@ const id: HelpText = {
                 q: "Bisakah saya main SpySocial di browser?",
                 a: [
                   "Bisa. Buka play.spysocial.app di komputer, tablet, atau ponsel. Tidak ada yang perlu diunduh.",
-                  "Pakai Chrome, Edge, Firefox, atau Safari versi terbaru (Safari 16.4 atau lebih baru). Browser yang terlalu lama akan memberi tahu: perbarui, atau coba browser lain.",
-                  "Ini permainan yang sama dan akun yang sama dengan di aplikasi, jadi teman di ponsel dan teman di browser bisa main di satu room.",
+                  "Pakai Chrome, Edge, Firefox, atau Safari versi terbaru (Safari 16.4 atau lebih baru). Browser versi lama akan memberitahumu: perbarui atau coba browser lain.",
+                  "Permainan dan akunnya sama dengan yang di aplikasi, jadi teman di ponsel dan teman di browser bisa main di satu room.",
                 ],
               },
               {
@@ -389,7 +389,7 @@ const id: HelpText = {
                 q: "Bagaimana cara menambahkan SpySocial ke Layar Utama?",
                 a: [
                   "<b>iPhone atau iPad (Safari):</b> buka play.spysocial.app, ketuk <b>Bagikan</b> (kotak dengan panah; di iPhone yang lebih baru ada di menu <b>•••</b>), lalu <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.",
-                  "<b>Android (Chrome):</b> buka play.spysocial.app, ketuk menu <b>⋮</b>, lalu <b>Tambahkan ke Layar utama</b>, lalu <b>Instal</b>.",
+                  "<b>Android (Chrome):</b> buka play.spysocial.app, ketuk menu <b>⋮</b>, lalu <b>Instal dan buat pintasan</b>, lalu <b>Instal</b>.",
                   "<b>Komputer (Chrome atau Edge):</b> buka play.spysocial.app, klik ikon instal di ujung kanan bilah alamat, lalu <b>Instal</b>. Atau cari <b>Instal SpySocial</b> di menu browser.",
                   "Setelah itu SpySocial terbuka di jendelanya sendiri, dengan ikonnya sendiri, seperti aplikasi.",
                   "Di iPhone dan iPad, aplikasi Layar Utama punya penyimpanan sendiri, terpisah dari Safari. Masuk di sana, atau simpan dulu tamu Safari-mu.",
@@ -402,9 +402,9 @@ const id: HelpText = {
                       q: "Bisakah browser saya menerjemahkan chat?",
                       a: [
                         "Bisa, di Chrome di komputer dan di sebagian ponsel Android. Jika kamu bukan member, penerjemah bawaan Chrome menerjemahkan pesan pemain lain, ditandai <b>Diterjemahkan oleh browsermu</b>.",
-                        "Pertama kali untuk tiap bahasa, ketuk <b>Terjemahkan chat di browser ini</b>: Chrome mengunduh bahasa itu sekali, gratis.",
-                        "Penerjemahan terjadi di dalam browser, di perangkatmu. Tidak ada yang dikirim ke kami, atau ke siapa pun, untuk diterjemahkan.",
-                        "Safari dan Firefox belum punya fitur ini. Di sana kamu melihat <b>Terjemahan gratis tidak tersedia di browser ini</b>.",
+                        "Saat pertama kali memakai tiap bahasa, ketuk <b>Terjemahkan chat di browser ini</b>: Chrome mengunduh bahasa itu sekali, gratis.",
+                        "Penerjemahan terjadi di dalam browser, di perangkatmu. Tidak ada yang dikirim ke kami atau ke siapa pun untuk diterjemahkan.",
+                        "Safari dan Firefox belum punya fitur ini. Di sana kamu akan melihat <b>Terjemahan gratis tidak tersedia di browser ini</b>.",
                         "Member mendapat terjemahan AI yang lebih pintar dan paham permainannya, di browser mana pun.",
                       ],
                     },
@@ -1259,7 +1259,7 @@ const id: HelpText = {
                 id: 'steam-help',
                 q: "Bagaimana cara mendapat bantuan untuk SpySocial di Steam?",
                 a: [
-                  "Email ke <email/>. Sebutkan bahwa kamu main di Steam, lalu tulis nama pengguna SpySocial-mu, apa yang terjadi, dan kapan (dengan zona waktumu). Setiap pesan dibaca oleh manusia.",
+                  "Kirim email ke <email/>. Sebutkan bahwa kamu main di Steam, lalu tulis nama pengguna SpySocial-mu, apa yang terjadi, dan kapan (dengan zona waktumu). Setiap pesan dibaca langsung oleh orang sungguhan.",
                   "Untuk kabar terbaru dan pemain yang mencari teman main, gabung ke <discord>Discord</discord> kami.",
                 ],
               },
@@ -1267,7 +1267,7 @@ const id: HelpText = {
                 id: 'steam-account',
                 q: "Apakah saya butuh akun untuk main di Steam?",
                 a: [
-                  "Ya, akun SpySocial. Buat di dalam game dengan kode yang kami kirim lewat email, atau masuk dengan Apple atau Google. Di Steam tidak bisa main sebagai tamu.",
+                  "Ya, akun SpySocial. Buat akun di dalam permainan dengan kode yang kami kirim lewat email, atau masuk dengan Apple atau Google. Di Steam tidak bisa main sebagai tamu.",
                   "Ini akun yang sama dengan di aplikasi dan di browser, jadi agen, Brankas, dan temanmu ikut bersamamu.",
                 ],
               },
