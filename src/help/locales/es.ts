@@ -1350,7 +1350,7 @@ const es: HelpText = {
             'No se puede entrar a una partida en curso: espera a que termine. La sala también puede estar llena o cerrada con llave.',
             'Si el anfitrión cambió el código, los enlaces y QR antiguos dejan de funcionar. Si el anfitrión te expulsó, no puedes volver a esa sala.',
             'Una invitación a una sala que ya no existe dice <b>Esta invitación no funciona</b> o <b>Sala cerrada</b> enseguida, antes de pedirte el año de nacimiento.',
-            'Jugar en línea y la Noche de Juegos necesitan una cuenta guardada.',
+            'Jugar en línea necesita una cuenta guardada.',
           ],
         },
         {

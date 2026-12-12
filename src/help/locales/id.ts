@@ -1352,7 +1352,7 @@ const id: HelpText = {
             'Permainan yang sedang berlangsung tidak bisa dimasuki: tunggu sampai selesai. Room-nya juga bisa penuh atau dikunci.',
             'Kalau host mengganti kode, link dan kode QR lama tidak berlaku lagi. Kalau host mengeluarkanmu, kamu tidak bisa kembali ke room itu.',
             'Undangan ke room yang sudah tidak ada langsung menampilkan <b>Undangan ini tidak berlaku</b> atau <b>Room ditutup</b>, sebelum menanyakan tahun lahirmu.',
-            'Main online dan Malam Permainan butuh akun tersimpan.',
+            'Main online butuh akun tersimpan.',
           ],
         },
         {

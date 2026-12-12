@@ -1350,7 +1350,7 @@ const ptBR: HelpText = {
             'Não dá para entrar numa partida em andamento: espere acabar. A sala também pode estar cheia ou trancada.',
             'Se o anfitrião mudou o código, links e QR codes antigos param de funcionar. Se o anfitrião removeu você, não dá para voltar àquela sala.',
             'Um convite para uma sala que não existe mais mostra na hora <b>Este convite não funciona</b> ou <b>Sala fechada</b>, antes de pedir seu ano de nascimento.',
-            'O Jogar online e a Noite de Jogos precisam de uma conta salva.',
+            'O Jogar online precisa de uma conta salva.',
           ],
         },
         {

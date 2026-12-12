@@ -1380,7 +1380,7 @@ const en: HelpText = {
             'A game in progress can’t be joined: wait for it to end. The room may also be full or locked.',
             'If the host changed the code, old links and QR codes stop working. If the host removed you, you can’t rejoin that room.',
             'An invite to a room that’s gone says <b>This Invite Doesn’t Work</b> or <b>Room Closed</b> straight away, before it asks your birth year.',
-            'Play Online and Game Night need a saved account.',
+            'Play Online needs a saved account.',
           ],
         },
         {

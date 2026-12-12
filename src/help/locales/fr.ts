@@ -1351,7 +1351,7 @@ const sections = (o: HelpOpts): HelpSection[] => [
           "Impossible de rejoindre une partie en cours : attends qu'elle finisse. Le salon peut aussi être plein ou verrouillé.",
           "Si l'hôte a changé le code, les anciens liens et QR codes ne marchent plus. Si l'hôte t'a exclu, tu ne peux pas revenir dans ce salon.",
           "Une invitation vers un salon qui n'existe plus affiche tout de suite <b>Cette invitation ne fonctionne pas</b> ou <b>Salon fermé</b>, avant de te demander ton année de naissance.",
-          'Jouer en ligne et la Soirée jeux demandent un compte sauvegardé.',
+          'Jouer en ligne demande un compte sauvegardé.',
         ],
       },
       {
