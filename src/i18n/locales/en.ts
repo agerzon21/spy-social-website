@@ -472,7 +472,7 @@ const en = {
     title: 'Game Night Rules',
     what: {
       title: 'What Game Night is',
-      text: "Game Night is online play SpySocial hosts on the nights we announce in the app (usually Friday from 8 to 9 PM and Saturday from 2 to 3 PM, Eastern Time). While it runs, open <b>Compete</b> on Home, then the <b>Game Night</b> tab, and press <b>PLAY NOW</b> to be seated with other Game Night players. Tables of 4 start by themselves as players arrive. Each night has its own game. <b>PRIZES</b> on the night's card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
+      text: "Game Night is online play SpySocial hosts on the nights we announce in the app, in Discord and on the News page. While it runs, open <b>Compete</b> on Home, then the <b>Game Night</b> tab, and press <b>PLAY NOW</b> to be seated with other Game Night players. Tables of 4 start by themselves as players arrive. Each night has its own game. <b>PRIZES</b> on the night's card shows what you can earn there: Game Night Intel, the ★ titles and the Game Night Intercepts it buys.",
     },
     who: {
       title: 'Who can take part',
@@ -511,9 +511,9 @@ const en = {
     prizes: {
       title: "Opening Night prizes",
       text: [
-        "On Opening Night (Friday, December 11, 8 to 9 PM Eastern Time, and Saturday, December 12, 2 to 3 PM Eastern Time), the top 3 players of each night also win <b>a free month of SpySocial Membership</b> (30 days), on top of what the night pays. There is <b>no cash prize</b>.",
-        "Each night is ranked on its own, across all its tables: most wins that night first, then the higher win rate, then the earlier last win. Only wins that pay Game Night Intel count. If players are still tied for a top-3 place after that, they all win. To win you need at least one counted win (Game Night tables are for saved SpySocial accounts only). Staff, bot accounts and banned accounts can't win, and neither can accounts our fair-play checks flag. Each person wins one prize over both nights, so if you finish in Friday's top 3, Saturday's prize goes to the next player. Buying a membership doesn't change who wins. If you already have a membership, a Monthly member gets 30 days of Elite instead, and a Yearly or Lifetime member keeps the place with nothing to add.",
-        "We check the results after each night and add the free month to the winner's account by Sunday, December 13. It belongs to that account only: it can't be transferred, given away, traded or sold, and it can't be exchanged for money or anything else. It has no cash value. If it's given by mistake or earned against these rules, we may take it back.",
+        "On Opening Night (Friday, December 11, 8 to 9 PM Eastern Time), the top 3 players also win <b>a free month of SpySocial Membership</b> (30 days), on top of what the night pays. There is <b>no cash prize</b>. The second night, planned for Saturday, December 12, was cancelled.",
+        "The night is ranked across all its tables: most wins that night first, then the higher win rate, then the earlier last win. Only wins that pay Game Night Intel count. If players are still tied for a top-3 place after that, they all win. To win you need at least one counted win (Game Night tables are for saved SpySocial accounts only). Staff, bot accounts and banned accounts can't win, and neither can accounts our fair-play checks flag. Buying a membership doesn't change who wins. If you already have a membership, a Monthly member gets 30 days of Elite instead, and a Yearly or Lifetime member keeps the place with nothing to add.",
+        "We check the results after the night and add the free month to the winner's account by Sunday, December 13. It belongs to that account only: it can't be transferred, given away, traded or sold, and it can't be exchanged for money or anything else. It has no cash value. If it's given by mistake or earned against these rules, we may take it back.",
       ],
     },
     intercepts: {

@@ -249,7 +249,7 @@ const en: HelpText = {
           id: 'game-night',
           q: 'What is Game Night?',
           a: [
-            o.launch ? "Online play we host, on the nights we announce in the app (usually Friday 8 to 9 PM Eastern, and Saturday from 2 to 3 PM). On Home, open <b>Compete</b>, then the <b>Game Night</b> tab, and tap <b>PLAY NOW</b>." : 'Online play we host, on the nights we announce in the app (usually Friday 8 to 9 PM Eastern, and Saturday from 2 to 3 PM). Tap <b>PLAY NOW</b> on Home’s Game Night card.',
+            o.launch ? "Online play we host, on the nights we announce in the app, in Discord and on the News page. On Home, open <b>Compete</b>, then the <b>Game Night</b> tab, and tap <b>PLAY NOW</b>." : 'Online play we host, on the nights we announce in the app, in Discord and on the News page. Tap <b>PLAY NOW</b> on Home’s Game Night card.',
             "Game Night needs a saved account: guests save theirs first.",
             o.gnRewards
               ? 'Each night has its own packs and settings: the (i) next to the night shows them. <b>PRIZES</b> on the card shows what you earn: Game Night Intel and the ★ titles.'
@@ -278,8 +278,7 @@ const en: HelpText = {
               id: 'game-night-weekly',
               q: 'When is Game Night?',
               a: [
-                'Once a week: on Friday, usually 8 to 9 PM Eastern, then the same Game Night is played again on Saturday from 2 to 3 PM Eastern.',
-                'Come to either night, or play both.',
+                "There’s no fixed day or time. Each Game Night is announced in the app, in our Discord and on the News page.",
                 "Each game’s tutorial must be passed before you can play that game online, with a saved account (any grade A–D passes). The Practice Games aren’t needed. Game Night never asks.",
               ],
             },
