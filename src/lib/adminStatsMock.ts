@@ -1,11 +1,24 @@
 /**
  * Made-up numbers for /admin?mock (dev server only: lib/adminStats loads this file only when import.meta.env.DEV, so
  * a production build leaves it out). Shaped exactly like public.owner_stats' answer. Not real data.
+ * ?mock=old answers like a server older than ADMIN-GAMES-1213: 60 days at most, no games by room.
+ * ?mock=later is the page in June 2027: enough days of games for the chart to go by week.
  */
-import { shiftDay, type ActivityDay, type NewDay, type OwnerStats, type StatsSet } from './adminStats'
+import { GAMES_FROM, shiftDay, type ActivityDay, type NewDay, type OwnerStats, type StatsSet } from './adminStats'
 
-export function mockStats(days: number): OwnerStats {
-  const today = '2026-12-09'
+export function mockStats(asked: number, kind: string | null = null): OwnerStats {
+  const old = kind === 'old'
+  const stats = build(asked, kind === 'later' ? '2027-06-09' : '2026-12-09', old ? 60 : kind === 'later' ? 772 : 590)
+  if (!old) return stats
+  const strip = (s: StatsSet): StatsSet => ({
+    ...s,
+    activity_by_day: s.activity_by_day.map((a) => ({ ...a, games_private: undefined, games_online: undefined, games_room_unknown: undefined })),
+  })
+  return { ...stats, ...strip(stats), history_from: undefined, live_from: undefined, version: 'admin-real-1210', real: strip(stats.real!), all: strip(stats.all!), test: strip(stats.test!) }
+}
+
+function build(asked: number, today: string, history: number): OwnerStats {
+  const days = Math.min(asked, history)
   const newByDay: Record<string, NewDay> = {}
   const activity: ActivityDay[] = []
   for (let i = 0; i < days; i++) {
@@ -26,16 +39,22 @@ export function mockStats(days: number): OwnerStats {
       unknown,
       d1_back: i === 0 ? null : Math.round(total * (0.06 + (k % 4) / 60)),
     }
-    const talk = 3 + (k % 6)
-    const sketch = 2 + (k % 5)
+    // The old app's days (before games were recorded) have new accounts only.
+    const before = day < GAMES_FROM
+    const talk = before ? 0 : 3 + (k % 6) + (i % 7 === 4 ? 60 : 0)
+    const sketch = before ? 0 : 2 + (k % 5) + (i % 7 === 4 ? 30 : 0)
+    const online = before || k % 3 === 0 ? 0 : 1 + (k % 4)
     activity.push({
       day,
-      active: 60 + k * 4,
-      played: 9 + k,
+      active: before ? 0 : 60 + k * 4,
+      played: before ? 0 : 9 + k,
       games: talk + sketch,
       games_talk: talk,
       games_sketch: sketch,
       games_other: 0,
+      games_private: talk + sketch - online,
+      games_online: online,
+      games_room_unknown: 0,
       member_views: 4 + (k % 7),
       member_taps: k % 3,
       purchases: k % 9 === 0 ? 1 : 0,
@@ -87,7 +106,9 @@ export function mockStats(days: number): OwnerStats {
     tz: 'America/New_York',
     days,
     today,
-    version: 'admin-real-1210',
+    version: 'admin-games-1213',
+    history_from: shiftDay(today, -(history - 1)),
+    live_from: shiftDay(today, -Math.min(days - 1, 13)),
     ...real,
     real,
     all: addSets(real, test),
@@ -103,7 +124,8 @@ function mockTest(days: number, today: string): StatsSet {
   for (let i = 0; i < days; i++) {
     const day = shiftDay(today, -i)
     const k = (i * 13 + 5) % 11
-    const total = 24 + k * 5
+    const before = day < GAMES_FROM
+    const total = before ? 4 : 24 + k * 5
     const android = k % 3 === 0 ? 6 : 2
     newByDay[day] = {
       new_total: total,
@@ -117,12 +139,15 @@ function mockTest(days: number, today: string): StatsSet {
     }
     activity.push({
       day,
-      active: total + 12,
-      played: 20 + k * 2,
-      games: 30 + k * 4,
-      games_talk: 18 + k * 2,
-      games_sketch: 12 + k * 2,
+      active: before ? 0 : total + 12,
+      played: before ? 0 : 20 + k * 2,
+      games: before ? 0 : 30 + k * 4,
+      games_talk: before ? 0 : 18 + k * 2,
+      games_sketch: before ? 0 : 12 + k * 2,
       games_other: 0,
+      games_private: before ? 0 : 24 + k * 4,
+      games_online: before ? 0 : 6,
+      games_room_unknown: 0,
       member_views: 3,
       member_taps: 1,
       purchases: 0,

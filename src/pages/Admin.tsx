@@ -4,12 +4,16 @@
  * (public.owner_stats), counts only. English only.
  * ADMIN-REAL-1210: the server sends every number as real / all / test. "Real players only" (the default, remembered in
  * localStorage) shows real; "Include test accounts" shows all, with each number split into real + test.
+ * ADMIN-GAMES-1213: games by room (private / Play Online), a bar chart, and ranges up to all time. An older server answer
+ * hides the three.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import DisplayHeading from '../components/ui/DisplayHeading'
 import Eyebrow from '../components/ui/Eyebrow'
 import ui from '../components/ui/ui.module.css'
+import AdminGamesChart from './AdminGamesChart'
+import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
 import {
   IDLE_MS,
   RANGES,
@@ -42,7 +46,7 @@ const LOSS_WORDS: Record<string, string> = {
 const fmt = (n: number) => n.toLocaleString('en-US')
 
 /** What the page shows: `cur` is the set on screen (real, or all when test accounts are included). */
-type View = { cur: StatsSet; real: StatsSet; test: StatsSet | null; mixed: boolean; today: string }
+type View = { cur: StatsSet; real: StatsSet; test: StatsSet | null; mixed: boolean; today: string; rooms: boolean }
 
 /** The real + test split under a number, shown only while test accounts are included. */
 const Split = ({ v, r, t }: { v: View; r: number | undefined; t: number | undefined }) =>
@@ -175,131 +179,208 @@ const Funnel = ({ v }: { v: View }) => {
         </li>
       </ol>
       <p className={s.small}>
-        Accounts made {dayLabel(f.from)} to {dayLabel(f.to)} (today is left out so “next day” can be counted; yesterday’s is still filling). Each
+        Accounts made {f.from < EVENTS_FROM ? longDay(f.from) : dayLabel(f.from)} to {dayLabel(f.to)} (today is left out so “next day” can be counted; yesterday’s is still filling). Each
         step counts people who got at least that far.
+        {f.from < EVENTS_FROM
+          ? ` Steps are on record since ${longDay(EVENTS_FROM)}: accounts made before it only count as opened, so this drop looks bigger than it is.`
+          : ''}
       </p>
     </>
   )
 }
 
+/** Days shown before "Show more", and how many more each tap adds. */
+const FIRST_ROWS = 31
+const MORE_ROWS = 90
+/** `n` cells for what was not recorded yet on that day (not the same as 0). */
+const none = (n: number) =>
+  Array.from({ length: n }, (_, i) => (
+    <td key={`none-${i}`}>
+      <span>–</span>
+    </td>
+  ))
+
 const Daily = ({ v }: { v: View }) => {
-  const rows = dayRows(v.cur, v.today)
+  const all = dayRows(v.cur, v.today)
+  const [limit, setLimit] = useState(FIRST_ROWS)
+  const rows = all.slice(0, limit)
+  const left = all.length - rows.length
   const realBy = new Map(dayRows(v.real, v.today).map((r) => [r.day, r]))
   const testBy = new Map((v.test ? dayRows(v.test, v.today) : []).map((r) => [r.day, r]))
   return (
-    <div className={s.tableScroll} tabIndex={0} role="region" aria-label="Daily numbers">
-      <table className={s.table}>
-        <thead>
-          <tr>
-            <th scope="col">Day</th>
-            <th scope="col">
-              New
-              <span>saved · guest</span>
-            </th>
-            <th scope="col">
-              Platform
-              <span>iOS · Android · Web</span>
-            </th>
-            <th scope="col">
-              Active
-              <span>opened the app</span>
-            </th>
-            <th scope="col">
-              Played
-              <span>people</span>
-            </th>
-            <th scope="col">
-              Games
-              <span>Talk · Sketch</span>
-            </th>
-            <th scope="col">
-              Back next day
-              <span>of that day’s new</span>
-            </th>
-            <th scope="col">
-              Membership
-              <span>views · taps · bought</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => {
-            const n = r.fresh
-            const re = realBy.get(r.day)
-            const te = testBy.get(r.day)
-            return (
-              <tr key={r.day}>
-                <th scope="row">
-                  {dayLabel(r.day)}
-                  {r.isToday ? <span>today, so far</span> : null}
-                </th>
-                <td>
-                  <b>{fmt(n?.new_total ?? 0)}</b>
-                  <span>
-                    {fmt(n?.new_saved ?? 0)} · {fmt(n?.new_guest ?? 0)}
-                  </span>
-                  <Split v={v} r={re?.fresh?.new_total} t={te?.fresh?.new_total} />
-                </td>
-                <td>
-                  <span className={s.plain}>
-                    {fmt(n?.ios ?? 0)} · {fmt(n?.android ?? 0)} · {fmt(n?.web ?? 0)}
-                  </span>
-                  {n?.unknown ? <span>{fmt(n.unknown)} unknown</span> : null}
-                  {v.mixed ? (
-                    <span className={s.split}>
-                      <span className={s.testPart}>
-                        test {fmt(te?.fresh?.ios ?? 0)} · {fmt(te?.fresh?.android ?? 0)} · {fmt(te?.fresh?.web ?? 0)}
-                      </span>
+    <>
+      <div className={s.tableScroll} tabIndex={0} role="region" aria-label="Daily numbers">
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">
+                New
+                <span>saved · guest</span>
+              </th>
+              <th scope="col">
+                Platform
+                <span>iOS · Android · Web</span>
+              </th>
+              <th scope="col">
+                Active
+                <span>opened the app</span>
+              </th>
+              <th scope="col">
+                Played
+                <span>people</span>
+              </th>
+              <th scope="col">
+                Games
+                <span>Talk · Sketch</span>
+              </th>
+              {v.rooms ? (
+                <>
+                  <th scope="col">
+                    Private
+                    <span>games</span>
+                  </th>
+                  <th scope="col">
+                    Online
+                    <span>games</span>
+                  </th>
+                </>
+              ) : null}
+              <th scope="col">
+                Back next day
+                <span>of that day’s new</span>
+              </th>
+              <th scope="col">
+                Membership
+                <span>views · taps · bought</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const n = r.fresh
+              const re = realBy.get(r.day)
+              const te = testBy.get(r.day)
+              return (
+                <tr key={r.day}>
+                  <th scope="row">
+                    {dayLabel(r.day)}
+                    {r.day.slice(0, 4) !== v.today.slice(0, 4) ? <span>{r.day.slice(0, 4)}</span> : null}
+                    {r.isToday ? <span>today, so far</span> : null}
+                  </th>
+                  <td>
+                    <b>{fmt(n?.new_total ?? 0)}</b>
+                    <span>
+                      {fmt(n?.new_saved ?? 0)} · {fmt(n?.new_guest ?? 0)}
                     </span>
-                  ) : null}
-                </td>
-                <td>
-                  <b>{fmt(r.active)}</b>
-                  <Split v={v} r={re?.active} t={te?.active} />
-                </td>
-                <td>
-                  <b>{fmt(r.played)}</b>
-                  <Split v={v} r={re?.played} t={te?.played} />
-                </td>
-                <td>
-                  <b>{fmt(r.games)}</b>
-                  <span>
-                    {fmt(r.games_talk)} · {fmt(r.games_sketch)}
-                  </span>
-                  <Split v={v} r={re?.games} t={te?.games} />
-                </td>
-                <td>
-                  {n && n.d1_back != null && !r.isToday ? (
-                    <>
-                      <b>{pct(n.d1_back, n.new_total)}</b>
-                      <span>
-                        {fmt(n.d1_back)} of {fmt(n.new_total)}
-                        {r.isYesterday ? ', so far' : ''}
+                    <Split v={v} r={re?.fresh?.new_total} t={te?.fresh?.new_total} />
+                  </td>
+                  <td>
+                    <span className={s.plain}>
+                      {fmt(n?.ios ?? 0)} · {fmt(n?.android ?? 0)} · {fmt(n?.web ?? 0)}
+                    </span>
+                    {n?.unknown ? <span>{fmt(n.unknown)} unknown</span> : null}
+                    {v.mixed ? (
+                      <span className={s.split}>
+                        <span className={s.testPart}>
+                          test {fmt(te?.fresh?.ios ?? 0)} · {fmt(te?.fresh?.android ?? 0)} · {fmt(te?.fresh?.web ?? 0)}
+                        </span>
                       </span>
-                      <Split v={v} r={re?.fresh?.d1_back ?? 0} t={te?.fresh?.d1_back ?? 0} />
-                    </>
+                    ) : null}
+                  </td>
+                  {r.day < EVENTS_FROM ? (
+                    none(1)
                   ) : (
-                    <span>–</span>
+                    <td>
+                      <b>{fmt(r.active)}</b>
+                      <Split v={v} r={re?.active} t={te?.active} />
+                    </td>
                   )}
-                </td>
-                <td>
-                  <span className={s.plain}>
-                    {fmt(r.member_views)} · {fmt(r.member_taps)} · <b>{fmt(r.purchases)}</b>
-                  </span>
-                  {v.mixed ? (
-                    <span className={s.split}>
-                      <span className={s.testPart}>
-                        test {fmt(te?.member_views ?? 0)} · {fmt(te?.member_taps ?? 0)} · {fmt(te?.purchases ?? 0)}
+                  {r.day < GAMES_FROM ? (
+                    none(v.rooms ? 4 : 2)
+                  ) : (
+                    <>
+                      <td>
+                        <b>{fmt(r.played)}</b>
+                        <Split v={v} r={re?.played} t={te?.played} />
+                      </td>
+                      <td>
+                        <b>{fmt(r.games)}</b>
+                        <span>
+                          {fmt(r.games_talk)} · {fmt(r.games_sketch)}
+                        </span>
+                        {r.games_room_unknown ? <span>{fmt(r.games_room_unknown)} in another room type</span> : null}
+                        <Split v={v} r={re?.games} t={te?.games} />
+                      </td>
+                      {v.rooms ? (
+                        <>
+                          <td>
+                            <b>{fmt(r.games_private ?? 0)}</b>
+                            <Split v={v} r={re?.games_private} t={te?.games_private} />
+                          </td>
+                          <td>
+                            <b>{fmt(r.games_online ?? 0)}</b>
+                            <Split v={v} r={re?.games_online} t={te?.games_online} />
+                          </td>
+                        </>
+                      ) : null}
+                    </>
+                  )}
+                  <td>
+                    {n && n.d1_back != null && !r.isToday && r.day >= EVENTS_FROM ? (
+                      <>
+                        <b>{pct(n.d1_back, n.new_total)}</b>
+                        <span>
+                          {fmt(n.d1_back)} of {fmt(n.new_total)}
+                          {r.isYesterday ? ', so far' : ''}
+                        </span>
+                        <Split v={v} r={re?.fresh?.d1_back ?? 0} t={te?.fresh?.d1_back ?? 0} />
+                      </>
+                    ) : (
+                      <span>–</span>
+                    )}
+                  </td>
+                  {r.day < EVENTS_FROM ? (
+                    none(1)
+                  ) : (
+                    <td>
+                      <span className={s.plain}>
+                        {fmt(r.member_views)} · {fmt(r.member_taps)} · <b>{fmt(r.purchases)}</b>
                       </span>
-                    </span>
-                  ) : null}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-    </div>
+                      {v.mixed ? (
+                        <span className={s.split}>
+                          <span className={s.testPart}>
+                            test {fmt(te?.member_views ?? 0)} · {fmt(te?.member_taps ?? 0)} · {fmt(te?.purchases ?? 0)}
+                          </span>
+                        </span>
+                      ) : null}
+                    </td>
+                  )}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      {left > 0 ? (
+        <div className={s.more}>
+          <button type="button" className={s.textBtn} onClick={() => setLimit(limit + MORE_ROWS)}>
+            Show {fmt(Math.min(MORE_ROWS, left))} more days
+          </button>
+          {left > MORE_ROWS ? (
+            <button type="button" className={s.textBtn} onClick={() => setLimit(all.length)}>
+              Show all {fmt(all.length)} days
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      <p className={s.small}>
+        {fmt(rows.length)} of {fmt(all.length)} {all.length === 1 ? 'day' : 'days'}, newest first.
+        {all.length && all[all.length - 1].day < EVENTS_FROM
+          ? ` “–” = not recorded then: the app keeps activity since ${longDay(EVENTS_FROM)} and games since ${longDay(GAMES_FROM)}.`
+          : ''}
+      </p>
+    </>
   )
 }
 
@@ -404,7 +485,23 @@ const SourcesView = ({ v }: { v: View }) => {
 
 const Admin = () => {
   const [signedIn, setSignedIn] = useState<boolean | null>(MOCK ? true : null)
-  const [range, setRange] = useState<Range>(7)
+  // Opens on 30 days, then on whatever was picked last on this device.
+  const [range, setRange] = useState<Range>(() => {
+    try {
+      const kept = localStorage.getItem(RANGE_KEY)
+      return RANGES.find((r) => String(r) === kept) ?? 30
+    } catch {
+      return 30
+    }
+  })
+  const pickRange = (r: Range) => {
+    setRange(r)
+    try {
+      localStorage.setItem(RANGE_KEY, String(r))
+    } catch {
+      /* private mode: the choice lasts for this visit */
+    }
+  }
   // Default: real players only. "Include test accounts" is remembered on this device.
   const [includeTest, setIncludeTest] = useState(() => {
     try {
@@ -460,9 +557,19 @@ const Admin = () => {
     }
   }, [signedIn, signOut])
 
+  const rooms = !!stats && hasRooms(stats)
+  const ranges = stats && !rooms ? OLD_SERVER_RANGES : RANGES
+  // An older server has no 90 days or all time: go back to the longest it has.
+  useEffect(() => {
+    if (stats && !rooms && !OLD_SERVER_RANGES.includes(range)) setRange(30)
+  }, [stats, rooms, range])
+
+  const asked = useRef(0)
   const load = useCallback(async (days: Range) => {
+    const id = ++asked.current
     setState('loading')
     const r = await loadStats(days)
+    if (id !== asked.current) return // a newer range was picked meanwhile
     if (r.ok) {
       setStats(r.stats)
       setState('idle')
@@ -489,12 +596,18 @@ const Admin = () => {
           test: views.test,
           mixed: includeTest && !!views.all,
           today: stats.today,
+          rooms,
         }
       : null
   const t = view ? totals(view.cur, view.today) : null
   const tr = view ? totals(view.real, view.today) : null
   const tt = view?.test ? totals(view.test, view.today) : null
   const fn = view?.cur.funnel ? funnelSteps(view.cur.funnel) : null
+  const allTime = !!stats && stats.days > 90
+  const games =
+    view && rooms
+      ? chartDays(view.cur.activity_by_day, view.mixed && view.test ? new Map(view.test.activity_by_day.map((a) => [a.day, a.games])) : null, GAMES_FROM)
+      : []
 
   return (
     <div className={s.page}>
@@ -526,9 +639,9 @@ const Admin = () => {
                 </button>
               </div>
               <div className={s.ranges} role="group" aria-label="Days">
-                {RANGES.map((r) => (
-                  <button key={r} type="button" className={s.range} aria-pressed={range === r} onClick={() => setRange(r)}>
-                    {r} days
+                {ranges.map((r) => (
+                  <button key={r} type="button" className={s.range} aria-pressed={range === r} onClick={() => pickRange(r)}>
+                    {rangeLabel(r)}
                   </button>
                 ))}
               </div>
@@ -562,7 +675,7 @@ const Admin = () => {
             ) : null}
             <p className={s.tldr}>
               <strong>
-                Last {stats.days} days, {view.mixed ? 'everyone' : 'real players only'}:
+                {allTime ? `All time, since ${longDay(stats.history_from ?? stats.today)}` : `Last ${stats.days} days`}, {view.mixed ? 'everyone' : 'real players only'}:
               </strong>{' '}
               {fmt(t.new_total)} new accounts{' '}
               {view.mixed && tt ? (
@@ -582,7 +695,8 @@ const Admin = () => {
                   (real {fmt(tr.games)} + <span className={s.testPart}>test {fmt(tt.games)}</span>)
                 </>
               ) : null}
-              , {fmt(t.purchases)} {t.purchases === 1 ? 'purchase' : 'purchases'}.
+              {rooms ? `: ${fmt(t.gamesPrivate)} in private rooms, ${fmt(t.gamesOnline)} in Play Online; ` : ', '}
+              {fmt(t.purchases)} {t.purchases === 1 ? 'purchase' : 'purchases'}.
               {fn?.worst && fn.worst.lost > 0 ? (
                 <>
                   {' '}
@@ -608,7 +722,8 @@ const Admin = () => {
               <h2 id="adm-daily" className={s.h2}>
                 Day by day
               </h2>
-              <Daily v={view} />
+              {games.length ? <AdminGamesChart days={games} today={view.today} asked={stats.days} /> : null}
+              <Daily key={stats.days} v={view} />
             </section>
 
             <section className={s.section} aria-labelledby="adm-src">
@@ -624,7 +739,7 @@ const Admin = () => {
                 : canSplit && tt
                   ? `Real players only: test, bot, staff and owner accounts are left out (${fmt(tt.new_total)} test sign-ups in these days are hidden). `
                   : 'Test, bot and staff accounts are left out. '}
-              QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time. “Active” = anyone who used the app that day; “Played” = took a
+              QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time{rooms ? '; a day is final 14 days after it and is then kept for good' : ''}. “Active” = anyone who used the app that day; “Played” = took a
               seat in a game. Read in {stats.ms} ms{MOCK ? ' (made-up numbers)' : ''}.
             </p>
           </>
