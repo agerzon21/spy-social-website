@@ -2,12 +2,25 @@
  * Games per day on /admin (ADMIN-GAMES-1213): stacked bars, private rooms and Play Online, in plain SVG. Pointing at,
  * tapping or arrow-keying to a bar puts its numbers in the line above the bars; the same numbers are in the daily table
  * under it. Up to 100 days it is one bar a day, past that one bar a week (Monday to Sunday).
+ * ADMIN-GROUPS-1213 draws friend groups with it too: `words` = what the two colours are called.
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { dayLabel, shortDay, type GamesDay } from '../lib/adminStats'
 import s from './Admin.module.css'
 
 type Bar = GamesDay & { to: string; total: number }
+
+export type ChartWords = { title: string; one: string; many: string; a: string; b: string; aText: string; bText: string; note: string }
+const GAMES: ChartWords = {
+  title: 'Games',
+  one: 'game',
+  many: 'games',
+  a: 'Private',
+  b: 'Online',
+  aText: 'private',
+  bText: 'Play Online',
+  note: '“Private” = private rooms, “Online” = Play Online.',
+}
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 const DAILY_MAX = 100
@@ -48,7 +61,7 @@ const column = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x} ${y + h}V${y + r}q0 ${-r} ${r} ${-r}H${x + w - r}q${r} 0 ${r} ${r}V${y + h}Z`
 
 /** `asked` = the days in the chosen range (games are on record from GAMES_FROM, so the chart can hold fewer). */
-const AdminGamesChart = ({ days, today, asked }: { days: GamesDay[]; today: string; asked: number }) => {
+const AdminGamesChart = ({ days, today, asked, words: w = GAMES }: { days: GamesDay[]; today: string; asked: number; words?: ChartWords }) => {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [pick, setPick] = useState<number | null>(null)
@@ -95,7 +108,7 @@ const AdminGamesChart = ({ days, today, asked }: { days: GamesDay[]; today: stri
   const line = shown ?? { ...sum, test: days[0].test == null ? null : bars.reduce((t, b) => t + (b.test ?? 0), 0) }
   const title = shown ? name(shown) : days.length < asked ? `All ${fmt(days.length)} days with games on record` : `All ${fmt(days.length)} days`
   const words = (b: Omit<Bar, 'day' | 'to' | 'test'>) =>
-    `${fmt(b.total)} ${b.total === 1 ? 'game' : 'games'} (${fmt(b.priv)} private, ${fmt(b.online)} Play Online${b.other ? `, ${fmt(b.other)} other` : ''})`
+    `${fmt(b.total)} ${b.total === 1 ? w.one : w.many} (${fmt(b.priv)} ${w.aText}, ${fmt(b.online)} ${w.bText}${b.other ? `, ${fmt(b.other)} other` : ''})`
 
   const aim = (e: PointerEvent<HTMLDivElement>) => {
     const x = e.clientX - e.currentTarget.getBoundingClientRect().left - LEFT
@@ -112,19 +125,19 @@ const AdminGamesChart = ({ days, today, asked }: { days: GamesDay[]; today: stri
 
   return (
     <figure className={s.chart}>
-      <figcaption className={s.chartTitle}>Games per {weekly ? 'week' : 'day'}</figcaption>
+      <figcaption className={s.chartTitle}>{w.title} per {weekly ? 'week' : 'day'}</figcaption>
       <div className={s.readout}>
         <span className={s.readDay}>{title}</span>
         <span>
-          <b>{fmt(line.total)}</b> {line.total === 1 ? 'game' : 'games'}
+          <b>{fmt(line.total)}</b> {line.total === 1 ? w.one : w.many}
         </span>
         <span className={s.key}>
           <i className={s.keyPrivate} aria-hidden="true" />
-          <b>{fmt(line.priv)}</b> Private
+          <b>{fmt(line.priv)}</b> {w.a}
         </span>
         <span className={s.key}>
           <i className={s.keyOnline} aria-hidden="true" />
-          <b>{fmt(line.online)}</b> Online
+          <b>{fmt(line.online)}</b> {w.b}
         </span>
         {sum.other ? (
           <span className={s.key}>
@@ -143,7 +156,7 @@ const AdminGamesChart = ({ days, today, asked }: { days: GamesDay[]; today: stri
         className={s.plot}
         role="slider"
         tabIndex={0}
-        aria-label={`Games per ${weekly ? 'week' : 'day'}, private and Play Online. Left and right arrows move between bars; the table below has every day.`}
+        aria-label={`${w.title} per ${weekly ? 'week' : 'day'}, ${w.aText} and ${w.bText}. Left and right arrows move between bars; the table below has every day.`}
         aria-valuemin={1}
         aria-valuemax={n}
         aria-valuenow={(i ?? n - 1) + 1}
@@ -209,7 +222,7 @@ const AdminGamesChart = ({ days, today, asked }: { days: GamesDay[]; today: stri
       </div>
       <p className={s.small}>
         {dayLabel(days[0].day)} to {dayLabel(days[n === days.length ? n - 1 : days.length - 1].day)}: {words(sum)}. Busiest{' '}
-        {weekly ? 'week' : 'day'}: {name(best)}, {fmt(best.total)}. “Private” = private rooms, “Online” = Play Online.
+        {weekly ? 'week' : 'day'}: {name(best)}, {fmt(best.total)}. {w.note}
         {weekly ? ' Each bar is one week, Monday to Sunday.' : ''}
       </p>
     </figure>

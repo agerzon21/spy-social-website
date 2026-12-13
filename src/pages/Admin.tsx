@@ -6,6 +6,7 @@
  * localStorage) shows real; "Include test accounts" shows all, with each number split into real + test.
  * ADMIN-GAMES-1213: games by room (private / Play Online), a bar chart, and ranges up to all time. An older server answer
  * hides the three.
+ * ADMIN-GROUPS-1213: friend groups per day (AdminGroups), hidden on an older server answer.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -13,7 +14,8 @@ import DisplayHeading from '../components/ui/DisplayHeading'
 import Eyebrow from '../components/ui/Eyebrow'
 import ui from '../components/ui/ui.module.css'
 import AdminGamesChart from './AdminGamesChart'
-import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
+import AdminGroups from './AdminGroups'
+import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasGroups, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
 import {
   IDLE_MS,
   RANGES,
@@ -710,6 +712,15 @@ const Admin = () => {
                 </span>
               ) : null}
             </p>
+
+            {hasGroups(stats) ? (
+              <section className={s.section} aria-labelledby="adm-groups">
+                <h2 id="adm-groups" className={s.h2}>
+                  Friend groups
+                </h2>
+                <AdminGroups key={stats.days} cur={view.cur} real={view.real} test={view.mixed ? view.test : null} today={view.today} live={stats.groups_live !== false} days={stats.days} />
+              </section>
+            ) : null}
 
             <section className={s.section} aria-labelledby="adm-funnel">
               <h2 id="adm-funnel" className={s.h2}>

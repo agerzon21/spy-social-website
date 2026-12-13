@@ -192,6 +192,11 @@
 .tick { fill: var(--ss-muted); font: 500 12px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; }
 .total { fill: var(--ss-text); font: 700 13px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; }
 .more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+/* ---- friend groups (ADMIN-GROUPS-1213) ---- */
+.groupsTable { min-width: 520px; }
+@media (max-width: 480px) {
+  .groupsTable th, .groupsTable td { padding-inline: 9px; }
+}
 /* Five ranges fit a 390 px phone in one row. */
 @media (max-width: 480px) {
   .ranges .range { padding: 0 11px; }

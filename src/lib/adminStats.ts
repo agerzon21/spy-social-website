@@ -59,6 +59,20 @@ export type ActivityDay = {
   purchases: number
 }
 
+/**
+ * Friend groups that played on one day (ADMIN-GROUPS-1213). A group = everyone linked by the same private room that day,
+ * 2 or more people; new = no two of them had played together before. `groups_returned` = how many of that day's NEW
+ * groups have played together again on a later day, so far.
+ */
+export type GroupsDay = {
+  groups_played: number
+  groups_new: number
+  groups_returned: number
+  groups_players: number
+  hosts: number
+  hosts_new_person: number
+}
+
 export type Funnel = {
   from: string
   to: string
@@ -88,6 +102,8 @@ export type Sources = {
 export type StatsSet = {
   new_by_day: Record<string, NewDay>
   activity_by_day: ActivityDay[]
+  /** Only days with a group; missing on a server older than ADMIN-GROUPS-1213. */
+  groups_by_day?: Record<string, GroupsDay>
   funnel: Funnel | null
   sources: Sources
 }
@@ -102,6 +118,8 @@ export type OwnerStats = StatsSet & {
   /** The first day on record, and the first day that is still counted live (ADMIN-GAMES-1213). */
   history_from?: string | null
   live_from?: string
+  /** false: too many games to count friend groups live, so they are as of last night and today is missing. */
+  groups_live?: boolean
   real?: StatsSet
   all?: StatsSet
   test?: StatsSet
@@ -150,6 +168,34 @@ export function chartDays(
     out.push({ day: d, priv: r?.games_private ?? 0, online: r?.games_online ?? 0, other: r?.games_room_unknown ?? 0, test: testGames ? testGames.get(d) ?? 0 : null })
   }
   return out
+}
+
+/** The server counts friend groups (ADMIN-GROUPS-1213). */
+export const hasGroups = (s: OwnerStats) => !!s.real?.groups_by_day
+
+export type GroupsRow = GroupsDay & { day: string }
+const NO_GROUPS: GroupsDay = { groups_played: 0, groups_new: 0, groups_returned: 0, groups_players: 0, hosts: 0, hosts_new_person: 0 }
+
+/** Every day of the range with games on record, newest first; a day without a group is 0. */
+export function groupRows(s: StatsSet, until: string): GroupsRow[] {
+  return s.activity_by_day
+    .filter((a) => a.day >= GAMES_FROM && a.day <= until)
+    .map((a) => ({ ...NO_GROUPS, ...s.groups_by_day?.[a.day], day: a.day }))
+}
+
+/** Sums over the rows. `started` / `returned` leave today out: a group that started today cannot have come back yet. */
+export function groupTotals(rows: GroupsRow[], today: string) {
+  const t = { played: 0, fresh: 0, players: 0, started: 0, returned: 0 }
+  for (const r of rows) {
+    t.played += r.groups_played
+    t.fresh += r.groups_new
+    t.players += r.groups_players
+    if (r.day < today) {
+      t.started += r.groups_new
+      t.returned += r.groups_returned
+    }
+  }
+  return t
 }
 
 export type Totals = ReturnType<typeof totals>
