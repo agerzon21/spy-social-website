@@ -567,7 +567,7 @@ export const LIVE = {
    * OK): no TERMS_PUBLISHED or terms_version. Off again (--undo) if the teen pool is rolled back. A server switch: set in
    * LIVE, never in PRIVACY_AHEAD.
    */
-  teenPool: false,
+  teenPool: true,
   /**
    * Report Message in the released app (2.2): a long-press on a chat line, a question or an answer opens the report
    * sheet on it (lib/messageReport), and report_user attaches the server's copy of that line and the chat around it
