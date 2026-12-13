@@ -42,6 +42,8 @@ const SWITCHES = {
   oddsPublic1120: { live: [['oddsPublic1120', true]], day: 'ODDS_PUBLIC_1120_DAY', step: 'with or after gnTiers4_1120 (legal-1120)' },
   guestSaveBeforeBuy: { live: [['guestSaveBeforeBuy', true]], day: 'GUEST_SAVE_BEFORE_BUY_DAY', step: 'round 14' },
   reputation: { live: [['reputation', true]], day: 'REPUTATION_DAY', step: '13S' },
+  // privacy-teenpool-1212 (PRIVACY-DATAFLOW-AUDIT-1212 P3): the push after `W CLOSED W-TEENPOOL-SUN ... clean`; --day = the push day. Privacy + Terms (UK section).
+  teenPool: { live: [['teenPool', true]], day: 'TEEN_POOL_DAY', step: 'after W CLOSED W-TEENPOOL-SUN (Sun Dec 13)' },
   drawingMinorRooms: { live: [['drawingMinorRooms', true]], day: 'DRAWING_MINOR_ROOMS_DAY', step: '18S' },
   testerGiftGame: { live: [['testerGiftGame', true]], day: 'TESTER_GIFT_GAME_DAY', step: '19S' },
   partyLeaderLapse: { live: [['partyLeaderLapse', true]], day: 'PARTY_LEADER_LAPSE_DAY', step: '20S' },

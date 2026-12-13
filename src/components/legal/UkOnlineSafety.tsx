@@ -376,7 +376,10 @@ const UkOnlineSafety = () => {
 
       <H3>Content harmful to children</H3>
       <P>
-        SpySocial is for players 13 and older (section 2), and teens play in the same rooms as adults. We don't use age
+        {LIVE.teenPool
+          ? 'SpySocial is for players 13 and older (section 2), and teens can play in the same private rooms as adults. In Play Online, teens and adults sit at separate tables; if you turn 18 this year you play at teen tables until January 1.'
+          : 'SpySocial is for players 13 and older (section 2), and teens play in the same rooms as adults.'}{' '}
+        We don't use age
         verification or age estimation. Instead, the kinds of content the Act treats as most harmful to children (primary
         priority content) aren't allowed for anyone, anywhere in SpySocial, and we take them down when we find them. For
         each kind:

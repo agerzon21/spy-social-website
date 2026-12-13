@@ -558,6 +558,17 @@ export const LIVE = {
    */
   onePool: false,
   /**
+   * The teen pool (app repo W-TEENPOOL-SUN, Sun Dec 13; TEEN-POOL-1210; PRIVACY-DATAFLOW-AUDIT-1212 P3, wording RULING
+   * KITS-SECURITY-1212 F5): Play Online seats teens and adults at separate tables, by birth year (a player who turns 18
+   * this year plays at teen tables until January 1). Private rooms and parties stay mixed; the Game Night exception keeps
+   * Game Night mixed. Turns on Privacy's Age and Play Online sentences and the Terms' UK online safety line (section 22:
+   * "teens play in the same rooms as adults" goes). Flip only after `W CLOSED W-TEENPOOL-SUN ... clean` (readback all
+   * `t`): node scripts/flip-switch.mjs teenPool --day "<push day>". Not a material Terms change (standing legal-text
+   * OK): no TERMS_PUBLISHED or terms_version. Off again (--undo) if the teen pool is rolled back. A server switch: set in
+   * LIVE, never in PRIVACY_AHEAD.
+   */
+  teenPool: false,
+  /**
    * Report Message in the released app (2.2): a long-press on a chat line, a question or an answer opens the report
    * sheet on it (lib/messageReport), and report_user attaches the server's copy of that line and the chat around it
    * (20 before, 10 after; 20261006120100_report_user_message_evidence, live since 2026-10-04). The Terms (section 8)
@@ -2747,9 +2758,17 @@ export const LLC_STORE_NOTE: string | null =
     ? "Until Apple and Google finish moving our store accounts to the company, the App Store and Google Play may still show Aleksandr Gerzon as the seller or developer. It's the same SpySocial, and purchases and refunds work as before."
     : null
 
-/** The later of the flip day and a page's own date, so a legal change after the flip still moves "Last Updated". */
+/** LIVE.teenPool's day in LEGAL_LAST_UPDATED and PRIVACY_LAST_UPDATED (PRIVACY-DATAFLOW-AUDIT-1212 P3): the day the site goes up with it on, after W-TEENPOOL-SUN closes clean (flip-switch.mjs --day sets it). */
+export const TEEN_POOL_DAY = 'December 13, 2026'
+
+/**
+ * The later of the flip day and a page's own date, so a legal change after the flip still moves "Last Updated".
+ * Only the Terms' and the Privacy Policy's Last Updated go through it, so it also carries TEEN_POOL_DAY while
+ * LIVE.teenPool is on (both pages change with it; kept here, away from the two chains' heads, so the switch's commit
+ * merges cleanly with branches that add heads there).
+ */
 const sinceLlc = (day: string): string =>
-  LLC_SINCE && Date.parse(LLC_SINCE) > Date.parse(day) ? LLC_SINCE : day
+  latestOf(LLC_SINCE && Date.parse(LLC_SINCE) > Date.parse(day) ? LLC_SINCE : day, LIVE.teenPool ? TEEN_POOL_DAY : null)
 
 /**
  * Who runs SpySocial: the legal name and a postal address, shown on the

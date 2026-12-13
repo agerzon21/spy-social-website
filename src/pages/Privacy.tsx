@@ -213,6 +213,7 @@ const Privacy: React.FC = () => {
             When you use Play Online, our servers keep what you searched for (Spy Talk or Spy Sketch, the table size,
             and when), the table you're seated at, when you tap Ready, and the breaks you get for declining a match,
             missing a start or leaving a game that has started. We use this to seat you with other players and to keep games fair.
+            {PRIVACY.teenPool && ' We also use your birth year to seat teens and adults at separate tables (see Age).'}{' '}
             Searches are deleted 30 days after they end, and breaks and the matchmaking log after 90 days.
           </Item>
         )}
@@ -894,6 +895,9 @@ const Privacy: React.FC = () => {
           {PRIVACY.safetyAnswers1106 ? ', to decide whether what you write may get the chat safety check (see Chat Safety Checks)' : ''}
           {PRIVACY.drawingMinorRooms ? ', to decide whether drawings in a private room are checked (see Drawing Checks)' : ''} and
           to protect players under 18.
+          {/* LIVE.teenPool (W-TEENPOOL-SUN; PRIVACY-DATAFLOW-AUDIT-1212 P3, RULING KITS-SECURITY-1212 F5 wording). */}
+          {PRIVACY.teenPool &&
+            ' In Play Online, teens and adults sit at separate tables; if you turn 18 this year you play at teen tables until January 1.'}{' '}
           In any room{PRIVACY.safetyAnswers1106 ? ', game or party' : ' or game'} where anyone, watchers included, is under 18 or hasn't told us their age, its chats and
           typed questions and answers block links, email addresses, websites, phone numbers and social media accounts
           and handles{PRIVACY.safetyAnswers1106 ? ", and other personal details (a home address, asking or saying where someone lives, their school or their real name)" : ''}, for everyone there{PRIVACY.safetyAnswers1106 ? ", so a player under 18 can't share them or be asked for them. Public tables block them for everyone, whatever their age" : ''}.
