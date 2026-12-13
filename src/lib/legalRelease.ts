@@ -2869,7 +2869,7 @@ export const ONEDEVICE_DAY = 'November 30, 2026'
 export const LAUNCH_TESTER_MAIL_DAY = 'November 30, 2026' // set to the push day when launchTesterMail goes on
 
 /** LIVE.newsMail's day in PRIVACY_LAST_UPDATED (EMAIL-UNSUB-1209): the day the site goes up with it on, before the first news email, never after (flip-switch.mjs --day sets it). */
-export const NEWS_MAIL_DAY = 'December 10, 2026'
+export const NEWS_MAIL_DAY = 'December 13, 2026'
 
 /** LIVE.emailCodes22's day (Terms 3, Privacy's sign-in lines): the day the site went up with it on. */
 export const EMAIL_CODES_22_DAY = 'November 11, 2026'
