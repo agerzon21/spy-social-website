@@ -33,8 +33,31 @@ export const HubSteps = ({ hub }: { hub: OwnerHub }) => {
         <p className={s.callout}>
           <strong>Biggest drop since launch:</strong> {fmt(big.a)} new players got to “{big.from.label.toLowerCase()}”, only {fmt(big.b)} to “
           {big.to.label.toLowerCase()}”, so {Math.round(100 * big.lost)}% stop at this step.
-          {big.to.key === 'game' ? ` ${fmt(t.searched)} of them searched Play Online; ${fmt(t.room)} were in a private room.` : ''}
         </p>
+      ) : null}
+      {t.tried_no_game > 0 ? (
+        <div className={s.leak}>
+          <h3 className={s.cardTitle}>
+            {fmt(t.tried_no_game)} tried and never played a game. Where they were:
+          </h3>
+          <dl className={s.facts}>
+            <dt>Searched Play Online, never in a private room</dt>
+            <dd>{fmt(t.stop_search)}</dd>
+            <dt>Alone in a room</dt>
+            <dd>{fmt(t.stop_alone)}</dd>
+            <dt>In a room with one other person (a game needs 3)</dt>
+            <dd>{fmt(t.stop_pair)}</dd>
+            {t.stop_other > 0 ? (
+              <>
+                <dt>Other</dt>
+                <dd>{fmt(t.stop_other)}</dd>
+              </>
+            ) : null}
+          </dl>
+          <p className={s.small}>
+            {fmt(t.searched_no_game)} of them searched Play Online at some point; {fmt(t.room_no_game)} reached a private room’s lobby that never started a game.
+          </p>
+        </div>
       ) : null}
       <div className={s.tableScroll} tabIndex={0} role="region" aria-label="Where new players stop, per sign-up day">
         <table className={`${s.table} ${s.hubTable}`}>

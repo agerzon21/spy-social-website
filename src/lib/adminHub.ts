@@ -18,7 +18,14 @@ export type HubFunnelDay = {
   back: number
   tut_try: number
   tut_pass: number
+  /** Tried (search, lobby or join) and never had a game; the stop_* four add up to it (FIRST-GAME-LEAK-1214). */
   tried_no_game: number
+  searched_no_game: number
+  room_no_game: number
+  stop_search: number
+  stop_alone: number
+  stop_pair: number
+  stop_other: number
 }
 export type HubRet = {
   today: string
@@ -93,7 +100,7 @@ export const HUB_STEPS: { key: keyof HubFunnelDay; label: string }[] = [
 
 /** Sums over sign-up days; `back` only over days whose next day is over (as on the Hub). */
 export function hubFunnelTotals(rows: HubFunnelDay[], today: string) {
-  const keys = ['new', 'opened', 'setup', 'tried', 'searched', 'room', 'game', 'tut_try', 'tut_pass', 'tried_no_game'] as const
+  const keys = ['new', 'opened', 'setup', 'tried', 'searched', 'room', 'game', 'tut_try', 'tut_pass', 'tried_no_game', 'searched_no_game', 'room_no_game', 'stop_search', 'stop_alone', 'stop_pair', 'stop_other'] as const
   const t = Object.fromEntries(keys.map((k) => [k, rows.reduce((a, r) => a + n(r[k]), 0)])) as Record<(typeof keys)[number], number>
   const yesterday = new Date(`${today}T12:00:00Z`)
   yesterday.setUTCDate(yesterday.getUTCDate() - 1)

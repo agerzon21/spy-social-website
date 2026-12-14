@@ -299,3 +299,5 @@
 /* ---- the Owner Hub's tables (ADMIN-HUB-1214): one column per sign-up day ---- */
 .hubTable { min-width: 760px; }
 .hubTable th:first-child { white-space: normal; min-width: 150px; }
+/* Who tried and never played (FIRST-GAME-LEAK-1214), between the drop line and the table. */
+.leak { margin: 0 0 16px; padding: 14px 16px; border: var(--ss-card-border) solid var(--ss-line); border-radius: var(--ss-radius-card); background: var(--ss-surface); }

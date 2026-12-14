@@ -21,7 +21,13 @@ const HUB: OwnerHub = {
    "back": 12,
    "tut_try": 36,
    "tut_pass": 9,
-   "tried_no_game": 28
+   "tried_no_game": 28,
+   "searched_no_game": 25,
+   "room_no_game": 5,
+   "stop_search": 22,
+   "stop_alone": 4,
+   "stop_pair": 2,
+   "stop_other": 0
   },
   {
    "day": "2026-12-09",
@@ -35,7 +41,13 @@ const HUB: OwnerHub = {
    "back": 20,
    "tut_try": 34,
    "tut_pass": 14,
-   "tried_no_game": 38
+   "tried_no_game": 38,
+   "searched_no_game": 31,
+   "room_no_game": 9,
+   "stop_search": 26,
+   "stop_alone": 10,
+   "stop_pair": 2,
+   "stop_other": 0
   },
   {
    "day": "2026-12-10",
@@ -49,7 +61,13 @@ const HUB: OwnerHub = {
    "back": 6,
    "tut_try": 17,
    "tut_pass": 5,
-   "tried_no_game": 13
+   "tried_no_game": 13,
+   "searched_no_game": 11,
+   "room_no_game": 4,
+   "stop_search": 9,
+   "stop_alone": 2,
+   "stop_pair": 2,
+   "stop_other": 0
   },
   {
    "day": "2026-12-11",
@@ -63,7 +81,13 @@ const HUB: OwnerHub = {
    "back": 10,
    "tut_try": 8,
    "tut_pass": 1,
-   "tried_no_game": 7
+   "tried_no_game": 7,
+   "searched_no_game": 6,
+   "room_no_game": 1,
+   "stop_search": 6,
+   "stop_alone": 1,
+   "stop_pair": 0,
+   "stop_other": 0
   },
   {
    "day": "2026-12-12",
@@ -77,7 +101,13 @@ const HUB: OwnerHub = {
    "back": 6,
    "tut_try": 10,
    "tut_pass": 2,
-   "tried_no_game": 4
+   "tried_no_game": 4,
+   "searched_no_game": 4,
+   "room_no_game": 0,
+   "stop_search": 4,
+   "stop_alone": 0,
+   "stop_pair": 0,
+   "stop_other": 0
   },
   {
    "day": "2026-12-13",
@@ -91,7 +121,13 @@ const HUB: OwnerHub = {
    "back": 1,
    "tut_try": 8,
    "tut_pass": 2,
-   "tried_no_game": 8
+   "tried_no_game": 8,
+   "searched_no_game": 6,
+   "room_no_game": 3,
+   "stop_search": 5,
+   "stop_alone": 3,
+   "stop_pair": 0,
+   "stop_other": 0
   },
   {
    "day": "2026-12-14",
@@ -105,7 +141,13 @@ const HUB: OwnerHub = {
    "back": 0,
    "tut_try": 1,
    "tut_pass": 0,
-   "tried_no_game": 1
+   "tried_no_game": 1,
+   "searched_no_game": 0,
+   "room_no_game": 1,
+   "stop_search": 0,
+   "stop_alone": 1,
+   "stop_pair": 0,
+   "stop_other": 0
   }
  ],
  "lang": [
