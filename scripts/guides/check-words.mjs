@@ -37,6 +37,7 @@ for (const lang of ['en', 'ru']) {
     }
   }
   console.log(lang, 'total', seen.size, '· pack words known:', packs[lang].size)
+  if (seen.size !== { en: 224, ru: 84 }[lang]) { bad++; console.log('  not the number of words the pages say:', seen.size) }
 }
 
 const plain = (w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase().trim()
@@ -49,12 +50,14 @@ const migrated = (lang) => {
   for (const sql of readdirSync(dir).filter((f) => f.endsWith('.sql'))) for (const m of readFileSync(resolve(dir, sql), 'utf8').matchAll(name)) out.add(plain(m[1].replace(/''/g, "'")))
   return out
 }
-// The English and Russian lists were only checked against source.json, which is older than the Sketchbook lists and the
-// Oct 27 swaps: named here, not failed, until their words are replaced.
+// English and Russian against the migrations too: source.json is older than the Sketchbook lists and the Oct 27 swaps.
+// "Movie Night" is the name of a pack, not a word in one.
+const PACK_NAMES = new Set(['movie night'])
 for (const lang of ['en', 'ru']) {
   const pack = migrated(lang)
-  const also = WORDS[lang].flatMap((l) => l.groups.flatMap((g) => g.words)).filter((w) => pack.has(plain(w)))
-  if (also.length) console.log(`${lang}: ${also.length} words are in a pack that came after source.json: ${also.join(', ')}`)
+  const also = WORDS[lang].flatMap((l) => l.groups.flatMap((g) => g.words)).filter((w) => pack.has(plain(w)) && !PACK_NAMES.has(plain(w)))
+  bad += also.length
+  console.log(lang, 'in the migrations:', pack.size, 'names ·', also.length ? `in a pack: ${also.join(', ')}` : 'none of our words')
 }
 
 const locales = new URL('../../src/guides/locales/', import.meta.url)
