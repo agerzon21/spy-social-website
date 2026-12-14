@@ -5,6 +5,7 @@ import { useClosed } from '../lib/betaSignup'
 import { LIVE, LLC_SINCE, ONLINE_SAFETY_TEXT } from '../lib/legalRelease'
 import { currentPlatform } from '../lib/platform'
 import { useClientValue } from '../lib/clientValue'
+import { keepPc, pcVisit } from '../lib/fromPc'
 import { PLAY_URL, SIGN_IN_URL } from '../lib/playUrl'
 import { SHOP_URL } from '../lib/shop'
 import SocialLinks from './SocialLinks'
@@ -47,6 +48,8 @@ const FooterColumn = ({ id, title, links }: { id: string; title: string; links: 
 const Footer = () => {
   // The browser version, on a computer once it's live (LIVE.browserLinks); phones keep the app.
   const showBrowser = useClientValue(() => LIVE.browserLinks && currentPlatform() === 'desktop', false)
+  // A visit from the PC app on Steam (lib/fromPc) keeps its mark on the way there.
+  const pc = useClientValue(pcVisit, false)
 
   // The Beta 2 playtest link shows only while sign-ups are open, and never in the launch version (/beta goes home).
   const betaClosed = useClosed()
@@ -57,7 +60,7 @@ const Footer = () => {
   // Three columns of about six: Play (the game, its rules and help), Explore (what's happening and where to look
   // things up), Legal & Safety.
   const play: FooterLinkItem[] = [
-    ...(showBrowser ? [{ label: LIVE.webPlayClosed ? f.browserAccount : f.browser, href: PLAY_URL }] : []),
+    ...(showBrowser ? [{ label: LIVE.webPlayClosed ? f.browserAccount : f.browser, href: pc ? keepPc(`${PLAY_URL}/`) : PLAY_URL }] : []),
     ...(LIVE.webSignIn ? [{ label: f.signIn, href: SIGN_IN_URL }] : []),
     ...(betaClosed || LIVE.launchSite || LIVE.beta2Off ? [] : [{ label: f.beta, to: '/beta' }]),
     { label: f.rules, to: '/rules' },

@@ -87,5 +87,8 @@ test('the rest of a marked visit: the browser in place of the badges, the next a
   match(read('src/pages/JoinEvent.tsx'), /keepPc\(playLink\)/)
   match(read('src/components/ui/StoreBadges.tsx'), /if \(pc\) return <BrowserWays/)
   match(read('src/components/SiteLink.tsx'), /pc \? keepPc\(/)
+  // The footer's Play in Your Browser (every page) and What's New's browser link.
+  match(read('src/components/Footer.tsx'), /f\.browser, href: pc \? keepPc\(`\$\{PLAY_URL\}\/`\) : PLAY_URL \}/)
+  match(read('src/pages/WhatsNew.tsx'), /href=\{pc \? keepPc\(`\$\{card\.href\}\/`\) : card\.href\}/)
   match(read('src/lib/appLink.ts'), /pcVisit\(\) \? keepPc\(`\$\{PLAY_URL\}\/`\) : PLAY_STORE_URL/)
 })
