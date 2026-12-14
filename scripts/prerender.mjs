@@ -54,15 +54,22 @@ if (bodiesFor) {
   process.exit(0)
 }
 
+// The guides (site-guides-1214): src/guides/preview.ts.
+const { GUIDE_PAGES, guidePreview } = await import(pathToFileURL(ssrEntry).href)
+
 /**
  * Every page vercel.json's language rewrites name: each needs a file per language, rendered or (its route off) the
  * page's own file as it is, so a rewrite never points at a missing file. Keep in step with vercel.json.
  */
-const ROUTED = ['privacy', 'terms', 'rules', 'safety', 'game-night-rules', 'ledger', 'transparency', 'child-safety', 'giveaway', 'instagram-giveaway', 'threads-giveaway', 'x-giveaway', 'discord-giveaway', 'contact-us', 'support', 'whats-new', 'roadmap', 'press', 'news', 'beta', 'delete-account', 'join']
+const ROUTED = ['privacy', 'terms', 'rules', 'safety', 'game-night-rules', 'ledger', 'transparency', 'child-safety', 'giveaway', 'instagram-giveaway', 'threads-giveaway', 'x-giveaway', 'discord-giveaway', 'contact-us', 'support', 'whats-new', 'roadmap', 'press', 'news', 'beta', 'delete-account', 'join', ...GUIDE_PAGES.map((g) => g.slug)]
 /** Pages whose built file also answers other addresses (dist/join/index.html: every /join/<code>): moved, not dropped. */
 const MOVED = { join: '_page/join.html' }
 /** The pages whose built file is dist/_page/<page>.html (vite.config.ts SHARED_PAGES), not dist/<page>/index.html. */
 const SHARED = new Set(['ledger', 'transparency'])
+
+// A guide vercel.json doesn't name would be a 404 on the site (its three /:guide rewrites; site-guides-1214).
+const routes = await readFile(resolve('vercel.json'), 'utf8')
+for (const { slug } of GUIDE_PAGES) if ((routes.match(new RegExp(`[(|]${slug}[)|]`, 'g')) ?? []).length < 5) throw new Error(`prerender: vercel.json doesn't route /${slug} (3 rewrites, 2 redirects)`)
 
 const manifestFile = resolve(dist, '.vite/manifest.json')
 const manifest = JSON.parse(await readFile(manifestFile, 'utf8'))
@@ -116,13 +123,14 @@ const unescapeAttr = (text) => text.replace(/&quot;/g, '"').replace(/&#x27;|&#39
  * file answers ?lang=<lang> and a browser asking for <lang> first, so its canonical is ?lang=<lang> (English: the
  * bare address, the default). The link-preview tags (og:/twitter: title and description) follow in that language.
  */
-function localHead(out, lang, head, previews = lang !== 'en') {
+function localHead(out, lang, head, previews = lang !== 'en', guide = null) {
   const titleTag = head.title
   const title = unescapeAttr((titleTag.match(/<title[^>]*>([^<]*)<\/title>/) ?? [])[1] ?? '')
   const desc = (head.meta.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) ?? [])[1]
   if (!title || desc === undefined) throw new Error(`prerender: ${lang}: the rendered head has no title or description`)
   let link = head.link
-  if (lang !== 'en') link = link.replace(/(rel="canonical" href="[^"?]*)"/, `$1?lang=${lang}"`)
+  // A guide that isn't written in this language is the English page (guides/meta): its address stays the English one.
+  if (lang !== 'en' && (!guide || guide.own)) link = link.replace(/(rel="canonical" href="[^"?]*)"/, `$1?lang=${lang}"`)
   if (!/<title>[^<]*<\/title>/.test(out)) throw new Error('prerender: the built page has no <title>')
   if (!/<meta name="description"[^>]*>/.test(out)) throw new Error('prerender: the built page has no description')
   out = out.replace(/<meta name="description"[^>]*>\s*/, '')
@@ -139,6 +147,21 @@ function localHead(out, lang, head, previews = lang !== 'en') {
       [/(<meta property="og:description" content=")[^"]*"/, desc],
       [/(<meta name="twitter:description" content=")[^"]*"/, desc],
     ]) out = out.replace(re, (_m, a) => `${a}${value}"`)
+  }
+  // A guide has a card of its own (scripts/guides/make.mjs), in the language it's shown in.
+  if (guide) {
+    if (!existsSync(resolve(dist, guide.card.slice(1)))) throw new Error(`prerender: no card ${guide.card}`)
+    const at = (link.match(/rel="canonical" href="(https:\/\/[^/"]+)/) ?? [])[1]
+    for (const [re, value] of [
+      [/(<meta property="og:image" content=")[^"]*"/, `${at}${guide.card}`],
+      [/(<meta name="twitter:image" content=")[^"]*"/, `${at}${guide.card}`],
+      [/(<meta property="og:image:alt" content=")[^"]*"/, escapeAttr(guide.alt)],
+      [/(<meta name="twitter:image:alt" content=")[^"]*"/, escapeAttr(guide.alt)],
+    ]) {
+      if (!re.test(out)) throw new Error(`prerender: the built page has no match for ${re}`)
+      out = out.replace(re, (_m, a) => `${a}${value}"`)
+    }
+    return out
   }
   // The card in this language (seo-1117, scripts/share-cards.mjs: public/images/share/<site|invite>-<lang>.jpg, the
   // poster and facts in the page's words); English keeps index.html's.
@@ -157,7 +180,7 @@ function localHead(out, lang, head, previews = lang !== 'en') {
 }
 
 /** The built page with the rendered one in it, in `lang`. */
-function compose(template, lang, rtl, html, styles, files, tags, previews = lang !== 'en') {
+function compose(template, lang, rtl, html, styles, files, tags, previews = lang !== 'en', guide = null) {
   const head = [
     // Shown only to the visitor whose page lang.js put in this language (lang.js runs before this is parsed).
     `<style>html:not([lang="${lang}"]) #root[data-pre]{visibility:hidden}</style>`,
@@ -179,7 +202,7 @@ function compose(template, lang, rtl, html, styles, files, tags, previews = lang
   if (!out.includes('<div id="root"></div>')) throw new Error('prerender: the built page has no empty #root')
   out = out.replace('<div id="root"></div>', () => `<div id="root" data-pre="${lang}">${html}</div>`)
   out = out.replace(/<html lang="[^"]*"/, `<html lang="${lang}"${rtl ? ' dir="rtl"' : ''}`)
-  return localHead(out, lang, tags, previews)
+  return localHead(out, lang, tags, previews, guide)
 }
 
 const rendered = new Map(PRERENDER_PAGES.map((p) => [p.path === '/' ? 'home' : p.path.slice(1), p]))
@@ -204,7 +227,7 @@ for (const slug of ['home', ...ROUTED]) {
   for (const { code, rtl } of LANGUAGE_CODES) {
     const { html, styles, head: tags } = await render(page.path, code)
     if (!html.includes('<main')) throw new Error(`prerender: ${page.path} in ${code} rendered no <main>`)
-    const out = compose(template, code, rtl, html, styles, files, tags)
+    const out = compose(template, code, rtl, html, styles, files, tags, undefined, guidePreview(page.path, code))
     await writeFile(resolve(dist, '_pre', slug, `${baseOf(code)}.html`), out)
     count++
     bytes += out.length

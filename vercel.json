@@ -310,6 +310,28 @@
       "permanent": false
     },
     {
+      "source": "/(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "archive.spysocial.app"
+        }
+      ],
+      "destination": "https://www.spysocial.app/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "market.spysocial.app"
+        }
+      ],
+      "destination": "https://www.spysocial.app/$1",
+      "permanent": false
+    },
+    {
       "source": "/shop",
       "destination": "https://shop.spysocial.app/",
       "permanent": false
@@ -428,6 +450,38 @@
     { "source": "/:page(privacy|terms|rules|safety|game-night-rules|ledger|transparency|child-safety|giveaway|instagram-giveaway|threads-giveaway|x-giveaway|discord-giveaway|contact-us|support|whats-new|roadmap|press|news|beta|delete-account|join){/}?", "missing": [{ "type": "query", "key": "lang" }], "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:[-_;,].*)?$" }], "destination": "/_pre/:page/:lang.html" },
     { "source": "/", "destination": "/_pre/home/en.html" },
     { "source": "/:page(privacy|terms|rules|safety|game-night-rules|ledger|transparency|child-safety|giveaway|instagram-giveaway|threads-giveaway|x-giveaway|discord-giveaway|contact-us|support|whats-new|roadmap|press|news|beta|delete-account|join){/}?", "destination": "/_pre/:page/en.html" },
+    {
+      "source": "/:guide(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:-Hans|-BR)?"
+        }
+      ],
+      "destination": "/_pre/:guide/:lang.html"
+    },
+    {
+      "source": "/:guide(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:[-_;,].*)?$"
+        }
+      ],
+      "destination": "/_pre/:guide/:lang.html"
+    },
+    {
+      "source": "/:guide(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
+      "destination": "/_pre/:guide/en.html"
+    },
     {
       "source": "/hello(/?)",
       "destination": "/hello/index.html"

@@ -1,5 +1,6 @@
 import RouterLink from './SiteLink'
-import { useT } from '../i18n'
+import { useLang, useT } from '../i18n'
+import { GUIDES_LABEL } from '../guides/meta'
 import { useClosed } from '../lib/betaSignup'
 import { LIVE, LLC_SINCE, ONLINE_SAFETY_TEXT } from '../lib/legalRelease'
 import { currentPlatform } from '../lib/platform'
@@ -52,6 +53,7 @@ const Footer = () => {
 
   const t = useT()
   const f = t.footer
+  const { lang } = useLang()
   // Three columns of about six: Play (the game, its rules and help), Explore (what's happening and where to look
   // things up), Legal & Safety.
   const play: FooterLinkItem[] = [
@@ -68,6 +70,8 @@ const Footer = () => {
     // News and announcements (news-1122).
     { label: f.news, to: '/news' },
     { label: f.whatsNew, to: '/whats-new' },
+    // The free guides (site-guides-1214): word lists, printable rules, games for three.
+    { label: GUIDES_LABEL[lang], to: '/guides' },
     // The roadmap, once the owner has approved it (LIVE.roadmap).
     ...(LIVE.roadmap ? [{ label: f.roadmap, to: '/roadmap' }] : []),
     // The Black Market's prices (LIVE.marketSite).

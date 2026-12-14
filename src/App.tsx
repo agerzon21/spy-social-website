@@ -17,6 +17,7 @@ import ChakraModeBridge from './theme/ChakraModeBridge'
 import ToastRegionLabels from './theme/ToastRegionLabels'
 import { archiveRoutes, marketRoutes } from './routes/hostRoutes'
 import { useLang } from './i18n'
+import { guidesOn, type GuideKey } from './guides/meta'
 
 // A chunk lost to a deploy reloads the page instead of leaving a blank screen (lib/lazyPage).
 const page = lazyPage
@@ -61,6 +62,16 @@ const InstagramGiveaway = page(() => import('./pages/InstagramGiveaway'))
 const ThreadsGiveaway = page(() => import('./pages/ThreadsGiveaway'))
 const XGiveaway = page(() => import('./pages/XGiveaway'))
 const DiscordGiveaway = page(() => import('./pages/DiscordGiveaway'))
+// The free guides (site-guides-1214): the list and their addresses are src/guides/meta.ts's.
+const GUIDE_PAGES: Record<GuideKey, { page: ReturnType<typeof page>; src: string }> = {
+  hub: { page: page(() => import('./pages/guides/GuidesHub')), src: 'src/pages/guides/GuidesHub.tsx' },
+  words: { page: page(() => import('./pages/guides/ImposterWords')), src: 'src/pages/guides/ImposterWords.tsx' },
+  paper: { page: page(() => import('./pages/guides/PaperGame')), src: 'src/pages/guides/PaperGame.tsx' },
+  three: { page: page(() => import('./pages/guides/ThreePlayers')), src: 'src/pages/guides/ThreePlayers.tsx' },
+  call: { page: page(() => import('./pages/guides/VideoCall')), src: 'src/pages/guides/VideoCall.tsx' },
+  browser: { page: page(() => import('./pages/guides/SketchBrowser')), src: 'src/pages/guides/SketchBrowser.tsx' },
+}
+const GUIDES_ON = guidesOn(LIVE.webPlayClosed)
 // The owner's live stats (ADMIN-STATS-PAGE-1209): unlisted, noindex, not in the nav; owner-only data on the server.
 const Admin = page(() => import('./pages/Admin'))
 
@@ -95,6 +106,7 @@ const PRERENDERED: Record<string, { page: { preload: () => Promise<void> } | nul
   '/delete-account': { page: DeleteAccount, src: 'src/pages/DeleteAccount.tsx' },
   // /join alone (no code: the page says to open an invite); a room's /join/<code> stays the plain app.
   '/join': { page: Join, src: 'src/pages/Join.tsx' },
+  ...Object.fromEntries(GUIDES_ON.map((g) => [g.path, GUIDE_PAGES[g.key]])),
 }
 
 /** The addresses the build renders to HTML on www and their pages' source files (scripts/prerender.mjs). */
@@ -185,6 +197,10 @@ function App({ helmetContext }: { helmetContext?: object } = {}) {
               <Route path="/hello" element={<Navigate to="/" replace />} />
               <Route path="/delete-account" element={<Layout><DeleteAccount /></Layout>} />
               <Route path="/admin" element={<Layout><Admin /></Layout>} />
+              {GUIDES_ON.map((g) => {
+                const Guide = GUIDE_PAGES[g.key].page
+                return <Route key={g.key} path={g.path} element={<Layout><Guide /></Layout>} />
+              })}
               <Route path="/join/e/:id" element={<Layout><JoinEvent /></Layout>} />
               {/* /join/e/ with no ID (a link cut short): the event page's "link doesn't work", not a room called E (JOIN-E-FIX-1209). */}
               <Route path="/join/e" element={<Layout><JoinEvent /></Layout>} />

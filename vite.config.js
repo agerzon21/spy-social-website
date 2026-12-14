@@ -57,6 +57,10 @@ const HOST_PAGES = [
  */
 const SHARED_PAGES = { archive: ['/ledger', '/transparency'] };
 const isShared = (path) => Object.values(SHARED_PAGES).some((paths) => paths.includes(path));
+async function guidesOf(root, LIVE) {
+    const { GUIDES, guidesOn } = (await siteModule(root, 'src/guides/meta.ts'));
+    return { on: guidesOn(LIVE.webPlayClosed === true), all: GUIDES };
+}
 /** A page's entries as public/sitemap.xml writes them: the bare address and each language's, each with all the alternates. */
 function entries(path, langs, origin = ORIGIN) {
     const here = `${origin}${path}`;
@@ -121,6 +125,7 @@ function switchedSitemap() {
             const routed = await routedHostPaths(root);
             const added = [
                 ...on.map((page) => entries(page.path, langs)),
+                ...(await guidesOf(root, legal.LIVE)).on.map((guide) => entries(guide.path, guide.langs)),
                 ...hosts.flatMap((h) => [...h.paths, ...(routed[h.host] ?? [])].map((path) => entries(path, langs, h.origin))),
             ].join('');
             await writeFile(file, xml.replace('</urlset>', `${added}</urlset>`));
@@ -349,6 +354,26 @@ function pagePreviews() {
                     await mkdir(resolve(outDir, page.path.slice(1)), { recursive: true });
                     await writeFile(resolve(outDir, page.path.slice(1), 'index.html'), html);
                 }
+            }
+            // The guides: their own titles and descriptions (src/guides/meta.ts; one whose route is off gets the home page's
+            // file, as above). Their cards and languages: scripts/prerender.mjs.
+            const guides = await guidesOf(root, LIVE);
+            for (const guide of guides.all) {
+                const title = attr(`${guide.text.en.title} · ${en.meta.siteName}`);
+                const description = attr(guide.text.en.description);
+                const html = guides.on.includes(guide)
+                    ? swapAll(home, [
+                        [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+                        [/(<meta name="description"[^>]*content=")[^"]*"/, `$1${description}"`],
+                        [/(<meta property="og:url" content=")[^"]*"/, `$1${ORIGIN}${guide.path}"`],
+                        [/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`],
+                        [/(<meta property="og:description" content=")[^"]*"/, `$1${description}"`],
+                        [/(<meta name="twitter:title" content=")[^"]*"/, `$1${title}"`],
+                        [/(<meta name="twitter:description" content=")[^"]*"/, `$1${description}"`],
+                    ])
+                    : home;
+                await mkdir(resolve(outDir, guide.path.slice(1)), { recursive: true });
+                await writeFile(resolve(outDir, guide.path.slice(1), 'index.html'), html);
             }
             // The invite links (qa-links-1110): a room's (/join/<CODE>, the app's share sheet and QR) and a Game Night's
             // (/join/e/<ID>) said what they are in a Discord or iMessage card; they showed the home page's ("Gather your
@@ -746,7 +771,7 @@ const LANG_CODES = ['en', 'es', 'ru', 'zh-Hans', 'hi', 'ar', 'fr', 'bn', 'pt-BR'
  * first language is, else English; Help with a search (?q=) gets the plain app. `vite preview` serves the same way.
  */
 function prerenderedFile(outDir, path, query, acceptLanguage) {
-    const slug = path === '/' ? 'home' : /^\/([a-z-]+)$/.exec(path)?.[1];
+    const slug = path === '/' ? 'home' : /^\/([a-z0-9-]+)$/.exec(path)?.[1];
     if (!slug || !existsSync(resolve(outDir, '_pre', slug, 'en.html')))
         return null;
     const q = new URLSearchParams(query);

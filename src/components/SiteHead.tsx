@@ -5,6 +5,8 @@ import { HELLO_STRINGS } from '../hello/strings'
 import { LIVE, ONLINE_SAFETY_TEXT, STORES_OPEN } from '../lib/legalRelease'
 import { LEDGER_DESCRIPTION_UNIQUES } from '../lib/ledgerScope'
 import { canonicalPath, publicUrl } from '../lib/siteHost'
+import { guidesOn } from '../guides/meta'
+import GuideHead from './guides/GuideHead'
 
 type PageKey = keyof Strings['meta']['titles']
 type DescribedPage = keyof Strings['meta']['descriptions']
@@ -76,7 +78,7 @@ function pageOf(path: string): PageKey | null {
  * languages (?lang=xx, which public/lang.js reads), with the bare address as the default. A page's own Helmet
  * (Agree, an expired confirmation link) can still set its title after this one.
  */
-const SiteHead = () => {
+const PageHead = () => {
   const { pathname, search } = useLocation()
   const { lang, language } = useLang()
   const t = useT()
@@ -118,6 +120,14 @@ const SiteHead = () => {
       {indexed && <link rel="alternate" hrefLang="x-default" href={here} />}
     </Helmet>
   )
+}
+
+/** The page's <head>: a guide's own (site-guides-1214, guides/GuideHead), else the site's. */
+const SiteHead = () => {
+  const { pathname } = useLocation()
+  const path = canonicalPath(pathname.replace(/\/+$/, '') || '/')
+  const guide = guidesOn(LIVE.webPlayClosed).find((g) => g.path === path)
+  return guide ? <GuideHead guide={guide} /> : <PageHead />
 }
 
 export default SiteHead

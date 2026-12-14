@@ -26,6 +26,8 @@ export { PRERENDER_PAGES, PRERENDER_SHELLS }
 /** The skin's variables, which hosts/start.tsx puts on a host's page: in the HTML of a page the build draws (archive-speed-1116). */
 export { SKIN_CSS } from './theme/skinCss'
 export const LANGUAGE_CODES = LANGUAGES.map((l) => ({ code: l.code, rtl: l.rtl }))
+/** The guides' addresses and link previews (site-guides-1214). */
+export { GUIDE_PAGES, guidePreview } from './guides/preview'
 
 /**
  * The link-preview card's alt text in `lang` (og:image:alt, twitter:image:alt), as index.html's English one reads: the
