@@ -640,6 +640,13 @@ const Admin = () => {
     }
   }, [signedIn, signOut])
 
+  // Phone: the bar slides so the open section's button is in view (a link to the last one would open with it off screen).
+  useEffect(() => {
+    const on = hubBox.current?.querySelector<HTMLElement>('nav a[aria-current="page"]')
+    const list = on?.closest('ul')
+    if (on && list) list.scrollLeft += on.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - on.offsetWidth) / 2
+  }, [section, stats, hub])
+
   const rooms = !!stats && hasRooms(stats)
   const ranges = stats && !rooms ? OLD_SERVER_RANGES : RANGES
   // An older server has no 90 days or all time: go back to the longest it has.
