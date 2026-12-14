@@ -469,8 +469,8 @@ export const HubGroups = ({ hub }: { hub: OwnerHub }) => {
       <p className={s.small}>
         Finished games this week ({wk}): {fmt(G.wk_private)} private room / {fmt(G.wk_online)} Play Online / {fmt(G.wk_gn)} Game Night;{' '}
         {fmt(G.wk_group_games)} group games (private room, 3+ real players). Group = 3 or more real players who finished a private-room game together; two
-        games that share 3+ of the same players are the same group. This is the Owner Hub’s count; the friend groups below count every private room of 2 or
-        more, so their numbers are higher.
+        games that share 3+ of the same players are the same group. This is the Owner Hub’s count; the friend groups below are counted another way (everyone linked by the same
+        private room that day, 2 or more), so the two are close but not equal.
       </p>
     </section>
   )
