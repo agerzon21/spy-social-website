@@ -299,5 +299,25 @@
 /* ---- the Owner Hub's tables (ADMIN-HUB-1214): one column per sign-up day ---- */
 .hubTable { min-width: 760px; }
 .hubTable th:first-child { white-space: normal; min-width: 150px; }
+/* ---- Money, Online health, Safety, Membership (ADMIN-HUB-1214 part 2) ---- */
+.meter { position: relative; height: 22px; margin: 16px 0 0; border-radius: 999px; background: var(--ss-line); }
+.meter span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; }
+.meterEnd { background: var(--ss-accent); opacity: 0.35; }
+.meterNow { background: var(--ss-accent); }
+.meter i { position: absolute; inset-block: -5px; width: 3px; margin-inline-start: -2px; border-radius: 2px; background: var(--ss-text); }
+.table .tag { display: inline-block; margin: 0; padding: 3px 9px; border-radius: 999px; border: var(--ss-hairline) solid var(--ss-line-strong); font-size: 12px; font-weight: 600; color: var(--ss-text); }
+.table .tagEst { background: var(--ss-warn-surface); border: var(--ss-hairline) dashed var(--ss-warn-line); }
+.table tbody .wrapCell { min-width: 150px; max-width: 320px; white-space: normal; }
+.hoursBox { margin-bottom: 0; }
+.hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 170px; }
+.hours div { position: relative; display: grid; grid-template-rows: 1fr 20px; min-width: 0; }
+.hours i { align-self: end; grid-row: 1; border-radius: 3px 3px 0 0; background: var(--adm-private); }
+.hours b { grid-row: 1; grid-column: 1; align-self: start; text-align: center; font: 600 11px/1 var(--ss-font-body); color: var(--ss-muted); font-variant-numeric: tabular-nums; }
+.hours i { grid-column: 1; max-height: calc(100% - 16px); }
+.hours span { grid-row: 2; align-self: end; white-space: nowrap; font: 500 12px/1 var(--ss-font-body); color: var(--ss-muted); }
 /* Who tried and never played (FIRST-GAME-LEAK-1214), between the drop line and the table. */
 .leak { margin: 0 0 16px; padding: 14px 16px; border: var(--ss-card-border) solid var(--ss-line); border-radius: var(--ss-radius-card); background: var(--ss-surface); }
+/* Phone: a long first column would push the numbers off the screen. */
+@media (max-width: 480px) {
+  .table tbody .wrapCell { min-width: 0; width: 148px; max-width: 148px; }
+}

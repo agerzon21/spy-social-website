@@ -13,6 +13,7 @@
  * phone: a bar under the site header that stays in view. Adding a section = one more entry in SECTIONS.
  * The Owner Hub's numbers (owner-numbers/numbers.py) live here too, from public.owner_stats_hub: step-by-step funnel,
  * language and how they found a game, heavy players (Play), Returning, Events (Opening Night), the growth target (Groups).
+ * Part 2: Money, Online health, Safety and Membership (AdminOps), from public.owner_stats_ops; hidden until that is there.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -23,7 +24,9 @@ import AdminEconomy from './AdminEconomy'
 import AdminGamesChart from './AdminGamesChart'
 import AdminGroups from './AdminGroups'
 import { HubEvents, HubFound, HubGroups, HubHeavy, HubReturning, HubSteps } from './AdminHub'
+import { OpsMembership, OpsMoney, OpsOnline, OpsSafety } from './AdminOps'
 import { loadHub, type OwnerHub } from '../lib/adminHub'
+import { loadOps, type OwnerOps } from '../lib/adminOps'
 import { loadEconomy, type OwnerEconomy } from '../lib/adminEconomy'
 import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasGroups, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
 import {
@@ -51,13 +54,17 @@ const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSear
 const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
 
 /** The page's sections, in order. `ready` = this server answer has what the section shows. */
-type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events'
-const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null) => boolean }[] = [
+type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'online' | 'safety' | 'membership'
+const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null, ops: OwnerOps | null) => boolean }[] = [
   { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where new players stop', ready: () => true },
   { id: 'returning', label: 'Returning', blurb: 'Who comes back: day 1, 3, 7, week vs week', ready: (_st, hub) => !!hub },
   { id: 'economy', label: 'Economy', blurb: 'Intercepts, Intel, Black Market, membership', ready: () => true },
   { id: 'groups', label: 'Groups', blurb: 'Friend groups and the growth target', ready: (st, hub) => hasGroups(st) || !!hub },
   { id: 'events', label: 'Events', blurb: 'Opening Night and Game Nights', ready: (_st, hub) => !!hub },
+  { id: 'money', label: 'Money', blurb: 'Out per day against the ceiling, and in', ready: (_st, _hub, ops) => !!ops },
+  { id: 'online', label: 'Online health', blurb: 'Play Online searches, matches, waits', ready: (_st, _hub, ops) => !!ops },
+  { id: 'safety', label: 'Safety', blurb: 'Cases, alerts, holds, drawing checks', ready: (_st, _hub, ops) => !!ops },
+  { id: 'membership', label: 'Membership', blurb: 'Who saw the page, from where, who bought', ready: (_st, _hub, ops) => !!ops },
 ]
 const sectionFromHash = (): SectionId => {
   const h = typeof window === 'undefined' ? '' : window.location.hash.slice(1).toLowerCase()
@@ -574,6 +581,19 @@ const Admin = () => {
     else if (r.reason === 'missing') setHub(null)
   }, [])
 
+  // Money, Online health, Safety, Membership: one read per range. A failed read keeps what is on screen.
+  const [ops, setOps] = useState<OwnerOps | null>(null)
+  const [opsFailed, setOpsFailed] = useState('')
+  const opsAsked = useRef(0)
+  const loadOpsNow = useCallback(async (days: Range) => {
+    const id = ++opsAsked.current
+    const r = await loadOps(days)
+    if (id !== opsAsked.current) return
+    setOpsFailed(r.ok || r.reason === 'missing' ? '' : r.detail || 'Try Refresh.')
+    if (r.ok) setOps(r.ops)
+    else if (r.reason === 'missing') setOps(null)
+  }, [])
+
   // The Economy tab's own read: made the first time the tab is open for a range, kept while switching tabs.
   const [eco, setEco] = useState<{ range: Range; data: OwnerEconomy } | null>(null)
   const [ecoTried, setEcoTried] = useState<Range | null>(null)
@@ -619,6 +639,7 @@ const Admin = () => {
     setEco(null)
     setEcoTried(null)
     setHub(null)
+    setOps(null)
     setEcoState('idle')
     await adminClient()?.auth.signOut({ scope: 'local' })
     setSignedIn(false)
@@ -645,7 +666,7 @@ const Admin = () => {
     const on = hubBox.current?.querySelector<HTMLElement>('nav a[aria-current="page"]')
     const list = on?.closest('ul')
     if (on && list) list.scrollLeft += on.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - on.offsetWidth) / 2
-  }, [section, stats, hub])
+  }, [section, stats, hub, ops])
 
   const rooms = !!stats && hasRooms(stats)
   const ranges = stats && !rooms ? OLD_SERVER_RANGES : RANGES
@@ -681,17 +702,22 @@ const Admin = () => {
   }, [signedIn, loadHubNow])
 
   useEffect(() => {
+    if (signedIn) loadOpsNow(range)
+  }, [signedIn, range, loadOpsNow])
+
+  useEffect(() => {
     if (signedIn && section === 'economy' && ecoTried !== range) loadEco(range)
   }, [signedIn, section, range, ecoTried, loadEco])
 
   const refresh = () => {
     load(range)
     loadHubNow()
+    loadOpsNow(range)
     if (section === 'economy') loadEco(range)
     else setEcoTried(null) // the Economy tab reads again when it is next opened
   }
 
-  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub)) : SECTIONS
+  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub, ops)) : SECTIONS
   const shown: SectionId = sections.some((x) => x.id === section) ? section : 'play'
   const views = stats ? statsViews(stats) : null
   const canSplit = !!views?.all
@@ -797,6 +823,11 @@ const Admin = () => {
               </p>
             </nav>
             <div className={s.panel}>
+              {opsFailed ? (
+                <p className={s.callout}>
+                  Couldn’t load Money, Online health, Safety and Membership{ops ? '; what they show is from the last read that worked' : ''}. {opsFailed}
+                </p>
+              ) : null}
               {shown === 'play' ? (
                 <>
                   {view.mixed && tt ? (
@@ -896,6 +927,10 @@ const Admin = () => {
 
               {shown === 'returning' && hub ? <HubReturning hub={hub} /> : null}
               {shown === 'events' && hub ? <HubEvents hub={hub} /> : null}
+              {shown === 'money' && ops ? <OpsMoney ops={ops} /> : null}
+              {shown === 'online' && ops ? <OpsOnline key={ops.days} ops={ops} mixed={includeTest} /> : null}
+              {shown === 'safety' && ops ? <OpsSafety key={ops.days} ops={ops} /> : null}
+              {shown === 'membership' && ops ? <OpsMembership ops={ops} mixed={includeTest} /> : null}
 
               {shown === 'economy' ? (
                 <section aria-label="Economy">
