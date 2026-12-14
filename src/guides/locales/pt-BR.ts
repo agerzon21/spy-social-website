@@ -1,0 +1,200 @@
+import type { GuideLocale } from '../local'
+
+/** Português do Brasil (pt-BR): "você" e "vocês", o tom do app. */
+const ptBR: GuideLocale = {
+  hub: {
+    title: 'Jogos para a galera, sem app',
+    lede: 'Regras, listas de palavras e folhas para imprimir. Tudo grátis, sem cadastro e sem instalar nada. Quem escreve é a equipe que faz o SpySocial.',
+  },
+  levels: [
+    {
+      id: 'easy',
+      name: 'Fáceis',
+      groups: [
+        { hint: 'Animais', words: ['caracol', 'caranguejo', 'formiga', 'zebra', 'arara', 'raposa', 'camelo', 'tatu', 'estrela-do-mar', 'jacaré', 'capivara', 'galo'] },
+        { hint: 'Comida', words: ['pera', 'pepino', 'maracujá', 'melão', 'caju', 'pastel de feira', 'pão de queijo', 'coxinha', 'brigadeiro', 'beterraba', 'tomate', 'pudim'] },
+        { hint: 'Em casa', words: ['panela', 'xícara', 'sofá', 'travesseiro', 'regador', 'cabide', 'sabonete', 'ursinho de pelúcia', 'ferro de passar', 'toalha', 'ventilador', 'vaso de planta'] },
+        { hint: 'Ao ar livre', words: ['sol', 'arco-íris', 'nuvem', 'relâmpago', 'flor', 'cacto', 'folha', 'ilha', 'fogueira', 'poça d’água', 'coqueiro', 'tornado'] },
+        { hint: 'Roupas e acessórios', words: ['meia', 'luva', 'colete', 'colar', 'bota', 'cachecol', 'vestido', 'gravata', 'calça', 'anel', 'boné', 'chinelo'] },
+        { hint: 'Transporte', words: ['bonde', 'triciclo', 'carroça', 'jet ski', 'caminhão de bombeiros', 'veleiro', 'jangada', 'ambulância', 'trio elétrico', 'lancha', 'moto', 'patinete'] },
+      ],
+    },
+    {
+      id: 'medium',
+      name: 'Médias',
+      groups: [
+        { hint: 'Natureza', words: ['pavão', 'beija-flor', 'escorpião', 'cavalo-marinho', 'camaleão', 'colmeia', 'iceberg', 'cisne', 'vitória-régia', 'ninho', 'gruta', 'tucano'] },
+        { hint: 'Lugares e construções', words: ['moinho de vento', 'arranha-céu', 'barraca de camping', 'pirâmide', 'chafariz', 'aqueduto', 'oca', 'celeiro', 'orelhão', 'poço', 'semáforo', 'escorregador'] },
+        { hint: 'Objetos', words: ['âncora', 'binóculo', 'telescópio', 'microscópio', 'máquina de escrever', 'máquina de costura', 'aspirador de pó', 'máquina de lavar', 'ampulheta', 'lustre', 'ímã', 'bússola'] },
+        { hint: 'Música e brincadeiras', words: ['berimbau', 'violino', 'trompete', 'piano', 'sanfona', 'pandeiro', 'ioiô', 'tabuleiro de xadrez', 'dado', 'quebra-cabeça', 'balanço', 'amarelinha'] },
+        { hint: 'Personagens', words: ['cangaceiro', 'viking', 'trapezista', 'palhaço', 'bombeiro', 'vaqueiro', 'sereia', 'bailarina', 'mágico', 'mergulhador', 'rei', 'capoeirista'] },
+        { hint: 'Futebol', words: ['árbitro', 'cartão vermelho', 'escanteio', 'chuteira', 'pênalti', 'barreira', 'goleiro', 'técnico', 'placar', 'vuvuzela', 'torcida', 'mascote do time'] },
+      ],
+    },
+    {
+      id: 'hard',
+      name: 'Difíceis',
+      groups: [
+        { hint: 'Cenas', words: ['engarrafamento', 'piquenique', 'festa de aniversário', 'tempestade', 'pneu furado', 'caça ao tesouro', 'casamento', 'desfile de moda', 'festa do pijama', 'roda de samba', 'churrasco', 'festa junina', 'mudança', 'fila do supermercado'] },
+        { hint: 'Profissões', words: ['dentista', 'encanador', 'apicultor', 'salva-vidas', 'fotógrafo', 'equilibrista', 'cabeleireiro', 'carteiro', 'jardineiro', 'detetive', 'cirurgião', 'maestro', 'limpador de janelas', 'ventríloquo'] },
+        { hint: 'Máquinas e invenções', words: ['antena parabólica', 'escada rolante', 'montanha-russa', 'ponte levadiça', 'cortador de grama', 'relógio cuco', 'máquina de refrigerante', 'ratoeira', 'detector de metais', 'porta giratória', 'carrinho de mão', 'periscópio', 'betoneira', 'drone'] },
+        { hint: 'Ideias e sensações', words: ['gravidade', 'eco', 'sombra', 'insônia', 'sonhar acordado', 'espirro', 'soluço', 'pesadelo', 'déjà-vu', 'mala perdida', 'medo de palco', 'queimadura de sol', 'cócegas', 'saudade'] },
+      ],
+    },
+    {
+      id: 'winter',
+      name: 'Natal e Ano-Novo',
+      groups: [
+        { hint: 'Natal e Ano-Novo', words: ['boneco de neve', 'árvore de Natal', 'Papai Noel', 'rena', 'trenó', 'duende', 'chaminé', 'presépio', 'panetone', 'rabanada', 'peru de Natal', 'pisca-pisca', 'guirlanda', 'sinos', 'papel de presente', 'amigo secreto', 'coral de Natal', 'fogos de artifício', 'contagem regressiva', 'confete', 'roupa branca', 'pular sete ondas', 'lentilha', 'meia-noite'] },
+      ],
+    },
+  ],
+  pairs: [
+    ['triciclo', 'patinete'],
+    ['panela', 'chaleira'],
+    ['violino', 'violoncelo'],
+    ['máquina de lavar', 'secadora'],
+    ['cangaceiro', 'vaqueiro'],
+    ['jet ski', 'lancha'],
+    ['zebra', 'burro'],
+    ['capivara', 'hamster'],
+    ['cacto', 'coqueiro'],
+    ['boné', 'boina'],
+    ['coxinha', 'pão de queijo'],
+    ['pudim', 'gelatina'],
+    ['telescópio', 'microscópio'],
+    ['oca', 'barraca de camping'],
+    ['jacaré', 'lagarto'],
+    ['pandeiro', 'tambor'],
+  ],
+  dealer: {
+    players: 'Quantos jogadores?',
+    fewer: 'Um jogador a menos',
+    more: 'Um jogador a mais',
+    words: 'Quais palavras?',
+    hint: 'Dar uma dica ao impostor (o grupo da palavra)',
+    deal: 'Sortear a palavra',
+    pass: (n) => `Passe o celular para o jogador ${n}`,
+    look: 'Ver minha palavra',
+    player: (n) => `Jogador ${n}`,
+    imposter: 'Você é o impostor',
+    hintIs: (h) => `Dica: ${h}`,
+    noHint: 'Sem dica. Preste atenção nos outros.',
+    keep: 'Guarde na memória e esconda.',
+    hide: 'Esconder e passar',
+    ready: 'Todo mundo pronto',
+    start: (n) => `O jogador ${n} começa. Deixem o celular de lado e joguem.`,
+    reveal: 'Ver a resposta',
+    was: (n) => `O impostor era o jogador ${n}`,
+    again: 'Sortear outra palavra',
+    change: 'Mudar as opções',
+  },
+  words: {
+    title: '200 palavras para o jogo do impostor',
+    lede: 'Escolham uma palavra da lista ou deixem um celular sortear, assim ninguém fica de fora. Todas servem para jogar falando e também desenhando.',
+    facts: {
+      words: (n) => `${n} palavras`,
+      extra: (n) => `Mais ${n}`,
+      hints: ['Dicas', 'O nome de cada grupo serve de dica para o impostor'],
+      players: ['Jogadores', '3 ou mais'],
+    },
+    deal: ['Sorteie a palavra com um celular só', 'Passem o celular de mão em mão. Todo mundo vê a mesma palavra, menos o impostor.'],
+    about: {
+      easy: 'Todo mundo reconhece na hora. Boas para jogar com crianças ou para a primeira rodada com quem nunca jogou.',
+      medium: 'Elas lembram outras coisas, e isso ajuda o impostor. Uma oca e uma barraca de camping, por exemplo, têm quase o mesmo formato.',
+      hard: 'Cenas, profissões e ideias. Para quem já jogou algumas rodadas e quer discutir.',
+      winter: 'Mais duas dúzias para dezembro, além das 200.',
+    },
+    copy: (n) => `Copiar estas ${n} palavras`,
+    copied: 'Copiadas',
+    pairs: {
+      title: 'Palavras parecidas, em pares',
+      text: 'Nesta versão o impostor também recebe uma palavra, só que parecida, e ninguém sabe se é o impostor. Deem a primeira palavra para todos e a segunda para uma pessoa só.',
+      copy: 'Copiar os pares',
+    },
+    rules: {
+      title: 'As regras em cinco passos',
+      steps: [
+        'Todos recebem a mesma palavra secreta. Uma pessoa, o impostor, não recebe nada ou só uma dica.',
+        'Cada um, na sua vez, diz uma palavra que combina com a secreta ou desenha uma parte pequena dela.',
+        'Façam uma segunda volta.',
+        'Contem até três e apontem para quem vocês acham que é o impostor.',
+        'O impostor descoberto tem uma chance de adivinhar a palavra. Se acertar, ele ganha a rodada.',
+      ],
+      more: 'Preferem desenhar? Aqui estão as <paper>regras para jogar desenhando, com folhas para imprimir</paper>.',
+    },
+    good: {
+      title: 'Como escolher uma boa palavra',
+      lead: 'Para criar as suas, façam três perguntas:',
+      checks: [
+        '<b>Todo mundo conhece?</b> Pensem na pessoa mais nova da roda, não na mais sabida.',
+        '<b>Tem pelo menos cinco detalhes?</b> Um caracol tem concha, espiral, duas antenas, um rastro e uma folha para comer. Uma bola só é redonda, e o segundo jogador já não tem o que dizer.',
+        '<b>Parece com outra coisa?</b> Se não parece com nada, o impostor cai na primeira volta.',
+      ],
+      more: [
+        'Evitem palavras com dois sentidos, como manga ou banco: metade da roda pensa em uma coisa, a outra metade em outra, e vocês acusam a pessoa errada.',
+        'O impostor é sempre descoberto? Deem o nome do grupo como dica. Ele sempre ganha? Tirem a dica ou subam de nível: palavras difíceis são mais difíceis de adivinhar.',
+      ],
+    },
+  },
+  paper: {
+    title: 'O jogo do impostor, desenhando',
+    lede: 'Todos desenham a mesma palavra secreta em uma folha só. Um de vocês não viu a palavra e precisa disfarçar. No fim, apontem para quem não convenceu.',
+    facts: [
+      ['Jogadores', 'De 4 a 10. Dá para jogar em 3 se um celular sortear a palavra'],
+      ['Precisa de', 'Uma folha por rodada e uma caneta para cada um, de cores diferentes se tiver'],
+      ['Tempo', 'Uns 5 minutos por rodada'],
+    ],
+    get: 'Baixar o PDF grátis',
+    getNote: '3 páginas: regras, palavras com cartões para recortar e folha para desenhar. Sem cadastro.',
+    pdf: 'jogo-do-impostor-desenhando',
+    a4: true,
+    sheets: ['Página 1 do PDF: as regras', 'Página 2: palavras e cartões para recortar', 'Página 3: a folha para desenhar'],
+    how: {
+      title: 'Como jogar',
+      steps: [
+        '<b>Escolham quem comanda esta rodada.</b> Essa pessoa distribui os cartões e não desenha.',
+        'Quem comanda pega um cartão por jogador e escreve a mesma palavra em todos, <b>menos em um. Nele, escreve IMPOSTOR.</b>',
+        'Dobrem, misturem e distribuam. Cada um lê o seu e não mostra a ninguém.',
+        'A folha passa de mão em mão. Na sua vez, <b>acrescente um detalhe pequeno com a sua cor.</b> Façam duas voltas, sem falar da palavra.',
+        'Quem comanda conta até três e todos <b>apontam para quem acham que é o impostor.</b>',
+        'A pessoa mais apontada mostra o cartão. Se for o impostor, ele tem <b>uma chance de adivinhar a palavra.</b>',
+      ],
+      alt: 'Um desenho em quatro cores: ondas verdes, um peixe azul, uma torre laranja e uma luz rosa com raios',
+      caption: 'A palavra era farol. O azul só tinha visto as ondas e desenhou um peixe.',
+    },
+    wins: {
+      title: 'Quem ganha',
+      list: ['<b>O grupo,</b> se descobrir o impostor e ele errar a palavra.', '<b>O impostor,</b> se apontarem para outra pessoa, se der empate ou se ele acertar a palavra.'],
+    },
+    tips: {
+      title: 'Truques para jogar bem',
+      list: [
+        '<b>Você sabe a palavra:</b> desenhe o rabo, não o gato inteiro. Se o seu detalhe for claro demais, o impostor adivinha.',
+        '<b>Você é o impostor:</b> olhe o que já está na folha e acrescente algo que poderia estar ali. Um traço firme parece mais honesto do que um traço tímido.',
+        '<b>Você começa:</b> comece por uma ponta. Uma onda, uma roda ou um pedaço de telhado diz muito aos outros e pouco ao impostor.',
+      ],
+    },
+    deal: {
+      title: 'Ninguém quer comandar?',
+      text: 'Então deixem um celular sortear a palavra. Todo mundo joga, e bastam três pessoas.',
+      more: 'As palavras vêm da nossa <words>lista de 200 palavras para o jogo do impostor</words>.',
+    },
+    print: {
+      title: 'O que imprimir',
+      text: 'A página 1 traz as regras. A 2 tem 36 palavras e 15 cartões: imprimam uma vez só. A 3 é a folha para desenhar, uma por rodada. Papel comum também serve. Podem fazer cópias para a família, os amigos, a turma da escola ou o clube.',
+    },
+    questions: {
+      title: 'Perguntas frequentes',
+      list: [
+        ['Quantos impostores?', 'Um, até sete jogadores. Com oito ou mais, tentem dois, sem que um saiba do outro.'],
+        ['E se o impostor tiver que começar?', 'Antes da rodada, digam a todos que tipo de palavra é, por exemplo “um animal”. Ou deixem quem comanda escolher quem começa.'],
+        ['Só temos uma caneta', 'Escreva a sua inicial ao lado dos traços que você fizer.'],
+        ['Criança pequena pode jogar?', 'Pode, em dupla com um adulto, como um jogador só. Usem as palavras fáceis.'],
+        ['Dá para jogar falando, sem desenhar?', 'Dá. Em vez de um traço, cada um diz uma única palavra que combina com a secreta. O resto é igual.'],
+      ],
+    },
+  },
+}
+
+export default ptBR

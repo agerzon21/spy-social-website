@@ -1,41 +1,14 @@
-import CopyButton from '../../components/guides/CopyButton'
 import GuidePage, { Jump } from '../../components/guides/GuidePage'
 import WordDealer from '../../components/guides/WordDealer'
-import s from '../../components/guides/guides.module.css'
+import WordLevelList from '../../components/guides/WordLevelList'
 import SiteLink from '../../components/SiteLink'
 import DisplayHeading from '../../components/ui/DisplayHeading'
-import { WORDS, type WordLevel } from '../../guides/words'
+import { guideLocale } from '../../guides/local'
+import { WORDS } from '../../guides/words'
+import { useLang } from '../../i18n'
+import LocalWords from './LocalWords'
 
-const ABOUT: Record<WordLevel['id'], string> = {
-  easy: 'One look and everybody knows it. Good with kids, and for a first round with people who have never played.',
-  medium: 'These share parts with other things. A windmill, a barn and a log cabin all have a door and a roof, so the imposter has a real chance.',
-  hard: 'Scenes, jobs and ideas. For groups that have played a few rounds and want to argue.',
-  winter: 'Two dozen extra for December, on top of the 200.',
-}
-
-const Level = ({ level }: { level: WordLevel }) => {
-  const words = level.groups.flatMap((g) => g.words)
-  return (
-    <>
-      <div className={s.levelHead}>
-        <DisplayHeading size={3} id={level.id}>{level.name}</DisplayHeading>
-        <CopyButton text={words.join('\n')} label={`Copy these ${words.length} words`} done="Copied" />
-      </div>
-      <p>{ABOUT[level.id]}</p>
-      <dl className={s.words}>
-        {level.groups.map((g) => (
-          <div key={g.hint}>
-            {level.groups.length > 1 && <dt>{g.hint}</dt>}
-            <dd>{g.words.join(', ')}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
-  )
-}
-
-/** /imposter-game-words: 200 words in three levels, a Christmas and New Year list, and the dealer. English only. */
-const ImposterWords = () => (
+const English = () => (
   <GuidePage
     guide="words"
     title="200 imposter game words you can also draw"
@@ -51,7 +24,7 @@ const ImposterWords = () => (
     <p>Pass the phone around. Everybody sees the same word, except the imposter.</p>
     <WordDealer lang="en" />
 
-    {WORDS.en.map((level) => <Level key={level.id} level={level} />)}
+    {WORDS.en.map((level) => <WordLevelList key={level.id} level={level} />)}
 
     <DisplayHeading size={3} id="rules">The rules in five lines</DisplayHeading>
     <ol>
@@ -77,5 +50,14 @@ const ImposterWords = () => (
     <p>Is the imposter caught every time? Give the name of the group as a hint. Does the imposter always win? Drop the hint, or go up a level, because harder words are harder to guess.</p>
   </GuidePage>
 )
+
+/**
+ * /imposter-game-words: 200 words in three levels, a Christmas and New Year list, and the dealer. Spanish, Portuguese,
+ * French and Indonesian have words of their own (guides/locales); every other language gets the English page.
+ */
+const ImposterWords = () => {
+  const local = guideLocale(useLang().lang)
+  return local ? <LocalWords g={local} /> : <English />
+}
 
 export default ImposterWords

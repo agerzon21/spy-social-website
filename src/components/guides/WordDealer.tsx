@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react'
+import type { GuideLocale } from '../../guides/local'
 import { WORDS, type WordLevel } from '../../guides/words'
 import ui from '../ui/ui.module.css'
 import s from './guides.module.css'
@@ -66,9 +67,9 @@ const any = (n: number) => Math.floor(Math.random() * n)
  * The word dealer (site-guides-1214): one phone goes round the table and shows each player the word, or that they are
  * the imposter, so nobody has to be the host and sit the round out. Nothing leaves the page and nothing is stored.
  */
-const WordDealer = ({ lang }: { lang: 'en' | 'ru' }) => {
-  const t = TEXT[lang]
-  const levels = WORDS[lang]
+const WordDealer = ({ lang = 'en', local }: { lang?: 'en' | 'ru'; local?: GuideLocale }) => {
+  const t = local?.dealer ?? TEXT[lang]
+  const levels = local?.levels ?? WORDS[lang]
   const name = useId()
   const [players, setPlayers] = useState(4)
   const [level, setLevel] = useState<WordLevel['id']>('easy')

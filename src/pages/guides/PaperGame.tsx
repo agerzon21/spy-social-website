@@ -1,19 +1,13 @@
 import GuidePage, { Jump } from '../../components/guides/GuidePage'
+import PrintSheets from '../../components/guides/PrintSheets'
 import WordDealer from '../../components/guides/WordDealer'
 import s from '../../components/guides/guides.module.css'
 import SiteLink from '../../components/SiteLink'
 import ActionLink from '../../components/ui/ActionLink'
 import DisplayHeading from '../../components/ui/DisplayHeading'
+import { guideLocale } from '../../guides/local'
 import { useLang } from '../../i18n'
-
-/** The pages of the printable, each a link to the PDF. */
-const Sheets = ({ name, alts }: { name: string; alts: string[] }) => (
-  <a href={`/print/${name}.pdf`} className={s.sheets}>
-    {alts.map((alt, i) => (
-      <img key={alt} className={s.paper} src={`/images/guides/${name}-${i + 1}.jpg`} alt={alt} width={660} height={854} loading="lazy" decoding="async" />
-    ))}
-  </a>
-)
+import LocalPaper from './LocalPaper'
 
 const English = () => (
   <GuidePage
@@ -66,7 +60,7 @@ const English = () => (
 
     <DisplayHeading size={3} id="print">What you print</DisplayHeading>
     <p>Page 1 is the rules. Page 2 has 36 words and 15 slips, print it once. Page 3 is the drawing sheet, print one per round. Plain paper works just as well. You may copy it for family, friends, classes and clubs.</p>
-    <Sheets name="imposter-drawing-game" alts={['Page 1 of the printable: the rules', 'Page 2: words and slips to cut out', 'Page 3: the drawing sheet']} />
+    <PrintSheets name="imposter-drawing-game" alts={['Page 1 of the printable: the rules', 'Page 2: words and slips to cut out', 'Page 3: the drawing sheet']} />
 
     <DisplayHeading size={3} id="questions">Questions people ask</DisplayHeading>
     <h3>How many imposters?</h3>
@@ -133,7 +127,7 @@ const Russian = () => (
 
     <DisplayHeading size={3} id="print">Что печатать</DisplayHeading>
     <p>На первой странице правила. На второй 36 слов и 15 карточек, она нужна один раз. Третья страница для рисунка, по одной на раунд. Обычный лист тоже подойдёт. Можно копировать для семьи, друзей, класса и кружка.</p>
-    <Sheets name="igra-shpion-na-bumage" alts={['Страница 1: правила', 'Страница 2: слова и карточки', 'Страница 3: лист для рисунка']} />
+    <PrintSheets name="igra-shpion-na-bumage" alts={['Страница 1: правила', 'Страница 2: слова и карточки', 'Страница 3: лист для рисунка']} />
 
     <DisplayHeading size={3} id="questions">Частые вопросы</DisplayHeading>
     <h3>Это тот самый «Шпион» с локациями?</h3>
@@ -148,7 +142,11 @@ const Russian = () => (
   </GuidePage>
 )
 
-/** /imposter-drawing-game: the rules, the printable and the dealer, in English and Russian. */
-const PaperGame = () => (useLang().lang === 'ru' ? <Russian /> : <English />)
+/** /imposter-drawing-game: the rules, the printable and the dealer, in English and Russian here, four more from guides/locales. */
+const PaperGame = () => {
+  const { lang } = useLang()
+  const local = guideLocale(lang)
+  return local ? <LocalPaper g={local} /> : lang === 'ru' ? <Russian /> : <English />
+}
 
 export default PaperGame

@@ -1,0 +1,200 @@
+import type { GuideLocale } from '../local'
+
+/** Bahasa Indonesia (id): "kalian" for the group and "kamu" for one player, everyday words, as the app. */
+const id: GuideLocale = {
+  hub: {
+    title: 'Permainan seru tanpa aplikasi',
+    lede: 'Aturan main, daftar kata, dan lembar untuk dicetak. Semuanya gratis, tanpa daftar dan tanpa instal apa pun. Ditulis oleh tim pembuat SpySocial.',
+  },
+  levels: [
+    {
+      id: 'easy',
+      name: 'Mudah',
+      groups: [
+        { hint: 'Hewan', words: ['siput', 'kepiting', 'semut', 'zebra', 'capung', 'unta', 'belalang', 'bintang laut', 'cicak', 'ulat', 'landak', 'komodo'] },
+        { hint: 'Makanan', words: ['pisang goreng', 'salak', 'jeruk', 'durian', 'sate', 'kerupuk', 'ketupat', 'bakso', 'terong', 'tomat', 'rambutan', 'martabak'] },
+        { hint: 'Di rumah', words: ['panci', 'gelas', 'sofa', 'bantal', 'toples', 'gayung', 'gantungan baju', 'sabun', 'boneka beruang', 'setrika', 'kipas angin', 'handuk'] },
+        { hint: 'Di luar rumah', words: ['matahari', 'pelangi', 'awan', 'pohon kelapa', 'bunga matahari', 'kaktus', 'daun', 'pulau', 'api unggun', 'petir', 'sawah', 'bintang jatuh'] },
+        { hint: 'Pakaian dan aksesori', words: ['kaus kaki', 'sarung tangan', 'anting', 'kalung', 'sepatu bot', 'syal', 'gaun', 'dasi', 'celana jin', 'cincin', 'sandal jepit', 'blangkon'] },
+        { hint: 'Kendaraan', words: ['delman', 'pesawat kertas', 'angkot', 'sepeda roda tiga', 'truk pemadam kebakaran', 'kapal layar', 'rakit', 'ambulans', 'becak', 'kapal pinisi', 'sepeda motor', 'truk sampah'] },
+      ],
+    },
+    {
+      id: 'medium',
+      name: 'Sedang',
+      groups: [
+        { hint: 'Alam', words: ['burung merak', 'cenderawasih', 'kalajengking', 'kuda laut', 'bunglon', 'sarang lebah', 'gunung es', 'angsa', 'teratai', 'sarang burung', 'padang pasir', 'kunang-kunang'] },
+        { hint: 'Tempat dan bangunan', words: ['kincir angin', 'gedung pencakar langit', 'tenda', 'piramida', 'air mancur', 'gapura', 'pos ronda', 'rumah joglo', 'sumur', 'bianglala', 'lampu lalu lintas', 'perosotan'] },
+        { hint: 'Benda', words: ['jangkar', 'teropong', 'mikroskop', 'mesin tik', 'mesin jahit', 'penyedot debu', 'mesin cuci', 'jam pasir', 'lampu gantung', 'magnet', 'kompas', 'gembok'] },
+        { hint: 'Musik dan permainan', words: ['gendang', 'biola', 'terompet', 'piano', 'angklung', 'gasing', 'yoyo', 'papan catur', 'dadu', 'puzzle', 'ayunan', 'congklak'] },
+        { hint: 'Tokoh', words: ['ksatria', 'petani', 'nelayan', 'badut', 'pemadam kebakaran', 'koboi', 'putri duyung', 'penari balet', 'pesulap', 'penyelam', 'raja', 'pesilat'] },
+        { hint: 'Olahraga dan lomba', words: ['lomba makan kerupuk', 'panjat pinang', 'balap karung', 'tarik tambang', 'raket bulu tangkis', 'wasit', 'kartu merah', 'kiper', 'tendangan penalti', 'papan skor', 'bendera merah putih', 'sepatu bola'] },
+      ],
+    },
+    {
+      id: 'hard',
+      name: 'Sulit',
+      groups: [
+        { hint: 'Suasana dan kejadian', words: ['macet', 'piknik', 'pesta ulang tahun', 'hujan badai', 'ban kempis', 'berburu harta karun', 'petak umpet', 'pernikahan', 'peragaan busana', 'nonton bareng', 'kerja bakti', 'pindah rumah', 'antre di kasir', 'mudik'] },
+        { hint: 'Pekerjaan', words: ['dokter gigi', 'tukang ledeng', 'peternak lebah', 'penjaga pantai', 'fotografer', 'pemain akrobat', 'tukang cukur', 'tukang pos', 'tukang kebun', 'detektif', 'dokter bedah', 'konduktor orkestra', 'pembersih kaca gedung', 'dalang'] },
+        { hint: 'Mesin dan alat', words: ['antena parabola', 'eskalator', 'roller coaster', 'jembatan gantung', 'mesin pemotong rumput', 'jam kukuk', 'mesin minuman otomatis', 'jebakan tikus', 'detektor logam', 'pintu putar', 'gerobak', 'truk molen', 'periskop', 'drone'] },
+        { hint: 'Ide dan perasaan', words: ['gravitasi', 'gema', 'bayangan', 'insomnia', 'melamun', 'jet lag', 'bersin', 'cegukan', 'mimpi buruk', 'déjà vu', 'koper hilang', 'demam panggung', 'kulit gosong kena matahari', 'masuk angin'] },
+      ],
+    },
+    {
+      id: 'winter',
+      name: 'Libur akhir tahun',
+      groups: [
+        { hint: 'Libur akhir tahun', words: ['kembang api', 'hitung mundur', 'terompet kertas', 'jagung bakar', 'konfeti', 'topi pesta', 'tengah malam', 'kalender baru', 'resolusi tahun baru', 'panggung konser', 'pesta barbeku', 'foto keluarga', 'liburan ke pantai', 'pohon Natal', 'manusia salju', 'rusa kutub', 'kereta luncur', 'tukar kado', 'kertas kado', 'lonceng', 'rumah kue jahe', 'nastar', 'lampu hias', 'kaus kaki Natal'] },
+      ],
+    },
+  ],
+  pairs: [
+    ['becak', 'delman'],
+    ['gendang', 'rebana'],
+    ['bantal', 'guling'],
+    ['petani', 'nelayan'],
+    ['ketupat', 'lontong'],
+    ['bakso', 'siomay'],
+    ['durian', 'salak'],
+    ['komodo', 'biawak'],
+    ['cicak', 'tokek'],
+    ['teropong', 'mikroskop'],
+    ['tenda', 'pos ronda'],
+    ['peci', 'blangkon'],
+    ['angklung', 'seruling'],
+    ['gelas', 'cangkir'],
+    ['sandal jepit', 'sepatu bot'],
+    ['capung', 'belalang'],
+  ],
+  dealer: {
+    players: 'Berapa pemain?',
+    fewer: 'Kurangi satu pemain',
+    more: 'Tambah satu pemain',
+    words: 'Pilih kata yang mana?',
+    hint: 'Beri petunjuk untuk impostor (kelompok katanya)',
+    deal: 'Bagikan kata',
+    pass: (n) => `Oper HP ke pemain ${n}`,
+    look: 'Lihat kataku',
+    player: (n) => `Pemain ${n}`,
+    imposter: 'Kamu impostor',
+    hintIs: (h) => `Petunjuk: ${h}`,
+    noHint: 'Tanpa petunjuk. Perhatikan yang lain.',
+    keep: 'Ingat baik-baik, lalu sembunyikan.',
+    hide: 'Sembunyikan dan oper',
+    ready: 'Semua sudah siap',
+    start: (n) => `Pemain ${n} mulai duluan. Taruh HP dan mainkan.`,
+    reveal: 'Lihat jawabannya',
+    was: (n) => `Impostornya pemain ${n}`,
+    again: 'Bagikan kata baru',
+    change: 'Ubah pengaturan',
+  },
+  words: {
+    title: '200 kata untuk game impostor',
+    lede: 'Pilih satu kata dari daftar, atau biarkan satu HP yang membagikannya supaya semua bisa ikut main. Semua kata cocok untuk versi tebak kata maupun versi menggambar.',
+    facts: {
+      words: (n) => `${n} kata`,
+      extra: (n) => `${n} tambahan`,
+      hints: ['Petunjuk', 'Nama tiap kelompok bisa jadi petunjuk untuk impostor'],
+      players: ['Pemain', '3 orang atau lebih'],
+    },
+    deal: ['Bagikan kata dengan satu HP', 'Oper HP berkeliling. Semua melihat kata yang sama, kecuali impostor.'],
+    about: {
+      easy: 'Semua orang langsung tahu. Cocok untuk main bareng anak-anak atau ronde pertama dengan yang belum pernah main.',
+      medium: 'Kata-kata ini mirip dengan hal lain, jadi impostor punya peluang. Rumah joglo dan pos ronda, misalnya, sama-sama punya atap dan tiang.',
+      hard: 'Kejadian, pekerjaan, dan ide. Untuk yang sudah main beberapa ronde dan siap berdebat.',
+      winter: 'Dua lusin kata tambahan untuk Desember, di luar yang 200.',
+    },
+    copy: (n) => `Salin ${n} kata ini`,
+    copied: 'Tersalin',
+    pairs: {
+      title: 'Pasangan kata yang mirip',
+      text: 'Di versi ini, yang dikenal lewat game seperti Undercover, impostor juga dapat kata, tetapi kata yang mirip, dan tidak ada yang tahu siapa impostornya. Berikan kata pertama ke semua pemain dan kata kedua ke satu orang saja.',
+      copy: 'Salin semua pasangan',
+    },
+    rules: {
+      title: 'Cara main dalam lima langkah',
+      steps: [
+        'Semua pemain mendapat kata rahasia yang sama. Satu orang, si impostor, tidak mendapat apa-apa atau hanya petunjuk.',
+        'Bergiliran, sebutkan satu kata yang berhubungan dengan kata rahasia, atau gambar satu bagian kecilnya.',
+        'Lanjutkan satu putaran lagi.',
+        'Hitung sampai tiga, lalu tunjuk orang yang menurut kalian impostor.',
+        'Impostor yang ketahuan boleh menebak katanya satu kali. Kalau benar, dia memenangkan ronde.',
+      ],
+      more: 'Mau versi menggambar? Ini <paper>aturan main dengan menggambar, lengkap dengan lembar untuk dicetak</paper>.',
+    },
+    good: {
+      title: 'Cara memilih kata yang bagus',
+      lead: 'Kalau mau menambah kata sendiri, cek tiga hal ini:',
+      checks: [
+        '<b>Semua orang tahu.</b> Bayangkan pemain yang paling muda, bukan yang paling pintar.',
+        '<b>Punya setidaknya lima ciri.</b> Siput punya cangkang, pola spiral, dua antena, jejak lendir, dan daun untuk dimakan. Bola cuma bulat, jadi pemain kedua sudah kehabisan ide.',
+        '<b>Mirip dengan hal lain.</b> Kalau tidak mirip apa pun, impostor langsung ketahuan di putaran pertama.',
+      ],
+      more: [
+        'Hindari kata yang punya dua arti, seperti paku atau bulan. Sebagian pemain memikirkan satu hal, sebagian lagi hal lain, dan kalian malah menuduh orang yang salah.',
+        'Impostor selalu ketahuan? Beri nama kelompok katanya sebagai petunjuk. Impostor selalu menang? Hilangkan petunjuknya atau naik ke tingkat berikutnya, karena kata yang sulit lebih susah ditebak.',
+      ],
+    },
+  },
+  paper: {
+    title: 'Game impostor versi menggambar',
+    lede: 'Semua menggambar kata rahasia yang sama di satu kertas. Satu orang tidak tahu katanya dan harus pura-pura tahu. Di akhir, tunjuk orang yang kalian curigai.',
+    facts: [
+      ['Pemain', '4 sampai 10 orang. Bertiga juga bisa kalau HP yang membagikan kata'],
+      ['Siapkan', 'Satu lembar kertas per ronde dan satu pulpen per orang, lebih seru kalau warnanya beda'],
+      ['Waktu', 'Sekitar 5 menit per ronde'],
+    ],
+    get: 'Unduh PDF gratis',
+    getNote: '3 halaman: aturan main, kata dan kartu untuk digunting, serta lembar gambar. Tanpa daftar.',
+    pdf: 'game-impostor-menggambar',
+    a4: true,
+    sheets: ['Halaman 1 PDF: aturan main', 'Halaman 2: kata dan kartu untuk digunting', 'Halaman 3: lembar gambar'],
+    how: {
+      title: 'Cara bermain',
+      steps: [
+        '<b>Pilih satu pemandu untuk ronde ini.</b> Pemandu membagikan kartu dan tidak ikut menggambar.',
+        'Pemandu mengambil satu kartu untuk tiap pemain dan menulis kata yang sama di semua kartu, <b>kecuali satu. Di kartu itu, tulis IMPOSTOR.</b>',
+        'Lipat, kocok, lalu bagikan. Baca kartumu dan jangan perlihatkan ke siapa pun.',
+        'Kertas berpindah dari satu pemain ke pemain berikutnya. Saat giliranmu, <b>tambahkan satu bagian kecil dengan warnamu.</b> Mainkan dua putaran tanpa membahas katanya.',
+        'Pemandu menghitung sampai tiga, lalu semua <b>menunjuk orang yang dicurigai sebagai impostor.</b>',
+        'Orang yang paling banyak ditunjuk membuka kartunya. Kalau dia memang impostor, dia boleh <b>menebak katanya satu kali.</b>',
+      ],
+      alt: 'Gambar dengan empat warna: ombak hijau, ikan biru, menara oranye, dan lampu merah muda dengan sinarnya',
+      caption: 'Katanya mercusuar. Si biru cuma melihat ombak, jadi dia menggambar ikan.',
+    },
+    wins: {
+      title: 'Siapa yang menang',
+      list: ['<b>Kelompok,</b> kalau impostor ketahuan dan tebakannya salah.', '<b>Impostor,</b> kalau kalian menunjuk orang lain, kalau hasilnya seri, atau kalau tebakannya benar.'],
+    },
+    tips: {
+      title: 'Tips biar jago',
+      list: [
+        '<b>Kamu tahu katanya:</b> gambar ekornya, jangan seluruh kucingnya. Kalau terlalu jelas, impostor bisa menebak.',
+        '<b>Kamu impostor:</b> lihat apa yang sudah ada di kertas dan tambahkan sesuatu yang masuk akal. Garis yang mantap terlihat lebih jujur daripada garis yang ragu-ragu.',
+        '<b>Kamu main duluan:</b> mulai dari pinggir. Ombak, roda, atau sepotong atap sudah jelas buat yang lain, tetapi tidak banyak membantu impostor.',
+      ],
+    },
+    deal: {
+      title: 'Tidak ada yang mau jadi pemandu?',
+      text: 'Biarkan satu HP yang membagikan kata. Semua bisa ikut main, bertiga pun cukup.',
+      more: 'Katanya diambil dari <words>daftar 200 kata untuk game impostor</words> kami.',
+    },
+    print: {
+      title: 'Yang perlu dicetak',
+      text: 'Halaman 1 berisi aturan main. Halaman 2 berisi 36 kata dan 15 kartu, cukup dicetak sekali. Halaman 3 adalah lembar gambar, satu untuk tiap ronde. Kertas biasa juga bisa. Silakan perbanyak untuk keluarga, teman, kelas, atau komunitas.',
+    },
+    questions: {
+      title: 'Pertanyaan yang sering muncul',
+      list: [
+        ['Berapa jumlah impostor?', 'Satu, kalau pemainnya sampai tujuh orang. Kalau delapan atau lebih, coba dua, dan jangan beri tahu mereka satu sama lain.'],
+        ['Bagaimana kalau impostor harus main duluan?', 'Sebelum ronde dimulai, sebutkan jenis katanya ke semua pemain, misalnya “hewan”. Atau biarkan pemandu yang menentukan siapa yang mulai.'],
+        ['Kami cuma punya satu pulpen', 'Tulis huruf pertama namamu di samping garis yang kamu buat.'],
+        ['Anak kecil bisa ikut?', 'Bisa, berpasangan dengan orang dewasa sebagai satu pemain. Pakai kata yang mudah.'],
+        ['Bisa main tanpa menggambar?', 'Bisa. Sebagai ganti garis, tiap pemain menyebut satu kata yang berhubungan dengan kata rahasia. Aturan lainnya sama.'],
+      ],
+    },
+  },
+}
+
+export default id

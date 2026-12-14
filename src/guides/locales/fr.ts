@@ -1,0 +1,200 @@
+import type { GuideLocale } from '../local'
+
+/** Français (fr) : « vous » pour le groupe, « tu » pour un joueur, comme l'appli. */
+const fr: GuideLocale = {
+  hub: {
+    title: 'Des jeux entre amis, sans appli',
+    lede: 'Des règles, des listes de mots et des feuilles à imprimer. Tout est gratuit, sans inscription et sans rien installer. Écrit par l’équipe de SpySocial.',
+  },
+  levels: [
+    {
+      id: 'easy',
+      name: 'Facile',
+      groups: [
+        { hint: 'Animaux', words: ['escargot', 'crabe', 'fourmi', 'zèbre', 'autruche', 'renard', 'chameau', 'libellule', 'étoile de mer', 'écureuil', 'hérisson', 'coq'] },
+        { hint: 'Nourriture', words: ['poire', 'radis', 'abricot', 'melon', 'tomate', 'gaufre', 'croissant', 'baguette de pain', 'crêpe', 'artichaut', 'brioche', 'maïs'] },
+        { hint: 'À la maison', words: ['couteau', 'tasse', 'fauteuil', 'oreiller', 'arrosoir', 'cintre', 'savon', 'ours en peluche', 'rideau', 'baignoire', 'fer à repasser', 'ventilateur'] },
+        { hint: 'Dehors', words: ['soleil', 'arc-en-ciel', 'nuage', 'tournesol', 'fleur', 'cactus', 'flaque d’eau', 'île', 'feu de camp', 'colline', 'palmier', 'tornade'] },
+        { hint: 'Vêtements et accessoires', words: ['chaussette', 'moufle', 'bonnet', 'collier', 'botte', 'écharpe', 'robe', 'cravate', 'ceinture', 'béret', 'marinière', 'nœud papillon'] },
+        { hint: 'Transports', words: ['tramway', 'tandem', 'caravane', 'poussette', 'camion de pompiers', 'voilier', 'canoë', 'trottinette', 'péniche', 'luge', 'moto', 'camion-poubelle'] },
+      ],
+    },
+    {
+      id: 'medium',
+      name: 'Moyen',
+      groups: [
+        { hint: 'Nature', words: ['paon', 'flamant rose', 'homard', 'scorpion', 'hippocampe', 'caméléon', 'ruche', 'iceberg', 'cygne', 'nénuphar', 'nid', 'pissenlit'] },
+        { hint: 'Lieux et constructions', words: ['moulin à vent', 'gratte-ciel', 'tente', 'pyramide', 'fontaine', 'grange', 'tipi', 'cadran solaire', 'puits', 'grande roue', 'toboggan', 'aqueduc'] },
+        { hint: 'Objets', words: ['boussole', 'télescope', 'microscope', 'machine à écrire', 'machine à coudre', 'aspirateur', 'lave-linge', 'sablier', 'lustre', 'aimant', 'boîte aux lettres', 'cadenas'] },
+        { hint: 'Musique et jeux', words: ['tambour', 'violon', 'trompette', 'piano', 'accordéon', 'toupie', 'yo-yo', 'échiquier', 'dés à jouer', 'puzzle', 'balançoire', 'pétanque'] },
+        { hint: 'Personnages', words: ['viking', 'jongleur', 'mousquetaire', 'clown', 'pompier', 'cow-boy', 'mime', 'danseuse étoile', 'magicien', 'chevalier', 'scaphandrier', 'roi'] },
+        { hint: 'En cuisine', words: ['bouilloire', 'grille-pain', 'mixeur', 'pièce montée', 'rouleau à pâtisserie', 'louche', 'casserole', 'noix de coco', 'râpe à fromage', 'fondue savoyarde', 'macaron', 'éclair au chocolat'] },
+      ],
+    },
+    {
+      id: 'hard',
+      name: 'Difficile',
+      groups: [
+        { hint: 'Scènes', words: ['embouteillage', 'déménagement', 'fête d’anniversaire', 'orage', 'vide-grenier', 'pneu crevé', 'chasse au trésor', 'cache-cache', 'tir à la corde', 'mariage', 'bataille de boules de neige', 'défilé de mode', 'soirée cinéma', 'panne de courant'] },
+        { hint: 'Métiers', words: ['dentiste', 'plombier', 'apiculteur', 'maître-nageur', 'photographe', 'funambule', 'coiffeur', 'facteur', 'jardinier', 'détective', 'chirurgien', 'chef d’orchestre', 'laveur de vitres', 'ventriloque'] },
+        { hint: 'Machines et inventions', words: ['antenne parabolique', 'escalator', 'montagnes russes', 'pont-levis', 'tondeuse à gazon', 'coucou suisse', 'distributeur automatique', 'piège à souris', 'détecteur de métaux', 'porte tournante', 'brouette', 'bétonnière', 'périscope', 'téléski'] },
+        { hint: 'Idées et sensations', words: ['apesanteur', 'écho', 'ombre', 'insomnie', 'rêverie', 'décalage horaire', 'éternuement', 'hoquet', 'cauchemar', 'déjà-vu', 'valise perdue', 'trac', 'coup de soleil', 'chatouilles'] },
+      ],
+    },
+    {
+      id: 'winter',
+      name: 'Noël et Nouvel An',
+      groups: [
+        { hint: 'Noël et Nouvel An', words: ['bonhomme de neige', 'boule à neige', 'sapin de Noël', 'renne', 'traîneau', 'lutin', 'cheminée', 'maison en pain d’épices', 'sucre d’orge', 'gui', 'houx', 'couronne de l’Avent', 'calendrier de l’Avent', 'bûche de Noël', 'marrons chauds', 'boule de Noël', 'pull moche', 'chocolat chaud', 'papier cadeau', 'guirlande lumineuse', 'feu d’artifice', 'compte à rebours', 'cotillons', 'galette des Rois'] },
+      ],
+    },
+  ],
+  pairs: [
+    ['tandem', 'trottinette'],
+    ['couteau', 'épée'],
+    ['violon', 'violoncelle'],
+    ['lave-linge', 'sèche-linge'],
+    ['viking', 'chevalier'],
+    ['caravane', 'camping-car'],
+    ['zèbre', 'âne'],
+    ['croissant', 'pain au chocolat'],
+    ['crêpe', 'gaufre'],
+    ['béret', 'casquette'],
+    ['télescope', 'microscope'],
+    ['tipi', 'tente'],
+    ['hérisson', 'écureuil'],
+    ['fondue savoyarde', 'raclette'],
+    ['moufle', 'gant'],
+    ['cygne', 'flamant rose'],
+  ],
+  dealer: {
+    players: 'Combien de joueurs ?',
+    fewer: 'Un joueur de moins',
+    more: 'Un joueur de plus',
+    words: 'Quels mots ?',
+    hint: 'Donner un indice à l’imposteur (le thème du mot)',
+    deal: 'Distribuer le mot',
+    pass: (n) => `Passe le téléphone au joueur ${n}`,
+    look: 'Voir mon mot',
+    player: (n) => `Joueur ${n}`,
+    imposter: 'Tu es l’imposteur',
+    hintIs: (h) => `Indice\u00A0: ${h}`,
+    noHint: 'Pas d’indice. Observe les autres.',
+    keep: 'Retiens-le, puis cache-le.',
+    hide: 'Cacher et passer',
+    ready: 'Tout le monde est prêt',
+    start: (n) => `Le joueur ${n} commence. Posez le téléphone et jouez.`,
+    reveal: 'Voir la réponse',
+    was: (n) => `L’imposteur était le joueur ${n}`,
+    again: 'Distribuer un autre mot',
+    change: 'Changer les réglages',
+  },
+  words: {
+    title: '200 mots pour le jeu de l’imposteur',
+    lede: 'Choisissez un mot dans la liste, ou laissez un téléphone le distribuer : comme ça, tout le monde joue. Tous ces mots marchent à l’oral comme en dessin.',
+    facts: {
+      words: (n) => `${n} mots`,
+      extra: (n) => `${n} en plus`,
+      hints: ['Indices', 'Le thème de chaque groupe peut servir d’indice à l’imposteur'],
+      players: ['Joueurs', '3 ou plus'],
+    },
+    deal: ['Distribuer le mot avec un seul téléphone', 'Faites tourner le téléphone. Tout le monde voit le même mot, sauf l’imposteur.'],
+    about: {
+      easy: 'On les reconnaît tout de suite. Parfait avec des enfants, ou pour une première partie avec des gens qui n’ont jamais joué.',
+      medium: 'Ils ressemblent à autre chose, et ça aide l’imposteur. Un tipi et une tente, par exemple, ont presque la même forme.',
+      hard: 'Des scènes, des métiers et des idées. Pour les groupes qui ont déjà fait quelques manches et qui ont envie de débattre.',
+      winter: 'Deux douzaines de plus pour décembre, en dehors des 200.',
+    },
+    copy: (n) => `Copier ces ${n} mots`,
+    copied: 'Copié',
+    pairs: {
+      title: 'Des paires de mots proches',
+      text: 'Dans cette variante, celle qu’on connaît par des jeux comme Undercover, l’imposteur reçoit lui aussi un mot, mais un mot proche, et personne ne sait s’il est l’imposteur. Donnez le premier mot à tout le monde et le second à une seule personne.',
+      copy: 'Copier les paires',
+    },
+    rules: {
+      title: 'Les règles en cinq étapes',
+      steps: [
+        'Tout le monde reçoit le même mot secret. Une personne, l’imposteur, ne reçoit rien ou seulement un indice.',
+        'Chacun son tour, dites un mot en rapport avec le mot secret, ou dessinez-en une petite partie.',
+        'Faites un deuxième tour.',
+        'Comptez jusqu’à trois et montrez du doigt celui ou celle que vous soupçonnez.',
+        'L’imposteur démasqué a un seul essai pour deviner le mot. S’il trouve, il gagne la manche.',
+      ],
+      more: 'Vous préférez dessiner ? Voici les <paper>règles de la version dessinée, avec des feuilles à imprimer</paper>.',
+    },
+    good: {
+      title: 'Comment choisir un bon mot',
+      lead: 'Pour ajouter les vôtres, posez-vous trois questions :',
+      checks: [
+        '<b>Tout le monde le connaît ?</b> Pensez à la personne la plus jeune autour de la table, pas à la plus savante.',
+        '<b>Il a au moins cinq détails ?</b> Un escargot a une coquille, une spirale, deux antennes, une trace et une feuille à manger. Un ballon est rond, c’est tout, et le deuxième joueur n’a déjà plus rien à dire.',
+        '<b>Il ressemble à autre chose ?</b> Sinon, l’imposteur se fait prendre dès le premier tour.',
+      ],
+      more: [
+        'Évitez les mots à double sens, comme avocat ou glace : la moitié de la table pensera à une chose, l’autre moitié à une autre, et vous accuserez la mauvaise personne.',
+        'L’imposteur se fait prendre à chaque fois ? Donnez-lui le thème du groupe comme indice. Il gagne toujours ? Supprimez l’indice ou montez d’un niveau : les mots difficiles sont plus durs à deviner.',
+      ],
+    },
+  },
+  paper: {
+    title: 'Le jeu de l’imposteur en dessin',
+    lede: 'Tout le monde dessine le même mot secret sur une seule feuille. L’un de vous n’a pas vu le mot et doit faire semblant. À la fin, montrez du doigt celui que vous ne croyez pas.',
+    facts: [
+      ['Joueurs', 'De 4 à 10. À 3, c’est possible si un téléphone distribue le mot'],
+      ['Matériel', 'Une feuille par manche et un stylo chacun, de couleurs différentes si possible'],
+      ['Durée', 'Environ 5 minutes par manche'],
+    ],
+    get: 'Télécharger le PDF gratuit',
+    getNote: '3 pages : les règles, des mots avec des cartes à découper et une feuille de dessin. Sans inscription.',
+    pdf: 'jeu-de-l-imposteur-dessin',
+    a4: true,
+    sheets: ['Page 1 du PDF : les règles', 'Page 2 : les mots et les cartes à découper', 'Page 3 : la feuille de dessin'],
+    how: {
+      title: 'Comment jouer',
+      steps: [
+        '<b>Choisissez un meneur pour cette manche.</b> Il distribue les cartes et ne dessine pas.',
+        'Le meneur prend une carte par joueur et écrit le même mot sur toutes, <b>sauf une. Sur celle-là, il écrit IMPOSTEUR.</b>',
+        'Pliez, mélangez, distribuez. Chacun lit sa carte sans la montrer.',
+        'La feuille fait le tour de la table. À ton tour, <b>ajoute un seul petit détail de ta couleur.</b> Faites deux tours, sans parler du mot.',
+        'Le meneur compte jusqu’à trois et tout le monde <b>montre du doigt l’imposteur présumé.</b>',
+        'La personne la plus désignée retourne sa carte. Si c’est l’imposteur, il a <b>un seul essai pour deviner le mot.</b>',
+      ],
+      alt: 'Un dessin en quatre couleurs : des vagues vertes, un poisson bleu, une tour orange et une lumière rose avec des rayons',
+      caption: 'Le mot était phare. Le joueur bleu n’avait vu que les vagues, il a dessiné un poisson.',
+    },
+    wins: {
+      title: 'Qui gagne',
+      list: ['<b>Le groupe,</b> s’il démasque l’imposteur et que celui-ci ne trouve pas le mot.', '<b>L’imposteur,</b> si vous désignez quelqu’un d’autre, en cas d’égalité, ou s’il devine le mot.'],
+    },
+    tips: {
+      title: 'Nos conseils pour bien jouer',
+      list: [
+        '<b>Tu connais le mot :</b> dessine la queue, pas le chat entier. Si ton détail est trop clair, l’imposteur devinera.',
+        '<b>Tu es l’imposteur :</b> regarde ce qui est déjà sur la feuille et ajoute quelque chose qui pourrait y être. Un trait sûr paraît plus honnête qu’un trait hésitant.',
+        '<b>Tu commences :</b> pars d’un bord. Une vague, une roue ou un bout de toit en dit long aux autres et presque rien à l’imposteur.',
+      ],
+    },
+    deal: {
+      title: 'Personne ne veut être le meneur ?',
+      text: 'Alors laissez un téléphone distribuer le mot. Tout le monde joue, et trois personnes suffisent.',
+      more: 'Les mots viennent de notre <words>liste de 200 mots pour le jeu de l’imposteur</words>.',
+    },
+    print: {
+      title: 'Ce qu’il faut imprimer',
+      text: 'La page 1, ce sont les règles. La page 2 contient 36 mots et 15 cartes : imprimez-la une seule fois. La page 3 est la feuille de dessin, une par manche. Du papier ordinaire convient aussi. Vous pouvez en faire des copies pour la famille, les amis, la classe ou l’association.',
+    },
+    questions: {
+      title: 'Questions fréquentes',
+      list: [
+        ['Combien d’imposteurs ?', 'Un seul, jusqu’à sept joueurs. À huit ou plus, essayez avec deux, sans qu’ils sachent qui est l’autre.'],
+        ['Et si l’imposteur doit commencer ?', 'Avant la manche, annoncez à tous le genre du mot, par exemple « un animal ». Ou laissez le meneur choisir qui commence.'],
+        ['On n’a qu’un seul stylo', 'Écris ton initiale à côté de tes traits.'],
+        ['Et avec de jeunes enfants ?', 'Ils jouent en équipe avec un adulte, comme un seul joueur. Prenez les mots faciles.'],
+        ['On peut jouer à l’oral, sans dessiner ?', 'Oui. Au lieu d’un trait, chacun dit un seul mot en rapport avec le mot secret. Le reste ne change pas.'],
+      ],
+    },
+  },
+}
+
+export default fr

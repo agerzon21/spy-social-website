@@ -4,13 +4,13 @@ import SiteLink from '../SiteLink'
 import DisplayHeading from '../ui/DisplayHeading'
 import StoreBadges from '../ui/StoreBadges'
 import ui from '../ui/ui.module.css'
-import { ENGLISH_GUIDE, GUIDES, GUIDES_DAY, guideCard, guideLang, guideText, guidesOn, type GuideKey, type GuideLang } from '../../guides/meta'
+import { ENGLISH_CARD, ENGLISH_GUIDE, GUIDES, guideCard, guideDay, guideLang, guideText, guidesOn, type GuideKey, type GuideLang } from '../../guides/meta'
 import { useLang } from '../../i18n'
 import { LIVE } from '../../lib/legalRelease'
 import { PUBLIC_ORIGIN } from '../../lib/siteHost'
 import s from './guides.module.css'
 
-const WORDS = {
+const WORDS: Record<GuideLang, { back: string; more: string; appTitle: string; app: string; browser: string }> = {
   en: {
     back: 'All guides',
     more: 'More games like this',
@@ -23,6 +23,34 @@ const WORDS = {
     more: 'Ещё игры',
     appTitle: 'Вы в разных городах?',
     app: 'Мы делаем SpySocial, ту же игру на телефоне. Она сама раздаёт секретное слово, все рисуют на одном рисунке, а голоса считает приложение. Играть можно бесплатно, от 3 игроков, с 13 лет.',
+    browser: '',
+  },
+  es: {
+    back: 'Todas las guías',
+    more: 'Más juegos',
+    appTitle: '¿Están en lugares distintos?',
+    app: 'Hacemos SpySocial, el mismo juego en el teléfono. La app reparte la palabra secreta, todos dibujan en la misma pizarra y ella cuenta los votos. Se juega gratis, desde 3 jugadores y a partir de los 13 años.',
+    browser: '',
+  },
+  'pt-BR': {
+    back: 'Todos os guias',
+    more: 'Mais jogos',
+    appTitle: 'Cada um em um lugar?',
+    app: 'Nós fazemos o SpySocial, o mesmo jogo no celular. O app distribui a palavra secreta, todos desenham no mesmo quadro e ele conta os votos. Dá para jogar de graça, a partir de 3 jogadores e de 13 anos.',
+    browser: '',
+  },
+  fr: {
+    back: 'Tous les guides',
+    more: 'D’autres jeux',
+    appTitle: 'Vous n’êtes pas au même endroit ?',
+    app: 'Nous créons SpySocial, le même jeu sur téléphone. L’appli distribue le mot secret, tout le monde dessine sur le même tableau et elle compte les votes. On y joue gratuitement, à partir de 3 joueurs et dès 13 ans.',
+    browser: '',
+  },
+  id: {
+    back: 'Semua panduan',
+    more: 'Permainan lainnya',
+    appTitle: 'Lagi di tempat yang berbeda?',
+    app: 'Kami membuat SpySocial, permainan yang sama di HP. Aplikasinya membagikan kata rahasia, semua menggambar di papan yang sama, dan suara dihitung otomatis. Bisa dimainkan gratis, mulai dari 3 pemain, untuk usia 13 tahun ke atas.',
     browser: '',
   },
 }
@@ -49,7 +77,7 @@ const Structured = ({ guide, lang }: { guide: GuideKey; lang: GuideLang }) => {
       '@type': guide === 'hub' ? 'CollectionPage' : 'Article',
       '@id': `${url}#page`,
       url,
-      ...(guide === 'hub' ? { name: text.title } : { headline: text.title, datePublished: GUIDES_DAY, dateModified: GUIDES_DAY, author: { '@id': `${origin}/#org` }, mainEntityOfPage: url }),
+      ...(guide === 'hub' ? { name: text.title } : { headline: text.title, datePublished: guideDay(lang), dateModified: guideDay(lang), author: { '@id': `${origin}/#org` }, mainEntityOfPage: url }),
       description: text.description,
       image: `${origin}${guideCard(meta, lang)}`,
       inLanguage: lang,
@@ -77,7 +105,7 @@ export const GuideCards = ({ not, limit }: { not?: GuideKey; limit?: number }) =
             <SiteLink to={g.path} className={s.card}>
               <span className={s.cardTitle} lang={gl}>{text.card}</span>
               <span className={s.cardLine} lang={gl}>{text.line}</span>
-              {lang === 'ru' && gl === 'en' && <span className={s.cardLang}>На английском</span>}
+              {gl !== lang && ENGLISH_CARD[lang] && <span className={s.cardLang}>{ENGLISH_CARD[lang]}</span>}
             </SiteLink>
           </li>
         )

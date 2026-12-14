@@ -3,7 +3,10 @@
  * The guides' files (site-guides-1214): the example drawings, the printable PDFs with a picture of each page, and the
  * link-preview cards. Run it after a change to their words; the output is committed.
  *
- *   node scripts/guides/make.mjs <launch module>     (the app repo's .claude/handoff/scratchpad/tools/qa-browser/launch.js)
+ *   node scripts/guides/make.mjs <launch module> [lang,lang]     (only those languages' files; all without it)
+ *   (the app repo's .claude/handoff/scratchpad/tools/qa-browser/launch.js)
+ *
+ * Spanish, Portuguese, French and Indonesian: src/guides/locales and print-l10n.mjs (site-guides-l10n-1214).
  *
  * <launch module> exports launchQA(options), a headless browser context (Playwright's); the site has no such dependency.
  * Writes public/images/guides/*, public/print/*.pdf and public/images/share/guide-*.jpg.
@@ -14,9 +17,12 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { transform } from 'esbuild'
 import { folded, house, lighthouse, svg } from './drawings.mjs'
+import { PRINT_L10N } from './print-l10n.mjs'
 
 if (!process.argv[2]) throw new Error('usage: node scripts/guides/make.mjs <launch module>')
 const { launchQA } = createRequire(import.meta.url)(resolve(process.argv[2]))
+const only = process.argv[3]?.split(',')
+const wanted = (lang) => !only || only.includes(lang)
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const out = (p) => resolve(root, 'public', p)
 const siteModule = async (file) => {
@@ -24,6 +30,9 @@ const siteModule = async (file) => {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
 }
 const { WORDS } = await siteModule('src/guides/words.ts')
+const LOCAL = {}
+for (const lang of Object.keys(PRINT_L10N)) LOCAL[lang] = (await siteModule(`src/guides/locales/${lang}.ts`)).default
+for (const [lang, g] of Object.entries(LOCAL)) WORDS[lang] = g.levels
 const data = async (file, type) => `data:${type};base64,${(await readFile(resolve(root, file))).toString('base64')}`
 for (const dir of ['images/guides', 'print', 'images/share']) await mkdir(out(dir), { recursive: true })
 
@@ -39,6 +48,7 @@ const LISTS = {
   en: { 'Winter holidays': pick('en', 'winter', null, 12), 'Easy, good with kids': pick('en', 'easy', ['Animals', 'Food', 'Outside'], 4), Harder: pick('en', 'medium', ['People', 'Buildings and places', 'Objects'], 4) },
   ru: { 'Новый год': pick('ru', 'winter', null, 12), 'Простые, для детей тоже': pick('ru', 'easy', null, 4), Посложнее: pick('ru', 'medium', null, 4) },
 }
+for (const [lang, p] of Object.entries(PRINT_L10N)) LISTS[lang] = Object.fromEntries(p.lists.map(([title, level, groups, n]) => [title, pick(lang, level, groups, n)]))
 const lists = (lang) => `<div class="words">${Object.entries(LISTS[lang]).map(([h, w]) => `<div><h3>${h}</h3><p>${w.join(', ')}</p></div>`).join('')}</div>`
 const PRINT = `*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#141414;font-family:system-ui,-apple-system,sans-serif}h1,h2,h3,p,ol,ul{margin:0}b{font-weight:800}
 @page{size:8.5in 11in;margin:0}
@@ -54,15 +64,17 @@ h1{font-size:29pt;font-weight:900;line-height:1.08;letter-spacing:-.01em}h2{font
 .foot{position:absolute;left:.65in;right:.65in;bottom:.42in;border-top:1pt solid #999;padding-top:.08in;font-size:10.5pt;line-height:1.4;color:#333}
 .tape{display:inline-block;background:#ffd166;color:#111;font-weight:900;font-size:15pt;padding:.28em .55em;line-height:1.15}
 .sheet{border:2pt solid #161616;height:7.05in;margin-top:.18in}.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:.2in .25in;margin-top:.2in;font-size:11pt;font-weight:700}`
-const doc = (lang, title, body) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title><style>${PRINT}</style></head><body>${body}</body></html>`
+// A4 (a little narrower and longer than Letter): the drawing sheet takes the extra length.
+const A4 = '@page{size:210mm 297mm;margin:0}.pg{width:210mm;height:297mm}.sheet{height:7.7in}'
+const doc = (lang, title, body, a4 = false) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title><style>${PRINT}${a4 ? A4 : ''}</style></head><body>${body}</body></html>`
 const li = (items) => items.map((x) => `<li>${x}</li>`).join('')
 
-const paper = ({ lang, title, lead, how, steps, cap, wins, winners, know, tips, foot1, host, hostLead, words, slips, slipsText, keep, foot2, sheet, player, word, spy }) =>
+const paper = ({ lang, a4, title, lead, how, steps, cap, wins, winners, know, tips, foot1, host, hostLead, words, slips, slipsText, keep, foot2, sheet, player, word, spy }) =>
   doc(lang, title, `<section class="pg"><h1>${title}</h1><p class="lead">${lead}</p>
 <div class="two"><div><h2>${how}</h2><ol>${li(steps)}</ol></div><div style="margin-top:.28in"><div class="box">${svg(lighthouse())}</div><p class="cap">${cap}</p></div></div>
 <h2>${wins}</h2><ul>${li(winners)}</ul><h2>${know}</h2><ul>${li(tips)}</ul><p class="foot">${foot1}</p></section>
 <section class="pg"><h1>${host}</h1><p class="lead">${hostLead}</p><h2>${words}</h2>${lists(lang)}<h2>${slips}</h2><p>${slipsText}</p><div class="slips">${`<div>${keep}<i></i></div>`.repeat(15)}</div><p class="foot">${foot2}</p></section>
-<section class="pg"><span class="tape">${sheet}</span><div class="sheet"></div><div class="lines">${`<div>${player}<i></i></div>`.repeat(8)}</div><div class="lines" style="grid-template-columns:1fr 1fr"><div>${word}<i></i></div><div>${spy}<i></i></div></div></section>`)
+<section class="pg"><span class="tape">${sheet}</span><div class="sheet"></div><div class="lines">${`<div>${player}<i></i></div>`.repeat(8)}</div><div class="lines" style="grid-template-columns:1fr 1fr"><div>${word}<i></i></div><div>${spy}<i></i></div></div></section>`, a4)
 
 const PDFS = {
   'imposter-drawing-game': paper({
@@ -148,6 +160,13 @@ const PDFS = {
 <p class="foot">200 more words: www.spysocial.app/imposter-game-words</p></section>`),
 }
 
+const NAMES = { 'imposter-drawing-game': 'en', 'igra-shpion-na-bumage': 'ru', 'video-call-game': 'en' }
+for (const [lang, p] of Object.entries(PRINT_L10N)) {
+  const g = LOCAL[lang].paper
+  NAMES[g.pdf] = lang
+  PDFS[g.pdf] = paper({ ...p, lang, a4: g.a4, title: g.title, how: g.how.title, steps: g.how.steps, cap: g.how.caption, wins: g.wins.title, winners: g.wins.list })
+}
+
 // ---- the link-preview cards: the site's own night-city card (scripts/share-cards.mjs), a paper where the line-up stands ----
 const fonts = (
   await Promise.all(
@@ -159,12 +178,13 @@ const fonts = (
 const wordmark = await data('src/assets/brand/wordmark-cream-outline.svg', 'image/svg+xml')
 const sheet = (art, style = '') => `<div class="paper" style="${style}">${art}</div>`
 const slip = (text, style) => `<div class="slip" style="${style}">${text}</div>`
+const slips = ([a, b, c, d]) => slip(a, 'right:150px;top:78px;transform:rotate(-4deg)') + slip(b, 'right:96px;top:206px;transform:rotate(3deg)') + slip(c, 'right:190px;top:330px;transform:rotate(-3deg);background:#ff9500') + slip(d, 'right:88px;top:452px;transform:rotate(2deg)')
 const ART = {
   lighthouse: sheet(svg(lighthouse())),
   folded: sheet(svg(folded(), { extra: folds })),
   both: sheet(svg(folded(), { extra: folds }), 'right:250px;top:60px;width:350px;transform:rotate(-5deg)') + sheet(svg(lighthouse()), 'right:56px;top:196px;width:370px;transform:rotate(4deg)'),
   house: `<div class="four">${[0, 1, 2, 3].map((i) => `<div>${svg(house(), { only: [i] })}</div>`).join('')}</div>`,
-  slips: slip('water tower', 'right:150px;top:78px;transform:rotate(-4deg)') + slip('snail', 'right:96px;top:206px;transform:rotate(3deg)') + slip('imposter', 'right:190px;top:330px;transform:rotate(-3deg);background:#ff9500') + slip('jet lag', 'right:88px;top:452px;transform:rotate(2deg)'),
+  slips: slips(['water tower', 'snail', 'imposter', 'jet lag']),
   screen: `<div class="paper" style="width:640px;right:-70px;top:124px;transform:rotate(-2deg);padding:0;border:8px solid #05080d"><img src="${await data('public/images/guides/browser-sketch.webp', 'image/webp').catch(() => '')}" style="display:block;width:100%"></div>`,
 }
 const CARDS = [
@@ -177,12 +197,17 @@ const CARDS = [
   ['hub', 'ru', 'Бесплатно', 'Игры для компании', ART.both, 84],
   ['paper', 'ru', 'Карточки для печати', 'Игра «Шпион» на бумаге', ART.lighthouse, 88],
   ['three', 'ru', 'Ничего не покупать', '10 игр для троих', ART.folded, 104],
+  ...Object.entries(PRINT_L10N).flatMap(([lang, { cards, cardSlips }]) => [
+    ['hub', lang, cards.hub[0], cards.hub[1], ART.both, cards.hub[2]],
+    ['words', lang, cards.words[0], cards.words[1], slips(cardSlips), cards.words[2]],
+    ['paper', lang, cards.paper[0], cards.paper[1], ART.lighthouse, cards.paper[2]],
+  ]),
 ]
 const card = (lang, eyebrow, poster, art, size) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${fonts}*{box-sizing:border-box}
 body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(90% 75% at 72% -12%,rgba(255,240,205,.28),transparent 62%),linear-gradient(180deg,#0a111c 0%,#0c1726 62%,#0e1a2b 100%)}
 .copy{position:absolute;inset:54px auto 50px 64px;width:530px;display:flex;flex-direction:column}.copy img{width:236px;margin-left:-4px}.mid{margin:auto 0}
 .eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:700 19px/1.3 Barlow,system-ui;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}.eyebrow::before{content:'';width:34px;height:2px;background:currentColor}
-.poster{margin:0;font:900 ${size}px/${lang === 'ru' ? 1.02 : 0.9} 'Big Shoulders Display',Oswald,sans-serif;text-transform:uppercase;color:#fefaea;text-wrap:balance}.poster i{font-style:normal;color:#ff9500}
+.poster{margin:0;font:900 ${size}px/${lang === 'ru' ? 1.02 : lang === 'en' ? 0.9 : 1} 'Big Shoulders Display',Oswald,sans-serif;text-transform:uppercase;color:#fefaea;text-wrap:balance}.poster i{font-style:normal;color:#ff9500}
 .url{margin:0;font:700 19px/1 Barlow,system-ui;letter-spacing:.14em;color:rgba(254,250,234,.75)}
 .paper{position:absolute;right:84px;top:78px;width:474px;padding:14px;background:#fff;box-shadow:0 26px 50px rgba(0,0,0,.5);transform:rotate(2.5deg)}.paper svg{display:block;width:100%}
 .four{position:absolute;right:70px;top:66px;width:496px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.four div{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.45);padding:6px}.four svg{display:block}.four div:nth-child(odd){transform:rotate(-2deg)}.four div:nth-child(even){transform:rotate(2deg)}
@@ -192,15 +217,15 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;backgr
 const ctx = await launchQA({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 })
 try {
   const page = await ctx.newPage()
-  for (const [kind, lang, eyebrow, poster, art, size] of CARDS) {
+  for (const [kind, lang, eyebrow, poster, art, size] of CARDS.filter((c) => wanted(c[1]))) {
     await page.setContent(card(lang, eyebrow, poster, art, size))
     await page.evaluate(() => document.fonts.ready)
     const tall = await page.evaluate(() => document.querySelector('.mid').getBoundingClientRect().height)
     if (tall > 400) console.log(`card ${kind}-${lang}: the poster is ${Math.round(tall)} px tall`)
     await page.screenshot({ path: out(`images/share/guide-${kind}-${lang}.jpg`), type: 'jpeg', quality: 78 })
   }
-  for (const [name, html] of Object.entries(PDFS)) {
-    await page.setViewportSize({ width: 816, height: 1056 })
+  for (const [name, html] of Object.entries(PDFS).filter(([n]) => wanted(NAMES[n]))) {
+    await page.setViewportSize({ width: 816, height: html.includes('297mm') ? 1123 : 1056 })
     await page.setContent(html)
     // What's left above each page's foot line: under 0, something is cut off.
     console.log(name, await page.evaluate(() => [...document.querySelectorAll('.pg')].map((p) => { const f = p.querySelector('.foot'); const last = f ? f.previousElementSibling : p.lastElementChild; return Math.round((f ? f.getBoundingClientRect().top : p.getBoundingClientRect().bottom - 30) - last.getBoundingClientRect().bottom) })), 'px free per page')

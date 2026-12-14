@@ -91,6 +91,9 @@
 .words dt { font: 700 17px/1.35 var(--ss-font-body); color: var(--ss-text); }
 .words dd { margin: 4px 0 0; }
 @media (min-width: 640px) { .words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.main .pairs { list-style: none; padding: 0; display: grid; gap: 0 28px; }
+.main .pairs li { margin: 0; padding: 8px 0; border-bottom: var(--ss-hairline) solid var(--ss-line); }
+@media (min-width: 560px) { .main .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---- the dealer: one phone goes round ---- */
 .dealer { margin-top: 20px; padding: 20px 18px; border: var(--ss-card-border) solid var(--ss-line-strong); background: var(--ss-band); }
@@ -156,6 +159,10 @@
 .app h2 { margin: 0; }
 .app p { margin: 10px 0 18px; }
 .appLinks { display: grid; gap: 12px; justify-items: start; }
+
+/* Capitals with accents (É, Ê, Ñ, Ã) need room above them (site-guides-l10n-1214). */
+.page :is([lang='es'], [lang='pt-BR'], [lang='fr']) :is(.title, .cardTitle, h2) { line-height: 1.08; }
+.page :is([lang='es'], [lang='pt-BR'], [lang='fr']) .secret { line-height: 1.08 !important; }
 
 @media (min-width: 1000px) {
   .page { padding-block: 40px 96px; }
