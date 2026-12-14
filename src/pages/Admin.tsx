@@ -11,6 +11,8 @@
  * its own read, public.owner_stats_economy, made when the tab is first opened) and Groups. The address keeps the section
  * (/admin#economy), so a link or a refresh opens it. Computer: the sections are a column on the left that stays in view;
  * phone: a bar under the site header that stays in view. Adding a section = one more entry in SECTIONS.
+ * The Owner Hub's numbers (owner-numbers/numbers.py) live here too, from public.owner_stats_hub: step-by-step funnel,
+ * language and how they found a game, heavy players (Play), Returning, Events (Opening Night), the growth target (Groups).
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -20,6 +22,8 @@ import ui from '../components/ui/ui.module.css'
 import AdminEconomy from './AdminEconomy'
 import AdminGamesChart from './AdminGamesChart'
 import AdminGroups from './AdminGroups'
+import { HubEvents, HubFound, HubGroups, HubHeavy, HubReturning, HubSteps } from './AdminHub'
+import { loadHub, type OwnerHub } from '../lib/adminHub'
 import { loadEconomy, type OwnerEconomy } from '../lib/adminEconomy'
 import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasGroups, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
 import {
@@ -47,11 +51,13 @@ const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSear
 const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
 
 /** The page's sections, in order. `ready` = this server answer has what the section shows. */
-type SectionId = 'play' | 'economy' | 'groups'
-const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats) => boolean }[] = [
-  { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where people stop', ready: () => true },
+type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events'
+const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null) => boolean }[] = [
+  { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where new players stop', ready: () => true },
+  { id: 'returning', label: 'Returning', blurb: 'Who comes back: day 1, 3, 7, week vs week', ready: (_st, hub) => !!hub },
   { id: 'economy', label: 'Economy', blurb: 'Intercepts, Intel, Black Market, membership', ready: () => true },
-  { id: 'groups', label: 'Groups', blurb: 'Friend groups, new and returning', ready: hasGroups },
+  { id: 'groups', label: 'Groups', blurb: 'Friend groups and the growth target', ready: (st, hub) => hasGroups(st) || !!hub },
+  { id: 'events', label: 'Events', blurb: 'Opening Night and Game Nights', ready: (_st, hub) => !!hub },
 ]
 const sectionFromHash = (): SectionId => {
   const h = typeof window === 'undefined' ? '' : window.location.hash.slice(1).toLowerCase()
@@ -546,7 +552,7 @@ const Admin = () => {
 
   // The section on screen follows the address (#play, #economy, #groups): links, refresh and Back all work.
   const [section, setSection] = useState<SectionId>(sectionFromHash)
-  const hub = useRef<HTMLDivElement>(null)
+  const hubBox = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onHash = () => setSection(sectionFromHash())
     window.addEventListener('hashchange', onHash)
@@ -556,9 +562,17 @@ const Admin = () => {
     if (id !== section) window.history.pushState(null, '', `#${id}`)
     setSection(id)
     // Scrolled down into a long section: the next one starts at its top.
-    const top = hub.current ? hub.current.getBoundingClientRect().top + window.scrollY - 72 : 0
+    const top = hubBox.current ? hubBox.current.getBoundingClientRect().top + window.scrollY - 72 : 0
     if (window.scrollY > top) window.scrollTo({ top })
   }
+
+  // The Owner Hub's numbers: one read with the page's, not tied to the range (fixed windows, real players only).
+  const [hub, setHub] = useState<OwnerHub | null>(null)
+  const loadHubNow = useCallback(async () => {
+    const r = await loadHub()
+    if (r.ok) setHub(r.hub)
+    else if (r.reason === 'missing') setHub(null)
+  }, [])
 
   // The Economy tab's own read: made the first time the tab is open for a range, kept while switching tabs.
   const [eco, setEco] = useState<{ range: Range; data: OwnerEconomy } | null>(null)
@@ -604,6 +618,7 @@ const Admin = () => {
     setState('idle')
     setEco(null)
     setEcoTried(null)
+    setHub(null)
     setEcoState('idle')
     await adminClient()?.auth.signOut({ scope: 'local' })
     setSignedIn(false)
@@ -655,16 +670,21 @@ const Admin = () => {
   }, [signedIn, range, load])
 
   useEffect(() => {
+    if (signedIn) loadHubNow()
+  }, [signedIn, loadHubNow])
+
+  useEffect(() => {
     if (signedIn && section === 'economy' && ecoTried !== range) loadEco(range)
   }, [signedIn, section, range, ecoTried, loadEco])
 
   const refresh = () => {
     load(range)
+    loadHubNow()
     if (section === 'economy') loadEco(range)
     else setEcoTried(null) // the Economy tab reads again when it is next opened
   }
 
-  const sections = stats ? SECTIONS.filter((x) => x.ready(stats)) : SECTIONS
+  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub)) : SECTIONS
   const shown: SectionId = sections.some((x) => x.id === section) ? section : 'play'
   const views = stats ? statsViews(stats) : null
   const canSplit = !!views?.all
@@ -745,7 +765,7 @@ const Admin = () => {
         {state === 'error' ? <p className={s.callout}>Couldn’t load the numbers. {detail}</p> : null}
 
         {signedIn && stats && view && t && tr ? (
-          <div ref={hub} className={`${s.hub} ${LAYOUT_TABS ? s.hubTabs : ''}`}>
+          <div ref={hubBox} className={`${s.hub} ${LAYOUT_TABS ? s.hubTabs : ''}`}>
             <nav className={s.rail} aria-label="Sections">
               <ul className={s.railList}>
                 {sections.map((x) => (
@@ -824,12 +844,15 @@ const Admin = () => {
                     <Funnel v={view} />
                   </section>
 
+                  {hub ? <HubSteps hub={hub} /> : null}
+
                   <section className={s.section} aria-labelledby="adm-daily">
                     <h2 id="adm-daily" className={s.h2}>
                       Day by day
                     </h2>
                     {games.length ? <AdminGamesChart days={games} today={view.today} asked={stats.days} /> : null}
                     <Daily key={stats.days} v={view} />
+                    {hub ? <HubHeavy hub={hub} /> : null}
                   </section>
 
                   <section className={s.section} aria-labelledby="adm-src">
@@ -838,6 +861,8 @@ const Admin = () => {
                     </h2>
                     <SourcesView v={view} />
                   </section>
+
+                  {hub ? <HubFound hub={hub} /> : null}
                 </>
               ) : null}
 
@@ -850,14 +875,20 @@ const Admin = () => {
                       {fmt(tt.games)} games with no real player.
                     </p>
                   ) : null}
-                  <section className={s.section} aria-labelledby="adm-groups">
-                    <h2 id="adm-groups" className={s.h2}>
-                      Friend groups
-                    </h2>
-                    <AdminGroups key={stats.days} cur={view.cur} real={view.real} test={view.mixed ? view.test : null} today={view.today} live={stats.groups_live !== false} days={stats.days} />
-                  </section>
+                  {hub ? <HubGroups hub={hub} /> : null}
+                  {hasGroups(stats) ? (
+                    <section className={s.section} aria-labelledby="adm-groups">
+                      <h2 id="adm-groups" className={s.h2}>
+                        Friend groups
+                      </h2>
+                      <AdminGroups key={stats.days} cur={view.cur} real={view.real} test={view.mixed ? view.test : null} today={view.today} live={stats.groups_live !== false} days={stats.days} />
+                    </section>
+                  ) : null}
                 </>
               ) : null}
+
+              {shown === 'returning' && hub ? <HubReturning hub={hub} /> : null}
+              {shown === 'events' && hub ? <HubEvents hub={hub} /> : null}
 
               {shown === 'economy' ? (
                 <section aria-label="Economy">
@@ -870,7 +901,7 @@ const Admin = () => {
                   {ecoState === 'loading' && !eco ? <p className={s.muted}>Loading the Economy numbers…</p> : null}
                   {eco && ecoState !== 'missing' ? <AdminEconomy key={eco.data.days} eco={eco.data} mixed={includeTest} /> : null}
                 </section>
-              ) : (
+              ) : shown === 'play' || shown === 'groups' ? (
                 <p className={s.small}>
                   {view.mixed
                     ? 'Test accounts are included and shown as “test” in each number. '
@@ -878,9 +909,10 @@ const Admin = () => {
                       ? `Real players only: test, bot, staff and owner accounts are left out (${fmt(tt.new_total)} test sign-ups in these days are hidden). `
                       : 'Test, bot and staff accounts are left out. '}
                   QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time{rooms ? '; a day is final 14 days after it and is then kept for good' : ''}. “Active” = anyone who used the app that day; “Played” = took a
-                  seat in a game. Read in {stats.ms} ms{MOCK ? ' (made-up numbers)' : ''}.
+                  seat in a game. Parts marked “since launch” come from the Owner Hub’s own queries and ignore the range and the test switch. Read in {stats.ms} ms{hub ? ` + ${hub.ms} ms` : ''}
+                  {MOCK ? ' (made-up numbers; the Hub parts are the real counts of Dec 14)' : ''}.
                 </p>
-              )}
+              ) : null}
             </div>
           </div>
         ) : null}

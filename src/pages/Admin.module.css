@@ -296,3 +296,6 @@
 }
 .factsGap { margin-top: 16px; padding-top: 12px; border-top: var(--ss-hairline) solid var(--ss-line); }
 .facts .factSub { margin-top: -6px; font-size: 13px; font-weight: 500; color: var(--ss-muted); }
+/* ---- the Owner Hub's tables (ADMIN-HUB-1214): one column per sign-up day ---- */
+.hubTable { min-width: 760px; }
+.hubTable th:first-child { white-space: normal; min-width: 150px; }
