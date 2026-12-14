@@ -8,7 +8,7 @@ import { keepCodeChars } from '../lib/roomCode'
 import { currentPlatform } from '../lib/platform'
 import { useClientValue } from '../lib/clientValue'
 import { playJoinUrl, playPathUrl } from '../lib/playUrl'
-import { fromPc, inviteWays } from '../lib/fromPc'
+import { fromPc, inviteWays, keepPc, pcVisit } from '../lib/fromPc'
 import { STORES_OPEN } from '../lib/legalRelease'
 import { REMINDER_PAGE } from '../lib/launchDay'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
@@ -51,8 +51,10 @@ const Join = () => {
   const appPath = token ? `join/f/${encodeURIComponent(token)}` : `join/${encodeURIComponent(code)}${passcode ? `?p=${encodeURIComponent(passcode)}` : ''}`
   // A friend on a computer: the same room in the browser version (code and ?p=), once LIVE.browserLinks is on.
   // A link made in the PC app on Steam (?pc=1): the browser version on a phone too, a friend code's included, and no store.
-  const pc = live && fromPc(searchParams)
-  const webLink = pc && token ? playPathUrl(appPath) : playJoinUrl(code, passcode)
+  // The same for a code typed on the home page of such a visit. The mark goes on to the browser version's invite page.
+  const pc = live && (fromPc(searchParams) || pcVisit())
+  const playLink = pc && token ? playPathUrl(appPath) : playJoinUrl(code, passcode)
+  const webLink = pc && playLink ? keepPc(playLink) : playLink
 
   // iPadOS Safari says "Macintosh" (desktop-class browsing): lib/platform tells it by touch (QA F207).
   // The browser's (a computer until React has taken over the build's HTML of /join: www-speed-1112).

@@ -1,6 +1,13 @@
 import { FaApple } from 'react-icons/fa'
 import { useT } from '../../i18n'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../../lib/stores'
+import { openAppHref, openAppOrStore } from '../../lib/appLink'
+import { useClientValue } from '../../lib/clientValue'
+import { keepPc, pcVisit } from '../../lib/fromPc'
+import { currentPlatform } from '../../lib/platform'
+import { LIVE } from '../../lib/legalRelease'
+import { PLAY_URL } from '../../lib/playUrl'
+import ui from './ui.module.css'
 import s from './StoreBadges.module.css'
 
 // Google Play's four-colour mark, in its four pieces.
@@ -14,6 +21,40 @@ const PlayMark = () => (
 )
 
 /**
+ * In the badges' place on a visit from the PC app on Steam (lib/fromPc, STEAM-LINKS-1214): Play in Your Browser, and on a
+ * phone Open in SpySocial, which lands on the browser version when the app isn't there. Nothing while that is closed.
+ */
+const BrowserWays = ({ center }: { center: boolean }) => {
+  const c = useT().common
+  const platform = useClientValue(currentPlatform, 'desktop')
+  if (!LIVE.browserLinks || LIVE.webPlayClosed) return null
+  const web = keepPc(`${PLAY_URL}/`)
+  return (
+    <div className={center ? `${s.row} ${s.center}` : s.row}>
+      <a className={`${ui.btn} ${ui.primary}`} href={web}>
+        {c.playInBrowser}
+      </a>
+      {platform !== 'desktop' && (
+        <a
+          className={`${ui.btn} ${ui.secondary}`}
+          href={openAppHref('', platform, web)}
+          onClick={
+            platform === 'ios'
+              ? (e) => {
+                  e.preventDefault()
+                  openAppOrStore('', web)
+                }
+              : undefined
+          }
+        >
+          {c.openInApp}
+        </a>
+      )}
+    </div>
+  )
+}
+
+/**
  * The two store badges; they open the stores in a new tab. The small lines are each store's own badge wording in the
  * page's language (over the name, or under it where the store's badge has it there; Apple has no Arabic, Hindi or
  * Bengali badge, so those keep its English one); the badges stay left to right (icon, then words) in Arabic too, as the stores draw them.
@@ -22,6 +63,8 @@ const PlayMark = () => (
  */
 const StoreBadges = ({ center = false }: { center?: boolean }) => {
   const t = useT().badges
+  const pc = useClientValue(pcVisit, false)
+  if (pc) return <BrowserWays center={center} />
   return (
     <div className={center ? `${s.row} ${s.center}` : s.row}>
       <a className={s.badge} href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" dir="ltr">

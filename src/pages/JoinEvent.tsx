@@ -10,7 +10,7 @@ import { supabase } from '../lib/supabase'
 import { openAppHref, openAppOrStore, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
 import { currentPlatform } from '../lib/platform'
 import { playPathUrl } from '../lib/playUrl'
-import { fromPc, inviteWays } from '../lib/fromPc'
+import { fromPc, inviteWays, keepPc, pcVisit } from '../lib/fromPc'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { useLang, useT } from '../i18n'
 
@@ -62,8 +62,9 @@ const JoinEvent = () => {
   const isMobile = platform !== 'desktop'
   // A link made in the PC app on Steam (?pc=1): the night in the browser version, no store. Other links as before.
   const [searchParams] = useSearchParams()
-  const pc = fromPc(searchParams)
-  const webLink = pc && linkId ? playPathUrl(appPath) : null
+  const pc = fromPc(searchParams) || pcVisit()
+  const playLink = pc && linkId ? playPathUrl(appPath) : null
+  const webLink = playLink && keepPc(playLink)
   const ways = inviteWays({ pc, mobile: isMobile && !!linkId, stores: STORES_OPEN, web: webLink })
   // spysocial:// on iPhone and iPad, intent:// (with the Play listing as its fallback) on Android: lib/appLink.
   const appLink = STORES_OPEN ? openAppHref(appPath, platform) : openAppHref(appPath, platform, `${window.location.origin}${REMINDER_PAGE}`)

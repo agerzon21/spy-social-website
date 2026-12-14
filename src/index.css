@@ -25,8 +25,13 @@ body {
   display: none !important;
 }
 
-/* An invite link made in the PC app on Steam (src/lib/fromPc.ts, public/lang.js): no way to a store in the drawn HTML. */
-:root[data-pc-link] [data-store-way] {
+/*
+ * A visit from the PC app on Steam (src/lib/fromPc.ts, public/lang.js): no way to a store, in the drawn HTML or later.
+ * Any link to a store listing, on every page; data-store-way marks what goes with one.
+ */
+:root[data-pc-link] [data-store-way],
+:root[data-pc-link] a[href*='apps.apple.com'],
+:root[data-pc-link] a[href*='play.google.com/store'] {
   display: none !important;
 }
 

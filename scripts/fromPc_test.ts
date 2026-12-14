@@ -4,7 +4,7 @@ import { deepStrictEqual, match, strictEqual } from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import vm from 'node:vm'
-import { fromPc, inviteWays } from '../src/lib/fromPc.ts'
+import { fromPc, inviteWays, keepPc, pcVisit } from '../src/lib/fromPc.ts'
 
 const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
 
@@ -44,7 +44,11 @@ test('lang.js marks the page before the first paint, for the same links only', (
   }
   for (const q of ['?pc=1', '?p=TACO7&pc=1', '?pc=1&lang=en']) strictEqual(marked(q), true, q)
   for (const q of ['', '?p=TACO7', '?pc=0', '?pc=12', '?xpc=1']) strictEqual(marked(q), false, q)
-  match(read('src/index.css'), /:root\[data-pc-link\] \[data-store-way\]/)
+  const css = read('src/index.css')
+  match(css, /:root\[data-pc-link\] \[data-store-way\]/)
+  // Any store link on any page of such a visit, whoever draws it (STEAM-LINKS-1214).
+  match(css, /:root\[data-pc-link\] a\[href\*='apps\.apple\.com'\]/)
+  match(css, /:root\[data-pc-link\] a\[href\*='play\.google\.com\/store'\]/)
 })
 
 test('both invite pages draw the store buttons only where inviteWays says so', () => {
@@ -55,4 +59,33 @@ test('both invite pages draw the store buttons only where inviteWays says so', (
     strictEqual((src.match(/\{ways\.stores && /g) ?? []).length, 2, f)
     strictEqual((src.match(/\{ways\.app && /g) ?? []).length, 1, f)
   }
+})
+
+test('keepPc carries the mark once, before any anchor', () => {
+  strictEqual(keepPc('https://play.spysocial.app/join/KXQPT'), 'https://play.spysocial.app/join/KXQPT?pc=1')
+  strictEqual(keepPc('https://play.spysocial.app/join/KXQPT?p=TACO7'), 'https://play.spysocial.app/join/KXQPT?p=TACO7&pc=1')
+  strictEqual(keepPc('https://www.spysocial.app/privacy#openai'), 'https://www.spysocial.app/privacy?pc=1#openai')
+  strictEqual(keepPc('https://spysocial.app/?pc=1&lang=ru'), 'https://spysocial.app/?pc=1&lang=ru')
+})
+
+test('pcVisit: no page (the build draws it), an ordinary page, a marked one', () => {
+  const g = globalThis as { document?: unknown }
+  strictEqual(pcVisit(), false)
+  try {
+    for (const marked of [false, true]) {
+      g.document = { documentElement: { hasAttribute: (k: string) => marked && k === 'data-pc-link' } }
+      strictEqual(pcVisit(), marked)
+    }
+  } finally {
+    delete g.document
+  }
+})
+
+test('the rest of a marked visit: the browser in place of the badges, the next address marked, no store fallback', () => {
+  for (const f of ['src/pages/Join.tsx', 'src/pages/JoinEvent.tsx']) match(read(f), /\|\| pcVisit\(\)/)
+  match(read('src/pages/Join.tsx'), /keepPc\(playLink\)/)
+  match(read('src/pages/JoinEvent.tsx'), /keepPc\(playLink\)/)
+  match(read('src/components/ui/StoreBadges.tsx'), /if \(pc\) return <BrowserWays/)
+  match(read('src/components/SiteLink.tsx'), /pc \? keepPc\(/)
+  match(read('src/lib/appLink.ts'), /pcVisit\(\) \? keepPc\(`\$\{PLAY_URL\}\/`\) : PLAY_STORE_URL/)
 })
