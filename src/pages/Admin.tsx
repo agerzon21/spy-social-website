@@ -7,14 +7,20 @@
  * ADMIN-GAMES-1213: games by room (private / Play Online), a bar chart, and ranges up to all time. An older server answer
  * hides the three.
  * ADMIN-GROUPS-1213: friend groups per day (AdminGroups), hidden on an older server answer.
+ * ADMIN-HUB-1214: the page is split into sections, one on screen at a time: Play (how people play), Economy (AdminEconomy,
+ * its own read, public.owner_stats_economy, made when the tab is first opened) and Groups. The address keeps the section
+ * (/admin#economy), so a link or a refresh opens it. Computer: the sections are a column on the left that stays in view;
+ * phone: a bar under the site header that stays in view. Adding a section = one more entry in SECTIONS.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import DisplayHeading from '../components/ui/DisplayHeading'
 import Eyebrow from '../components/ui/Eyebrow'
 import ui from '../components/ui/ui.module.css'
+import AdminEconomy from './AdminEconomy'
 import AdminGamesChart from './AdminGamesChart'
 import AdminGroups from './AdminGroups'
+import { loadEconomy, type OwnerEconomy } from '../lib/adminEconomy'
 import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasGroups, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
 import {
   IDLE_MS,
@@ -37,6 +43,20 @@ import {
 import s from './Admin.module.css'
 
 const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('mock')
+/** Dev only (?mock&layout=tabs): option A of the owner's layout choice, the bar on top on a computer too. */
+const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
+
+/** The page's sections, in order. `ready` = this server answer has what the section shows. */
+type SectionId = 'play' | 'economy' | 'groups'
+const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats) => boolean }[] = [
+  { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where people stop', ready: () => true },
+  { id: 'economy', label: 'Economy', blurb: 'Intercepts, Intel, Black Market, membership', ready: () => true },
+  { id: 'groups', label: 'Groups', blurb: 'Friend groups, new and returning', ready: hasGroups },
+]
+const sectionFromHash = (): SectionId => {
+  const h = typeof window === 'undefined' ? '' : window.location.hash.slice(1).toLowerCase()
+  return SECTIONS.find((x) => x.id === h)?.id ?? 'play'
+}
 
 /** What each funnel step's loss means, in words. */
 const LOSS_WORDS: Record<string, string> = {
@@ -524,6 +544,49 @@ const Admin = () => {
   const [state, setState] = useState<'idle' | 'loading' | 'not_owner' | 'error'>('idle')
   const [detail, setDetail] = useState('')
 
+  // The section on screen follows the address (#play, #economy, #groups): links, refresh and Back all work.
+  const [section, setSection] = useState<SectionId>(sectionFromHash)
+  const hub = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const onHash = () => setSection(sectionFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  const pickSection = (id: SectionId) => {
+    if (id !== section) window.history.pushState(null, '', `#${id}`)
+    setSection(id)
+    // Scrolled down into a long section: the next one starts at its top.
+    const top = hub.current ? hub.current.getBoundingClientRect().top + window.scrollY - 72 : 0
+    if (window.scrollY > top) window.scrollTo({ top })
+  }
+
+  // The Economy tab's own read: made the first time the tab is open for a range, kept while switching tabs.
+  const [eco, setEco] = useState<{ range: Range; data: OwnerEconomy } | null>(null)
+  const [ecoTried, setEcoTried] = useState<Range | null>(null)
+  const [ecoState, setEcoState] = useState<'idle' | 'loading' | 'missing' | 'error'>('idle')
+  const [ecoDetail, setEcoDetail] = useState('')
+  const ecoAsked = useRef(0)
+  const loadEco = useCallback(async (days: Range) => {
+    const id = ++ecoAsked.current
+    setEcoTried(days)
+    setEcoState('loading')
+    const r = await loadEconomy(days)
+    if (id !== ecoAsked.current) return
+    if (r.ok) {
+      setEco({ range: days, data: r.eco })
+      setEcoState('idle')
+    } else if (r.reason === 'signed_out') {
+      setSignedIn(false)
+      setEcoState('idle')
+    } else if (r.reason === 'not_owner') {
+      setState('not_owner')
+      setEcoState('idle')
+    } else {
+      setEcoState(r.reason)
+      setEcoDetail(r.detail ?? '')
+    }
+  }, [])
+
   useEffect(() => {
     if (MOCK) return
     const sb = adminClient()
@@ -539,6 +602,9 @@ const Admin = () => {
   const signOut = useCallback(async () => {
     setStats(null)
     setState('idle')
+    setEco(null)
+    setEcoTried(null)
+    setEcoState('idle')
     await adminClient()?.auth.signOut({ scope: 'local' })
     setSignedIn(false)
   }, [])
@@ -588,6 +654,18 @@ const Admin = () => {
     if (signedIn) load(range)
   }, [signedIn, range, load])
 
+  useEffect(() => {
+    if (signedIn && section === 'economy' && ecoTried !== range) loadEco(range)
+  }, [signedIn, section, range, ecoTried, loadEco])
+
+  const refresh = () => {
+    load(range)
+    if (section === 'economy') loadEco(range)
+    else setEcoTried(null) // the Economy tab reads again when it is next opened
+  }
+
+  const sections = stats ? SECTIONS.filter((x) => x.ready(stats)) : SECTIONS
+  const shown: SectionId = sections.some((x) => x.id === section) ? section : 'play'
   const views = stats ? statsViews(stats) : null
   const canSplit = !!views?.all
   const view: View | null =
@@ -621,7 +699,7 @@ const Admin = () => {
         <header className={s.head}>
           <Eyebrow>Owner only</Eyebrow>
           <DisplayHeading as="h1" size={3}>
-            How people play
+            Owner stats
           </DisplayHeading>
           {signedIn ? (
             <div className={s.controls}>
@@ -647,8 +725,8 @@ const Admin = () => {
                   </button>
                 ))}
               </div>
-              <button type="button" className={s.textBtn} onClick={() => load(range)} disabled={state === 'loading'}>
-                {state === 'loading' ? 'Loading…' : 'Refresh'}
+              <button type="button" className={s.textBtn} onClick={refresh} disabled={state === 'loading' || ecoState === 'loading'}>
+                {state === 'loading' || ecoState === 'loading' ? 'Loading…' : 'Refresh'}
               </button>
               {!MOCK ? (
                 <button type="button" className={s.textBtn} onClick={signOut}>
@@ -667,93 +745,144 @@ const Admin = () => {
         {state === 'error' ? <p className={s.callout}>Couldn’t load the numbers. {detail}</p> : null}
 
         {signedIn && stats && view && t && tr ? (
-          <>
-            {view.mixed && tt ? (
-              <p className={s.testNote} role="status">
-                <strong>Test accounts included.</strong> Every number below is real players + <span className={s.testPart}>test accounts</span> (our
-                QA guests, the test fleet, bots, staff and owner accounts). In these {stats.days} days that adds {fmt(tt.new_total)} test sign-ups and{' '}
-                {fmt(tt.games)} games with no real player.
+          <div ref={hub} className={`${s.hub} ${LAYOUT_TABS ? s.hubTabs : ''}`}>
+            <nav className={s.rail} aria-label="Sections">
+              <ul className={s.railList}>
+                {sections.map((x) => (
+                  <li key={x.id}>
+                    <a
+                      href={`#${x.id}`}
+                      className={s.railLink}
+                      aria-current={shown === x.id ? 'page' : undefined}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        pickSection(x.id)
+                      }}
+                    >
+                      <span className={s.railLabel}>{x.label}</span>
+                      <span className={s.railBlurb}>{x.blurb}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className={s.railNow}>
+                {view.mixed ? 'Test accounts included' : 'Real players only'} · {rangeLabel(range)}
               </p>
-            ) : null}
-            <p className={s.tldr}>
-              <strong>
-                {allTime ? `All time, since ${longDay(stats.history_from ?? stats.today)}` : `Last ${stats.days} days`}, {view.mixed ? 'everyone' : 'real players only'}:
-              </strong>{' '}
-              {fmt(t.new_total)} new accounts{' '}
-              {view.mixed && tt ? (
+            </nav>
+            <div className={s.panel}>
+              {shown === 'play' ? (
                 <>
-                  (real {fmt(tr.new_total)} + <span className={s.testPart}>test {fmt(tt.new_total)}</span>; {fmt(t.new_saved)} saved, {fmt(t.new_guest)}{' '}
-                  guests)
+                  {view.mixed && tt ? (
+                    <p className={s.testNote} role="status">
+                      <strong>Test accounts included.</strong> Every number below is real players + <span className={s.testPart}>test accounts</span> (our
+                      QA guests, the test fleet, bots, staff and owner accounts). In these {stats.days} days that adds {fmt(tt.new_total)} test sign-ups and{' '}
+                      {fmt(tt.games)} games with no real player.
+                    </p>
+                  ) : null}
+                  <p className={s.tldr}>
+                    <strong>
+                      {allTime ? `All time, since ${longDay(stats.history_from ?? stats.today)}` : `Last ${stats.days} days`}, {view.mixed ? 'everyone' : 'real players only'}:
+                    </strong>{' '}
+                    {fmt(t.new_total)} new accounts{' '}
+                    {view.mixed && tt ? (
+                      <>
+                        (real {fmt(tr.new_total)} + <span className={s.testPart}>test {fmt(tt.new_total)}</span>; {fmt(t.new_saved)} saved, {fmt(t.new_guest)}{' '}
+                        guests)
+                      </>
+                    ) : (
+                      <>
+                        ({fmt(t.new_saved)} saved, {fmt(t.new_guest)} guests)
+                      </>
+                    )}
+                    , {pct(t.d1_back, t.d1_base)} came back the next day, {fmt(t.games)} games
+                    {view.mixed && tt ? (
+                      <>
+                        {' '}
+                        (real {fmt(tr.games)} + <span className={s.testPart}>test {fmt(tt.games)}</span>)
+                      </>
+                    ) : null}
+                    {rooms ? `: ${fmt(t.gamesPrivate)} in private rooms, ${fmt(t.gamesOnline)} in Play Online; ` : ', '}
+                    {fmt(t.purchases)} {t.purchases === 1 ? 'purchase' : 'purchases'}.
+                    {fn?.worst && fn.worst.lost > 0 ? (
+                      <>
+                        {' '}
+                        Biggest drop: {pct(fn.worst.lost, fn.worst.from.n)} of people who {LOSS_WORDS[fn.worst.to.key]}.
+                      </>
+                    ) : null}
+                    {!view.mixed && tt ? (
+                      <span className={s.hiddenLine}>
+                        Test accounts hidden: {fmt(tt.new_total)} sign-ups and {fmt(tt.games)} games with no real player. Tap “Include test accounts” to see
+                        them.
+                      </span>
+                    ) : null}
+                  </p>
+
+                  <section className={s.section} aria-labelledby="adm-funnel">
+                    <h2 id="adm-funnel" className={s.h2}>
+                      Where people stop
+                    </h2>
+                    <Funnel v={view} />
+                  </section>
+
+                  <section className={s.section} aria-labelledby="adm-daily">
+                    <h2 id="adm-daily" className={s.h2}>
+                      Day by day
+                    </h2>
+                    {games.length ? <AdminGamesChart days={games} today={view.today} asked={stats.days} /> : null}
+                    <Daily key={stats.days} v={view} />
+                  </section>
+
+                  <section className={s.section} aria-labelledby="adm-src">
+                    <h2 id="adm-src" className={s.h2}>
+                      Where people come from
+                    </h2>
+                    <SourcesView v={view} />
+                  </section>
                 </>
+              ) : null}
+
+              {shown === 'groups' ? (
+                <>
+                  {view.mixed && tt ? (
+                    <p className={s.testNote} role="status">
+                      <strong>Test accounts included.</strong> Every number below is real players + <span className={s.testPart}>test accounts</span> (our
+                      QA guests, the test fleet, bots, staff and owner accounts). In these {stats.days} days that adds {fmt(tt.new_total)} test sign-ups and{' '}
+                      {fmt(tt.games)} games with no real player.
+                    </p>
+                  ) : null}
+                  <section className={s.section} aria-labelledby="adm-groups">
+                    <h2 id="adm-groups" className={s.h2}>
+                      Friend groups
+                    </h2>
+                    <AdminGroups key={stats.days} cur={view.cur} real={view.real} test={view.mixed ? view.test : null} today={view.today} live={stats.groups_live !== false} days={stats.days} />
+                  </section>
+                </>
+              ) : null}
+
+              {shown === 'economy' ? (
+                <section aria-label="Economy">
+                  {ecoState === 'missing' ? (
+                    <p className={s.callout}>
+                      The Economy numbers arrive with their server step (ADMIN-HUB-1214), which is not applied yet. Play and Groups work as before.
+                    </p>
+                  ) : null}
+                  {ecoState === 'error' ? <p className={s.callout}>Couldn’t load the Economy numbers. {ecoDetail}</p> : null}
+                  {ecoState === 'loading' && !eco ? <p className={s.muted}>Loading the Economy numbers…</p> : null}
+                  {eco && ecoState !== 'missing' ? <AdminEconomy key={eco.data.days} eco={eco.data} mixed={includeTest} /> : null}
+                </section>
               ) : (
-                <>
-                  ({fmt(t.new_saved)} saved, {fmt(t.new_guest)} guests)
-                </>
+                <p className={s.small}>
+                  {view.mixed
+                    ? 'Test accounts are included and shown as “test” in each number. '
+                    : canSplit && tt
+                      ? `Real players only: test, bot, staff and owner accounts are left out (${fmt(tt.new_total)} test sign-ups in these days are hidden). `
+                      : 'Test, bot and staff accounts are left out. '}
+                  QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time{rooms ? '; a day is final 14 days after it and is then kept for good' : ''}. “Active” = anyone who used the app that day; “Played” = took a
+                  seat in a game. Read in {stats.ms} ms{MOCK ? ' (made-up numbers)' : ''}.
+                </p>
               )}
-              , {pct(t.d1_back, t.d1_base)} came back the next day, {fmt(t.games)} games
-              {view.mixed && tt ? (
-                <>
-                  {' '}
-                  (real {fmt(tr.games)} + <span className={s.testPart}>test {fmt(tt.games)}</span>)
-                </>
-              ) : null}
-              {rooms ? `: ${fmt(t.gamesPrivate)} in private rooms, ${fmt(t.gamesOnline)} in Play Online; ` : ', '}
-              {fmt(t.purchases)} {t.purchases === 1 ? 'purchase' : 'purchases'}.
-              {fn?.worst && fn.worst.lost > 0 ? (
-                <>
-                  {' '}
-                  Biggest drop: {pct(fn.worst.lost, fn.worst.from.n)} of people who {LOSS_WORDS[fn.worst.to.key]}.
-                </>
-              ) : null}
-              {!view.mixed && tt ? (
-                <span className={s.hiddenLine}>
-                  Test accounts hidden: {fmt(tt.new_total)} sign-ups and {fmt(tt.games)} games with no real player. Tap “Include test accounts” to see
-                  them.
-                </span>
-              ) : null}
-            </p>
-
-            {hasGroups(stats) ? (
-              <section className={s.section} aria-labelledby="adm-groups">
-                <h2 id="adm-groups" className={s.h2}>
-                  Friend groups
-                </h2>
-                <AdminGroups key={stats.days} cur={view.cur} real={view.real} test={view.mixed ? view.test : null} today={view.today} live={stats.groups_live !== false} days={stats.days} />
-              </section>
-            ) : null}
-
-            <section className={s.section} aria-labelledby="adm-funnel">
-              <h2 id="adm-funnel" className={s.h2}>
-                Where people stop
-              </h2>
-              <Funnel v={view} />
-            </section>
-
-            <section className={s.section} aria-labelledby="adm-daily">
-              <h2 id="adm-daily" className={s.h2}>
-                Day by day
-              </h2>
-              {games.length ? <AdminGamesChart days={games} today={view.today} asked={stats.days} /> : null}
-              <Daily key={stats.days} v={view} />
-            </section>
-
-            <section className={s.section} aria-labelledby="adm-src">
-              <h2 id="adm-src" className={s.h2}>
-                Where people come from
-              </h2>
-              <SourcesView v={view} />
-            </section>
-
-            <p className={s.small}>
-              {view.mixed
-                ? 'Test accounts are included and shown as “test” in each number. '
-                : canSplit && tt
-                  ? `Real players only: test, bot, staff and owner accounts are left out (${fmt(tt.new_total)} test sign-ups in these days are hidden). `
-                  : 'Test, bot and staff accounts are left out. '}
-              QA guests made today join the test list with the nightly run, so until then they count as real. Days are New York time{rooms ? '; a day is final 14 days after it and is then kept for good' : ''}. “Active” = anyone who used the app that day; “Played” = took a
-              seat in a game. Read in {stats.ms} ms{MOCK ? ' (made-up numbers)' : ''}.
-            </p>
-          </>
+            </div>
+          </div>
         ) : null}
       </div>
     </div>

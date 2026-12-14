@@ -2,7 +2,8 @@
  * Games per day on /admin (ADMIN-GAMES-1213): stacked bars, private rooms and Play Online, in plain SVG. Pointing at,
  * tapping or arrow-keying to a bar puts its numbers in the line above the bars; the same numbers are in the daily table
  * under it. Up to 100 days it is one bar a day, past that one bar a week (Monday to Sunday).
- * ADMIN-GROUPS-1213 draws friend groups with it too: `words` = what the two colours are called.
+ * ADMIN-GROUPS-1213 draws friend groups with it too: `words` = what the two colours are called. ADMIN-HUB-1214: Intercepts
+ * given (`onRecord` = what the days on record are called).
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { dayLabel, shortDay, type GamesDay } from '../lib/adminStats'
@@ -10,7 +11,7 @@ import s from './Admin.module.css'
 
 type Bar = GamesDay & { to: string; total: number }
 
-export type ChartWords = { title: string; one: string; many: string; a: string; b: string; aText: string; bText: string; note: string }
+export type ChartWords = { title: string; one: string; many: string; a: string; b: string; aText: string; bText: string; note: string; onRecord?: string }
 const GAMES: ChartWords = {
   title: 'Games',
   one: 'game',
@@ -106,7 +107,7 @@ const AdminGamesChart = ({ days, today, asked, words: w = GAMES }: { days: Games
   const i = pick == null || pick >= n ? null : pick
   const shown = i == null ? null : bars[i]
   const line = shown ?? { ...sum, test: days[0].test == null ? null : bars.reduce((t, b) => t + (b.test ?? 0), 0) }
-  const title = shown ? name(shown) : days.length < asked ? `All ${fmt(days.length)} days with games on record` : `All ${fmt(days.length)} days`
+  const title = shown ? name(shown) : days.length < asked ? `All ${fmt(days.length)} ${w.onRecord ?? 'days with games on record'}` : `All ${fmt(days.length)} days`
   const words = (b: Omit<Bar, 'day' | 'to' | 'test'>) =>
     `${fmt(b.total)} ${b.total === 1 ? w.one : w.many} (${fmt(b.priv)} ${w.aText}, ${fmt(b.online)} ${w.bText}${b.other ? `, ${fmt(b.other)} other` : ''})`
 
