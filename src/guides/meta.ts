@@ -135,7 +135,7 @@ export const guideText = (guide: GuideMeta, lang: string) => guide.text[guideLan
 export const guideCard = (guide: GuideMeta, lang: string) => `/images/share/guide-${guide.key}-${guideLang(guide, lang)}.jpg`
 
 /** The day the guides went up, for search engines (the structured data): set it to the day of the push. */
-export const GUIDES_DAY = '2026-12-15'
+export const GUIDES_DAY = '2026-12-14'
 
 /** The footer's link to /guides. */
 export const GUIDES_LABEL: Record<string, string> = {
