@@ -7,7 +7,8 @@ import { openAppHref, openAppOrStore, tryAppOnLoad, tryAppOnce } from '../lib/ap
 import { keepCodeChars } from '../lib/roomCode'
 import { currentPlatform } from '../lib/platform'
 import { useClientValue } from '../lib/clientValue'
-import { playJoinUrl } from '../lib/playUrl'
+import { playJoinUrl, playPathUrl } from '../lib/playUrl'
+import { fromPc, inviteWays } from '../lib/fromPc'
 import { STORES_OPEN } from '../lib/legalRelease'
 import { REMINDER_PAGE } from '../lib/launchDay'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
@@ -49,7 +50,9 @@ const Join = () => {
   // A Friend Code's link (/join/f/<token>, shown as a QR in person): the same way in, no room to name.
   const appPath = token ? `join/f/${encodeURIComponent(token)}` : `join/${encodeURIComponent(code)}${passcode ? `?p=${encodeURIComponent(passcode)}` : ''}`
   // A friend on a computer: the same room in the browser version (code and ?p=), once LIVE.browserLinks is on.
-  const webLink = playJoinUrl(code, passcode)
+  // A link made in the PC app on Steam (?pc=1): the browser version on a phone too, a friend code's included, and no store.
+  const pc = live && fromPc(searchParams)
+  const webLink = pc && token ? playPathUrl(appPath) : playJoinUrl(code, passcode)
 
   // iPadOS Safari says "Macintosh" (desktop-class browsing): lib/platform tells it by touch (QA F207).
   // The browser's (a computer until React has taken over the build's HTML of /join: www-speed-1112).
@@ -60,6 +63,7 @@ const Join = () => {
   // friend on 2.1.1 can only be joined from 2.1.1. A Friend Code (2.2 only) or no code has no use for it: the reminder instead.
   const storesHere = STORES_OPEN || (!!code && !token)
   const appLink = storesHere ? openAppHref(appPath, platform) : openAppHref(appPath, platform, `${typeof window === 'undefined' ? '' : window.location.origin}${REMINDER_PAGE}`)
+  const ways = inviteWays({ pc, mobile: isMobile && !!(code || token), stores: storesHere, web: webLink })
   // The store buttons step back (outlined) when something above them is the main way in.
   const storesSecondary = !STORES_OPEN || isMobile || (platform === 'desktop' && !!webLink)
 
@@ -78,29 +82,32 @@ const Join = () => {
             <Heading as="h1" size="xl">
               {token ? t.friendTitle : t.title}
             </Heading>
-            <Text color="ss.muted" fontSize={{ base: '18px', md: '20px' }} lineHeight="1.45">
-              {token
-                ? t.friendLink
-                : !code
-                ? t.noCode
-                : platform === 'desktop'
-                  ? webLink
-                    ? t.browserOrPhone
-                    : t.onPhone
-                  : t.openToJoin}
-            </Text>
+            {!(pc && webLink) && (
+              // data-store-way: hidden on a marked link until React has taken over (index.css); then this page decides.
+              <Text data-store-way={live ? undefined : ''} color="ss.muted" fontSize={{ base: '18px', md: '20px' }} lineHeight="1.45">
+                {token
+                  ? t.friendLink
+                  : !code
+                  ? t.noCode
+                  : platform === 'desktop'
+                    ? webLink
+                      ? t.browserOrPhone
+                      : t.onPhone
+                    : t.openToJoin}
+              </Text>
+            )}
           </VStack>
 
           {code && <RoomCodePlate code={live ? displayCode : '\u00a0'} label={t.roomCode} />}
 
           <VStack spacing={3} align="stretch">
-            {platform === 'desktop' && webLink && (
-              <Button as="a" href={live ? webLink : undefined} size="lg" variant="primary" leftIcon={<IoDesktopOutline size={22} />}>
+            {ways.browser && (
+              <Button as="a" href={live ? webLink ?? undefined : undefined} size="lg" variant="primary" leftIcon={<IoDesktopOutline size={22} />}>
                 {c.playInBrowser}
               </Button>
             )}
 
-            {isMobile && (code || token) && (
+            {ways.app && (
               <Button
                 as="a"
                 href={live ? appLink : undefined}
@@ -121,8 +128,9 @@ const Join = () => {
               </Button>
             )}
 
-            {storesHere && (platform === 'ios' || platform === 'desktop') && (
+            {ways.stores && (platform === 'ios' || platform === 'desktop') && (
               <Button
+                data-store-way=""
                 as="a"
                 href={APP_STORE_URL}
                 target="_blank"
@@ -135,8 +143,9 @@ const Join = () => {
               </Button>
             )}
 
-            {storesHere && (platform === 'android' || platform === 'desktop') && (
+            {ways.stores && (platform === 'android' || platform === 'desktop') && (
               <Button
+                data-store-way=""
                 as="a"
                 href={PLAY_STORE_URL}
                 target="_blank"
@@ -150,15 +159,15 @@ const Join = () => {
             )}
           </VStack>
 
-          {!STORES_OPEN && <LaunchLine note={storesHere} />}
+          {!STORES_OPEN && !pc && <LaunchLine note={storesHere} />}
 
-          {STORES_OPEN && onightAhead && (
-            <Text color="ss.body" fontSize="16px" lineHeight="1.5" textAlign="center">
+          {STORES_OPEN && onightAhead && !pc && (
+            <Text data-store-way="" color="ss.body" fontSize="16px" lineHeight="1.5" textAlign="center">
               {t.onightLine}
             </Text>
           )}
 
-          {isMobile && code && (STORES_OPEN || storesHere) && (
+          {isMobile && code && !pc && (STORES_OPEN || storesHere) && (
             <Text color="ss.muted" fontSize="15px" lineHeight="1.45" textAlign="center" mt={-4}>
               {t.afterInstall}
             </Text>

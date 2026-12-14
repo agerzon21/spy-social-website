@@ -1,7 +1,7 @@
 import { Badge, Box, Button, Container, Heading, HStack, Spinner, Text, VStack } from '@chakra-ui/react'
 import { FaApple } from 'react-icons/fa'
-import { IoLogoGooglePlaystore } from 'react-icons/io5'
-import { useParams } from 'react-router-dom'
+import { IoDesktopOutline, IoLogoGooglePlaystore } from 'react-icons/io5'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import { LIVE, STORES_OPEN } from '../lib/legalRelease'
 import { REMINDER_PAGE } from '../lib/launchDay'
@@ -9,6 +9,8 @@ import { LaunchLine } from '../components/ui/LaunchReminder'
 import { supabase } from '../lib/supabase'
 import { openAppHref, openAppOrStore, tryAppOnLoad, tryAppOnce } from '../lib/appLink'
 import { currentPlatform } from '../lib/platform'
+import { playPathUrl } from '../lib/playUrl'
+import { fromPc, inviteWays } from '../lib/fromPc'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { useLang, useT } from '../i18n'
 
@@ -58,6 +60,11 @@ const JoinEvent = () => {
   // iPadOS Safari says "Macintosh" (desktop-class browsing): lib/platform tells it by touch (QA F207).
   const platform = useMemo(currentPlatform, [])
   const isMobile = platform !== 'desktop'
+  // A link made in the PC app on Steam (?pc=1): the night in the browser version, no store. Other links as before.
+  const [searchParams] = useSearchParams()
+  const pc = fromPc(searchParams)
+  const webLink = pc && linkId ? playPathUrl(appPath) : null
+  const ways = inviteWays({ pc, mobile: isMobile && !!linkId, stores: STORES_OPEN, web: webLink })
   // spysocial:// on iPhone and iPad, intent:// (with the Play listing as its fallback) on Android: lib/appLink.
   const appLink = STORES_OPEN ? openAppHref(appPath, platform) : openAppHref(appPath, platform, `${window.location.origin}${REMINDER_PAGE}`)
 
@@ -177,14 +184,19 @@ const JoinEvent = () => {
             </VStack>
           ) : null}
 
-          {status === 'ok' && event && (event.state === 'scheduled' || event.state === 'live') ? (
+          {!pc && status === 'ok' && event && (event.state === 'scheduled' || event.state === 'live') ? (
             <Text color="ss.body" fontSize={{ base: '15px', md: '16px' }} lineHeight={{ base: 1.45, md: 1.5 }} textAlign="center">
               {t.inApp}
             </Text>
           ) : null}
 
           <VStack spacing={{ base: 3, md: 4 }} align="stretch">
-            {isMobile && linkId ? (
+            {ways.browser && webLink && (
+              <Button as="a" href={webLink} size="lg" variant="primary" leftIcon={<IoDesktopOutline size={22} />}>
+                {c.playInBrowser}
+              </Button>
+            )}
+            {ways.app && (
               <Button
                 as="a"
                 href={appLink}
@@ -203,9 +215,9 @@ const JoinEvent = () => {
               >
                 {c.openInApp}
               </Button>
-            ) : null}
-            {!STORES_OPEN && <LaunchLine />}
-            {STORES_OPEN && (platform === 'ios' || platform === 'desktop') && (
+            )}
+            {!STORES_OPEN && !pc && <LaunchLine />}
+            {ways.stores && (platform === 'ios' || platform === 'desktop') && (
               <Button
                 as="a"
                 href={APP_STORE_URL}
@@ -218,7 +230,7 @@ const JoinEvent = () => {
                 {platform === 'ios' ? c.noAppIos : c.appStore}
               </Button>
             )}
-            {STORES_OPEN && (platform === 'android' || platform === 'desktop') && (
+            {ways.stores && (platform === 'android' || platform === 'desktop') && (
               <Button
                 as="a"
                 href={PLAY_STORE_URL}
