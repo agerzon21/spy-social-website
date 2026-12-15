@@ -346,3 +346,40 @@
 .saveBtn:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .table td .covered { color: var(--ss-muted); }
 .table td .covered del { text-decoration-thickness: 1px; }
+/* ---- Marketing (ADMIN-MARKETING-1215): creators we wrote to, changed in place ---- */
+.mkFilters { display: flex; flex-wrap: wrap; gap: 6px; }
+.mkFilters .range { border: var(--ss-hairline) solid var(--ss-line-strong); color: var(--ss-text); }
+.mkFilters .range[aria-pressed='true'] { border-color: var(--ss-accent); color: var(--ss-on-accent); }
+.mkFind { max-width: 420px; min-height: 46px; margin-top: 12px; padding: 8px 12px; font-size: 16px; }
+.mkBox { margin-top: 12px; }
+.table.mkTable { min-width: 820px; }
+.mkTable th, .mkTable td { text-align: start; }
+.mkTable tbody th { white-space: normal; min-width: 170px; max-width: 220px; overflow-wrap: anywhere; }
+.mkLink { color: var(--ss-link); text-underline-offset: 3px; }
+.mkTable .input { width: 100%; min-height: 42px; padding: 6px 10px; font-size: 16px; }
+.mkTable select.input { width: 158px; }
+.mkTable .mkCode { display: block; margin-top: 6px; }
+.table td .mkAsk { max-width: 170px; white-space: normal; }
+.mkEdit { display: grid; grid-template-columns: 78px minmax(190px, 1fr) auto; gap: 6px; align-items: center; }
+.mkAdd { display: flex; gap: 6px; margin-top: 6px; }
+.mkTable .saveBtn { min-height: 42px; padding: 0 16px; font-size: 15px; }
+.mkWord { display: none; font-style: normal; }
+/* With ten sections the list is taller than a low window: it scrolls in itself, so the last ones can always be reached. */
+@media (min-width: 1024px) {
+  .hub:not(.hubTabs) .rail { max-height: calc(100vh - 104px); box-sizing: border-box; overflow-y: auto; }
+}
+/* Phone: each creator is a card, so nothing to change is off the side of the screen. */
+@media (max-width: 719px) {
+  .mkBox { overflow: visible; border: 0; background: none; }
+  .table.mkTable { display: block; min-width: 0; }
+  .mkTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mkTable tbody { display: grid; gap: 10px; }
+  .mkTable tbody tr { display: grid; gap: 10px; padding: 14px; border: var(--ss-card-border) solid var(--ss-line); border-radius: var(--ss-radius-card); background: var(--ss-surface); }
+  .table.mkTable tbody th, .table.mkTable tbody td { position: static; display: block; max-width: none; padding: 0; border: 0; background: none; box-shadow: none; }
+  .mkTable select.input { width: 100%; }
+  .table td .mkAsk { max-width: none; }
+  .mkEdit { grid-template-columns: 78px minmax(0, 1fr); }
+  .mkEdit .saveBtn { grid-column: 1 / -1; }
+  .mkWord { display: inline; }
+  .table.mkTable tbody .mkNotYet { display: none; }
+}

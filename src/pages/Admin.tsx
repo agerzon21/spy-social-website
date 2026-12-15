@@ -15,6 +15,7 @@
  * language and how they found a game, heavy players (Play), Returning, Events (Opening Night), the growth target (Groups).
  * Part 2: Money, Online health, Safety and Membership (AdminOps), from public.owner_stats_ops; hidden until that is there.
  * Part 3: Costs & Revenue (AdminCosts), from public.owner_stats_costs; once it is there it takes Money's place (#money opens it).
+ * Part 5: Marketing (AdminMarketing), from public.owner_stats_marketing: outreach to creators and their codes; hidden until that is there.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -26,9 +27,11 @@ import AdminGamesChart from './AdminGamesChart'
 import AdminGroups from './AdminGroups'
 import { HubEvents, HubFound, HubGroups, HubHeavy, HubReturning, HubSteps } from './AdminHub'
 import AdminCosts from './AdminCosts'
+import AdminMarketing from './AdminMarketing'
 import { OpsMembership, OpsMoney, OpsOnline, OpsSafety } from './AdminOps'
 import { loadCosts, type OwnerCosts } from '../lib/adminCosts'
 import { loadHub, type OwnerHub } from '../lib/adminHub'
+import { loadMarketing, type OwnerMarketing } from '../lib/adminMarketing'
 import { loadOps, type OwnerOps } from '../lib/adminOps'
 import { loadEconomy, type OwnerEconomy } from '../lib/adminEconomy'
 import { EVENTS_FROM, GAMES_FROM, OLD_SERVER_RANGES, RANGE_KEY, chartDays, hasGroups, hasRooms, longDay, rangeLabel } from '../lib/adminStats'
@@ -57,8 +60,13 @@ const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSear
 const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
 
 /** The page's sections, in order. `ready` = this server answer has what the section shows. */
-type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'costs' | 'online' | 'safety' | 'membership'
-const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null, ops: OwnerOps | null, costs: OwnerCosts | null) => boolean }[] = [
+type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'costs' | 'online' | 'safety' | 'membership' | 'marketing'
+const SECTIONS: {
+  id: SectionId
+  label: string
+  blurb: string
+  ready: (st: OwnerStats, hub: OwnerHub | null, ops: OwnerOps | null, costs: OwnerCosts | null, marketing: OwnerMarketing | null) => boolean
+}[] = [
   { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where new players stop', ready: () => true },
   { id: 'returning', label: 'Returning', blurb: 'Who comes back: day 1, 3, 7, week vs week', ready: (_st, hub) => !!hub },
   { id: 'economy', label: 'Economy', blurb: 'Intercepts, Intel, Black Market, membership', ready: () => true },
@@ -69,6 +77,7 @@ const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: Owner
   { id: 'online', label: 'Online health', blurb: 'Play Online searches, matches, waits', ready: (_st, _hub, ops) => !!ops },
   { id: 'safety', label: 'Safety', blurb: 'Cases, alerts, holds, drawing checks', ready: (_st, _hub, ops) => !!ops },
   { id: 'membership', label: 'Membership', blurb: 'Who saw the page, from where, who bought', ready: (_st, _hub, ops) => !!ops },
+  { id: 'marketing', label: 'Marketing', blurb: 'Emails to creators, replies, creator codes', ready: (_st, _hub, _ops, _costs, marketing) => !!marketing },
 ]
 const sectionFromHash = (): SectionId => {
   const h = typeof window === 'undefined' ? '' : window.location.hash.slice(1).toLowerCase()
@@ -606,6 +615,17 @@ const Admin = () => {
     else if (r.reason === 'missing') setCosts(null)
   }, [])
 
+  // Marketing: one small read, not tied to the range; read again after each change on it.
+  const [marketing, setMarketing] = useState<OwnerMarketing | null>(null)
+  const marketingAsked = useRef(0)
+  const loadMarketingNow = useCallback(async () => {
+    const id = ++marketingAsked.current
+    const r = await loadMarketing()
+    if (id !== marketingAsked.current) return
+    if (r.ok) setMarketing(r.marketing)
+    else if (r.reason === 'missing') setMarketing(null)
+  }, [])
+
   // The Economy tab's own read: made the first time the tab is open for a range, kept while switching tabs.
   const [eco, setEco] = useState<{ range: Range; data: OwnerEconomy } | null>(null)
   const [ecoTried, setEcoTried] = useState<Range | null>(null)
@@ -653,6 +673,7 @@ const Admin = () => {
     setHub(null)
     setOps(null)
     setCosts(null)
+    setMarketing(null)
     setEcoState('idle')
     await adminClient()?.auth.signOut({ scope: 'local' })
     setSignedIn(false)
@@ -679,7 +700,14 @@ const Admin = () => {
     const on = hubBox.current?.querySelector<HTMLElement>('nav a[aria-current="page"]')
     const list = on?.closest('ul')
     if (on && list) list.scrollLeft += on.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - on.offsetWidth) / 2
-  }, [section, stats, hub, ops, costs])
+    // Computer: on a low window the list scrolls in itself; the open section is brought into view there too.
+    const rail = on?.closest('nav')
+    if (on && rail && rail.scrollHeight > rail.clientHeight) {
+      const [a, r] = [on.getBoundingClientRect(), rail.getBoundingClientRect()]
+      if (a.bottom > r.bottom) rail.scrollTop += a.bottom - r.bottom + 8
+      else if (a.top < r.top) rail.scrollTop -= r.top - a.top + 8
+    }
+  }, [section, stats, hub, ops, costs, marketing])
 
   const rooms = !!stats && hasRooms(stats)
   const ranges = stats && !rooms ? OLD_SERVER_RANGES : RANGES
@@ -723,6 +751,10 @@ const Admin = () => {
   }, [signedIn, loadCostsNow])
 
   useEffect(() => {
+    if (signedIn) loadMarketingNow()
+  }, [signedIn, loadMarketingNow])
+
+  useEffect(() => {
     if (signedIn && section === 'economy' && ecoTried !== range) loadEco(range)
   }, [signedIn, section, range, ecoTried, loadEco])
 
@@ -731,11 +763,12 @@ const Admin = () => {
     loadHubNow()
     loadOpsNow(range)
     loadCostsNow()
+    loadMarketingNow()
     if (section === 'economy') loadEco(range)
     else setEcoTried(null) // the Economy tab reads again when it is next opened
   }
 
-  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub, ops, costs)) : SECTIONS
+  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub, ops, costs, marketing)) : SECTIONS
   const wanted: SectionId = section === 'money' && costs ? 'costs' : section
   const shown: SectionId = sections.some((x) => x.id === wanted) ? wanted : 'play'
   const views = stats ? statsViews(stats) : null
@@ -951,6 +984,7 @@ const Admin = () => {
               {shown === 'online' && ops ? <OpsOnline key={ops.days} ops={ops} mixed={includeTest} /> : null}
               {shown === 'safety' && ops ? <OpsSafety key={ops.days} ops={ops} /> : null}
               {shown === 'membership' && ops ? <OpsMembership ops={ops} mixed={includeTest} /> : null}
+              {shown === 'marketing' && marketing ? <AdminMarketing marketing={marketing} mixed={includeTest} onSaved={loadMarketingNow} /> : null}
 
               {shown === 'economy' ? (
                 <section aria-label="Economy">
