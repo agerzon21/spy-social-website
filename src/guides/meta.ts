@@ -211,7 +211,7 @@ export const guideCard = (guide: GuideMeta, lang: string) => `/images/share/guid
 export const GUIDES_DAY = '2026-12-14'
 
 /** The same for the Spanish, Portuguese, French and Indonesian ones (site-guides-l10n-1214): set it to the day of that push. */
-export const GUIDES_L10N_DAY = '2026-12-15'
+export const GUIDES_L10N_DAY = '2026-12-14'
 export const guideDay = (lang: GuideLang) => (lang === 'en' || lang === 'ru' ? GUIDES_DAY : GUIDES_L10N_DAY)
 
 /** On the card of a guide that's only in English, for a reader in another of the guides' languages. */
