@@ -192,6 +192,11 @@
 .tick { fill: var(--ss-muted); font: 500 12px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; }
 .total { fill: var(--ss-text); font: 700 13px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; }
 .more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+/* ---- friend groups (ADMIN-GROUPS-1213) ---- */
+.groupsTable { min-width: 520px; }
+@media (max-width: 480px) {
+  .groupsTable th, .groupsTable td { padding-inline: 9px; }
+}
 /* Five ranges fit a 390 px phone in one row. */
 @media (max-width: 480px) {
   .ranges .range { padding: 0 11px; }
@@ -200,3 +205,143 @@
   .fillPrivate { fill: CanvasText; }
   .fillOnline { fill: Highlight; }
 }
+
+/* ---- sections (ADMIN-HUB-1214) ----
+ * Phone and tablet: a bar of section pills that stays under the site header (64 px) while the page scrolls.
+ * Computer (1024 px and up): the sections are a column on the left that stays in view; the numbers take the rest.
+ * .hubTabs (dev only, the owner's option A): the bar on a computer too. */
+.hub { margin-top: 8px; }
+.rail {
+  position: sticky;
+  top: 64px;
+  z-index: 50;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 8px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--ss-header);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--ss-hairline) solid var(--ss-line);
+}
+.railList { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.railList::-webkit-scrollbar { display: none; }
+.railLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: var(--ss-hairline) solid var(--ss-line-strong);
+  color: var(--ss-text);
+  font: 600 15px/1 var(--ss-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.railLink[aria-current='page'] { background: var(--ss-accent); border-color: var(--ss-accent); color: var(--ss-on-accent); }
+.railLink:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.railBlurb, .railNow { display: none; }
+.panel { min-width: 0; }
+.panel > :first-child { margin-top: 18px; }
+
+@media (min-width: 1024px) {
+  .hub:not(.hubTabs) { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .hub:not(.hubTabs) .rail {
+    top: 88px;
+    margin: 18px 0 0;
+    padding: 8px;
+    border: var(--ss-card-border) solid var(--ss-line);
+    border-radius: var(--ss-radius-card);
+    background: var(--ss-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .hub:not(.hubTabs) .railList { flex-direction: column; gap: 4px; overflow: visible; }
+  .hub:not(.hubTabs) .railLink {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px 10px 14px;
+    border: 0;
+    border-inline-start: 3px solid transparent;
+    border-radius: 6px;
+    white-space: normal;
+  }
+  .hub:not(.hubTabs) .railLink:hover { background: var(--ss-line); }
+  .hub:not(.hubTabs) .railLink[aria-current='page'] { background: var(--ss-glow, var(--ss-line)); border-inline-start-color: var(--ss-accent); color: var(--ss-text); }
+  .hub:not(.hubTabs) .railLabel { font: 700 17px/1.2 var(--ss-font-body); }
+  .hub:not(.hubTabs) .railBlurb { display: block; font: 500 13px/1.35 var(--ss-font-body); color: var(--ss-muted); }
+  .hub:not(.hubTabs) .railNow { display: block; margin: 8px 6px 4px; padding-top: 10px; border-top: var(--ss-hairline) solid var(--ss-line); font-size: 13px; line-height: 1.4; color: var(--ss-muted); }
+}
+
+/* ---- economy (ADMIN-HUB-1214) ---- */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; }
+@media (min-width: 720px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+}
+.tile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 16px;
+  border: var(--ss-card-border) solid var(--ss-line);
+  border-radius: var(--ss-radius-card);
+  background: var(--ss-surface);
+}
+.tileLabel { font: 700 12px/1.3 var(--ss-font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ss-muted); }
+.tileNum { font: 700 30px/1.15 var(--ss-font-body); font-variant-numeric: tabular-nums; color: var(--ss-text); }
+.tile .small { margin: 0; }
+.ecoTable { min-width: 560px; }
+@media (max-width: 480px) {
+  .ecoTable th, .ecoTable td { padding-inline: 9px; }
+}
+.factsGap { margin-top: 16px; padding-top: 12px; border-top: var(--ss-hairline) solid var(--ss-line); }
+.facts .factSub { margin-top: -6px; font-size: 13px; font-weight: 500; color: var(--ss-muted); }
+/* ---- the Owner Hub's tables (ADMIN-HUB-1214): one column per sign-up day ---- */
+.hubTable { min-width: 760px; }
+.hubTable th:first-child { white-space: normal; min-width: 150px; }
+/* ---- Money, Online health, Safety, Membership (ADMIN-HUB-1214 part 2) ---- */
+.meter { position: relative; height: 22px; margin: 16px 0 0; border-radius: 999px; background: var(--ss-line); }
+.meter span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; }
+.meterEnd { background: var(--ss-accent); opacity: 0.35; }
+.meterNow { background: var(--ss-accent); }
+.meter i { position: absolute; inset-block: -5px; width: 3px; margin-inline-start: -2px; border-radius: 2px; background: var(--ss-text); }
+.table .tag { display: inline-block; margin: 0; padding: 3px 9px; border-radius: 999px; border: var(--ss-hairline) solid var(--ss-line-strong); font-size: 12px; font-weight: 600; color: var(--ss-text); }
+.table .tagEst { background: var(--ss-warn-surface); border: var(--ss-hairline) dashed var(--ss-warn-line); }
+.table tbody .wrapCell { min-width: 150px; max-width: 320px; white-space: normal; }
+.hoursBox { margin-bottom: 0; }
+.hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 170px; }
+.hours div { position: relative; display: grid; grid-template-rows: 1fr 20px; min-width: 0; }
+.hours i { align-self: end; grid-row: 1; border-radius: 3px 3px 0 0; background: var(--adm-private); }
+.hours b { grid-row: 1; grid-column: 1; align-self: start; text-align: center; font: 600 11px/1 var(--ss-font-body); color: var(--ss-muted); font-variant-numeric: tabular-nums; }
+.hours i { grid-column: 1; max-height: calc(100% - 16px); }
+.hours span { grid-row: 2; align-self: end; white-space: nowrap; font: 500 12px/1 var(--ss-font-body); color: var(--ss-muted); }
+/* Who tried and never played (FIRST-GAME-LEAK-1214), between the drop line and the table. */
+.leak { margin: 0 0 16px; padding: 14px 16px; border: var(--ss-card-border) solid var(--ss-line); border-radius: var(--ss-radius-card); background: var(--ss-surface); }
+/* Phone: a long first column would push the numbers off the screen. */
+@media (max-width: 480px) {
+  .table tbody .wrapCell { min-width: 0; width: 148px; max-width: 148px; }
+}
+/* ---- Costs & Revenue (ADMIN-HUB-1214 part 3) ---- */
+.table .tagExact { background: var(--ss-surface); border-color: var(--ss-accent); }
+.linesBox { margin-bottom: 18px; }
+.trim { margin: 0; padding-inline-start: 20px; display: grid; gap: 10px; }
+.trim .small { margin-top: 2px; }
+.entryForm { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0; align-items: end; }
+@media (min-width: 820px) {
+  .entryForm { grid-template-columns: 1fr 1.4fr 1fr 1.4fr auto; }
+}
+.entryForm .input { min-height: 46px; padding: 8px 12px; font-size: 16px; }
+.saveBtn {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-accent);
+  color: var(--ss-on-accent);
+  font: 700 16px/1 var(--ss-font-body);
+  cursor: pointer;
+}
+.saveBtn:disabled { opacity: 0.6; cursor: default; }
+.saveBtn:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.table td .covered { color: var(--ss-muted); }
+.table td .covered del { text-decoration-thickness: 1px; }
