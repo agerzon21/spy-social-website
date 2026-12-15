@@ -653,4 +653,38 @@ const COSTS: OwnerCosts = {
  "days_in_month": 31
 }
 
-export const mockCosts = (): OwnerCosts => COSTS
+/** No sale yet, as part 4 answers it. */
+const NONE = { sold: 0, refunds: 0, refunds_usd: 0, unpriced: 0, creators_earned: 0, creators_paid: 0, creators_due: 0 }
+export const mockCosts = (): OwnerCosts => ({
+  ...COSTS,
+  version: 'admin-costs-p4-1215',
+  months: COSTS.months.map((m) => ({ ...m, ...NONE })),
+  creators: { due: 0, due_on: null, overdue: false, later: 0, earned: 0, paid: 0, min: 25, rows: [] },
+})
+
+/** ?mock=money: made-up sales, refunds and creators, to see those lines filled in. */
+export const mockCostsMoney = (): OwnerCosts => {
+  const sales = [
+    { sales: 96, gross: 479.04, sold: 407.18, refunds: 2, refunds_usd: 8.48, unpriced: 0, creators_earned: 31.2, creators_paid: 0, creators_due: 41.2 },
+    { sales: 41, gross: 204.59, sold: 173.9, refunds: 5, refunds_usd: 21.21, unpriced: 1, creators_earned: 12.15, creators_paid: 0, creators_due: 0 },
+  ]
+  const months = COSTS.months.map((m, i) => {
+    const x = sales[i] ?? sales[0]
+    const proceeds = x.sold - x.refunds_usd
+    const net = proceeds - x.creators_earned - m.running
+    return { ...m, ...x, proceeds, cut_estimated: true, net, net_all_in: net - m.one_time }
+  })
+  const [a, b] = months.map((m) => m.month)
+  return {
+    ...COSTS,
+    version: 'admin-costs-p4-1215',
+    months,
+    creators: {
+      due: 41.2, due_on: '2026-12-15', overdue: false, later: 12.15, earned: 53.35, paid: 0, min: 25,
+      rows: [
+        { code: 'SAMPLEONE', due: 41.2, due_on: '2026-12-15', overdue: false, later: 3.9, earned: 45.1, paid: 0, by_month: { '2026-10-01': { earned: 10, paid: 0, due: 0, status: 'below_min' }, [a]: { earned: 31.2, paid: 0, due: 41.2, status: 'due' }, [b]: { earned: 3.9, paid: 0, due: 0, status: 'open' } } },
+        { code: 'SAMPLETWO', due: 0, due_on: null, overdue: false, later: 8.25, earned: 8.25, paid: 0, by_month: { [b]: { earned: 8.25, paid: 0, due: 0, status: 'open' } } },
+      ],
+    },
+  }
+}

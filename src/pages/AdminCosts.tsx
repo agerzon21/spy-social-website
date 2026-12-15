@@ -1,16 +1,19 @@
 /**
- * Costs & Revenue on /admin (ADMIN-HUB-1214 part 3), from public.owner_stats_costs: this month against the ceiling, month
- * by month with revenue and net, every line (fixed / variable / one time) with where its number comes from, where to trim
+ * Costs & Revenue on /admin (ADMIN-HUB-1214 parts 3 and 4), from public.owner_stats_costs: this month against the ceiling,
+ * month by month with revenue after refunds, creators' shares and net, what creators are owed, every line (fixed / variable / one time) with where its number comes from, where to trim
  * first, and the owner's form for a month's real invoice amounts. Dollars only.
  */
 import { useState, type FormEvent } from 'react'
-import { BASIS_WORD, KIND_WORD, saveCostEntry, serviceKey, type Basis, type CostLine, type OwnerCosts } from '../lib/adminCosts'
+import { BASIS_WORD, KIND_WORD, saveCostEntry, serviceKey, type Basis, type CostLine, type CreatorsOwed, type OwnerCosts } from '../lib/adminCosts'
 import { dayLabel } from '../lib/adminStats'
 import s from './Admin.module.css'
 
 const usd = (n: number | null | undefined) => `$${(n ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const usd0 = (n: number | null | undefined) => `$${Math.round(n ?? 0).toLocaleString('en-US')}`
 const signed = (n: number) => `${n < 0 ? '−' : ''}${usd(Math.abs(n))}`
+const signed0 = (n: number) => `${Math.round(n) < 0 ? '−' : ''}${usd0(Math.abs(n))}`
+/** "2 refunds", or what it is when a store gave more refunds back than it took. */
+const refundsWord = (n: number) => (n < 0 ? `${-n} refund${n === -1 ? '' : 's'} reversed` : `${n} refund${n === 1 ? '' : 's'}`)
 const monthName = (m: string, long = false) =>
   new Date(`${m}T12:00:00Z`).toLocaleDateString('en-US', { month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' })
 /** A booked database change, New York time. */
@@ -38,14 +41,17 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
   const same = tm.rest_same_size == null ? null : soFar + tm.rest_same_size
   const steps = c.booked.filter((b) => etMonth(b.at) === c.month)
   const left = c.days_in_month - Number(c.today.slice(8, 10))
+  // Refunds and creators (part 4). Without them the page is as it was with part 3.
+  const cr = c.creators
+  const unpriced = c.months.reduce((n, m) => n + (m.unpriced ?? 0), 0)
   return (
     <>
       <p className={s.tldr}>
         <strong>
           {monthName(c.month, true)}: {usd0(soFar)} so far, about {usd0(rest)} more by the end of the month, so about {usd0(end)}.
         </strong>{' '}
-        That is {over > 0 ? `${usd0(over)} over` : `${usd0(-over)} under`} the {usd0(c.ceiling)} ceiling. Revenue this month: {usd0(cur?.proceeds)} after the
-        stores’ cut.{tm.one_time ? ` One-time payments on top: ${usd0(tm.one_time)}.` : ''}
+        That is {over > 0 ? `${usd0(over)} over` : `${usd0(-over)} under`} the {usd0(c.ceiling)} ceiling. Revenue this month: {signed0(cur?.proceeds ?? 0)} after the
+        stores’ cut{cr ? ' and refunds' : ''}.{cr?.due ? ` Owed to creators now: ${usd(cr.due)}.` : ''}{tm.one_time ? ` One-time payments on top: ${usd0(tm.one_time)}.` : ''}
         {c.size ? ` The database is on ${c.size.name}, ${usd(c.size.usd_day)} a day.` : ''}
       </p>
       {same != null && steps.length ? (
@@ -89,8 +95,10 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
         </div>
         <div className={s.tile}>
           <span className={s.tileLabel}>Revenue</span>
-          <b className={s.tileNum}>{usd0(cur?.proceeds)}</b>
-          <span className={s.small}>{cur?.sales ?? 0} store sales this month</span>
+          <b className={s.tileNum}>{signed0(cur?.proceeds ?? 0)}</b>
+          <span className={s.small}>
+            {cur?.sales ?? 0} store sales this month{cr ? `, ${refundsWord(cur?.refunds ?? 0)}` : ''}
+          </span>
         </div>
       </div>
 
@@ -107,10 +115,10 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
                   Running costs<span>fixed + variable</span>
                 </th>
                 <th scope="col">
-                  Revenue<span>after the stores’ cut</span>
+                  Revenue<span>{cr ? 'after cut and refunds' : 'after the stores’ cut'}</span>
                 </th>
                 <th scope="col">
-                  Net<span>revenue − running</span>
+                  Net<span>{cr ? 'less creators, running' : 'revenue − running'}</span>
                 </th>
                 <th scope="col">
                   One time<span>creators, fees</span>
@@ -135,14 +143,21 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
                     </span>
                   </td>
                   <td>
-                    <b>{usd(m.proceeds)}</b>
+                    <b>{signed(m.proceeds)}</b>
                     <span>
                       {m.sales} {m.sales === 1 ? 'sale' : 'sales'}
                       {m.cut_estimated ? ', cut estimated' : ''}
                     </span>
+                    {cr ? (
+                      <span>
+                        {refundsWord(m.refunds ?? 0)}
+                        {m.refunds_usd ? ` ${signed(-m.refunds_usd)}` : ''}
+                      </span>
+                    ) : null}
                   </td>
                   <td>
                     <b>{signed(m.net)}</b>
+                    {cr ? <span>creators {signed(-(m.creators_earned ?? 0))}</span> : null}
                   </td>
                   <td>{usd(m.one_time)}</td>
                   <td>
@@ -156,8 +171,18 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
         <p className={s.small}>
           A month = the days of use in New York time; a typed invoice total replaces that service’s lines for its month (Supabase bills the 3rd to the 3rd, so
           its invoice goes in the month it mostly covers). Revenue = production store sales; until the stores report their cut it is taken as 15%.
+          {cr
+            ? ' A refund or chargeback comes off in the month the money went back, not the month of the sale. A creator’s share comes off net in the month it was earned, so paying it later changes nothing here; it is not part of the ceiling.'
+            : ''}
         </p>
+        {unpriced ? (
+          <p className={s.callout}>
+            {unpriced} store {unpriced === 1 ? 'event' : 'events'} came without a price and {unpriced === 1 ? 'counts' : 'count'} as $0: the real revenue differs a little.
+          </p>
+        ) : null}
       </section>
+
+      {cr ? <Creators owed={cr} months={months.map((m) => m.month)} /> : null}
 
       <section className={s.section} aria-labelledby="co-lines">
         <h2 id="co-lines" className={s.h2}>
@@ -222,6 +247,69 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
     </>
   )
 }
+
+/** What each creator is owed. "Pay now" comes from the one month that is due, with any unpaid earlier months already in it. */
+const Creators = ({ owed: o, months }: { owed: CreatorsOwed; months: string[] }) => (
+  <section className={s.section} aria-labelledby="co-creators">
+    <h2 id="co-creators" className={s.h2}>
+      Owed to creators
+    </h2>
+    {o.rows.length ? (
+      <>
+        <p className={s.owed}>
+          <strong>
+            {o.due && o.due_on ? `To pay now: ${usd(o.due)}, ${o.overdue ? 'was due' : 'by'} ${dayLabel(o.due_on)}.` : 'Nothing to pay now.'}
+          </strong>{' '}
+          Not due yet: {signed(o.later)}. Earned in all {signed(o.earned)}, paid {usd(o.paid)}.
+        </p>
+        <div className={s.tableScroll} tabIndex={0} role="region" aria-label="What each creator is owed">
+          <table className={`${s.table} ${s.ecoTable}`}>
+            <thead>
+              <tr>
+                <th scope="col">Creator’s code</th>
+                <th scope="col">
+                  Pay now<span>the whole amount due</span>
+                </th>
+                <th scope="col">Not due yet</th>
+                <th scope="col">Paid so far</th>
+                {months.map((m) => (
+                  <th scope="col" key={m}>
+                    {monthName(m)}
+                    <span>earned</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {o.rows.map((r) => (
+                <tr key={r.code}>
+                  <th scope="row">{r.code}</th>
+                  <td>
+                    <b>{usd(r.due)}</b>
+                    {r.due && r.due_on ? <span>{`${r.overdue ? 'was due' : 'by'} ${dayLabel(r.due_on)}`}</span> : null}
+                  </td>
+                  <td>{signed(r.later)}</td>
+                  <td>{usd(r.paid)}</td>
+                  {months.map((m) => (
+                    <td key={m}>{signed(r.by_month[m]?.earned ?? 0)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ) : (
+      <p>
+        <strong>Nothing owed.</strong> No creator’s code has brought a sale yet.
+      </p>
+    )}
+    <p className={s.small}>
+      The same numbers as each creator’s own page. A month is due 14 days after it ends; under {usd0(o.min)} waits for the next month, and unpaid months are already inside “Pay now”. “Not
+      due yet” = the month still running and amounts under {usd0(o.min)}; below zero, a refund came after the payout and comes off the next one. Months here end at midnight UTC, as on the creators’ pages.
+    </p>
+  </section>
+)
 
 const Lines = ({ kind, lines, months, current, restLines }: { kind: (typeof KINDS)[number]; lines: CostLine[]; months: OwnerCosts['months']; current: string; restLines: Record<string, number> }) => {
   const shown = lines.filter((l) => l.by_month || l.usd_month)

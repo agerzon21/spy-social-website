@@ -1,5 +1,5 @@
 /**
- * Costs & Revenue on /admin (ADMIN-HUB-1214 part 3): one read, public.owner_stats_costs(), and the owner's invoice form,
+ * Costs & Revenue on /admin (ADMIN-HUB-1214 parts 3 and 4): one read, public.owner_stats_costs(), and the owner's invoice form,
  * public.owner_cost_entry(...). Owner only. Prices and amounts come from the server: this file is in the public bundle.
  */
 import { adminClient } from './adminStats'
@@ -14,11 +14,44 @@ export type CostMonth = {
   one_time: number
   sales: number
   gross: number
+  /** After the stores' cut; with part 4 also after refunds. */
   proceeds: number
   cut_estimated: boolean
   net: number
   net_all_in: number
   services: Record<string, { usd: number; lines_usd: number; total: boolean; basis: Basis | null; note: string | null }> | null
+  // Part 4 (refunds and creators); a server with part 3 only does not send them.
+  /** After the stores' cut, before refunds. */
+  sold?: number
+  /** Refunds less reversed ones; refunds_usd: what they took back from us (below 0 when a store gave an older one back). */
+  refunds?: number
+  refunds_usd?: number
+  /** Sales or refunds that came without a price: counted as $0. */
+  unpriced?: number
+  /** What creators earned in this month (its cost, whenever it is paid): the only creators' number that may be added up. */
+  creators_earned?: number
+  creators_paid?: number
+  creators_due?: number
+}
+/** What creators are owed (part 4). due = to pay now; later = the open month and what is under the minimum. earned - paid = due + later. */
+export type CreatorsOwed = {
+  due: number
+  due_on: string | null
+  overdue: boolean
+  later: number
+  earned: number
+  paid: number
+  min: number
+  rows: {
+    code: string
+    due: number
+    due_on: string | null
+    overdue: boolean
+    later: number
+    earned: number
+    paid: number
+    by_month: Record<string, { earned: number; paid: number; due: number; status: string }>
+  }[]
 }
 export type CostLine = {
   key: string
@@ -45,6 +78,7 @@ export type OwnerCosts = {
   booked: { at: string; size: string; usd_day: number; waiting: boolean }[]
   booked_bad: number
   months: CostMonth[]
+  creators?: CreatorsOwed
   lines: CostLine[]
   entries: { month: string; item: string; usd: number | null; note: string; source: 'owner' | 'notes'; at: string }[]
   trim: { what: string; usd: number; note: string; booked: string | null }[]
@@ -73,8 +107,10 @@ export type CostsLoad = { ok: true; costs: OwnerCosts } | { ok: false; reason: '
 
 export async function loadCosts(): Promise<CostsLoad> {
   if (mockOn()) {
-    if (new URLSearchParams(window.location.search).get('mock')) return { ok: false, reason: 'missing' }
-    const { mockCosts } = await import('./adminCostsMock')
+    const { mockCosts, mockCostsMoney } = await import('./adminCostsMock')
+    const which = new URLSearchParams(window.location.search).get('mock')
+    if (which === 'money') return { ok: true, costs: mockCostsMoney() }
+    if (which) return { ok: false, reason: 'missing' }
     return { ok: true, costs: mockCosts() }
   }
   const sb = adminClient()
