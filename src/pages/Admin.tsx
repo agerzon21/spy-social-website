@@ -14,6 +14,7 @@
  * The Owner Hub's numbers (owner-numbers/numbers.py) live here too, from public.owner_stats_hub: step-by-step funnel,
  * language and how they found a game, heavy players (Play), Returning, Events (Opening Night), the growth target (Groups).
  * Part 2: Money, Online health, Safety and Membership (AdminOps), from public.owner_stats_ops; hidden until that is there.
+ * Part 3: Costs & Revenue (AdminCosts), from public.owner_stats_costs; once it is there it takes Money's place (#money opens it).
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -24,7 +25,9 @@ import AdminEconomy from './AdminEconomy'
 import AdminGamesChart from './AdminGamesChart'
 import AdminGroups from './AdminGroups'
 import { HubEvents, HubFound, HubGroups, HubHeavy, HubReturning, HubSteps } from './AdminHub'
+import AdminCosts from './AdminCosts'
 import { OpsMembership, OpsMoney, OpsOnline, OpsSafety } from './AdminOps'
+import { loadCosts, type OwnerCosts } from '../lib/adminCosts'
 import { loadHub, type OwnerHub } from '../lib/adminHub'
 import { loadOps, type OwnerOps } from '../lib/adminOps'
 import { loadEconomy, type OwnerEconomy } from '../lib/adminEconomy'
@@ -54,14 +57,15 @@ const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSear
 const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
 
 /** The page's sections, in order. `ready` = this server answer has what the section shows. */
-type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'online' | 'safety' | 'membership'
-const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null, ops: OwnerOps | null) => boolean }[] = [
+type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'costs' | 'online' | 'safety' | 'membership'
+const SECTIONS: { id: SectionId; label: string; blurb: string; ready: (st: OwnerStats, hub: OwnerHub | null, ops: OwnerOps | null, costs: OwnerCosts | null) => boolean }[] = [
   { id: 'play', label: 'Play', blurb: 'Sign-ups, games, where new players stop', ready: () => true },
   { id: 'returning', label: 'Returning', blurb: 'Who comes back: day 1, 3, 7, week vs week', ready: (_st, hub) => !!hub },
   { id: 'economy', label: 'Economy', blurb: 'Intercepts, Intel, Black Market, membership', ready: () => true },
   { id: 'groups', label: 'Groups', blurb: 'Friend groups and the growth target', ready: (st, hub) => hasGroups(st) || !!hub },
   { id: 'events', label: 'Events', blurb: 'Opening Night and Game Nights', ready: (_st, hub) => !!hub },
-  { id: 'money', label: 'Money', blurb: 'Out per day against the ceiling, and in', ready: (_st, _hub, ops) => !!ops },
+  { id: 'money', label: 'Money', blurb: 'Out per day against the ceiling, and in', ready: (_st, _hub, ops, costs) => !!ops && !costs },
+  { id: 'costs', label: 'Costs & Revenue', blurb: 'This month, month by month, every line, where to trim', ready: (_st, _hub, _ops, costs) => !!costs },
   { id: 'online', label: 'Online health', blurb: 'Play Online searches, matches, waits', ready: (_st, _hub, ops) => !!ops },
   { id: 'safety', label: 'Safety', blurb: 'Cases, alerts, holds, drawing checks', ready: (_st, _hub, ops) => !!ops },
   { id: 'membership', label: 'Membership', blurb: 'Who saw the page, from where, who bought', ready: (_st, _hub, ops) => !!ops },
@@ -594,6 +598,14 @@ const Admin = () => {
     else if (r.reason === 'missing') setOps(null)
   }, [])
 
+  // Costs & Revenue: one small read, not tied to the range.
+  const [costs, setCosts] = useState<OwnerCosts | null>(null)
+  const loadCostsNow = useCallback(async () => {
+    const r = await loadCosts()
+    if (r.ok) setCosts(r.costs)
+    else if (r.reason === 'missing') setCosts(null)
+  }, [])
+
   // The Economy tab's own read: made the first time the tab is open for a range, kept while switching tabs.
   const [eco, setEco] = useState<{ range: Range; data: OwnerEconomy } | null>(null)
   const [ecoTried, setEcoTried] = useState<Range | null>(null)
@@ -640,6 +652,7 @@ const Admin = () => {
     setEcoTried(null)
     setHub(null)
     setOps(null)
+    setCosts(null)
     setEcoState('idle')
     await adminClient()?.auth.signOut({ scope: 'local' })
     setSignedIn(false)
@@ -666,7 +679,7 @@ const Admin = () => {
     const on = hubBox.current?.querySelector<HTMLElement>('nav a[aria-current="page"]')
     const list = on?.closest('ul')
     if (on && list) list.scrollLeft += on.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - on.offsetWidth) / 2
-  }, [section, stats, hub, ops])
+  }, [section, stats, hub, ops, costs])
 
   const rooms = !!stats && hasRooms(stats)
   const ranges = stats && !rooms ? OLD_SERVER_RANGES : RANGES
@@ -706,6 +719,10 @@ const Admin = () => {
   }, [signedIn, range, loadOpsNow])
 
   useEffect(() => {
+    if (signedIn) loadCostsNow()
+  }, [signedIn, loadCostsNow])
+
+  useEffect(() => {
     if (signedIn && section === 'economy' && ecoTried !== range) loadEco(range)
   }, [signedIn, section, range, ecoTried, loadEco])
 
@@ -713,12 +730,14 @@ const Admin = () => {
     load(range)
     loadHubNow()
     loadOpsNow(range)
+    loadCostsNow()
     if (section === 'economy') loadEco(range)
     else setEcoTried(null) // the Economy tab reads again when it is next opened
   }
 
-  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub, ops)) : SECTIONS
-  const shown: SectionId = sections.some((x) => x.id === section) ? section : 'play'
+  const sections = stats ? SECTIONS.filter((x) => x.ready(stats, hub, ops, costs)) : SECTIONS
+  const wanted: SectionId = section === 'money' && costs ? 'costs' : section
+  const shown: SectionId = sections.some((x) => x.id === wanted) ? wanted : 'play'
   const views = stats ? statsViews(stats) : null
   const canSplit = !!views?.all
   const view: View | null =
@@ -928,6 +947,7 @@ const Admin = () => {
               {shown === 'returning' && hub ? <HubReturning hub={hub} /> : null}
               {shown === 'events' && hub ? <HubEvents hub={hub} /> : null}
               {shown === 'money' && ops ? <OpsMoney ops={ops} /> : null}
+              {shown === 'costs' && costs ? <AdminCosts costs={costs} onSaved={loadCostsNow} /> : null}
               {shown === 'online' && ops ? <OpsOnline key={ops.days} ops={ops} mixed={includeTest} /> : null}
               {shown === 'safety' && ops ? <OpsSafety key={ops.days} ops={ops} /> : null}
               {shown === 'membership' && ops ? <OpsMembership ops={ops} mixed={includeTest} /> : null}

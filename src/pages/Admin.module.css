@@ -321,3 +321,27 @@
 @media (max-width: 480px) {
   .table tbody .wrapCell { min-width: 0; width: 148px; max-width: 148px; }
 }
+/* ---- Costs & Revenue (ADMIN-HUB-1214 part 3) ---- */
+.table .tagExact { background: var(--ss-surface); border-color: var(--ss-accent); }
+.linesBox { margin-bottom: 18px; }
+.trim { margin: 0; padding-inline-start: 20px; display: grid; gap: 10px; }
+.trim .small { margin-top: 2px; }
+.entryForm { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0; align-items: end; }
+@media (min-width: 820px) {
+  .entryForm { grid-template-columns: 1fr 1.4fr 1fr 1.4fr auto; }
+}
+.entryForm .input { min-height: 46px; padding: 8px 12px; font-size: 16px; }
+.saveBtn {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ss-accent);
+  color: var(--ss-on-accent);
+  font: 700 16px/1 var(--ss-font-body);
+  cursor: pointer;
+}
+.saveBtn:disabled { opacity: 0.6; cursor: default; }
+.saveBtn:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.table td .covered { color: var(--ss-muted); }
+.table td .covered del { text-decoration-thickness: 1px; }
