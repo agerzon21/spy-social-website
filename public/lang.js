@@ -47,6 +47,8 @@
   }
   lang = lang || 'en';
   var root = document.documentElement;
+  // A link made in the PC app on Steam (src/lib/fromPc.ts): no store button, not even before React starts.
+  if (/[?&]pc=1(?:[&#]|$)/.test(window.location.search)) root.setAttribute('data-pc-link', '');
   root.setAttribute('lang', lang);
   root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 })();

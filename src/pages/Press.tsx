@@ -14,6 +14,8 @@ import { rich } from '../i18n/rich'
 import { ONLINE_SAFETY_TEXT, OPERATOR, STORES_OPEN } from '../lib/legalRelease'
 import { SHOTS, shot } from '../lib/shots22'
 import { PRESS_EMAIL } from '../lib/social'
+import { pcVisit } from '../lib/fromPc'
+import { useClientValue } from '../lib/clientValue'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { pressExtras } from './press/extras'
 import { pressStrings } from './press/strings'
@@ -92,6 +94,8 @@ const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
  */
 const Press = () => {
   const t = useT()
+  // A visit from the PC app on Steam (lib/fromPc): no store row.
+  const pc = useClientValue(pcVisit, false)
   const { lang, language } = useLang()
   const p = pressStrings(lang)
   const x = pressExtras(lang)
@@ -181,7 +185,7 @@ const Press = () => {
                 spysocial.app
               </a>
             </Fact>
-            {STORES_OPEN && (
+            {STORES_OPEN && !pc && (
               <Fact label={p.facts.labels.stores}>
                 <span className={s.pair}>
                   <a href={APP_STORE_URL} className={s.inlineLink}>

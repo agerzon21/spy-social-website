@@ -32,5 +32,10 @@ export function playJoinUrl(code: string, passcode = ''): string | null {
   return `${PLAY_URL}/join/${encodeURIComponent(code)}${passcode ? `?p=${encodeURIComponent(passcode)}` : ''}`
 }
 
+/** An invite path with no room of its own (join/f/<token>, join/e/<id>) in the browser version. Null while that is off. */
+export function playPathUrl(path: string): string | null {
+  return LIVE.browserLinks && !LIVE.webPlayClosed && path ? `${PLAY_URL}/${path}` : null
+}
+
 /** The app's sign-in page (the "Sign in" links, once LIVE.webSignIn is on). */
 export const SIGN_IN_URL = `${PLAY_URL}/login`
