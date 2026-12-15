@@ -13,6 +13,11 @@ const usd0 = (n: number | null | undefined) => `$${Math.round(n ?? 0).toLocaleSt
 const signed = (n: number) => `${n < 0 ? '−' : ''}${usd(Math.abs(n))}`
 const monthName = (m: string, long = false) =>
   new Date(`${m}T12:00:00Z`).toLocaleDateString('en-US', { month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' })
+/** A booked database change, New York time. */
+const et = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', ...o })
+const etDay = (iso: string) => et(iso, { weekday: 'short', month: 'short', day: 'numeric' })
+const etTime = (iso: string) => et(iso, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+const etMonth = (iso: string) => `${et(iso, { year: 'numeric' })}-${et(iso, { month: '2-digit' })}-01`
 const KINDS = ['fixed', 'variable', 'one_time'] as const
 
 const Tag = ({ b }: { b: Basis | null | undefined }) =>
@@ -29,6 +34,9 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
   const cur = c.months.find((m) => m.month === c.month)
   const months = [...c.months].reverse()
   const w = (n: number) => `${Math.min(100, (100 * n) / Math.max(c.ceiling, end))}%`
+  // The booked database changes of this month: counted in the estimate, with the same month at today's size beside it.
+  const same = tm.rest_same_size == null ? null : soFar + tm.rest_same_size
+  const steps = c.booked.filter((b) => etMonth(b.at) === c.month)
   const left = c.days_in_month - Number(c.today.slice(8, 10))
   return (
     <>
@@ -40,30 +48,43 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
         stores’ cut.{tm.one_time ? ` One-time payments on top: ${usd0(tm.one_time)}.` : ''}
         {c.size ? ` The database is on ${c.size.name}, ${usd(c.size.usd_day)} a day.` : ''}
       </p>
+      {same != null && steps.length ? (
+        <p>
+          Counted as booked: the database goes to{' '}
+          {steps.map((b) => `${b.size} ${b.waiting ? `(was due ${etTime(b.at)}, not confirmed yet)` : `on ${etDay(b.at)}`}`).join(', then to ')}. If it stayed on{' '}
+          {c.size?.name ?? 'today’s size'} all month: <strong>about {usd0(same)}</strong>.
+        </p>
+      ) : null}
+      {c.booked_bad ? (
+        <p className={s.callout}>
+          {c.booked_bad} {c.booked_bad === 1 ? 'entry' : 'entries'} in the list of booked database changes can’t be read and {c.booked_bad === 1 ? 'is' : 'are'} not counted.
+        </p>
+      ) : null}
       <div className={s.meter} role="img" aria-label={`${usd0(soFar)} so far, about ${usd0(end)} by the end of the month, ceiling ${usd0(c.ceiling)}`}>
         <span className={s.meterEnd} style={{ width: w(end) }} />
         <span className={s.meterNow} style={{ width: w(soFar) }} />
         <i style={{ insetInlineStart: w(c.ceiling) }} />
       </div>
       <p className={s.small}>
-        Solid = so far, pale = the rest of the month at today’s pace, line = the {usd0(c.ceiling)} ceiling. {left} {left === 1 ? 'day' : 'days'} left.
+        Solid = so far, with this month’s plans in full. Pale = the rest of the month. Line = the {usd0(c.ceiling)} ceiling. {left} {left === 1 ? 'day' : 'days'} left.
       </p>
       <div className={s.tiles}>
         <div className={s.tile}>
           <span className={s.tileLabel}>So far</span>
           <b className={s.tileNum}>{usd0(soFar)}</b>
-          <span className={s.small}>running costs this month</span>
+          <span className={s.small}>plans in full, use to date</span>
         </div>
         <div className={s.tile}>
           <span className={s.tileLabel}>Rest of the month</span>
           <b className={s.tileNum}>~{usd0(rest)}</b>
-          <span className={s.small}>plans in full, use at today’s pace</span>
+          <span className={s.small}>{same != null ? 'database as booked' : 'database at today’s size'}, other use at the last 7 days’ pace</span>
         </div>
         <div className={s.tile}>
           <span className={s.tileLabel}>Month end</span>
           <b className={s.tileNum}>~{usd0(end)}</b>
           <span className={s.small}>
             {over > 0 ? 'over' : 'under'} {usd0(c.ceiling)} by {usd0(Math.abs(over))}
+            {same != null ? `; ~${usd0(same)} if the database stays on ${c.size?.name ?? 'today’s size'}` : ''}
           </span>
         </div>
         <div className={s.tile}>
@@ -104,7 +125,7 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
                 <tr key={m.month}>
                   <th scope="row">
                     {monthName(m.month)}
-                    {m.month === c.month ? <span>so far</span> : null}
+                    {m.month === c.month ? <span>so far, plans in full</span> : null}
                   </th>
                   <td>
                     <b>{usd(m.running)}</b>
@@ -146,9 +167,9 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
           <Lines key={k} kind={k} lines={c.lines.filter((l) => l.kind === k)} months={c.months} current={c.month} restLines={tm.rest_lines ?? {}} />
         ))}
         <p className={s.small}>
-          <b>From the provider</b> = the provider’s own billing numbers (once its key is added). <b>From invoice</b> = typed in from a bill below. <b>Measured</b> =
-          our own readings (database size each day, our AI meters). <b>From our notes</b> = totals from our cost notes of Dec 10-12. <b>Estimate</b> = a plan
-          price shared over the month. Claude’s own accounts are not in any of it.
+          <b>From the provider</b> = the provider’s own billing numbers (once its key is added). <b>From invoice</b> = typed in from a bill below. <b>Plan price</b> =
+          a fixed price read from a bill or the plan’s page (the source says which). <b>Measured</b> = our own readings (database size by the hour, our AI
+          meters). <b>From our notes</b> = totals from our cost notes. <b>Estimate</b> = never read from a bill. Claude’s own accounts are not in any of it.
         </p>
       </section>
 
@@ -165,14 +186,17 @@ const AdminCosts = ({ costs: c, onSaved }: Props) => {
                     <span>{t.what}</span>
                     <span className={s.stepNum}>~{usd0(t.usd)} a month</span>
                   </div>
-                  <p className={s.small}>{t.note}</p>
+                  <p className={s.small}>
+                    {t.booked ? <b>Booked for {etTime(t.booked)} ET. </b> : null}
+                    {t.note}
+                  </p>
                 </li>
               ))}
             </ol>
           ) : (
             <p className={s.muted}>Nothing worth more than 50 cents a month.</p>
           )}
-          <p className={s.small}>The two database steps are alternatives (Small saves more, Medium first). Each needs its own word.</p>
+          <p className={s.small}>The two database steps are alternatives, not a sum (Small saves more, Medium comes first). One without a booked date needs its own word.</p>
         </section>
         <section className={s.card} aria-labelledby="co-exact">
           <h3 id="co-exact" className={s.cardTitle}>
@@ -232,6 +256,7 @@ const Lines = ({ kind, lines, months, current, restLines }: { kind: (typeof KIND
                 <th scope="row" className={s.wrapCell}>
                   {l.label}
                   <span>{l.note}</span>
+                  {l.source ? <span>Source: {l.source}</span> : null}
                 </th>
                 {ms.map((m) => {
                   const v = l.by_month?.[m]
@@ -296,7 +321,7 @@ const EntryForm = ({ costs: c, onSaved }: Props) => {
         Type a month’s invoice
       </h3>
       <p className={s.small}>
-        From the bill: the whole invoice of a service, or one line. It replaces our reading for that month and stays in the history; a newer amount wins, an
+        From the bill: the whole invoice of a service (two in one month: type their sum), or one line. It replaces our reading for that month and stays in the history; a newer amount wins, an
         empty amount takes the last one back.
       </p>
       <form className={s.entryForm} onSubmit={submit}>

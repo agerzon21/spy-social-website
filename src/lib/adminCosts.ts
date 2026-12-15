@@ -4,7 +4,7 @@
  */
 import { adminClient } from './adminStats'
 
-export type Basis = 'provider' | 'measured' | 'estimate' | 'mixed' | 'invoice' | 'notes' | 'none'
+export type Basis = 'provider' | 'measured' | 'plan' | 'estimate' | 'mixed' | 'invoice' | 'notes' | 'none'
 export type CostMonth = {
   month: string
   running: number
@@ -28,6 +28,8 @@ export type CostLine = {
   how: 'plan' | 'measured' | 'provider' | 'manual'
   usd_month: number | null
   note: string
+  /** Where the price or the number comes from, e.g. which invoice. */
+  source: string
   by_month: Record<string, { usd: number; basis: Basis; note: string | null }> | null
 }
 export type OwnerCosts = {
@@ -37,11 +39,15 @@ export type OwnerCosts = {
   days_in_month: number
   ceiling: number
   size: { name: string; usd_day: number; at: string } | null
-  this_month: { so_far: number | null; rest: number | null; one_time: number | null; rest_lines: Record<string, number> | null }
+  /** so_far: plans in full + use to date. rest: with the booked database changes; rest_same_size: at today's size (null = no change booked this month). */
+  this_month: { so_far: number | null; rest: number | null; rest_same_size: number | null; one_time: number | null; rest_lines: Record<string, number> | null }
+  /** Booked database changes still to come (app_config cost_size_plan). waiting = its time is past, no size reading since. */
+  booked: { at: string; size: string; usd_day: number; waiting: boolean }[]
+  booked_bad: number
   months: CostMonth[]
   lines: CostLine[]
   entries: { month: string; item: string; usd: number | null; note: string; source: 'owner' | 'notes'; at: string }[]
-  trim: { what: string; usd: number; note: string }[]
+  trim: { what: string; usd: number; note: string; booked: string | null }[]
   kept: { days: number; first: string | null; last: string | null; provider_last: Record<string, string> | null; external: boolean }
   ms: number
 }
@@ -49,6 +55,7 @@ export type OwnerCosts = {
 export const BASIS_WORD: Record<Basis, string> = {
   provider: 'From the provider',
   measured: 'Measured',
+  plan: 'Plan price',
   estimate: 'Estimate',
   mixed: 'Measured + estimate',
   invoice: 'From invoice',

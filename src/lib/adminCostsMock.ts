@@ -1,21 +1,21 @@
 /**
  * Numbers for /admin?mock (dev server only: lib/adminCosts loads this file only when import.meta.env.DEV, so a production
  * build leaves it out). The answer of public.owner_stats_costs on a local copy filled with live's cost readings of
- * Mon Dec 14 ~21:50 ET (part 3 kit applied there, not on live). ?mock=<anything> answers like a server without it.
+ * Tue Dec 15 ~06:55 ET (part 3 kit of ADMIN-COSTS-1215 applied there, not on live). ?mock=<anything> answers like a server without it.
  */
 import type { OwnerCosts } from './adminCosts'
 
 const COSTS: OwnerCosts = {
- "ms": 13,
+ "ms": 17,
  "kept": {
-  "days": 43,
-  "last": "2026-12-13",
+  "days": 44,
+  "last": "2026-12-14",
   "first": "2026-11-01",
   "external": false,
   "provider_last": null
  },
  "size": {
-  "at": "2026-12-15T00:11:10.655826+00:00",
+  "at": "2026-12-15T08:11:10.049077+00:00",
   "name": "Large",
   "usd_day": 3.86
  },
@@ -23,22 +23,26 @@ const COSTS: OwnerCosts = {
   {
    "usd": 101.45,
    "note": "Only while the peak stays at 15 players or fewer (SMALL-GATES); after Medium.",
-   "what": "Database down to Small"
+   "what": "Database down to Small",
+   "booked": "2026-12-23T21:40:00+00:00"
   },
   {
    "usd": 53.78,
    "note": "Medium holds today's players with the pool profile (MEDIUM-FIT-1210); bigger only for an event night.",
-   "what": "Database down to Medium"
+   "what": "Database down to Medium",
+   "booked": "2026-12-16T17:20:00+00:00"
   },
   {
-   "usd": 21.2,
+   "usd": 20.0,
    "note": "Only while mail stays under the free limit (100 a day); sign-in codes depend on it.",
-   "what": "Resend Pro to free"
+   "what": "Resend Pro to free",
+   "booked": null
   },
   {
-   "usd": 20.14,
+   "usd": 19.0,
    "note": "Only while fewer than about 700 phones install in 30 days (re-read Jan 4-7).",
-   "what": "Expo Starter to free"
+   "what": "Expo Starter to free",
+   "booked": null
   }
  ],
  "lines": [
@@ -46,19 +50,20 @@ const COSTS: OwnerCosts = {
    "how": "plan",
    "key": "supabase_plan",
    "kind": "fixed",
-   "note": "Pro $25 less the $10 compute credit",
+   "note": "Pro $25 less the $10 compute credit, plus 6% tax",
    "label": "Supabase Pro plan",
+   "source": "Supabase billing page, read Dec 15",
    "service": "Supabase",
    "by_month": {
     "2026-11-01": {
      "usd": 15.9,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     },
     "2026-12-01": {
-     "usd": 7.13,
-     "note": null,
-     "basis": "estimate"
+     "usd": 5.3,
+     "note": "Pro $25 less the $10 credit twice (the cycle restarted Dec 10), plus 6% tax. December has two invoices: $100.91 of Dec 10 and the one of Jan 3; to type the whole invoice, type their sum",
+     "basis": "notes"
     }
    },
    "usd_month": 15.9
@@ -67,19 +72,20 @@ const COSTS: OwnerCosts = {
    "how": "plan",
    "key": "vercel_seat",
    "kind": "fixed",
-   "note": "website; start date not read",
+   "note": "website; $20 plus tax, start date not read",
    "label": "Vercel Pro seat",
+   "source": "Vercel invoice of Nov 17",
    "service": "Vercel",
    "by_month": {
     "2026-11-01": {
      "usd": 21.2,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     },
     "2026-12-01": {
-     "usd": 9.51,
+     "usd": 21.2,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     }
    },
    "usd_month": 21.2
@@ -90,20 +96,21 @@ const COSTS: OwnerCosts = {
    "kind": "fixed",
    "note": "app updates; start date not read",
    "label": "Expo EAS Starter",
+   "source": "Expo invoice of Dec 8",
    "service": "Expo",
    "by_month": {
     "2026-11-01": {
-     "usd": 20.14,
+     "usd": 19.0,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     },
     "2026-12-01": {
-     "usd": 9.04,
+     "usd": 19.0,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     }
    },
-   "usd_month": 20.14
+   "usd_month": 19.0
   },
   {
    "how": "plan",
@@ -111,36 +118,38 @@ const COSTS: OwnerCosts = {
    "kind": "fixed",
    "note": "emails; Pro from early December",
    "label": "Resend Pro",
+   "source": "Resend invoice of Dec 6",
    "service": "Resend",
    "by_month": {
     "2026-12-01": {
-     "usd": 9.51,
+     "usd": 20.0,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     }
    },
-   "usd_month": 21.2
+   "usd_month": 20.0
   },
   {
    "how": "plan",
    "key": "apple_program",
    "kind": "fixed",
-   "note": "$99 a year, spread; renewal date not read",
+   "note": "$99 a year, spread; renews May 17, 2027",
    "label": "Apple developer program",
+   "source": "Apple membership page, read Dec 15",
    "service": "Apple",
    "by_month": {
     "2026-11-01": {
-     "usd": 8.75,
+     "usd": 8.25,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     },
     "2026-12-01": {
-     "usd": 3.93,
+     "usd": 8.25,
      "note": null,
-     "basis": "estimate"
+     "basis": "plan"
     }
    },
-   "usd_month": 8.75
+   "usd_month": 8.25
   },
   {
    "how": "plan",
@@ -148,6 +157,7 @@ const COSTS: OwnerCosts = {
    "kind": "fixed",
    "note": "about $22 a year, spread; renewal date not read",
    "label": "Domains",
+   "source": "Our estimate: the bill was never read",
    "service": "Domains",
    "by_month": {
     "2026-11-01": {
@@ -156,7 +166,7 @@ const COSTS: OwnerCosts = {
      "basis": "estimate"
     },
     "2026-12-01": {
-     "usd": 0.83,
+     "usd": 1.86,
      "note": null,
      "basis": "estimate"
     }
@@ -167,17 +177,18 @@ const COSTS: OwnerCosts = {
    "how": "measured",
    "key": "supabase_compute",
    "kind": "variable",
-   "note": "its size each day x the price list",
+   "note": "each size by the hour, plus 6% tax",
    "label": "Supabase database size",
+   "source": "Our size readings and the resize times x Supabase's price list",
    "service": "Supabase",
    "by_month": {
     "2026-11-01": {
-     "usd": 115.78,
+     "usd": 115.94,
      "note": null,
      "basis": "mixed"
     },
     "2026-12-01": {
-     "usd": 116.31,
+     "usd": 119.41,
      "note": null,
      "basis": "measured"
     }
@@ -188,23 +199,36 @@ const COSTS: OwnerCosts = {
    "how": "measured",
    "key": "supabase_usage",
    "kind": "variable",
-   "note": "traffic, disk, logs; the Spend Cap refuses use over the plan instead of billing it",
+   "note": "disk over 8 GB; traffic and connections are inside the plan",
    "label": "Supabase use over the plan",
+   "source": "Our estimate from the Supabase billing page, read Dec 15",
    "service": "Supabase",
-   "by_month": null,
-   "usd_month": null
+   "by_month": {
+    "2026-11-01": {
+     "usd": 0.64,
+     "note": null,
+     "basis": "estimate"
+    },
+    "2026-12-01": {
+     "usd": 0.29,
+     "note": null,
+     "basis": "estimate"
+    }
+   },
+   "usd_month": 0.64
   },
   {
    "how": "manual",
    "key": "supabase_extra",
    "kind": "variable",
-   "note": "load tests, a traffic peak, an extra project",
+   "note": "load tests, a connection peak, an extra project",
    "label": "Supabase one-off use",
+   "source": "Supabase invoice of Dec 10, split by our notes",
    "service": "Supabase",
    "by_month": {
     "2026-12-01": {
-     "usd": 17.7,
-     "note": "Dec 10 invoice: load-test project 6.2 + one traffic peak 10.0 + disk 0.5, plus 6% tax",
+     "usd": 17.17,
+     "note": "Dec 10 invoice: load-test project 6.20 + one connection peak 10.00, plus 6% tax",
      "basis": "notes"
     }
    },
@@ -216,6 +240,7 @@ const COSTS: OwnerCosts = {
    "kind": "variable",
    "note": "chat translation",
    "label": "OpenAI: translation",
+   "source": "Our own meter, per day",
    "service": "OpenAI",
    "by_month": {
     "2026-11-01": {
@@ -237,6 +262,7 @@ const COSTS: OwnerCosts = {
    "kind": "variable",
    "note": "Spy Sketch safety checks",
    "label": "OpenAI: drawing checks",
+   "source": "Our own meter, per day",
    "service": "OpenAI",
    "by_month": {
     "2026-11-01": {
@@ -258,6 +284,7 @@ const COSTS: OwnerCosts = {
    "kind": "variable",
    "note": "pack review and translation, practice rating",
    "label": "OpenAI: packs and practice",
+   "source": "Our own meter, per month",
    "service": "OpenAI",
    "by_month": null,
    "usd_month": null
@@ -268,11 +295,12 @@ const COSTS: OwnerCosts = {
    "kind": "variable",
    "note": "Spybots and agent tests",
    "label": "OpenAI: our testing",
+   "source": "OpenAI usage page, read Dec 15",
    "service": "OpenAI",
    "by_month": {
     "2026-12-01": {
-     "usd": 66.57,
-     "note": "Spybots testing Dec 2-9, OpenAI usage read Dec 10",
+     "usd": 66.14,
+     "note": "Spybots testing Dec 2-9, OpenAI page read Dec 15",
      "basis": "notes"
     }
    },
@@ -282,18 +310,26 @@ const COSTS: OwnerCosts = {
    "how": "provider",
    "key": "openai_other",
    "kind": "variable",
-   "note": "any other project",
+   "note": "any other project of ours",
    "label": "OpenAI: other",
+   "source": "OpenAI usage page, read Dec 15",
    "service": "OpenAI",
-   "by_month": null,
+   "by_month": {
+    "2026-12-01": {
+     "usd": 0.13,
+     "note": "OpenAI default project, page read Dec 15",
+     "basis": "notes"
+    }
+   },
    "usd_month": null
   },
   {
    "how": "provider",
    "key": "vercel_usage",
    "kind": "variable",
-   "note": "traffic and functions past what the seat includes",
+   "note": "traffic and functions past the $20 the seat includes",
    "label": "Vercel use over the seat",
+   "source": "Vercel billing, once its key is added; $0 over on Dec 15",
    "service": "Vercel",
    "by_month": null,
    "usd_month": null
@@ -304,6 +340,7 @@ const COSTS: OwnerCosts = {
    "kind": "variable",
    "note": "$0.005 a player over 3,000",
    "label": "Expo over 3,000 monthly players",
+   "source": "Expo billing page: 369 of 3,000 on Dec 15",
    "service": "Expo",
    "by_month": null,
    "usd_month": null
@@ -314,6 +351,7 @@ const COSTS: OwnerCosts = {
    "kind": "one_time",
    "note": "$100 once a game",
    "label": "Steam app fee",
+   "source": "No payment on record",
    "service": "Steam",
    "by_month": null,
    "usd_month": null
@@ -324,6 +362,7 @@ const COSTS: OwnerCosts = {
    "kind": "one_time",
    "note": "$25 once, paid before November",
    "label": "Google Play developer fee",
+   "source": "Our notes",
    "service": "Google",
    "by_month": null,
    "usd_month": null
@@ -334,6 +373,7 @@ const COSTS: OwnerCosts = {
    "kind": "one_time",
    "note": "paid creators",
    "label": "Creator video",
+   "source": "Our notes",
    "service": "Marketing",
    "by_month": {
     "2026-11-01": {
@@ -355,6 +395,7 @@ const COSTS: OwnerCosts = {
    "kind": "one_time",
    "note": "LLC filing and yearly report",
    "label": "Company filings",
+   "source": "Our notes",
    "service": "Company",
    "by_month": {
     "2026-11-01": {
@@ -367,32 +408,46 @@ const COSTS: OwnerCosts = {
   }
  ],
  "month": "2026-12-01",
- "today": "2026-12-14",
+ "today": "2026-12-15",
+ "booked": [
+  {
+   "at": "2026-12-16T17:20:00+00:00",
+   "size": "Medium",
+   "usd_day": 2.09,
+   "waiting": false
+  },
+  {
+   "at": "2026-12-23T21:40:00+00:00",
+   "size": "Small",
+   "usd_day": 0.52,
+   "waiting": false
+  }
+ ],
  "months": [
   {
-   "net": -223.52,
-   "fixed": 51.95,
+   "net": -221.88,
+   "fixed": 50.31,
    "gross": 0.0,
    "month": "2026-11-01",
    "sales": 0,
-   "running": 223.52,
+   "running": 221.88,
    "invoiced": 168.91,
    "one_time": 750.0,
    "proceeds": 0.0,
    "services": {
     "Expo": {
-     "usd": 20.14,
+     "usd": 19.0,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 20.14
+     "lines_usd": 19.0
     },
     "Apple": {
-     "usd": 8.75,
+     "usd": 8.25,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 8.75
+     "lines_usd": 8.25
     },
     "OpenAI": {
      "usd": 2.66,
@@ -427,7 +482,7 @@ const COSTS: OwnerCosts = {
      "note": "Supabase invoice of Dec 2 (use Nov 3 - Dec 3), from the owner's invoice list read Dec 10",
      "basis": "notes",
      "total": true,
-     "lines_usd": 131.68
+     "lines_usd": 132.48
     },
     "Marketing": {
      "usd": 625.0,
@@ -438,68 +493,68 @@ const COSTS: OwnerCosts = {
     }
    },
    "variable": 2.66,
-   "net_all_in": -973.52,
+   "net_all_in": -971.88,
    "cut_estimated": false
   },
   {
-   "net": -241.05,
-   "fixed": 39.96,
+   "net": -279.26,
+   "fixed": 75.61,
    "gross": 0.0,
    "month": "2026-12-01",
    "sales": 0,
-   "running": 241.05,
+   "running": 279.26,
    "invoiced": 0.0,
    "one_time": 750.0,
    "proceeds": 0.0,
    "services": {
     "Expo": {
-     "usd": 9.04,
+     "usd": 19.0,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 9.04
+     "lines_usd": 19.0
     },
     "Apple": {
-     "usd": 3.93,
+     "usd": 8.25,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 3.93
+     "lines_usd": 8.25
     },
     "OpenAI": {
-     "usd": 67.08,
+     "usd": 66.78,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 67.08
+     "lines_usd": 66.78
     },
     "Resend": {
-     "usd": 9.51,
+     "usd": 20.0,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 9.51
+     "lines_usd": 20.0
     },
     "Vercel": {
-     "usd": 9.51,
+     "usd": 21.2,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 9.51
+     "lines_usd": 21.2
     },
     "Domains": {
-     "usd": 0.83,
+     "usd": 1.86,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 0.83
+     "lines_usd": 1.86
     },
     "Supabase": {
-     "usd": 141.15,
+     "usd": 142.17,
      "note": null,
      "basis": null,
      "total": false,
-     "lines_usd": 141.15
+     "lines_usd": 142.17
     },
     "Marketing": {
      "usd": 750.0,
@@ -509,15 +564,15 @@ const COSTS: OwnerCosts = {
      "lines_usd": 750.0
     }
    },
-   "variable": 201.09,
-   "net_all_in": -991.05,
+   "variable": 203.65,
+   "net_all_in": -1029.26,
    "cut_estimated": false
   }
  ],
  "ceiling": 300,
  "entries": [
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
+   "at": "2026-12-15T11:54:04.171594+00:00",
    "usd": 125.0,
    "item": "company",
    "note": "LLC filing Nov 2",
@@ -525,7 +580,7 @@ const COSTS: OwnerCosts = {
    "source": "notes"
   },
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
+   "at": "2026-12-15T11:54:04.171594+00:00",
    "usd": 750.0,
    "item": "creator_video",
    "note": "Levvis, final payment: about $625 + $100 embed + wire fee",
@@ -533,7 +588,7 @@ const COSTS: OwnerCosts = {
    "source": "notes"
   },
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
+   "at": "2026-12-15T11:54:04.171594+00:00",
    "usd": 625.0,
    "item": "creator_video",
    "note": "Levvis, first payment Nov 6",
@@ -541,23 +596,39 @@ const COSTS: OwnerCosts = {
    "source": "notes"
   },
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
-   "usd": 17.7,
-   "item": "supabase_extra",
-   "note": "Dec 10 invoice: load-test project 6.2 + one traffic peak 10.0 + disk 0.5, plus 6% tax",
+   "at": "2026-12-15T11:54:04.171594+00:00",
+   "usd": 0.13,
+   "item": "openai_other",
+   "note": "OpenAI default project, page read Dec 15",
    "month": "2026-12-01",
    "source": "notes"
   },
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
-   "usd": 66.57,
+   "at": "2026-12-15T11:54:04.171594+00:00",
+   "usd": 66.14,
    "item": "openai_devtools",
-   "note": "Spybots testing Dec 2-9, OpenAI usage read Dec 10",
+   "note": "Spybots testing Dec 2-9, OpenAI page read Dec 15",
    "month": "2026-12-01",
    "source": "notes"
   },
   {
-   "at": "2026-12-15T02:51:16.326065+00:00",
+   "at": "2026-12-15T11:54:04.171594+00:00",
+   "usd": 17.17,
+   "item": "supabase_extra",
+   "note": "Dec 10 invoice: load-test project 6.20 + one connection peak 10.00, plus 6% tax",
+   "month": "2026-12-01",
+   "source": "notes"
+  },
+  {
+   "at": "2026-12-15T11:54:04.171594+00:00",
+   "usd": 5.3,
+   "item": "supabase_plan",
+   "note": "Pro $25 less the $10 credit twice (the cycle restarted Dec 10), plus 6% tax. December has two invoices: $100.91 of Dec 10 and the one of Jan 3; to type the whole invoice, type their sum",
+   "month": "2026-12-01",
+   "source": "notes"
+  },
+  {
+   "at": "2026-12-15T11:54:04.171594+00:00",
    "usd": 168.91,
    "item": "supabase:total",
    "note": "Supabase invoice of Dec 2 (use Nov 3 - Dec 3), from the owner's invoice list read Dec 10",
@@ -565,22 +636,19 @@ const COSTS: OwnerCosts = {
    "source": "notes"
   }
  ],
- "version": "admin-costs-1214",
+ "version": "admin-costs-1215",
+ "booked_bad": 0,
  "this_month": {
-  "rest": 115.69,
-  "so_far": 241.05,
+  "rest": 24.97,
+  "so_far": 279.26,
   "one_time": 750.0,
   "rest_lines": {
-   "domains": 1.03,
-   "expo_plan": 11.1,
-   "resend_plan": 11.69,
-   "vercel_seat": 11.69,
-   "apple_program": 4.82,
-   "supabase_plan": 8.77,
-   "openai_drawing": 0.53,
-   "supabase_compute": 65.95,
-   "openai_translation": 0.12
-  }
+   "openai_drawing": 0.52,
+   "supabase_usage": 0.35,
+   "supabase_compute": 24.1,
+   "openai_translation": 0.01
+  },
+  "rest_same_size": 65.37
  },
  "days_in_month": 31
 }
