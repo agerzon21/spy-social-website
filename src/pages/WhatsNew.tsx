@@ -10,6 +10,8 @@ import { useOpeningNightAhead } from '../lib/openingNight'
 import { Link as RouterLink } from 'react-router-dom'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 import { PLAY_URL } from '../lib/playUrl'
+import { keepPc, pcVisit } from '../lib/fromPc'
+import { useClientValue } from '../lib/clientValue'
 import LIVE_VERSIONS from '../lib/liveVersions.json'
 
 /*
@@ -240,7 +242,10 @@ const LIVE_CARDS: { key: LivePlatform; icon: IconType; name: (t: Strings['whatsN
   { key: 'steam', icon: FaSteam, name: () => 'Steam', where: 'Steam' },
 ]
 
-const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lang: string; locale: string }) => (
+const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lang: string; locale: string }) => {
+  // A visit from the PC app on Steam (lib/fromPc): the stores' names without their links, the browser version's with the mark.
+  const pc = useClientValue(pcVisit, false)
+  return (
   <Box
     id="live-versions"
     scrollMarginTop="96px"
@@ -292,8 +297,8 @@ const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lan
             {!later && (
               <>
                 <Text textStyle="meta" mb={3} suppressHydrationWarning>
-                  {card.href ? (
-                    <Link href={card.href} isExternal color="ss.highlight" dir="ltr">
+                  {card.href && !(pc && card.href !== PLAY_URL) ? (
+                    <Link href={pc ? keepPc(`${card.href}/`) : card.href} isExternal color="ss.highlight" dir="ltr">
                       {card.where}
                     </Link>
                   ) : (
@@ -319,7 +324,8 @@ const LiveVersions = ({ t, lang, locale }: { t: Strings['whatsNew']['live']; lan
       })}
     </SimpleGrid>
   </Box>
-)
+  )
+}
 
 const WhatsNew = () => {
   const strings = useT()

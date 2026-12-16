@@ -3,6 +3,7 @@ import { rich } from '../../i18n/rich'
 import { LIVE, STORES_OPEN, creatorShortLive } from '../../lib/legalRelease'
 import { currentPlatform } from '../../lib/platform'
 import { useClientValue } from '../../lib/clientValue'
+import { pcVisit } from '../../lib/fromPc'
 import { PLAY_URL, SIGN_IN_URL } from '../../lib/playUrl'
 import DisplayHeading from '../ui/DisplayHeading'
 import Eyebrow from '../ui/Eyebrow'
@@ -31,8 +32,9 @@ const ArrowIcon = () => (
  * a phone (the store badges right under it, then the lede), and the line-up moves below.
  */
 const HomeHero = () => {
-  // The browser version, on a computer once it's live (LIVE.browserLinks); phones get the stores.
-  const showBrowser = useClientValue(() => LIVE.browserLinks && currentPlatform() === 'desktop', false)
+  // The browser version, on a computer once it's live (LIVE.browserLinks); phones get the stores. A visit
+  // from the PC app on Steam has it as the button in the badges' place (StoreBadges).
+  const showBrowser = useClientValue(() => LIVE.browserLinks && currentPlatform() === 'desktop' && !pcVisit(), false)
   const strings = useT()
   const t = strings.home.hero
   // The launch version says 2.2 is out ("SpySocial 2.2 · Out now", the Roadmap's words) and links to New in 2.2.
