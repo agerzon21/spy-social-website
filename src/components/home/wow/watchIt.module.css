@@ -1,0 +1,114 @@
+/* The creator's video: one tall screen in a dark room (WatchIt.tsx). */
+.section { --frame-h: calc(min(78vw, 400px) * 16 / 9); --glow: 0.62; }
+:global(:root[data-theme='light']) .section { --glow: 0.8; }
+
+/* ---- phone: title, screen, credit, down the middle ---- */
+.stage { position: relative; isolation: isolate; display: grid; justify-items: center; row-gap: 22px; text-align: center; }
+.title { max-width: 100%; }
+.start, .end { display: block; }
+.lede { margin: 2px 0 0; max-width: 20em; font-size: 18px; line-height: 1.45; color: var(--ss-body); }
+.lede > span { display: block; }
+
+.screen { position: relative; height: var(--frame-h); aspect-ratio: 9 / 16; }
+.player { position: absolute; inset: 0; background: #000; box-shadow: 0 0 0 1.5px var(--ss-line-strong); outline: none; }
+.player > video, .player > iframe, .poster, .poster img, .failed, .failed img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.player > video { object-fit: contain; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* What the screen throws into the room: the poster's own colours (its blue rays below, the grey room above). */
+.light { position: absolute; z-index: -1; inset: -30% -135%; pointer-events: none; opacity: var(--glow); transition: opacity 1.1s ease-out;
+  background:
+    radial-gradient(26% 30% at 50% 62%, rgba(255, 246, 214, 0.26), transparent 100%),
+    radial-gradient(50% 42% at 50% 62%, rgba(92, 142, 232, 0.72), rgba(64, 104, 184, 0.34) 45%, rgba(40, 70, 130, 0.1) 75%, transparent 100%); }
+
+/* By day the room is bright already: the screen gets a pool of white light instead. */
+:global(:root[data-theme='light']) .light { background: radial-gradient(50% 46% at 50% 54%, #fff, rgba(255, 255, 255, 0.5) 48%, transparent 100%); }
+
+/* ---- the poster and its one orange button, low on the card, clear of his face ---- */
+.poster { padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.poster:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 5px; }
+.play {
+  position: absolute; left: 50%; bottom: 11.5%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 58px; padding: 0 22px 0 16px;
+  background: var(--ss-accent); color: var(--ss-on-accent); direction: ltr;
+  font: 700 20px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; transition: background 0.2s, transform 0.2s;
+}
+.play svg { width: 30px; height: 30px; }
+.poster:hover .play { background: var(--ss-accent-hover); transform: translateX(-50%) scale(1.04); }
+.poster:active .play { transform: translateX(-50%) scale(0.97); }
+.play[data-busy] svg { animation: wait 0.9s ease-in-out infinite alternate; }
+@keyframes wait { to { opacity: 0.25; } }
+
+.failed p { position: absolute; inset-inline: 0; bottom: 0; margin: 0; padding: 18px 16px; background: #0a0a0a; color: #fefaea; font-size: 16px; line-height: 1.45; }
+.failed a { display: inline-block; padding-block: 10px; color: #ffd166; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- controls: the bottom edge only ---- */
+.bar {
+  position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; padding: 26px 4px 2px; color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78) 62%); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.player[data-bar] .bar { opacity: 1; pointer-events: auto; }
+.bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bar svg { width: 26px; height: 26px; }
+.bar button:focus-visible, .line:focus-visible { outline: 2px solid #ffd166; outline-offset: -4px; }
+.time { margin-inline: 4px auto; font: 600 14px/1 var(--ss-font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time i { font-style: normal; opacity: 0.8; }
+
+/* a thin line with a tall touch area */
+.line { position: absolute; inset-inline: 12px; top: 0; width: calc(100% - 24px); height: 34px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; touch-action: none; }
+.line::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #ff9500 calc(var(--p) * 100%), rgba(255, 255, 255, 0.42) 0); }
+.line::-moz-range-track { height: 3px; background: rgba(255, 255, 255, 0.42); }
+.line::-moz-range-progress { height: 3px; background: #ff9500; }
+.line::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border: 0; border-radius: 50%; background: #ff9500; }
+.line::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #ff9500; }
+
+.player[data-full] .bar { padding: 34px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)); }
+.player[data-full]:not([data-bar]) { cursor: none; }
+
+/* ---- the credit: always in view, never on the picture ---- */
+.credit { font-size: 16px; line-height: 1.4; color: var(--ss-body); }
+.credit p { margin: 0; }
+.paid { font-weight: 700; color: var(--ss-text); }
+.by { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; }
+.credit a { display: inline-block; padding-block: 11px; color: var(--ss-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.credit a:hover { color: var(--ss-highlight); }
+.credit .consent { max-width: 34em; font-size: 14px; color: var(--ss-muted); }
+.credit .consent a { padding-block: 4px; }
+
+/* ---- the room's lights go down while it plays ---- */
+.start, .end, .lede { transition: opacity 1.1s ease-out; }
+.section[data-dark] { --glow: 0.85; }
+.section[data-dark] :is(.start, .end, .lede) { opacity: 0.3; }
+:global(:root[data-theme='light']) .section[data-dark] { --glow: 1; }
+
+/* ---- tablet: the screen, and everything else beside it ---- */
+@media (min-width: 700px) {
+  .section { --frame-h: clamp(440px, 78vh, 820px); --under: 250px; }
+  .stage { grid-template: 'screen start' auto 'screen end' auto 'screen lede' auto 'screen credit' 1fr / auto minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); row-gap: 0; justify-items: start; text-align: start; }
+  .title { display: contents; }
+  .start, .end { width: 100%; container-type: inline-size; }
+  .start { grid-area: start; }
+  .end { grid-area: end; }
+  .words { display: block; font-size: min(calc(100cqi / var(--n) / var(--cw)), calc((var(--frame-h) - var(--under)) / var(--l) / var(--lh)), 280px); line-height: var(--lh); }
+  .words > span { display: block; white-space: nowrap; }
+  .screen { grid-area: screen; }
+  .lede { grid-area: lede; margin-top: 24px; }
+  .credit { grid-area: credit; align-self: end; padding-top: 26px; }
+  .by { justify-content: flex-start; }
+}
+
+/* ---- computer: the film poster. The title runs either side of the screen, high on the left, low on the right ---- */
+@media (min-width: 1100px) {
+  .stage { grid-template: 'start screen end' auto 'lede screen credit' 1fr / minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(36px, 3.6vw, 72px); }
+  .stage { grid-template-rows: 1fr auto; }
+  .section { --under: 150px; }
+  .words { --n: var(--hn); --l: var(--hl); }
+  .start { align-self: start; }
+  .end { align-self: end; }
+  .end[data-tall] { align-self: start; }
+  .lede { align-self: end; font-size: clamp(18px, 1.35vw, 22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light, .start, .end, .lede, .bar, .play { transition: none; }
+  .play[data-busy] svg { animation: none; opacity: 0.4; }
+}
