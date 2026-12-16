@@ -95,8 +95,8 @@
   .home img { height: 30px; padding-block: calc(15px * (1 - var(--wm))); }
 }
 /* Room for the controls on the narrowest phones: the links' padding gives way first (each stays a 44 px target). */
-@media (max-width: 374px) {
-  .navLink { padding: 0 5px; letter-spacing: 0.05em; }
+@media (max-width: 389px) {
+  .navLink { padding: 0 5px; letter-spacing: 0.03em; }
   .controls { margin-inline-start: 0; }
 }
 @media (max-width: 359px) {
@@ -111,6 +111,12 @@
 @media (max-width: 559px) {
   :global(html[lang='fr']) .navLink { letter-spacing: 0; padding: 0 5px; }
 }
+@media (max-width: 389px) {
+  :global(html:is([lang='fr'], [lang='es'], [lang='pt-BR'])) .navLink { letter-spacing: 0; padding: 0 4px; }
+  :global(html:is([lang='fr'], [lang='es'], [lang='pt-BR'], [lang='ru'])) .home img { height: 27px; padding-block: calc(13.5px * (1 - var(--wm))); }
+}
+/* Under 350 px the Shop gives way (the footer and the page's own shop scene carry it), so nothing touches. */
+@media (max-width: 349px) { :global(html:not([lang='en']):not([lang='zh-Hans']):not([lang='hi']):not([lang='bn'])) .shopLink { display: none; } }
 /* Scripts with no capitals (and Cyrillic, set wide) need no tracking to read as a label. */
 :global(html:not([lang='en']):not([lang='es']):not([lang='fr']):not([lang='pt-BR']):not([lang='id'])) .navLink { letter-spacing: 0.02em; }
 /* Arabic letters sit small at the Latin labels' size: a step up so the header reads like the other languages' (sitewalk 1119). */

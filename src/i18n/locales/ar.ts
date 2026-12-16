@@ -313,7 +313,7 @@ const ar: Strings = {
     shop: {
       eyebrow: 'المتجر',
       title: 'حجّتك على صدرك',
-      text: 'هودي TRUST NO ONE. وتيشيرت I\'m Not the Spy وغيرهما. يطبعها ويشحنها شريكنا في المتجر.',
+      text: 'هودي TRUST NO ONE وتيشيرت I\'m Not the Spy وغيرهما. يطبعها ويشحنها شريكنا في المتجر.',
       cta: 'زيارة المتجر',
       hoodieAlt: 'الطباعة على ظهر الهودي: TRUST NO ONE. ورأس الجاسوس يطل من أعلاها',
       teeAlt: 'الطباعة على ظهر التيشيرت: (I WAS THE SPY 😂)',

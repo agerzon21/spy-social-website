@@ -110,6 +110,8 @@
 .what strong { display: block; font-weight: 700; color: var(--ss-text); }
 .facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--ss-muted); }
 .facts li { display: flex; align-items: center; gap: 8px; }
+/* Bengali's line is the longest: a touch smaller, so the three facts stay in one row. */
+:global(html[lang='bn']) .facts { font-size: clamp(12.5px, 3.55vw, 14px); column-gap: 13px; }
 .facts li + li::before { content: ''; width: 4px; height: 4px; background: var(--ss-accent-text); transform: rotate(45deg); margin-inline-start: -6px; }
 .alt { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
 .alt a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ss-text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--ss-line-strong); }

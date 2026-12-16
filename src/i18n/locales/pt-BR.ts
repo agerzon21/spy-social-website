@@ -314,7 +314,7 @@ const ptBR: Strings = {
     shop: {
       eyebrow: 'A loja',
       title: 'Vista o álibi',
-      text: "O moletom TRUST NO ONE., a camiseta I'm Not the Spy e mais. Impressos e enviados pela nossa loja parceira.",
+      text: "O moletom TRUST NO ONE, a camiseta I'm Not the Spy e mais. Impressos e enviados pela nossa loja parceira.",
       cta: 'Visitar a loja',
       hoodieAlt: 'A estampa nas costas do moletom: TRUST NO ONE. com a cabeça do espião espiando por cima',
       teeAlt: 'A estampa nas costas da camiseta: (I WAS THE SPY 😂)',

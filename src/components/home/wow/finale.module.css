@@ -73,6 +73,19 @@
 .foot { margin-top: clamp(24px, 3vw, 54px); display: grid; gap: 18px; }
 .get { display: flex; flex-wrap: wrap; gap: 10px; }
 /* The two badges side by side on the narrowest phones too, in every language. */
+@media (max-width: 479px) {
+  .get > div { flex: 0 1 auto; max-width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .get > div > a { min-width: 0; padding-inline: clamp(7px, 2.3vw, 12px); gap: 6px; }
+  .get > div > a > span > span:not([class*='large']) { letter-spacing: 0; }
+}
+@media (max-width: 379px) {
+  .get > div > a > span > span:not([class*='large']) { font-size: 12px; }
+  .get > div > a [class*='large'] { font-size: 17px; }
+}
+@media (max-width: 340px) {
+  .get > div > a > span > span:not([class*='large']) { font-size: 11.5px; }
+  .get > div > a [class*='large'] { font-size: 16px; }
+}
 @media (max-width: 389px) {
   .get > div { flex: 1 1 100%; flex-wrap: nowrap; }
   .get > div > a { flex: 1 1 auto; min-width: 0; padding-inline: 8px; gap: 6px; }

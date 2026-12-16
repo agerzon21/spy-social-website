@@ -314,7 +314,7 @@ const es: Strings = {
     shop: {
       eyebrow: 'La tienda',
       title: 'Ponte la coartada',
-      text: "La sudadera TRUST NO ONE., la camiseta I'm Not the Spy y más. Impresas y enviadas por nuestro socio de la tienda.",
+      text: "La sudadera TRUST NO ONE, la camiseta I'm Not the Spy y más. Impresas y enviadas por nuestro socio de la tienda.",
       cta: 'Visitar la tienda',
       hoodieAlt: 'El estampado trasero de la sudadera: NO CONFÍES EN NADIE. con la cabeza del espía asomándose por arriba',
       teeAlt: 'El estampado trasero de la camiseta: (EL ESPÍA ERA YO 😂)',

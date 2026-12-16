@@ -315,7 +315,7 @@ const ru: Strings = {
     shop: {
       eyebrow: 'Магазин',
       title: 'Носите алиби',
-      text: 'Худи TRUST NO ONE., футболка I’m Not the Spy и не только. Печатает и доставляет наш партнёр.',
+      text: 'Худи TRUST NO ONE, футболка I’m Not the Spy и не только. Печатает и доставляет наш партнёр.',
       cta: 'В магазин',
       hoodieAlt: 'Принт на спине худи: TRUST NO ONE., а сверху выглядывает голова шпиона',
       teeAlt: 'Принт на спине футболки: (I WAS THE SPY 😂)',

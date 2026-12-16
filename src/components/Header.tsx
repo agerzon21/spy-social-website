@@ -61,7 +61,7 @@ const Header = ({ isHome = false }: { isHome?: boolean }) => {
               </a>
             )}
             {LIVE.merchShop && (
-              <a href={SHOP_URL} className={s.navLink}>
+              <a href={SHOP_URL} className={`${s.navLink} ${s.shopLink}`}>
                 {t.header.shop}
               </a>
             )}

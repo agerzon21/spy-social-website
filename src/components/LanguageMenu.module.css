@@ -118,7 +118,7 @@
   .pillFlag { display: none; }
   .pill { padding-inline: 7px 6px; }
 }
-@media (max-width: 374px) {
+@media (max-width: 389px) {
   .toggle { padding: 0; }
   .chevron { display: none; }
   .pill { padding-inline: 7px; }
