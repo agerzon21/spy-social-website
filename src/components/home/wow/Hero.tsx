@@ -123,6 +123,8 @@ const Hero = () => {
                 onFocus={(e) => e.currentTarget.matches(':focus-visible') && look(i)}
                 onClick={() => accuse(i)}
               >
+                {/* Only this strip takes the tap: the pictures' empty sides lie over the neighbours. */}
+                <span className={s.hit} />
                 <img src={x.src} alt="" width={512} height={818} fetchPriority={i === 2 ? 'high' : undefined} />
                 <span className={`${s.verdict} ${x.spy ? s.spy : s.local}`} aria-hidden="true">
                   {x.spy ? l.stampSpy : l.stampLocal}
@@ -139,14 +141,6 @@ const Hero = () => {
               {said}
             </span>
           </p>
-          {egg ? (
-            <p className={s.egg} role="status">
-              <strong>{l.eggFound}</strong> {l.eggWhere}{' '}
-              <span className={s.eggCode} translate="no">
-                {EGG_CODE}
-              </span>
-            </p>
-          ) : null}
           <p className={s.what}>
             <strong>{t.what}</strong> {t.how}
           </p>
@@ -172,6 +166,16 @@ const Hero = () => {
             {LIVE.webSignIn && <a href={SIGN_IN_URL}>{h.signIn}</a>}
           </div>
         </div>
+
+        {/* Over the suspects' feet, so finding it moves nothing. */}
+        {egg ? (
+          <p className={s.egg} role="status">
+            <strong>{l.eggFound}</strong> {l.eggWhere}{' '}
+            <span className={s.eggCode} translate="no">
+              {EGG_CODE}
+            </span>
+          </p>
+        ) : null}
       </div>
     </section>
   )

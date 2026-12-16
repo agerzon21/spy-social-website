@@ -121,9 +121,12 @@ const OurPlayer = ({ label, youtube, onLights }: { label: string; youtube: strin
   }, [wake])
 
   const toggleFull = useCallback(() => {
-    if (document.fullscreenElement) void document.exitFullscreen()
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
     else if (box.current?.requestFullscreen) box.current.requestFullscreen().catch(() => {})
-    else video.current?.webkitEnterFullscreen?.()
+    else {
+      // An iPhone gives full screen to the video itself, and throws while the video has no picture yet.
+      try { video.current?.webkitEnterFullscreen?.() } catch { /* the video plays on in the page */ }
+    }
     wake()
   }, [wake])
 
@@ -176,7 +179,7 @@ const OurPlayer = ({ label, youtube, onLights }: { label: string; youtube: strin
   }
 
   const ended = () => {
-    if (document.fullscreenElement) void document.exitFullscreen()
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
     if (video.current) video.current.currentTime = 0
     // The bar goes: keep the keyboard's place in the player.
     if (box.current?.contains(document.activeElement)) box.current.focus({ preventScroll: true })
@@ -292,7 +295,7 @@ const YouTubePlayer = ({ label, title }: { label: string; title: string }) => {
 
 /** The title's face by script: ems one letter takes (--cw, so the longest line fills its column and never breaks) and the line height (--lh). */
 const LATIN = [0.45, 0.88]
-const FACE: Partial<Record<string, number[]>> = { ru: [0.6, 1.1], 'zh-Hans': [1.02, 1.12], hi: [0.66, 1.28], bn: [0.66, 1.28], ar: [0.6, 1.28] }
+const FACE: Partial<Record<string, number[]>> = { es: [0.485, 1], fr: [0.47, 1], 'pt-BR': [0.48, 1], id: [0.52, 0.88], ru: [0.6, 1.1], 'zh-Hans': [1.02, 1.12], hi: [0.66, 1.28], bn: [0.66, 1.28], ar: [0.6, 1.28] }
 
 /**
  * The creator's video as a film on a screen in a dark room: the whole 9:16 picture, the title either side of it on a wide

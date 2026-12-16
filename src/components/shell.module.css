@@ -208,6 +208,8 @@
   margin-inline: auto;
   padding-inline: max(clamp(18px, 4.4vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
+/* Every other page: the footer stands on the same edges as that page's header. */
+.main:not(:has([data-into-footer])) + .footer .frame { max-width: 1200px; padding-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
 .top { display: grid; gap: 30px; }
 .brand { min-width: 0; }
 .brand .brandLink img { height: clamp(58px, 5.4vw, 92px); padding-block: calc(clamp(29px, 2.7vw, 46px) * (1 - var(--wm))); width: auto; display: block; }

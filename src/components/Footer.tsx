@@ -41,7 +41,7 @@ const FooterColumn = ({ id, title, links, className }: { id: string; title: stri
   </nav>
 )
 
-// As wide as the home page's frame (wow.module.css .wide), on every page. A computer: the big wordmark, tagline and social
+// On the home page as wide as its frame (wow.module.css .wide), on every other page as wide as that page (ui .wrap). A computer: the big wordmark, tagline and social
 // icons left, the three link columns right (Explore, the longest, in two). A phone: stacked, Play and Legal & Safety in
 // one column beside Explore. Then one quiet line: the copyright, and at its end who built the site (MakerCredit, empty
 // for now). Every link is a 44 px row on a touch screen.

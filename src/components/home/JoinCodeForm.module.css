@@ -21,3 +21,9 @@
 .input::placeholder { color: var(--ss-muted); opacity: 1; }
 .input:focus { outline: none; border-color: var(--ss-focus); box-shadow: 0 0 0 1px var(--ss-focus); }
 .note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--ss-muted); }
+/* JOIN pressed on half a code: the box and its note say what's missing. */
+.input[aria-invalid] { border-color: #c22733; box-shadow: 0 0 0 1px #c22733; animation: no 0.32s linear; }
+.note[data-short] { font-weight: 700; color: #b3202c; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes no { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .input[aria-invalid] { animation: none; } }

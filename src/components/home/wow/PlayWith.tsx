@@ -1,4 +1,4 @@
-import type { CSSProperties, FormEvent } from 'react'
+import type { CSSProperties } from 'react'
 import teal from '../../../assets/home/wow/crowd-teal.svg'
 import coral from '../../../assets/home/wow/crowd-coral.svg'
 import rose from '../../../assets/home/wow/crowd-rose.svg'
@@ -47,11 +47,6 @@ const splitNames = (names: Record<(typeof AGENTS)[number]['name'], string>): { a
   return clean.map((color) => ({ agent: '', color, after: false }))
 }
 
-/** Join pressed before there's a whole code in the box: the cursor goes to the box. */
-const askForCode = (e: FormEvent<HTMLDivElement>) => {
-  if (e.currentTarget.querySelector('button[aria-disabled="true"]')) e.currentTarget.querySelector('input')?.focus()
-}
-
 /**
  * Who you play with (home-wow-1215). With friends: the room-code box on a paper ticket (the header's Join a room lands
  * here, #join). With strangers, once LIVE.playOnline is on: the eight Agent Colors across the whole screen, and their
@@ -77,7 +72,7 @@ const PlayWith = () => {
         </div>
         <div className={`${wow.reveal} ${s.ticketBox}`} style={{ '--i': 1 } as CSSProperties}>
           <div className={s.ticket}>
-            <div className={s.code} onSubmit={askForCode}>
+            <div className={s.code}>
               <JoinCodeForm />
             </div>
             <p className={s.stub}>

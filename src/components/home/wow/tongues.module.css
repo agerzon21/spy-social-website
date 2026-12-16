@@ -31,10 +31,11 @@
   white-space: nowrap;
   color: var(--ss-text);
 }
-.names span { padding-inline-end: 0.34em; line-height: 1; }
+.names span { padding-inline-end: 0.34em; line-height: 1; cursor: pointer; transition: color 0.2s; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .names span:hover { color: var(--ss-highlight); } }
 .names span[dir='rtl'] { padding-inline: 0.34em 0; }
 /* The second line stands further back. */
-.track:nth-child(2) .names { color: color-mix(in srgb, var(--ss-text) 42%, var(--ss-page)); }
+.track:nth-child(2) .names { color: color-mix(in srgb, var(--ss-text) 50%, var(--ss-page)); }
 /* Scripts drawn by the device's own faces: sized to sit with Big Shoulders' capitals. */
 .names span:lang(ru) { font-size: 0.86em; }
 .names span:lang(zh-Hans) { font-size: 0.8em; }
@@ -42,20 +43,26 @@
 .names span:lang(ar) { font-size: 0.86em; }
 .names .yours { color: var(--ss-accent-text); }
 
-/* For keyboards: out of sight until it has focus. */
+/* Stops the names: small and quiet, at the end of the lines. */
 .pause {
   position: absolute;
-  inset-inline-start: clamp(18px, 4.4vw, 80px);
-  bottom: -12px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: var(--ss-hairline) solid var(--ss-control);
-  background: var(--ss-page);
-  color: var(--ss-text);
-  font: 700 15px/1 var(--ss-font-body);
+  inset-inline-end: calc(clamp(18px, 4.4vw, 80px) - 12px);
+  top: 100%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ss-muted);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.pause:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.pause svg { width: 18px; height: 18px; }
+.pause:hover { color: var(--ss-text); }
+.pause:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -2px; }
 
 /* Less motion: all ten names at once, standing still. */
 @media (prefers-reduced-motion: reduce) {

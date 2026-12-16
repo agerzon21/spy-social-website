@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { joinPath, keepCodeChars, looksLikeLink } from '../../lib/roomCode'
 import { useT } from '../../i18n'
@@ -13,13 +13,21 @@ import s from './JoinCodeForm.module.css'
 const JoinCodeForm = () => {
   const navigate = useNavigate()
   const [value, setValue] = useState('')
+  /** JOIN pressed without a whole code: the note under the box turns into the answer (read out too). */
+  const [short, setShort] = useState(false)
+  const box = useRef<HTMLInputElement>(null)
   const target = useMemo(() => joinPath(value), [value])
   const t = useT().home.joinForm
 
-  const onChange = (raw: string) => setValue(looksLikeLink(raw) ? raw : keepCodeChars(raw))
+  const onChange = (raw: string) => {
+    setShort(false)
+    setValue(looksLikeLink(raw) ? raw : keepCodeChars(raw))
+  }
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (target) navigate(target)
+    if (target) return navigate(target)
+    setShort(true)
+    box.current?.focus()
   }
 
   return (
@@ -28,6 +36,7 @@ const JoinCodeForm = () => {
         {t.label}
       </label>
       <input
+        ref={box}
         id="room-code"
         className={s.input}
         name="code"
@@ -42,15 +51,19 @@ const JoinCodeForm = () => {
         maxLength={200}
         placeholder="ABC123"
         aria-describedby="room-code-note"
+        aria-invalid={short || undefined}
         // Codes and links read left to right in every language.
         dir="ltr"
       />
       <button type="submit" className={`${ui.btn} ${ui.primary}`} aria-disabled={!target}>
         {t.button}
       </button>
-      <p id="room-code-note" className={s.note}>
+      <p id="room-code-note" className={s.note} data-short={short ? '' : undefined}>
         {t.note}
       </p>
+      <span className={s.said} role="alert">
+        {short ? t.note : ''}
+      </span>
     </form>
   )
 }

@@ -38,6 +38,8 @@
   :global(html[lang='zh-Hans']) .title { font-size: clamp(56px, 5.2vw, 104px); }
   :global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .title { font-size: clamp(52px, 4.8vw, 92px); }
 }
+/* Accented capitals (É, Í, Ê) need the room between two lines. */
+:global(html:is([lang='es'], [lang='fr'], [lang='pt-BR'])) .title { line-height: 0.99; }
 .mark { color: var(--ss-accent-text); }
 .lede { margin: clamp(16px, 1.6vw, 28px) 0 0; max-width: 30em; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.5; color: var(--ss-muted); }
 .lede strong { color: var(--ss-text); font-weight: 600; }

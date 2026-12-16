@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import { useLang, useT } from '../../../i18n'
+import { useRef, useState } from 'react'
+import { useLang, useT, type LangCode } from '../../../i18n'
 import { homeTable } from './homeStrings'
 import { useInView } from './useReveal'
 import wow from './wow.module.css'
 import s from './tongues.module.css'
 
 // The ten languages in their own names (the app's language picker).
-const NAMES: [string, string][] = [
+const NAMES: [LangCode, string][] = [
   ['en', 'English'],
   ['hi', 'हिन्दी'],
   ['es', 'Español'],
@@ -20,13 +20,25 @@ const NAMES: [string, string][] = [
 ]
 const dirOf = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr')
 
-/** Ten languages: their names cross the screen in two slow lines, five to a line, the visitor's own in the accent colour. */
+/**
+ * Ten languages: their names cross the screen in two slow lines, five to a line, the visitor's own in the accent colour. A
+ * tap on a name turns the page into that language (the same switch as the header's menu, which is the one for keyboards).
+ */
 const Tongues = () => {
-  const { lang } = useLang()
+  const { lang, setLang } = useLang()
   const title = useT().home.langs
   const t = homeTable(lang).tongues
   // The visitor's own comes first, so it's on the screen when the lines set off.
-  const names = [...NAMES.filter(([code]) => code === lang), ...NAMES.filter(([code]) => code !== lang)]
+  // A tap here leaves the names where they are: only the colour moves.
+  const tapped = useRef<LangCode | null>(null)
+  const first = useRef(lang)
+  if (tapped.current !== lang) first.current = lang
+  const names = [...NAMES.filter(([code]) => code === first.current), ...NAMES.filter(([code]) => code !== first.current)]
+  const turn = (code: LangCode) => {
+    if (code === lang) return
+    tapped.current = code
+    void setLang(code)
+  }
   const [ref, seen] = useInView<HTMLDivElement>(0, false)
   const [stopped, setStopped] = useState(false)
 
@@ -52,7 +64,7 @@ const Tongues = () => {
             {[0, 1].map((copy) => (
               <div key={copy} className={s.names}>
                 {row.map(([code, name]) => (
-                  <span key={code} lang={code} dir={dirOf(code)} className={code === lang ? s.yours : undefined}>
+                  <span key={code} lang={code} dir={dirOf(code)} className={code === lang ? s.yours : undefined} onClick={() => turn(code)}>
                     {name}
                   </span>
                 ))}
@@ -60,8 +72,10 @@ const Tongues = () => {
             ))}
           </div>
         ))}
-        <button type="button" className={s.pause} onClick={() => setStopped((v) => !v)}>
-          {stopped ? t.play : t.pause}
+        <button type="button" className={s.pause} onClick={() => setStopped((v) => !v)} aria-label={stopped ? t.play : t.pause} title={stopped ? t.play : t.pause}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d={stopped ? 'M6 3.5v13l10.5-6.5z' : 'M5.5 4h3v12h-3zM11.5 4h3v12h-3z'} fill="currentColor" />
+          </svg>
         </button>
       </div>
     </section>

@@ -203,6 +203,21 @@
   .stamp { width: auto; }
   .room[data-playing] .spot::after, .room[data-playing] .spot::before { opacity: 0; } }
 
+/* A short phone: the question, the three answers and the four places fit under the header together. */
+@media (max-width: 1099px) and (max-height: 759px) {
+  .ask { min-height: 104px; }
+  .corner { width: 70px; height: 100px; }
+  .stage { row-gap: 12px; }
+  .row { min-height: 88px; padding: 7px 0; }
+  .portrait { width: 50px; height: 50px; }
+  .a { margin-top: 0; font-size: 16px; line-height: 1.24; }
+  .next { min-height: 150px; padding-top: 10px; }
+  .places { gap: 8px; }
+  .place { min-height: 54px; font-size: 15px; }
+  .end { padding-top: 54px; gap: 8px; }
+  .stamp { font-size: min(32px, calc(84vw / var(--wide))); rotate: 2deg; margin-bottom: 116px; }
+}
+
 /* ---- a computer: the words, the card and the agents side by side, as on a stage ---- */
 @media (min-width: 1100px) {
   .room {

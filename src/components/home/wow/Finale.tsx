@@ -39,7 +39,7 @@ const Finale = () => {
       if (!e.isIntersecting) return
       setDark(false)
       io.disconnect()
-    }, { threshold: 0.6 })
+    }, { rootMargin: '0px 0px -45% 0px' } /* its top has passed the screen's middle, however tall the screen */)
     io.observe(el)
     return () => io.disconnect()
   }, [])

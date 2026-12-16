@@ -248,10 +248,11 @@ const Sketch = () => {
 }
 
 /** The face-down card: hold a mouse over it, or tap it, or press Enter, and the place shows. */
-const PeekCard = () => {
+const PeekCard = ({ shown }: { shown: boolean }) => {
   const { lang } = useLang()
   const t = homeTable(lang).twoGames.talk
-  const [open, setOpen] = useState(false)
+  const [peeked, setOpen] = useState(false)
+  const open = peeked || shown
   // A mouse peeks by hovering, so its click must not turn the card back.
   const mouse = useRef(false)
   const hover = (on: boolean) => (e: PointerEvent) => {
@@ -274,19 +275,22 @@ const PeekCard = () => {
         </span>
       </button>
       <span className={s.sr} aria-live="polite">
-        {open ? t.placeIs : ''}
+        {peeked && !shown ? t.placeIs : ''}
       </span>
     </div>
   )
 }
 
-/** Spy Talk: one question, one answer, one doubt; and the place, face down. */
+/** Spy Talk: one question, one answer, one doubt; and the place, face down. Tap the one who's bluffing. */
 const Talk = () => {
   const { lang } = useLang()
   const t = homeTable(lang).twoGames.talk
   const site = useT().home
   const stage = useRef<HTMLDivElement>(null)
   const [wait, setWait] = useState(false)
+  const [pick, setPick] = useState<AgentKey | null>(null)
+  const verdict = homeTable(lang).twoGames.sketch
+  const plain = (k: AgentKey) => site.who.agents[NAME[k]].replace(/\u00AD/g, '')
   useOnArrival(
     stage,
     0.4,
@@ -298,6 +302,8 @@ const Talk = () => {
     { key: 'blue', text: t.answer, end: true },
     { key: 'teal', text: t.doubt },
   ]
+  /** The one whose answer fits anywhere. */
+  const bluffer: AgentKey = 'blue'
   return (
     <article className={`${s.panel} ${s.talk}`}>
       <div className={s.inner}>
@@ -305,19 +311,43 @@ const Talk = () => {
           <h3 className={s.name}>{site.how.talk.name}</h3>
           <p className={s.line}>{t.line}</p>
         </header>
-        <div className={`${s.moment} ${s.table}`} ref={stage} data-wait={wait ? '' : undefined}>
+        <div className={`${s.moment} ${s.table}`} ref={stage} data-wait={wait ? '' : undefined} data-told={pick ? '' : undefined}>
           <ol className={s.lines}>
             {lines.map((l, i) => (
-              <li key={l.key} className={s.say} data-end={l.end ? '' : undefined} style={{ '--ink': TURNS.find((x) => x.key === l.key)!.ink, '--n': i } as CSSProperties}>
-                <img className={s.face} src={FACE[l.key]} alt="" width="200" height="200" loading="lazy" decoding="async" />
-                <div className={s.bubble}>
-                  <span className={s.from}>{site.who.agents[NAME[l.key]].replace(/­/g, '')}</span>
-                  <p>{l.text}</p>
-                </div>
+              <li key={l.key}>
+                <button
+                  type="button"
+                  className={s.say}
+                  data-end={l.end ? '' : undefined}
+                  data-pick={pick === l.key ? '' : undefined}
+                  data-spy={pick && l.key === bluffer ? '' : undefined}
+                  aria-disabled={pick ? true : undefined}
+                  style={{ '--ink': TURNS.find((x) => x.key === l.key)!.ink, '--n': i } as CSSProperties}
+                  onClick={() => !pick && setPick(l.key)}
+                >
+                  <img className={s.face} src={FACE[l.key]} alt="" width="200" height="200" loading="lazy" decoding="async" />
+                  <span className={s.bubble}>
+                    <span className={s.from}>{plain(l.key)}</span>
+                    <span className={s.words}>{l.text}</span>
+                    {pick && l.key === bluffer && <span className={s.badge}>{verdict.spy}</span>}
+                  </span>
+                </button>
               </li>
             ))}
           </ol>
-          <PeekCard />
+          <PeekCard shown={pick !== null} />
+          <div className={s.verdict}>
+            <p className={s.ask} aria-hidden={pick ? true : undefined}>
+              {verdict.ask}
+            </p>
+            <div className={s.told} aria-live="polite">
+              {pick && (
+                <p>
+                  <strong>{pick === bluffer ? verdict.right : verdict.wrong(plain(pick))}</strong> {t.placeIs}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </article>

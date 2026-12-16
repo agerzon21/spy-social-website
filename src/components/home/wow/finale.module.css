@@ -33,7 +33,7 @@
 .first, .last, .piece { display: block; }
 /* The hero's line has been said: it stands back. The answer is in the light. */
 /* (An opaque grey: a see-through one shows the seams where Hindi's, Bengali's and Arabic's letters join.) */
-.first { color: color-mix(in srgb, var(--ss-text) 42%, var(--ss-page)); }
+.first { color: color-mix(in srgb, var(--ss-text) 50%, var(--ss-page)); }
 
 /* The spy: his feet on the last line's capitals, at the end of the sentence. */
 .spy {
