@@ -7,7 +7,7 @@ import { DISCORD_URL, PRESS_EMAIL } from '../../../lib/social'
 import ActionLink from '../../ui/ActionLink'
 import { LaunchReminder } from '../../ui/LaunchReminder'
 import StoreBadges from '../../ui/StoreBadges'
-import { strings } from './finale.strings'
+import { homeTable } from './homeStrings'
 import wow from './wow.module.css'
 import s from './finale.module.css'
 
@@ -24,7 +24,7 @@ const SPY = 0.95
 const Finale = () => {
   const { lang } = useLang()
   const site = useT()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).finale
   const { title } = t
   const c = site.launch.community
   const heading = useRef<HTMLHeadingElement>(null)
@@ -87,7 +87,7 @@ const Finale = () => {
               <span key={pieces.join()} className={i === 0 ? s.first : s.last}>
                 {pieces.map((piece, j) => (
                   <span key={piece} className={s.piece}>
-                    {j > 0 || i > 0 ? ' ' : ''}
+                    {(j > 0 || i > 0) && lang !== 'zh-Hans' ? ' ' : ''}
                     {piece}
                   </span>
                 ))}
@@ -111,7 +111,8 @@ const Finale = () => {
             {LIVE.purchases ? ` ${site.home.final.purchases}` : ''}
           </p>
           <p>
-            {c.pressTitle}:{' '}
+            {c.pressTitle}
+            {lang === 'fr' ? '\u00a0' : ''}:{' '}
             <a href={`mailto:${PRESS_EMAIL}?subject=Press`} dir="ltr">
               {PRESS_EMAIL}
             </a>

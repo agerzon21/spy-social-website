@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLang, useT } from '../../../i18n'
-import { strings } from './tongues.strings'
+import { homeTable } from './homeStrings'
 import { useInView } from './useReveal'
 import wow from './wow.module.css'
 import s from './tongues.module.css'
@@ -24,7 +24,7 @@ const dirOf = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr')
 const Tongues = () => {
   const { lang } = useLang()
   const title = useT().home.langs
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).tongues
   // The visitor's own comes first, so it's on the screen when the lines set off.
   const names = [...NAMES.filter(([code]) => code === lang), ...NAMES.filter(([code]) => code !== lang)]
   const [ref, seen] = useInView<HTMLDivElement>(0, false)

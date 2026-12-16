@@ -8,7 +8,7 @@ import medallion from '../../../assets/home/wow/dealtIn-medallion.svg'
 import coffeeShop from '../../../assets/home/wow/games/coffee-shop.webp'
 import { useLang, useT } from '../../../i18n'
 import { SPY, TURNS, VIEW, type AgentKey } from './sketchDrawing'
-import { strings } from './twoGames.strings'
+import { homeTable } from './homeStrings'
 import s from './twoGames.module.css'
 import { useReveal } from './useReveal'
 import w from './wow.module.css'
@@ -52,7 +52,7 @@ const useOnArrival = (ref: React.RefObject<Element>, threshold: number, wait: ()
  */
 const Sketch = () => {
   const { lang } = useLang()
-  const t = (strings[lang] ?? strings.en).sketch
+  const t = homeTable(lang).twoGames.sketch
   const site = useT().home
   const name = (k: AgentKey) => site.who.agents[NAME[k]]
   const plain = (k: AgentKey) => name(k).replace(/­/g, '')
@@ -250,7 +250,7 @@ const Sketch = () => {
 /** The face-down card: hold a mouse over it, or tap it, or press Enter, and the place shows. */
 const PeekCard = () => {
   const { lang } = useLang()
-  const t = (strings[lang] ?? strings.en).talk
+  const t = homeTable(lang).twoGames.talk
   const [open, setOpen] = useState(false)
   // A mouse peeks by hovering, so its click must not turn the card back.
   const mouse = useRef(false)
@@ -283,7 +283,7 @@ const PeekCard = () => {
 /** Spy Talk: one question, one answer, one doubt; and the place, face down. */
 const Talk = () => {
   const { lang } = useLang()
-  const t = (strings[lang] ?? strings.en).talk
+  const t = homeTable(lang).twoGames.talk
   const site = useT().home
   const stage = useRef<HTMLDivElement>(null)
   const [wait, setWait] = useState(false)
@@ -327,13 +327,15 @@ const Talk = () => {
 /** The two games side by side, edge to edge (one over the other on a phone). */
 const TwoGames = () => {
   const { lang } = useLang()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).twoGames
   const ref = useReveal<HTMLElement>(`.${w.reveal}`)
   return (
     <section ref={ref} className={`${w.section} ${s.section}`} aria-labelledby="two-games-title">
       <div className={w.wide}>
         <h2 id="two-games-title" className={`${w.title} ${w.reveal}`}>
-          {t.title} <span className={w.mark}>{t.mark}</span>
+          {t.title}
+          {lang === 'zh-Hans' ? '' : ' '}
+          <span className={w.mark}>{t.mark}</span>
         </h2>
       </div>
       <div className={s.panels}>

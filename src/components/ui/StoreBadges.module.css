@@ -37,6 +37,8 @@
 .text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 /* Three lines (a line over the name and one under it: Bengali's Google Play) sit closer. */
 .text:has(> :nth-child(3)) { gap: 1px; }
+.text:has(> :nth-child(3)) .small { font-size: 11.5px; line-height: 1.15; }
+.text:has(> :nth-child(3)) .large { font-size: 17px; }
 .small { font-size: 14px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
 .caps { text-transform: uppercase; font-size: 14px; letter-spacing: 0.07em; }
 .large { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }

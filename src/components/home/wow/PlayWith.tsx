@@ -10,7 +10,7 @@ import mint from '../../../assets/home/wow/crowd-mint.svg'
 import { useLang, useT } from '../../../i18n'
 import { LIVE } from '../../../lib/legalRelease'
 import JoinCodeForm from '../JoinCodeForm'
-import { strings } from './playWith.strings'
+import { homeTable } from './homeStrings'
 import { useReveal } from './useReveal'
 import wow from './wow.module.css'
 import s from './playWith.module.css'
@@ -61,7 +61,7 @@ const PlayWith = () => {
   const online = LIVE.playOnline
   const { lang } = useLang()
   const who = useT().home.who
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).playWith
   const [crew, others] = online ? halves(who.titleOnline) : [who.titleCrew, '']
   const names = splitNames(who.agents)
   const ref = useReveal<HTMLElement>(`.${wow.reveal}, .${s.seat}`)

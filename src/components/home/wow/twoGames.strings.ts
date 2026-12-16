@@ -1,5 +1,3 @@
-import type { LangCode } from '../../../i18n'
-
 /** The games' names and the agents' names come from the site's own table (home.how, home.who.agents). */
 export const en = {
   title: 'Two games,',
@@ -41,22 +39,20 @@ export const ru: typeof en = {
     word: 'Улитка',
     right: 'Попался!',
     wrong: (agent) => `${agent} ни при чём.`,
-    truth: (spy) => `Это была улитка. А ${spy} приделал ей колёса.`,
+    truth: (spy) => `Это была улитка. ${spy} приделал ей колёса.`,
     spy: 'Шпион',
-    again: 'Ещё раз',
+    again: 'Нарисовать ещё раз',
     alt: (a) =>
       `Рисунок четырёх игроков. ${a.coral}: большая спираль. ${a.teal}: длинное низкое тело с поднятой головой. ${a.lilac}: два колеса и облачко дыма. ${a.blue}: глаза на стебельках и улыбка.`,
   },
   talk: {
     line: 'Место знают все, кроме одного. Слушайте, кто блефует.',
-    question: 'Сколько там обычно сидят?',
-    answer: 'Некоторые?\nВесь день.',
-    doubt: 'Это про любое место.',
+    question: 'Надолго туда приходят?',
+    answer: 'Некоторые?\nНа весь день.',
+    doubt: 'Так можно про любое место.',
     peek: 'Подсмотреть',
     peekLabel: 'Подсмотреть секретное место',
     place: 'Кофейня',
-    placeIs: 'Это место — кофейня.',
+    placeIs: 'Это место\u00a0— кофейня.',
   },
 }
-
-export const strings: Partial<Record<LangCode, typeof en>> & { en: typeof en } = { en, ru }

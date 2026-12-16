@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useLang, useT } from '../../../i18n'
 import SiteLink from '../../SiteLink'
 import { ITEMS, RARITY, type Rarity, type VaultItem } from './vault.items'
-import { strings } from './vault.strings'
+import { homeTable } from './homeStrings'
 import s from './vault.module.css'
 import { useInView, useReveal } from './useReveal'
 import w from './wow.module.css'
@@ -56,7 +56,7 @@ const Card = ({ item }: { item: VaultItem }) => {
  */
 const Row = ({ onTouch }: { onTouch: (code: string) => void }) => {
   const { lang } = useLang()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).vault
   const view = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [live, setLive] = useState(false)
@@ -191,7 +191,7 @@ const Row = ({ onTouch }: { onTouch: (code: string) => void }) => {
 /** Dress the part: one agent trying things on, and the collection drifting past in front. */
 const Vault = () => {
   const { lang } = useLang()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).vault
   const archive = useT().header.siteMenu.archive
   const ref = useReveal<HTMLElement>(`.${w.reveal}`)
   const [stand, seen] = useInView<HTMLButtonElement>(0.2, false)
@@ -227,7 +227,9 @@ const Vault = () => {
       <div className={`${w.wide} ${s.top}`}>
         <div className={s.words}>
           <h2 id="vault-title" className={`${w.title} ${w.reveal}`}>
-            {t.title} <span className={w.mark}>{t.mark}</span>
+            {t.title}
+            {lang === 'zh-Hans' ? '' : ' '}
+            <span className={w.mark}>{t.mark}</span>
           </h2>
           <p className={`${w.lede} ${w.reveal}`}>{t.line}</p>
           <SiteLink to="/archive" className={s.link}>

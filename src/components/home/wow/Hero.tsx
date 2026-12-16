@@ -12,7 +12,7 @@ import { PLAY_URL, SIGN_IN_URL } from '../../../lib/playUrl'
 import Link from '../../SiteLink'
 import { DiscordLink, LaunchDate, LaunchReminder } from '../../ui/LaunchReminder'
 import StoreBadges from '../../ui/StoreBadges'
-import { strings } from './hero.strings'
+import { homeTable } from './homeStrings'
 import { titleFit } from './titleFit'
 import s from './hero.module.css'
 
@@ -44,7 +44,7 @@ const EGG_CODE = 'SPOTTED'
 const Hero = () => {
   const { lang } = useLang()
   const site = useT()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).hero
   const h = site.home.hero
   const l = site.home.lineup
   // The browser version, on a computer once it's live (LIVE.browserLinks); phones get the stores.

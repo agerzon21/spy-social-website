@@ -5,7 +5,7 @@ import { useLang, useT } from '../../../i18n'
 import { rich } from '../../../i18n/rich'
 import { LIVE, creatorShortLive } from '../../../lib/legalRelease'
 import { useReveal } from './useReveal'
-import { strings } from './watchIt.strings'
+import { homeTable } from './homeStrings'
 import s from './watchIt.module.css'
 import w from './wow.module.css'
 
@@ -68,7 +68,7 @@ type Phase = 'idle' | 'loading' | 'on' | 'error'
 
 const OurPlayer = ({ label, youtube, onLights }: { label: string; youtube: string; onLights: (down: boolean) => void }) => {
   const { lang } = useLang()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).watchIt
   const box = useRef<HTMLDivElement>(null)
   const video = useRef<AppleVideo>(null)
   const toggleButton = useRef<HTMLButtonElement>(null)
@@ -302,7 +302,7 @@ const FACE: Partial<Record<string, number[]>> = { ru: [0.6, 1.1], 'zh-Hans': [1.
 const WatchIt = () => {
   const t = useT().home.creatorShort
   const { lang } = useLang()
-  const own = strings[lang] ?? strings.en
+  const own = homeTable(lang).watchIt
   const ours = useOurCopy()
   const [dark, setDark] = useState(false)
   const section = useReveal<HTMLElement>(`.${w.reveal}`)

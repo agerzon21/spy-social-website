@@ -76,3 +76,4 @@
   .shopFoot { width: 30%; min-width: 0; }
 }
 .shopFoot a { white-space: nowrap; }
+@media (min-width: 900px) { :global(html[lang='zh-Hans']) .shopTitle { width: 3.15em; font-size: clamp(54px, 5.4vw, 108px); } }

@@ -1,5 +1,3 @@
-import type { LangCode } from '../../../i18n'
-
 /**
  * WatchIt's words. `title` is one sentence in two halves, each a list of short lines: on a wide screen the halves stand
  * either side of the video, on a phone they read as one title above it. Keep every line short (about 10 letters): each
@@ -24,7 +22,7 @@ export const en = {
 
 export const ru: typeof en = {
   title: (name) => [['Найдёт ли', name], ['шпиона?']],
-  lede: ['Трое игроков.', 'Один рисунок.', 'Кто-то не знает слова.'],
+  lede: ['Трое игроков.', 'Один рисунок.', 'А слово видели только двое.'],
   paid: 'Оплаченное партнёрство',
   youtube: 'Смотреть на YouTube',
   player: 'Видеоплеер',
@@ -32,10 +30,8 @@ export const ru: typeof en = {
   pause: 'Пауза',
   mute: 'Выключить звук',
   unmute: 'Включить звук',
-  seek: 'Позиция в видео',
+  seek: 'Перемотка',
   full: 'Во весь экран',
   exitFull: 'Выйти из полноэкранного режима',
   error: 'Видео не загрузилось.',
 }
-
-export const strings: Partial<Record<LangCode, typeof en>> & { en: typeof en } = { en, ru }

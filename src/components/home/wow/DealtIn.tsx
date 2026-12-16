@@ -8,7 +8,7 @@ import { noir } from '../../../theme/skins/noir'
 import StoreBadges from '../../ui/StoreBadges'
 import s from './DealtIn.module.css'
 import { dealRound, isRight, PLACES, type PlaceId, type Round, type SuspectId } from './dealtIn.round'
-import { strings } from './dealtIn.strings'
+import { homeTable } from './homeStrings'
 import Card from './dealtInCard'
 import DealtInLamp from './dealtInLamp'
 import { useInView } from './useReveal'
@@ -40,6 +40,21 @@ const NIGHT = {
   '--ss-accent': c.accent, '--ss-accent-hover': c.accentHover, '--ss-accent-text': c.accentText, '--ss-on-accent': c.onAccent, '--ss-focus': c.focus,
 } as CSSProperties
 
+/** A title and its full stop in the accent colour, which never drops to a line of its own (Chinese breaks anywhere: its last letter holds it). */
+const Dotted = ({ text, mark }: { text: string; mark: string }) => {
+  const space = text.lastIndexOf(' ')
+  const cut = space < 0 ? (/[\u4e00-\u9fff]$/.test(text) ? text.length - 1 : 0) : space + 1
+  return (
+    <>
+      {text.slice(0, cut)}
+      <span style={{ whiteSpace: 'nowrap' }}>
+        {text.slice(cut)}
+        <span className={wow.mark}>{mark}</span>
+      </span>
+    </>
+  )
+}
+
 /** A title's longest word in letters (with the full stop): the CSS keeps it inside its column. */
 const fit = (title: string) => ({ '--long': Math.max(...title.split(/\s+/).map((w) => w.length)) + 0.5 }) as CSSProperties
 
@@ -51,7 +66,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
  */
 const DealtIn = () => {
   const { lang, t: site } = useLang()
-  const t = strings[lang] ?? strings.en
+  const t = homeTable(lang).dealtIn
   const [live, onScreen] = useInView<HTMLElement>(0.05, false)
   const [round, setRound] = useState<Round | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
@@ -227,8 +242,7 @@ const DealtIn = () => {
       <div ref={stage} className={`${wow.wide} ${s.stage}`}>
         <div className={s.intro}>
           <h2 id="dealt-in" className={`${wow.title} ${s.title}`} style={fit(t.title)}>
-            {t.title}
-            <span className={wow.mark}>{t.mark}</span>
+            <Dotted text={t.title} mark={t.mark} />
           </h2>
           <p className={`${wow.lede} ${s.lede}`}>{t.lede}</p>
         </div>
@@ -252,8 +266,7 @@ const DealtIn = () => {
           <span ref={corner} className={s.corner} />
           <div ref={ask} tabIndex={-1} className={s.askWords} key={end ? 'end' : 'ask'}>
             <p className={`${wow.title} ${s.question}`} style={fit(end ? end.truth : question.title)}>
-              {end ? end.truth : question.title}
-              {end && <span className={wow.mark}>{t.mark}</span>}
+              {end ? <Dotted text={end.truth} mark={t.mark} /> : question.title}
             </p>
             <p className={s.task}>
               {end ? (
