@@ -41,10 +41,10 @@ const FooterColumn = ({ id, title, links, className }: { id: string; title: stri
   </nav>
 )
 
-// On the home page as wide as its frame (wow.module.css .wide), on every other page as wide as that page (ui .wrap). A computer: the big wordmark, tagline and social
-// icons left, the three link columns right (Explore, the longest, in two). A phone: stacked, Play and Legal & Safety in
-// one column beside Explore. Then one quiet line: the copyright, and at its end who built the site (MakerCredit, empty
-// for now). Every link is a 44 px row on a touch screen.
+// On the home page as wide as its frame (wow.module.css .wide), on every other page as wide as that page (ui .wrap).
+// A computer: the big wordmark, tagline and social icons left, the three link columns right (Explore, the longest, in
+// two). A phone: stacked, Play and Legal & Safety in one column beside Explore. Then one quiet line: the copyright, and
+// at its end who built the site (MakerCredit). Every link is a 44 px row on a touch screen.
 const Footer = () => {
   // The browser version, on a computer once it's live (LIVE.browserLinks); phones keep the app.
   const showBrowser = useClientValue(() => LIVE.browserLinks && currentPlatform() === 'desktop', false)

@@ -1,39 +1,38 @@
-import type { ComponentType } from 'react'
 import s from './shell.module.css'
 
-interface Maker {
-  name: string
-  /** Where it goes: https://gerz.dev/?from=spysocial */
-  href: string
-  /** One short line after the name. */
-  tagline?: string
-  /** The logotype, up to about 180 x 40 px, drawn in currentColor; without one the name stands there as text. */
-  Logo?: ComponentType<{ className?: string }>
-}
-
 /**
- * Who built the site: the footer's last line. Off (null) until the logotype and the tagline are decided; the footer is
- * laid out to look finished either way. To switch it on:
- * { name: 'gerz.dev', href: 'https://gerz.dev/?from=spysocial', tagline: '...', Logo }
+ * Who built the site: the footer's last line, on every page. The mark, the spelling, the colour cursor and the link are
+ * gerz.dev's own signature (Dec 16, AlexWebsite docs/redesign/signature.html) and stay as they are; its place, size and
+ * colour are ours. It reads left to right in Arabic too, like the name itself.
  */
-export const MAKER = null as Maker | null
-
-const MakerCredit = () => {
-  if (!MAKER) return null
-  const { name, href, tagline, Logo } = MAKER
-  return (
-    <a className={s.maker} href={href} target="_blank" rel="noopener">
-      {Logo ? (
-        <>
-          <Logo className={s.makerLogo} />
-          <span className={s.makerName}>{name}</span>
-        </>
-      ) : (
-        <b>{name}</b>
-      )}
-      {tagline && <span>{tagline}</span>}
-    </a>
-  )
-}
+const MakerCredit = () => (
+  <a
+    className={s.maker}
+    href="https://www.gerz.dev/?from=spysocial"
+    target="_blank"
+    rel="noopener"
+    aria-label="Made by gerz.dev"
+    dir="ltr"
+  >
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="23" fill="#0b0e17" />
+      <g transform="translate(-11 0)" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="46" cy="42" r="18" />
+        <path d="M64 24v43c0 11-8 18-18 18-7 0-13-3-16-8" />
+      </g>
+      <rect x="71" y="20" width="6" height="10.83" fill="#f39a1d" />
+      <rect x="71" y="30.58" width="6" height="10.83" fill="#6f9a3e" />
+      <rect x="71" y="41.16" width="6" height="7.15" fill="#5a50d0" />
+      <rect x="71" y="48.06" width="6" height="7.15" fill="#12909d" />
+      <rect x="71" y="54.96" width="6" height="3.93" fill="#8a5cf6" />
+      <rect x="71" y="58.64" width="6" height="3.93" fill="#58b82c" />
+      <rect x="71" y="62.32" width="6" height="3.93" fill="#1b84dd" />
+    </svg>
+    <span>
+      gerz.dev
+      <i />
+    </span>
+  </a>
+)
 
 export default MakerCredit

@@ -240,32 +240,43 @@
 .link:hover { color: var(--ss-highlight); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 /* A mouse needs less room than a thumb. */
 @media (hover: hover) and (pointer: fine) and (min-width: 760px) { .link { min-height: 36px; } }
-/* The last line: the copyright, and the maker's credit at its end (on a phone, its own line under a rule). */
+/* The last line: the copyright, and at its end who built the site (on a phone, right under it). */
 .bottom { margin-top: 26px; border-top: var(--ss-hairline) solid var(--ss-line); }
 .copy { margin: 0; padding-block: 15px; font-size: 14px; line-height: 1.4; color: var(--ss-muted); }
 .maker {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 2px 12px;
-  min-height: 52px;
-  padding-block: 6px;
-  border-top: var(--ss-hairline) solid var(--ss-line);
-  font-size: 14px;
-  line-height: 1.4;
+  gap: 0.5em;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: -8px;
+  font: 500 15px/1 var(--ss-font-body);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   color: var(--ss-muted);
   text-decoration: none;
   transition: color 0.2s;
 }
-.maker b { font-weight: 700; font-size: 16px; }
-.maker:hover { color: var(--ss-highlight); }
-.makerLogo { display: block; width: auto; height: auto; max-width: 180px; max-height: 40px; }
-.makerName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.maker:hover { color: var(--ss-text); }
+.maker:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+.maker svg { flex: none; width: 1.4em; height: 1.4em; }
+/* The cursor, in gerz.dev's own colours. */
+.maker i {
+  display: inline-block;
+  width: max(2px, 0.1em);
+  height: 1em;
+  margin-left: 0.1em;
+  vertical-align: -0.16em;
+  background: linear-gradient(#f39a1d 0 23%, #6f9a3e 0 46%, #5a50d0 0 61%, #12909d 0 76%, #8a5cf6 0 84%, #58b82c 0 92%, #1b84dd 0);
+  animation: makerBlink 1.2s steps(1) infinite;
+}
+@keyframes makerBlink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .maker i { animation: none; } }
 @media (min-width: 760px) {
   .cols { gap: 24px clamp(24px, 3vw, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
   .explore { grid-column: auto; grid-row: auto; }
   .bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; margin-top: 30px; min-height: 56px; }
-  .maker { border-top: 0; flex-wrap: nowrap; min-height: 44px; }
+  .maker { margin-top: 0; }
 }
 @media (min-width: 1000px) {
   .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(40px, 5vw, 110px); }
