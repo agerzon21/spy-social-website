@@ -1,32 +1,9 @@
-import { LIVE } from '../lib/legalRelease'
-import HomeHero from '../components/home/HomeHero'
-import HowItPlays from '../components/home/HowItPlays'
-import OneRound from '../components/home/OneRound'
-import WhoYouPlayWith from '../components/home/WhoYouPlayWith'
-import Languages from '../components/home/Languages'
-import SafetyNote from '../components/home/SafetyNote'
-import ShopTeaser from '../components/home/ShopTeaser'
-import FinalCall from '../components/home/FinalCall'
-import NewIn22 from '../components/home/NewIn22'
-import HomeNews from '../components/home/HomeNews'
+import Hero from '../components/home/wow/Hero'
 
-/**
- * The home page: what the game is (with a creator's Short in the hero, HeroShort), the Latest news strip (src/news), how a round goes, private rooms (the room-code box) and Play
- * Online, the ten languages, safety, the shop. The launch version (LIVE.launchSite) adds New in 2.2 and the community
- * strip under the hero. What the app doesn't do yet stays off with its LIVE switch (src/lib/legalRelease.ts).
- */
+/** The home page (home-wow-1215). */
 const Home = () => (
   <>
-    <HomeHero />
-    <HomeNews />
-    {LIVE.launchSite && <NewIn22 />}
-    <HowItPlays />
-    <OneRound />
-    <WhoYouPlayWith />
-    <Languages />
-    <SafetyNote />
-    {LIVE.merchShop && <ShopTeaser />}
-    <FinalCall />
+    <Hero />
   </>
 )
 

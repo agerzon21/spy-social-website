@@ -1,0 +1,175 @@
+/*
+ * The home page's first screen (home-wow-1215), a film poster: the title as wide as the screen, five suspects standing
+ * in front of it against a height wall, one light that walks along the line. Colours come from the skin; the wall, the
+ * light and the stamps are the theme's art (--ss-art-*).
+ */
+.hero {
+  --pad: clamp(18px, 4.4vw, 80px);
+  --bar: 64px; /* the header over it */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  background:
+    radial-gradient(90% 60% at 50% 0%, var(--ss-art-hero-sky), transparent 70%),
+    linear-gradient(180deg, var(--ss-page), var(--ss-art-hero-end) 55%, var(--ss-page));
+}
+/* The height wall: thin lines across the whole screen, fading at the top and the bottom. */
+.wall {
+  --u: clamp(30px, 4.6cqw, 74px);
+  position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(180deg, transparent 0 calc(var(--u) - 1.5px), var(--ss-art-wall-line) calc(var(--u) - 1.5px) var(--u));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
+  opacity: 0.75;
+}
+.poster { position: relative; width: 100%; max-width: 2560px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* ---- the title: each line exactly as wide as a phone, the whole line as wide as a desk ---- */
+.title {
+  --w: calc(100cqw - 2 * var(--pad));
+  position: relative; z-index: 1; grid-area: 1 / 1;
+  margin: 0; padding: 14px var(--pad) 0;
+  font-family: var(--ss-font-display); font-weight: var(--ss-display-weight); text-transform: var(--ss-display-transform);
+  letter-spacing: 0; line-height: 0.83; color: var(--ss-text); white-space: nowrap;
+}
+.line { display: block; overflow: clip; overflow-clip-margin: 0.1em; font-size: min(calc(var(--w) / var(--em-line)), var(--most, 44cqw)); }
+.lineIn { display: inline-block; white-space: pre; animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms); }
+.mark { color: var(--ss-accent-text); }
+@keyframes rise { from { transform: translateY(38%); } }
+
+/* ---- the suspects ---- */
+.stage, .light {
+  grid-area: 2 / 1;
+  position: relative; z-index: 2;
+  --man: clamp(150px, 43cqw, 250px); /* one picture's width */
+  --step: calc((100cqw - var(--man) * 0.62) / 4);
+  height: calc(var(--man) * 1.4);
+  margin-top: calc(var(--man) * -0.13);
+  overflow: clip; overflow-clip-margin: 400px;
+  direction: ltr;
+}
+.light { --lit: 2; z-index: 0; overflow: visible; pointer-events: none; }
+.suspects { position: absolute; inset: 0; }
+.suspect {
+  position: absolute; bottom: calc(var(--man) * -0.2); left: calc(50% + (var(--i) - 2) * var(--step)); width: var(--man); margin-left: calc(var(--man) / -2);
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  animation: step-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--i) * 70ms);
+  /* Only the figure takes the tap, not the picture's empty sides. */
+  clip-path: inset(0 16% 0 16%);
+}
+@keyframes step-in { from { transform: translateY(14%); } }
+.suspect:first-child img, .suspect:last-child img { transform: translateY(5%); } /* the ends stand a step back */
+.suspect img { display: block; width: 100%; height: auto; filter: var(--ss-art-dim); transition: filter 0.6s; }
+.suspect.lit img { filter: none; }
+.suspect.lit { z-index: 2; }
+.suspect:focus-visible { outline: none; }
+.suspect:focus-visible img { filter: none; }
+.suspect:focus-visible::after { content: ''; position: absolute; inset: 2% 18% 22%; border: 3px solid var(--ss-focus); }
+.verdict {
+  position: absolute; top: 40%; left: 50%; padding: 0.3em 0.5em 0.18em; white-space: nowrap;
+  font: 900 clamp(17px, 4.6cqw, 40px)/1 var(--ss-font-display); letter-spacing: 0.06em; text-transform: uppercase;
+  border: 0.1em solid currentColor; background: var(--ss-art-stamp); opacity: 0; transform: translate(-50%, 0) rotate(-8deg) scale(1.7);
+  transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.12s;
+}
+.suspect.shown { clip-path: none; z-index: 3; }
+.suspect.shown .verdict { opacity: 1; transform: translate(-50%, 0) rotate(-8deg); }
+.local { color: var(--ss-text); }
+.spy { color: var(--ss-accent-text); }
+
+/*
+ * The light: one soft cone from above that walks with --lit, behind the suspects, and its pool on the floor. The cone is
+ * drawn by two clipped shapes under one blur, so its edges melt into the dark.
+ */
+.beam {
+  position: absolute; left: 50%; bottom: 0; width: calc(var(--man) * 1.5); height: calc(100% + 46cqw); margin-left: calc(var(--man) * -0.75); pointer-events: none;
+  transform: translateX(calc((var(--lit) - 2) * var(--step))); transition: transform 1.1s cubic-bezier(0.5, 0, 0.15, 1);
+  filter: blur(clamp(9px, 1.1cqw, 20px));
+}
+.beam::before, .beam i { content: ''; position: absolute; inset: 0; clip-path: polygon(46% 0, 54% 0, 92% 100%, 8% 100%); background: linear-gradient(180deg, var(--light-far), var(--light)); animation: strike 1.2s linear both; }
+.beam i { clip-path: polygon(48% 0, 52% 0, 76% 100%, 24% 100%); }
+.hero { --light: rgba(255, 224, 160, 0.17); --light-far: rgba(255, 236, 200, 0.07); }
+:global(html[data-theme='light']) .hero { --light: rgba(255, 255, 255, 0.85); --light-far: rgba(255, 255, 255, 0.35); }
+@keyframes strike { 0%, 18% { opacity: 0; } 22% { opacity: 0.8; } 28% { opacity: 0.1; } 40% { opacity: 0.1; } 46%, 100% { opacity: 1; } }
+
+/* ---- the words ---- */
+.copy { grid-area: 3 / 1; position: relative; z-index: 4; padding: 0 var(--pad) 34px; }
+/* The floor the words stand on: the suspects' feet go into the dark. */
+.copy::before {
+  content: ''; position: absolute; z-index: -1; inset: calc(var(--fade, 92px) * -1) 0 0;
+  background: linear-gradient(180deg, transparent, var(--ss-page) var(--fade, 92px));
+  pointer-events: none;
+}
+.hint { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 2px 0 14px; min-height: 20px; font: 600 14px/1.4 var(--ss-font-body); color: var(--ss-highlight); text-align: center; }
+.gone { visibility: hidden; }
+.hint > span { grid-area: 1 / 1; }
+.egg { margin: 0 0 18px; padding: 12px 14px; border: 2px dashed var(--ss-accent-text); font-size: 15px; line-height: 1.45; color: var(--ss-text); }
+.egg strong { color: var(--ss-accent-text); }
+.eggCode { display: inline-block; padding: 2px 8px; border: 2px solid currentColor; font: 900 18px/1.2 var(--ss-font-display); letter-spacing: 0.12em; color: var(--ss-highlight); user-select: all; }
+.what { margin: 0 0 18px; max-width: 34em; font-size: clamp(16.5px, 4.5cqw, 21px); line-height: 1.42; color: var(--ss-muted); text-wrap: pretty; }
+.what strong { display: block; font-weight: 700; color: var(--ss-text); }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--ss-muted); }
+.facts li { display: flex; align-items: center; gap: 8px; }
+.facts li + li::before { content: ''; width: 4px; height: 4px; background: var(--ss-accent-text); transform: rotate(45deg); margin-inline-start: -6px; }
+.alt { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+.alt a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ss-text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--ss-line-strong); }
+.alt a:hover { color: var(--ss-highlight); text-decoration-color: currentColor; }
+
+/* A short phone: the store badges stay on the first screen. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .title { --most: 39cqw; padding-top: 6px; }
+  .stage, .light { --man: 37cqw; }
+  .hint { padding-bottom: 6px; }
+  .what { margin-bottom: 12px; }
+}
+
+/* ---- a tablet and a computer: the whole title on one line, the suspects along the floor, the words in the corner ---- */
+@media (min-width: 900px) {
+  .hero { --bar: 76px; }
+  .poster {
+    --tall: clamp(560px, calc(100svh - var(--bar)), 68cqw);
+    height: min(var(--tall), 1180px); display: block;
+  }
+  .title { padding-top: clamp(10px, 1.6cqw, 34px); }
+  .line { display: inline; overflow: visible; font-size: min(calc((min(100cqw, 2560px) - 2 * var(--pad)) / var(--em)), var(--most, 20cqw), calc(var(--tall) * 0.36)); }
+  .stage, .light {
+    --man: min(calc(var(--tall) * 0.67), 35cqw, 690px);
+    --step: calc((69cqw - var(--man) * 0.5) / 4);
+    position: absolute; inset-inline-end: 0; bottom: 0; width: 69%; height: calc(var(--man) * 1.3); margin: 0;
+  }
+  .suspect { bottom: calc(var(--man) * -0.3); }
+  .copy { position: absolute; inset-inline-start: 0; bottom: 0; width: min(34%, 640px); padding-block-end: clamp(24px, 3.4cqw, 64px); }
+  .copy::before { inset: -18% -22% 0 0; background: radial-gradient(100% 100% at 0% 100%, var(--ss-page) 52%, transparent 82%); }
+  .hint { text-align: start; padding-bottom: clamp(10px, 1.2cqw, 22px); font-size: 15px; }
+  .what { max-width: 22cqw; font-size: clamp(17px, 1.25cqw, 23px); margin-bottom: clamp(16px, 1.6cqw, 28px); }
+  .what strong { font-size: clamp(22px, 1.9cqw, 34px); line-height: 1.15; margin-bottom: 8px; text-wrap: balance; }
+}
+/* Faces that stand taller than Big Shoulders' capitals. */
+:global(html[lang='ru']) .title { line-height: 1; }
+:global(html[lang='zh-Hans']) .title { line-height: 1.05; }
+:global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .title { --most: 29cqw; }
+:global(html[lang='ar']) .title { line-height: 1.08; }
+:global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .title { line-height: 1.25; }
+
+@media (min-width: 900px) { :global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .title { --most: 12.5cqw; } }
+
+@media (min-width: 900px) {
+  :global(html[lang='zh-Hans']) .title { --most: 14.5cqw; }
+  /* Right to left: the words stand in the right corner, the line-up (always the same people, left to right) on the left. */
+  :global(html[dir='rtl']) :is(.stage, .light) { left: 0; right: auto; }
+  :global(html[dir='rtl']) .copy::before { background: radial-gradient(100% 100% at 100% 100%, var(--ss-page) 52%, transparent 82%); }
+}
+
+/* Both store badges on one row, down to the narrowest phone. */
+@media (max-width: 479px) {
+  .badges > div { flex-wrap: nowrap; gap: 8px; }
+  .badges a { flex: 1 1 auto; min-width: 0; padding-inline: clamp(7px, 2.6vw, 12px); gap: 7px; }
+}
+@media (max-width: 379px) { .badges a > span > span:not([class*='large']) { font-size: 12.5px; letter-spacing: 0; } }
+
+@media (max-width: 340px) { .badges a [class*='large'] { font-size: 16px; } .badges a > span > span:not([class*='large']) { font-size: 11.5px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lineIn, .suspect, .beam::before, .beam i { animation: none; }
+  .beam, .suspect img, .verdict { transition: none; }
+}
