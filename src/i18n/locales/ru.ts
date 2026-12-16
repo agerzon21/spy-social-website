@@ -89,7 +89,7 @@ const ru: Strings = {
     skip: 'Перейти к содержимому',
     nav: 'Сайт',
     join: 'Войти в комнату',
-    joinShort: 'В комнату',
+    joinShort: 'Код',
     signIn: 'Войти в аккаунт',
     market: 'Рынок',
     archive: 'Архив',
