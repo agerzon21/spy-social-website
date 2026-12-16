@@ -3,10 +3,10 @@
  * width. One idea per screen, big type, one thing to touch. Colours and faces come from the skin (--ss-*).
  */
 
-/* The page's column: the whole width on a phone and a laptop, 1760 px at most on a very wide screen. */
+/* The page's column: the whole width on a phone and a laptop, 1920 px at most on a very wide screen. */
 .wide {
   width: 100%;
-  max-width: 1760px;
+  max-width: 1920px;
   margin-inline: auto;
   padding-inline: max(clamp(18px, 4.4vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }

@@ -1,0 +1,66 @@
+/* Ten languages (home-wow-1215): the title, one line, and the ten names as wide as the screen, drifting past. */
+.section { position: relative; padding-block: clamp(64px, 8vw, 140px) clamp(56px, 6.4vw, 110px); overflow: clip; }
+/* Two short lines on a phone, not three. */
+@media (max-width: 999px) {
+  .title { font-size: calc(clamp(44px, 12.9vw, 120px) * var(--ss-fit, 1)); }
+}
+@media (min-width: 1000px) {
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+  .line { flex: 0 1 22em; margin: 0 0 0.3em; }
+}
+.read { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
+
+.lines { position: relative; margin-top: clamp(26px, 3.6vw, 64px); }
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift 64s linear infinite;
+  animation-play-state: paused;
+}
+.track:nth-child(2) { animation-duration: 78s; animation-direction: reverse; }
+.lines[data-run] .track { animation-play-state: running; }
+@media (hover: hover) { .lines[data-run]:hover .track { animation-play-state: paused; } }
+@keyframes drift { to { transform: translateX(-50%); } }
+.names {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 1.06em;
+  font: 900 clamp(74px, 11.4vw, 220px)/1 var(--ss-font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ss-text);
+}
+.names span { padding-inline-end: 0.34em; line-height: 1; }
+.names span[dir='rtl'] { padding-inline: 0.34em 0; }
+/* The second line stands further back. */
+.track:nth-child(2) .names { color: var(--ss-subtle); }
+/* Scripts drawn by the device's own faces: sized to sit with Big Shoulders' capitals. */
+.names span:lang(ru) { font-size: 0.86em; }
+.names span:lang(zh-Hans) { font-size: 0.8em; }
+.names span:is(:lang(hi), :lang(bn)) { font-size: 0.78em; }
+.names span:lang(ar) { font-size: 0.86em; }
+.names .yours { color: var(--ss-accent-text); }
+
+/* For keyboards: out of sight until it has focus. */
+.pause {
+  position: absolute;
+  inset-inline-start: clamp(18px, 4.4vw, 80px);
+  bottom: -12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: var(--ss-hairline) solid var(--ss-control);
+  background: var(--ss-page);
+  color: var(--ss-text);
+  font: 700 15px/1 var(--ss-font-body);
+  cursor: pointer;
+}
+.pause:not(:focus-visible) { opacity: 0; pointer-events: none; }
+
+/* Less motion: all ten names at once, standing still. */
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: auto; padding-inline: clamp(18px, 4.4vw, 80px); }
+  .names { flex: 0 1 auto; flex-wrap: wrap; height: auto; font-size: clamp(44px, 6.6vw, 120px); }
+  .names span { line-height: 1.16; }
+  .names + .names, .pause { display: none; }
+}

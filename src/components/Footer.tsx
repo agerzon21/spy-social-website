@@ -7,9 +7,9 @@ import { currentPlatform } from '../lib/platform'
 import { useClientValue } from '../lib/clientValue'
 import { PLAY_URL, SIGN_IN_URL } from '../lib/playUrl'
 import { SHOP_URL } from '../lib/shop'
+import MakerCredit from './MakerCredit'
 import SocialLinks from './SocialLinks'
 import Wordmark from './Wordmark'
-import ui from './ui/ui.module.css'
 import s from './shell.module.css'
 
 // `to` is a route on this site; `href` leaves it (same tab).
@@ -26,8 +26,8 @@ const FooterLink = ({ label, to, href }: FooterLinkItem) =>
     <a href={href} className={s.link}>{label}</a>
   )
 
-const FooterColumn = ({ id, title, links }: { id: string; title: string; links: FooterLinkItem[] }) => (
-  <nav aria-labelledby={id} style={{ minWidth: 0 }}>
+const FooterColumn = ({ id, title, links, className }: { id: string; title: string; links: FooterLinkItem[]; className?: string }) => (
+  <nav aria-labelledby={id} className={className}>
     <p id={id} className={s.colTitle}>
       {title}
     </p>
@@ -41,9 +41,10 @@ const FooterColumn = ({ id, title, links }: { id: string; title: string; links: 
   </nav>
 )
 
-// Logo and tagline, three labelled link columns, then a bottom bar with the copyright and the social icons.
-// Desktop and tablet: the logo left, the columns right. Phones: stacked, the columns two-up (the third spans both). Every link is a
-// 44 px row.
+// As wide as the home page's frame (wow.module.css .wide), on every page. A computer: the big wordmark, tagline and social
+// icons left, the three link columns right (Explore, the longest, in two). A phone: stacked, Play and Legal & Safety in
+// one column beside Explore. Then one quiet line: the copyright, and at its end who built the site (MakerCredit, empty
+// for now). Every link is a 44 px row on a touch screen.
 const Footer = () => {
   // The browser version, on a computer once it's live (LIVE.browserLinks); phones keep the app.
   const showBrowser = useClientValue(() => LIVE.browserLinks && currentPlatform() === 'desktop', false)
@@ -98,23 +99,24 @@ const Footer = () => {
 
   return (
     <footer className={s.footer}>
-      <div className={ui.wrap}>
+      <div className={s.frame}>
         <div className={s.top}>
           <div className={s.brand}>
             <RouterLink to="/" aria-label={t.header.home} className={s.brandLink}>
               <Wordmark />
             </RouterLink>
             <p className={s.tagline}>{f.tagline}</p>
+            <SocialLinks />
           </div>
           <div className={s.cols}>
             <FooterColumn id="footer-play" title={f.play} links={play} />
-            <FooterColumn id="footer-explore" title={f.explore} links={explore} />
+            <FooterColumn id="footer-explore" title={f.explore} links={explore} className={s.explore} />
             <FooterColumn id="footer-legal" title={f.legal} links={legal} />
           </div>
         </div>
         <div className={s.bottom}>
           <p className={s.copy}>{f.rights(new Date().getFullYear(), LLC_SINCE ? 'SpySocial LLC' : undefined)}</p>
-          <SocialLinks />
+          <MakerCredit />
         </div>
       </div>
     </footer>

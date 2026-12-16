@@ -1,0 +1,102 @@
+/*
+ * The last word (home-wow-1215): two sentences as wide as the screen, the spy standing on the second one, one warm light
+ * from above. The ground goes down into the footer's (--ss-deep).
+ */
+.section {
+  --pad: clamp(18px, 4.4vw, 80px);
+  --beam: color-mix(in srgb, color-mix(in srgb, var(--ss-highlight) 55%, var(--ss-text)) 46%, transparent);
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(56px, 6vw, 110px) clamp(30px, 3.6vw, 64px);
+  background: linear-gradient(180deg, var(--ss-page), var(--ss-deep) 78%);
+}
+:global(:root[data-theme='light']) .section { --beam: rgba(255, 255, 255, 0.95); }
+.stage { container-type: inline-size; max-width: 1920px; margin-inline: auto; }
+.poster {
+  --size: calc((100cqw - 2 * var(--pad)) / var(--em-phone));
+  position: relative;
+  isolation: isolate;
+  margin-inline: var(--pad);
+  font-size: min(var(--size), 30cqw);
+}
+.title {
+  margin: 0;
+  font-family: var(--ss-font-display);
+  font-weight: var(--ss-display-weight);
+  text-transform: var(--ss-display-transform);
+  letter-spacing: 0;
+  line-height: 0.84;
+  font-size: 1em;
+  white-space: nowrap;
+  color: var(--ss-text);
+}
+.first, .last, .piece { display: block; }
+/* The hero's line has been said: it stands back. The answer is in the light. */
+.first { color: var(--ss-subtle); }
+
+/* The spy: his feet on the last line's capitals, at the end of the sentence. */
+.spy {
+  --h: 1.98em;
+  position: absolute;
+  z-index: 1;
+  height: var(--h);
+  width: auto;
+  inset-inline-end: -0.29em;
+  bottom: calc(0.84em - 0.215em);
+  transform-origin: 50% 90%;
+}
+/* One cone from above the page's edge down to his shoes. */
+.light {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -0.66em;
+  bottom: 0.8em;
+  width: 2em;
+  height: 5.2em;
+  filter: blur(0.045em);
+  pointer-events: none;
+}
+/* The blur is the parent's, so the cone's edges are soft too. */
+.light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, transparent 0.04em, var(--beam) 0.42em, transparent var(--reach, 2.5em));
+  clip-path: polygon(49% 0, 51% 0, 92% 100%, 8% 100%);
+}
+/* The light goes on when the last line arrives, and the spy steps into it. */
+.light, .spy { transition: opacity 0.5s linear, transform 0.9s cubic-bezier(0.2, 1.1, 0.4, 1); }
+.stage[data-dark] .light { opacity: 0; }
+.stage[data-dark] .spy { transform: translateX(0.5em) rotate(4deg); opacity: 0.25; }
+
+.foot { margin-top: clamp(24px, 3vw, 54px); display: grid; gap: 18px; }
+.get { display: flex; flex-wrap: wrap; gap: 10px; }
+/* The two badges side by side on the narrowest phones too, in every language. */
+@media (max-width: 389px) {
+  .get > div { flex: 1 1 100%; flex-wrap: nowrap; }
+  .get > div > a { flex: 1 1 auto; min-width: 0; padding-inline: 8px; gap: 6px; }
+}
+.discord { min-height: 52px; }
+.discord svg { width: 22px; height: 22px; flex: none; }
+.small p { margin: 0; text-wrap: balance; font-size: 15px; line-height: 1.5; color: var(--ss-muted); }
+.small strong { font-weight: 600; color: var(--ss-text); }
+.small a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ss-text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--ss-line-strong); }
+.small a:hover { color: var(--ss-highlight); text-decoration-color: currentColor; }
+
+@media (min-width: 900px) {
+  .poster { --size: calc((100cqw - 2 * var(--pad)) / var(--em-desk)); font-size: var(--size); padding-top: 0.6em; }
+  .spy { --h: 1.66em; inset-inline-end: -0.2em; bottom: calc(0.84em - 0.185em); }
+  .light { inset-inline-end: -0.52em; width: 1.7em; --reach: 1.72em; }
+  .piece { display: inline; }
+  .last { text-align: end; }
+  .foot { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; }
+  .small { text-align: end; }
+  .small p { font-size: 16px; }
+}
+:global(html[lang='ru']) .title { line-height: 1; }
+:global(html[lang='ru']) .spy { bottom: calc(1em - 0.3em); }
+:global(html[lang='zh-Hans']) .title { line-height: 1.08; }
+:global(html[lang='zh-Hans']) .spy { bottom: calc(1.08em - 0.3em); }
+:global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .title { line-height: 1.3; }
+:global(html:is([lang='hi'], [lang='bn'], [lang='ar'])) .spy { bottom: calc(1.3em - 0.35em); }
+@media (prefers-reduced-motion: reduce) { .spy, .light { transition: none; } }

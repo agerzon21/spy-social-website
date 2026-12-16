@@ -11,7 +11,27 @@
   backdrop-filter: blur(12px);
   border-bottom: var(--ss-hairline) solid var(--ss-line);
 }
-.headerHome { border-bottom-color: transparent; }
+/*
+ * The home page (home-wow-1215): the row is as wide as the page's own frame (home/wow/wow.module.css .wide), and the bar is
+ * clear over the hero until the page has moved (Header.tsx). The hero's ground runs up under the bar: the page is
+ * pulled up by the bar's height and its first section gets that height back as padding, so nothing in it moves.
+ */
+.headerHome {
+  border-bottom-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: background-color 0.25s;
+}
+.headerHome.headerMoved { background: var(--ss-header); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@media (scripting: none) { .headerHome { background: var(--ss-header); } }
+.headerHome .bar { max-width: 1920px; padding-inline: max(clamp(18px, 4.4vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+.headerHome + .main { margin-top: -65.5px; }
+.headerHome + .main > :first-child { padding-top: 65.5px; }
+@media (min-width: 1000px) {
+  .headerHome + .main { margin-top: -77.5px; }
+  .headerHome + .main > :first-child { padding-top: 77.5px; }
+}
 .bar {
   display: flex;
   align-items: center;
@@ -171,22 +191,30 @@
 .footer {
   background: var(--ss-deep);
   border-top: var(--ss-hairline) solid var(--ss-line);
-  padding-block: 44px 30px;
+  padding-block: clamp(36px, 4vw, 72px) calc(18px + env(safe-area-inset-bottom, 0px));
   color: var(--ss-muted);
 }
-.top { display: grid; gap: 28px; }
-.brand img { height: 42px; padding-block: calc(21px * (1 - var(--wm))); width: auto; display: block; }
+/* The home page's last section ends on the footer's ground (home/wow/Finale): no line between them. */
+.main:has([data-into-footer]) + .footer { border-top-color: transparent; }
+/* The home page's frame: the whole width, 1920 px at most. */
+.frame {
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: max(clamp(18px, 4.4vw, 80px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+.top { display: grid; gap: 30px; }
+.brand { min-width: 0; }
+.brand .brandLink img { height: clamp(58px, 5.4vw, 92px); padding-block: calc(clamp(29px, 2.7vw, 46px) * (1 - var(--wm))); width: auto; display: block; }
 .brandLink { display: inline-flex; align-items: center; min-height: 48px; border-radius: 4px; }
-.tagline { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ss-muted); }
-.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-/* Phones: three columns, two-up; the third (Legal & Safety) takes the whole row. */
-.cols > :nth-child(3) { grid-column: 1 / -1; }
+.tagline { margin: 8px 0 10px; font-size: 16px; line-height: 1.5; color: var(--ss-muted); }
+/* A phone: Play over Legal & Safety, beside Explore. */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 22px 16px; }
+.cols > nav { min-width: 0; }
+.explore { grid-column: 2; grid-row: 1 / 3; }
 .colTitle {
-  margin: 0 0 6px;
-  font: 600 14px/1.2 var(--ss-font-body);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ss-highlight);
+  margin: 0 0 4px;
+  font: 600 15px/1.3 var(--ss-font-body);
+  color: var(--ss-muted);
 }
 .list { list-style: none; margin: 0; padding: 0; }
 .link {
@@ -194,27 +222,49 @@
   align-items: center;
   min-height: 44px;
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.25;
   color: var(--ss-text);
   text-decoration: none;
   border-radius: 2px;
   transition: color 0.15s;
 }
-.link:hover { color: var(--ss-highlight); text-decoration: underline; text-underline-offset: 3px; }
-.bottom {
+.link:hover { color: var(--ss-highlight); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+/* A mouse needs less room than a thumb. */
+@media (hover: hover) and (pointer: fine) and (min-width: 760px) { .link { min-height: 36px; } }
+/* The last line: the copyright, and the maker's credit at its end (on a phone, its own line under a rule). */
+.bottom { margin-top: 26px; border-top: var(--ss-hairline) solid var(--ss-line); }
+.copy { margin: 0; padding-block: 15px; font-size: 14px; line-height: 1.4; color: var(--ss-muted); }
+.maker {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 14px;
-  margin-top: 28px;
-  padding-top: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 52px;
+  padding-block: 6px;
   border-top: var(--ss-hairline) solid var(--ss-line);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ss-muted);
+  text-decoration: none;
+  transition: color 0.2s;
 }
-.copy { margin: 0; font-size: 14px; color: var(--ss-muted); }
+.maker b { font-weight: 700; font-size: 16px; }
+.maker:hover { color: var(--ss-highlight); }
+.makerLogo { display: block; width: auto; height: auto; max-width: 180px; max-height: 40px; }
+.makerName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 760px) {
-  .top { grid-template-columns: minmax(0, 1fr) auto; }
-  .cols { gap: 48px; grid-template-columns: repeat(3, minmax(150px, auto)); }
-  .cols > :nth-child(3) { grid-column: auto; }
-  .bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+  .cols { gap: 24px clamp(24px, 3vw, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
+  .explore { grid-column: auto; grid-row: auto; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; margin-top: 30px; min-height: 56px; }
+  .maker { border-top: 0; flex-wrap: nowrap; min-height: 44px; }
+}
+@media (min-width: 1000px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(40px, 5vw, 110px); }
+  .cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.1fr); }
+  .explore .list { columns: 2; column-gap: clamp(24px, 3vw, 56px); }
+  .explore li { break-inside: avoid; }
+  .colTitle { margin-bottom: 8px; }
 }
 
 /* The skip link (components/Layout): off screen until a keyboard reaches it, then over the header's start. */
