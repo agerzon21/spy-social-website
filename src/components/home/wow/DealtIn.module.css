@@ -1,0 +1,257 @@
+/*
+ * DealtIn (home-wow-1215): a dark room, one lamp, one card. Everything that moves is the light, the card or a line of
+ * speech, and only transform and opacity change. The room is dark in both themes (DealtIn.tsx puts the dark palette on it).
+ *
+ * The layers, back to front: the wall, the words, the night (the reveal's dark), the light, the card, the stamp.
+ */
+.room {
+  --card: min(73vw, 320px);
+  --lamp: 62px;      /* how far down the lamp's mouth hangs */
+  --shade: 112px;    /* the lamp's width */
+  isolation: isolate;
+  --fan: 34deg;       /* half the cone, and how far above the mouth its point is (in shades): they go together */
+  --apex: 0.69;
+  --em: 0.5;         /* a capital's width in the display face: a title's longest word always fits its column */
+  --fit: var(--ss-fit, 1);
+  --glow: 255 226 168;
+  background: radial-gradient(120% 70% at 50% 34%, var(--ss-band), var(--ss-page) 52%, var(--ss-deep) 100%);
+  color: var(--ss-text);
+}
+/* Twice .room where a rule must win over wow's own for the same element (its language sizes, its padding). */
+.room.room { padding-block: calc(var(--lamp) + 30px) 40px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+/* ---- the light ---- */
+.wall { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('../../../assets/home/wow/dealtIn-grain.webp') 0 0 / 88px; opacity: 0.28; }
+.light { position: absolute; inset: 0; z-index: 4; overflow: clip; pointer-events: none; }
+.sway, .swing { position: absolute; inset: 0; transform-origin: 50% 0; }
+.sway { animation: sway 9s ease-in-out infinite; animation-play-state: paused; }
+.room[data-live] .sway { animation-play-state: running; }
+@keyframes sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+/* A soft-edged cone out of the lamp's mouth: a fan of light whose point is hidden up in the shade, fading as it falls. */
+.cone {
+  --tip: calc(var(--shade) * -1 * var(--apex));
+  position: absolute; top: var(--lamp); bottom: -60px; left: -45%; right: -45%;
+  background: conic-gradient(from calc(180deg - var(--fan)) at 50% var(--tip), transparent 0, rgb(var(--ray) / 0.17) 3.5deg, rgb(var(--ray) / 0.24) calc(var(--fan) * 0.45), rgb(var(--ray) / 0.42) var(--fan), rgb(var(--ray) / 0.24) calc(var(--fan) * 1.55), rgb(var(--ray) / 0.17) calc(var(--fan) * 2 - 3.5deg), transparent calc(var(--fan) * 2));
+  -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.62) 45%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.62) 45%, transparent 98%);
+  transform-origin: 50% 0; transition: opacity 0.5s;
+}
+.warm { --ray: 255 226 168; opacity: 0.9; }
+.tone { --ray: 255 210 122; opacity: 0; }
+.room[data-role='spy'] .tone { --ray: 255 60 74; }
+.room[data-playing] .warm, .room[data-phase='reveal'] .warm { opacity: 0; }
+.room[data-playing] .tone, .room[data-phase='reveal'] .tone { opacity: 0.8; }
+.lamp { position: absolute; left: 50%; top: calc(var(--lamp) - var(--shade) * 0.403); width: var(--shade); height: auto; margin-left: calc(var(--shade) / -2); overflow: visible; }
+.swing::before { content: ''; position: absolute; left: calc(50% - 1.5px); top: -20px; width: 3px; height: calc(var(--lamp) - var(--shade) * 0.36 + 20px); background: linear-gradient(90deg, #05070b, #2b3646); }
+.bulbWarm { fill: #fff6dc; transition: opacity 0.5s; }
+.bulbTone { fill: #ffe9b8; opacity: 0; transition: opacity 0.5s; }
+.room[data-role='spy'] .bulbTone { fill: #ffd0d4; }
+.room[data-playing] .bulbWarm, .room[data-phase='reveal'] .bulbWarm { opacity: 0; }
+.room[data-playing] .bulbTone, .room[data-phase='reveal'] .bulbTone { opacity: 1; }
+.halo { position: absolute; left: 50%; top: var(--lamp); width: calc(var(--shade) * 2); height: calc(var(--shade) * 0.9); margin: calc(var(--shade) * -0.45) 0 0 calc(var(--shade) * -1); background: radial-gradient(closest-side, rgb(255 240 205 / 0.55), rgb(255 226 168 / 0.16) 45%, transparent); }
+.dust { position: absolute; top: calc(var(--lamp) + 130px); bottom: 170px; left: 50%; width: min(100vw, 860px); margin-left: calc(min(100vw, 860px) / -2); transition: opacity 0.6s; }
+/* No specks over a line someone is reading. */
+.room[data-playing] .dust { opacity: 0; }
+.dust i { position: absolute; border-radius: 50%; background: #fff3d6; opacity: 0; animation: drift 12s linear infinite; animation-play-state: paused; }
+.room[data-live] .dust i { animation-play-state: running; }
+@keyframes drift {
+  0%, 100% { opacity: 0; transform: translate(0, 40px); }
+  20% { opacity: 0.75; } 45% { opacity: 0.25; } 65% { opacity: 0.8; } 85% { opacity: 0.2; }
+  99% { opacity: 0; transform: translate(16px, -70px); }
+}
+.room:is([data-playing], [data-phase='reveal'])[data-role='spy'] { --glow: 255 60 74; }
+.bloom { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 55% at 50% 45%, rgb(255 226 168), transparent); }
+.room[data-role='spy'] .bloom { background: radial-gradient(70% 55% at 50% 45%, rgb(255 52 66), transparent); }
+.gold { display: none; }
+
+/* The reveal's dark, over the words and under the light. */
+.night { position: absolute; inset: 0; z-index: 3; background: #020409; opacity: 0; pointer-events: none; }
+
+/* The 2.2 s after the tap (lib/roleRevealOnline.ts): out, on, two heartbeats and a flicker, out; at 1.0 s the light comes back in the role's colour. */
+.room[data-phase='reveal'] .night { animation: night 2.2s linear both; }
+.room[data-phase='reveal'] .swing { animation: swing 2.2s linear both; }
+.room[data-phase='reveal'] :is(.warm, .bulbWarm) { animation: lit 2.2s linear both; }
+.room[data-phase='reveal'] .dust { animation: lit 2.2s linear both; }
+.room[data-phase='reveal'] .halo { animation: halo 2.2s linear both; }
+.room[data-phase='reveal'] .tone { animation: tone 2.2s linear both; }
+.room[data-phase='reveal'] .bulbTone { animation: bulb 2.2s step-end both; }
+.room[data-phase='reveal'] .bloom { animation: bloom 2.2s linear both; }
+@keyframes night { 0% { opacity: 0; } 6.8%, 40% { opacity: 0.88; } 42.7%, 45.4% { opacity: 0.96; } 45.5%, 81% { opacity: 0.82; animation-timing-function: ease-in-out; } 100% { opacity: 0; } }
+@keyframes swing {
+  0%, 6.8% { transform: none; animation-timing-function: cubic-bezier(0.39, 0.58, 0.57, 1); }
+  15.5% { transform: rotate(-8.5deg); animation-timing-function: cubic-bezier(0.47, 0, 0.75, 0.72); }
+  24.1% { transform: none; animation-timing-function: cubic-bezier(0.39, 0.58, 0.57, 1); }
+  32.7% { transform: rotate(6.6deg); animation-timing-function: cubic-bezier(0.47, 0, 0.75, 0.72); }
+  41.4%, 100% { transform: none; }
+}
+@keyframes lit { 0%, 1.1% { opacity: 0; } 2.7% { opacity: 0.55; } 6.8%, 17.3% { opacity: 1; } 18.2% { opacity: 0.86; } 19.5%, 29% { opacity: 1; } 29.1%, 31.7% { opacity: 0.42; } 31.8%, 40% { opacity: 1; } 41.1%, 100% { opacity: 0; } }
+@keyframes halo { 0%, 1.1% { opacity: 0; } 6.8%, 29% { opacity: 1; } 29.1%, 31.7% { opacity: 0.4; } 31.8%, 40% { opacity: 1; } 41.1%, 45.4% { opacity: 0; } 45.5%, 100% { opacity: 1; } }
+@keyframes tone { 0%, 45.4% { opacity: 0; transform: none; } 45.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 54% { opacity: 1; transform: scaleX(1.4); } 81% { opacity: 1; transform: scaleX(1.4); } 100% { opacity: 0.8; transform: none; } }
+@keyframes bulb { 0% { opacity: 0; } 45.5%, 100% { opacity: 1; } }
+@keyframes bloom { 0%, 45.4% { opacity: 0; } 48.2% { opacity: 0.2; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 72%, 100% { opacity: 0; } }
+.room[data-phase='reveal'][data-role='local'] .gold { display: block; position: absolute; left: 50%; top: 26%; width: var(--card); margin-left: calc(var(--card) / -2); }
+.gold i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffd166; opacity: 0; animation: fall 0.8s ease-out both; }
+@keyframes fall { 0% { opacity: 0; transform: none; } 8% { opacity: 0.95; } 100% { opacity: 0; transform: translate(var(--drift), 260px); } }
+
+/* ---- the stage, a phone: the title, the card, the three lines; while playing, the question and the agents take their places ---- */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+.intro, .ask { grid-area: 1 / 1; }
+.spot, .table { grid-area: 2 / 1; }
+.beats { grid-area: 3 / 1; }
+:global(html[lang='ru']) .room { --em: 0.64; --fit: 0.75; }
+@media (min-width: 1100px) { :global(html[lang='ru']) .room { --fit: 0.92; } }
+:global(html:is([lang='zh-Hans'], [lang='hi'], [lang='bn'], [lang='ar'])) .room { --em: 0.6; --fit: 0.7; }
+.intro, .askWords { container-type: inline-size; }
+:global(html[lang='ru']) .room.room .title { padding-top: 0.1em; } /* the breve over Й clears the lamp */
+.intro { text-align: center; transition: opacity 0.35s; }
+.room.room .title { font-size: min(calc(clamp(44px, 14.2vw, 80px) * var(--fit)), calc(100cqw / (var(--long) * var(--em)))); text-shadow: 0 2px 24px rgb(5 8 13 / 0.5); }
+.room .lede { margin: 10px auto 0; color: var(--ss-text); line-height: 1.35; text-wrap: balance; }
+.room[data-playing] .intro { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+
+.spot::before, .spot::after { content: ''; position: absolute; z-index: -1; pointer-events: none; transition: opacity 0.5s; }
+/* The wall the card stands against, lit, and the light on the floor under it. */
+.spot::before { inset: -22% -50%; background: radial-gradient(closest-side, rgb(var(--glow) / 0.2), rgb(var(--glow) / 0.07) 62%, transparent); }
+.spot::after { left: -32%; right: -32%; bottom: -11%; height: 24%; background: radial-gradient(closest-side, rgb(var(--glow) / 0.42), rgb(var(--glow) / 0.1) 58%, transparent); }
+.spot { position: relative; width: var(--card); height: calc(var(--card) / 358 * 511); margin: 4px auto 0; }
+.mover { position: absolute; inset: 0; z-index: 5; transform-origin: 50% 0; transition: transform 0.75s cubic-bezier(0.65, 0, 0.2, 1); }
+.room[data-playing] .mover { transform: translate(var(--to-x, 0), var(--to-y, 0)) scale(var(--to-size, 1)); }
+.card { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.card[aria-disabled] { cursor: default; }
+.card:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 10px; border-radius: 20px; }
+
+.ask { display: flex; align-items: center; min-height: 134px; gap: 18px; opacity: 0; visibility: hidden; }
+.room[data-playing] .ask { opacity: 1; visibility: visible; transition: opacity 0.5s 0.3s; }
+.corner { flex: none; width: 84px; height: 120px; }
+.room .askWords { outline: none; } /* focused by script only: where a screen reader goes on from the card */
+.askWords { flex: 1; min-width: 0; animation: arrive 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+.room.room .question { font-size: min(calc(clamp(38px, 11vw, 60px) * var(--fit)), calc(100cqw / (var(--long) * var(--em)))); line-height: 0.92; text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
+.task { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: var(--ss-muted); text-wrap: pretty; }
+.task strong { color: var(--ss-highlight); font-weight: 700; }
+
+.table { position: relative; opacity: 0; visibility: hidden; }
+.room[data-playing] .table { opacity: 1; visibility: visible; }
+.agents { margin: 0; padding: 0; list-style: none; }
+.row {
+  position: relative; display: flex; align-items: flex-start; gap: 14px; width: 100%; min-height: 104px; box-sizing: border-box; margin: 0; padding: 9px 0;
+  border: 0; border-top: 1.5px solid var(--ss-line); background: none; color: inherit; font: inherit; text-align: start; -webkit-tap-highlight-color: transparent;
+}
+.portrait { flex: none; width: 58px; height: 58px; border: 2.5px solid #0a0a0a; border-radius: 50%; box-sizing: border-box; filter: brightness(0.4) saturate(0.6); transition: filter 0.4s; }
+.row[data-spoke] .portrait { filter: none; }
+.says { flex: 1; min-width: 0; display: block; }
+.agent, .q, .a { display: block; }
+.agent { font-size: 14px; line-height: 1.3; font-weight: 700; color: var(--ss-muted); }
+.q { font-size: 14px; line-height: 1.35; color: var(--ss-muted); }
+.a { margin-top: 2px; font-size: 17px; line-height: 1.28; font-weight: 600; color: var(--ss-text); text-wrap: pretty; }
+.row[data-spoke] .agent { color: var(--ss-highlight); }
+.row[data-spoke] :is(.q, .a) { animation: say 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.row[data-spoke] .a { animation-delay: 0.22s; }
+@keyframes say { from { opacity: 0; transform: translateY(8px); } }
+.tag {
+  position: absolute; top: 9px; inset-inline-end: 0; padding: 4px 10px 3px; border: 1.5px solid var(--ss-control); color: var(--ss-text); opacity: 0;
+  font: var(--ss-display-weight) 16px/1.2 var(--ss-font-display); letter-spacing: 0.05em; text-transform: uppercase; transition: opacity 0.3s, background 0.15s, color 0.15s, border-color 0.15s;
+}
+.room[data-phase='pick'] button.row { cursor: pointer; }
+.room[data-phase='pick'] .tag, .row:is([data-chosen], [data-spy]) .tag { opacity: 1; }
+@media (hover: hover) { .room[data-phase='pick'] button.row:hover .tag { background: var(--ss-text); border-color: var(--ss-text); color: var(--ss-page); } }
+.row[data-chosen] .tag { background: var(--ss-text); border-color: var(--ss-text); color: var(--ss-page); }
+.row:focus-visible, .place:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.room[data-phase='over'] .row:not([data-spy]) .tag { opacity: 0; }
+.room[data-phase='over'] .row[data-spy] .tag { background: #ff3442; border-color: #ff3442; color: #0a0a0a; }
+.room[data-phase='over'][data-role='local'] .row:not([data-spy]) { opacity: 0.5; }
+.row { transition: opacity 0.4s; }
+
+.next { min-height: 188px; padding-top: 12px; border-top: 1.5px solid var(--ss-line); box-sizing: border-box; }
+.hint { margin: 0; padding-top: 14px; text-align: center; font-size: 17px; font-weight: 600; color: var(--ss-highlight); opacity: 0; transition: opacity 0.4s; }
+.room[data-phase='pick'] .hint { opacity: 1; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.place {
+  display: flex; align-items: center; gap: 9px; min-height: 64px; padding: 0; padding-inline-end: 4px; box-sizing: border-box; border: 1.5px solid var(--ss-control); background: none; color: var(--ss-text);
+  font: 700 16px/1.15 var(--ss-font-body); text-align: start; cursor: pointer; overflow: hidden; overflow-wrap: break-word;
+  animation: say 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--n) * 70ms); transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.thumb { flex: none; align-self: stretch; width: min(61px, 15vw); background-size: auto 100%; }
+@media (hover: hover) { .room[data-phase='pick'] .place:hover { background: var(--ss-surface-strong); } }
+.place[data-chosen] { background: var(--ss-text); color: var(--ss-page); }
+.room[data-phase='hush'] .place:not([data-chosen]) { opacity: 0.35; }
+
+/* The end: the stamp comes down, then the two things to do next. */
+.end { display: grid; gap: 10px; padding-top: 60px; }
+.again {
+  min-height: 52px; padding: 0 22px; border: 0; background: var(--ss-accent); color: var(--ss-on-accent); cursor: pointer;
+  font: var(--ss-display-weight) 24px/1 var(--ss-font-display); letter-spacing: 0.02em; text-transform: uppercase; animation: say 0.5s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.again:hover { background: var(--ss-accent-hover); }
+.again:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 3px; }
+.stores { animation: say 0.5s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stores > div { flex-wrap: nowrap; }
+.stores a { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 6px; }
+.stamp {
+  --wide: calc(var(--letters) * (var(--em) + 0.04) + 1); /* in its own letters' size */
+  grid-area: 2 / 1; align-self: end; justify-self: center; position: relative; z-index: 8; margin: 0 0 124px; padding: 0.2em 0.42em 0.12em; white-space: nowrap; pointer-events: none;
+  font: 900 min(44px, calc(84vw / var(--wide)))/1 var(--ss-font-display); letter-spacing: 0.04em; text-transform: uppercase; color: #ff5a64; border: 0.09em solid currentColor; background: rgb(5 8 13 / 0.9);
+  transform: rotate(-5deg); animation: stamp 0.26s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+.stamp[data-win] { color: var(--ss-highlight); }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-9deg) scale(2.6); } 70% { opacity: 1; transform: rotate(-5deg) scale(0.94); } 100% { opacity: 1; transform: rotate(-5deg); } }
+
+.beats { margin: 4px 0 0; padding: 0; list-style: none; text-align: center; font-size: 16px; line-height: 1.7; font-weight: 600; color: var(--ss-muted); }
+
+@media (max-width: 1099px) {
+  .ask, .table, .stamp { width: 100%; max-width: 640px; margin-inline: auto; }
+  .stamp { width: auto; }
+  .room[data-playing] .spot::after, .room[data-playing] .spot::before { opacity: 0; } }
+
+/* ---- a computer: the words, the card and the agents side by side, as on a stage ---- */
+@media (min-width: 1100px) {
+  .room {
+    --card: clamp(290px, min(24.5vw, 50svh), 450px);
+    --lamp: clamp(96px, 13svh, 150px);
+    --shade: calc(var(--card) * 0.52);
+    --fan: 47deg;
+    --apex: 0.44;
+  }
+  .room.room { padding-block: calc(var(--lamp) + clamp(30px, 4.4svh, 56px)) clamp(56px, 8svh, 104px); }
+  .stage { grid-template-columns: minmax(0, 1fr) var(--card) minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: clamp(36px, 4.4vw, 84px); row-gap: 32px; }
+  .intro, .ask { grid-area: 1 / 1; align-self: start; text-align: start; }
+  .beats { grid-area: 2 / 1; margin: 0; text-align: start; font-size: clamp(17px, 1.25vw, 22px); line-height: 1.6; }
+  .spot { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .table { grid-area: 1 / 3 / 3 / 4; opacity: 1; visibility: visible; }
+  .room.room .title { font-size: min(calc(clamp(84px, 8vw, 150px) * var(--fit)), calc(100cqw / (var(--long) * var(--em)))); }
+  .room .lede { margin: 24px 0 0; max-width: 20em; }
+  .corner { display: none; }
+  .room.room .question { font-size: min(calc(clamp(84px, 7.6vw, 144px) * var(--fit)), calc(100cqw / (var(--long) * var(--em)))); line-height: 0.88; }
+  .task { margin-top: 22px; font-size: clamp(18px, 1.4vw, 24px); max-width: 20em; }
+  .hint { padding-top: 0; text-align: start; font-size: clamp(17px, 1.25vw, 22px); }
+  .row { min-height: clamp(136px, 9.1vw, 160px); gap: clamp(16px, 1.6vw, 28px); padding: clamp(14px, 1.2vw, 22px) 0; }
+  .portrait { width: clamp(72px, 5.8vw, 104px); height: auto; aspect-ratio: 1; }
+  .agent, .q { font-size: clamp(15px, 1.05vw, 18px); }
+  .a { font-size: clamp(19px, 1.42vw, 26px); line-height: 1.25; }
+  .tag { top: clamp(14px, 1.2vw, 22px); font-size: 20px; }
+  .next { min-height: 170px; padding-top: 18px; }
+  .room:not([data-playing]) .next { border-color: transparent; }
+  .dust { top: calc(var(--lamp) + 20px); bottom: 60px; }
+  .spot::before { inset: -14% -62%; }
+  .end { padding-top: 0; }
+  .again { justify-self: start; min-width: 230px; }
+  .stores > div { flex-wrap: wrap; }
+  .stores a { flex: 0 1 auto; padding-inline: 14px; }
+  .stamp { grid-area: auto; position: absolute; left: 50%; top: calc(var(--card) * 1.31); margin: 0; font-size: min(calc(var(--card) * 0.21), calc(var(--card) * 1.3 / var(--wide))); rotate: -5deg; translate: -50% -50%; }
+}
+
+:global(html[lang='ru']) .room.room .question { line-height: 1.04; } /* room for Ё and Й between two lines */
+:global(html:is([lang='zh-Hans'], [lang='hi'], [lang='bn'], [lang='ar'])) .room.room .question { line-height: 1.2; }
+@media (min-width: 1100px) and (max-width: 1340px) {
+  .row { min-height: 142px; }
+  .place { font-size: 15px; }
+  .thumb { width: 44px; }
+  .stores a { min-width: 0; padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot::before, .spot::after, .dust { transition: none; }
+  .sway, .dust i, .night, .swing, .cone, .bulbWarm, .bulbTone, .halo, .dust, .bloom, .gold i, .askWords, .row :is(.q, .a), .place, .again, .stores, .stamp { animation: none !important; }
+  .mover, .intro, .ask { transition: none !important; }
+  .dust i { opacity: 0.4; }
+}
