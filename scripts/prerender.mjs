@@ -348,6 +348,28 @@ for (const slug of ROUTED) {
  * its catch-all sends a www address to www first, as their own apps do: components/OffHost).
  */
 await writeFile(resolve(dist, '404.html'), await readFile(resolve(dist, '_host/www.html'), 'utf8'))
+/*
+ * /admin as a Home Screen app (ADMIN-APP-1219): its own copy of www's page (dist/_host/admin.html, vercel.json) with the
+ * app's head already in the file. iPhone reads the manifest, the Apple app tags and the touch icon from the page as it
+ * arrives, so the swap src/lib/adminApp.ts makes after the script runs came too late (Add to Home Screen opened the
+ * site's manifest, display "browser", with the game's icon). The hook still runs and finds every tag already there.
+ */
+{
+  const www = await readFile(resolve(dist, '_host/www.html'), 'utf8')
+  const swaps = [
+    [/<link rel="apple-touch-icon" href="[^"]*" \/>/, '<link rel="apple-touch-icon" href="/images/admin/apple-touch-icon.png" />'],
+    [/<link rel="manifest" href="[^"]*" \/>/, '<link rel="manifest" href="/admin.webmanifest" />'],
+    [/<meta name="viewport" content="[^"]*" \/>/, '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />'],
+    [/<title>[^<]*<\/title>/, '<title>SpySocial Admin</title>'],
+    [/<meta name="theme-color" content="[^"]*" \/>/, '<meta name="theme-color" content="#0a111c" />\n    <meta name="robots" content="noindex, nofollow" />\n    <meta name="mobile-web-app-capable" content="yes" />\n    <meta name="apple-mobile-web-app-capable" content="yes" />\n    <meta name="apple-mobile-web-app-title" content="Admin" />\n    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />'],
+  ]
+  let admin = www
+  for (const [re, to] of swaps) {
+    if (!re.test(admin)) throw new Error(`prerender: _host/www.html has no ${re} for the admin page`)
+    admin = admin.replace(re, () => to)
+  }
+  await writeFile(resolve(dist, '_host/admin.html'), admin)
+}
 if (offPages.length) console.log(`prerender: off, answered with the 404: ${offPages.join(', ')}`)
 await rm(resolve(dist, '.vite'), { recursive: true, force: true })
 console.log(`prerender: ${count} pages (${rendered.size} addresses x ${LANGUAGE_CODES.length} languages), ${Math.round(bytes / 1024)} KB of HTML`)

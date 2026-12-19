@@ -12,10 +12,11 @@
 import { useEffect } from 'react'
 
 const MANIFEST = '/admin.webmanifest'
+const SITE_MANIFEST = '/site.webmanifest'
 const APP_META: ReadonlyArray<readonly [string, string]> = [
   ['mobile-web-app-capable', 'yes'],
   ['apple-mobile-web-app-capable', 'yes'],
-  ['apple-mobile-web-app-title', 'SpySocial'],
+  ['apple-mobile-web-app-title', 'Admin'],
   ['apple-mobile-web-app-status-bar-style', 'black-translucent'],
 ]
 
@@ -35,7 +36,9 @@ export function useAdminApp() {
     // The manifest: the admin's own while /admin is open.
     let manifest = head.querySelector<HTMLLinkElement>('link[rel="manifest"]')
     if (manifest) {
-      const was = manifest.getAttribute('href')
+      // /admin's own page (dist/_host/admin.html) already has the admin's manifest: leaving for a public page puts the
+      // site's back.
+      const was = manifest.getAttribute('href') === MANIFEST ? SITE_MANIFEST : manifest.getAttribute('href')
       manifest.setAttribute('href', MANIFEST)
       const el = manifest
       undo.push(() => (was === null ? el.removeAttribute('href') : el.setAttribute('href', was)))
