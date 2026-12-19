@@ -521,6 +521,6 @@
     { "source": "/profile/:username", "has": [{ "type": "query", "key": "lang", "value": "(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:-Hans|-BR)?" }], "destination": "/_pre/profile/:lang.html" },
     { "source": "/profile/:username", "missing": [{ "type": "query", "key": "lang" }], "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*(?<lang>es|ru|zh|hi|ar|fr|bn|pt|id)(?:[-_;,].*)?$" }], "destination": "/_pre/profile/:lang.html" },
     { "source": "/profile/:username", "destination": "/_pre/profile/en.html" },
-    { "source": "/(reset-password|confirm-success|join/.+|profile/[^/]+|agree/[^/]+){/}?", "destination": "/_host/www.html" }
+    { "source": "/(reset-password|confirm-success|admin|join/.+|profile/[^/]+|agree/[^/]+){/}?", "destination": "/_host/www.html" }
   ]
 }

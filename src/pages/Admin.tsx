@@ -16,6 +16,7 @@
  * Part 2: Money, Online health, Safety and Membership (AdminOps), from public.owner_stats_ops; hidden until that is there.
  * Part 3: Costs & Revenue (AdminCosts), from public.owner_stats_costs; once it is there it takes Money's place (#money opens it).
  * Part 5: Marketing (AdminMarketing), from public.owner_stats_marketing: outreach to creators and their codes; hidden until that is there.
+ * ADMIN-APP-1218: installable as a Home Screen app (lib/adminApp.ts, public/admin.webmanifest).
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -53,6 +54,7 @@ import {
   type Range,
   type StatsSet,
 } from '../lib/adminStats'
+import { useAdminApp } from '../lib/adminApp'
 import s from './Admin.module.css'
 
 const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('mock')
@@ -532,6 +534,8 @@ const SourcesView = ({ v }: { v: View }) => {
 }
 
 const Admin = () => {
+  // ADMIN-APP-1218: the admin's own manifest and app tags while it is open (installable from the Home Screen).
+  useAdminApp()
   const [signedIn, setSignedIn] = useState<boolean | null>(MOCK ? true : null)
   // Opens on 30 days, then on whatever was picked last on this device.
   const [range, setRange] = useState<Range>(() => {

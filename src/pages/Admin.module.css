@@ -213,7 +213,8 @@
 .hub { margin-top: 8px; }
 .rail {
   position: sticky;
-  top: 64px;
+  /* Under the header, which is taller by the status bar's height in the Home Screen app (0 everywhere else). */
+  top: calc(64px + env(safe-area-inset-top, 0px));
   z-index: 50;
   margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
   padding: 8px max(16px, env(safe-area-inset-left, 0px));
@@ -245,7 +246,7 @@
 @media (min-width: 1024px) {
   .hub:not(.hubTabs) { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 36px; align-items: start; }
   .hub:not(.hubTabs) .rail {
-    top: 88px;
+    top: calc(88px + env(safe-area-inset-top, 0px));
     margin: 18px 0 0;
     padding: 8px;
     border: var(--ss-card-border) solid var(--ss-line);
@@ -366,7 +367,7 @@
 .mkWord { display: none; font-style: normal; }
 /* With ten sections the list is taller than a low window: it scrolls in itself, so the last ones can always be reached. */
 @media (min-width: 1024px) {
-  .hub:not(.hubTabs) .rail { max-height: calc(100vh - 104px); box-sizing: border-box; overflow-y: auto; }
+  .hub:not(.hubTabs) .rail { max-height: calc(100vh - 104px - env(safe-area-inset-top, 0px)); box-sizing: border-box; overflow-y: auto; }
 }
 /* Phone: each creator is a card, so nothing to change is off the side of the screen. */
 @media (max-width: 719px) {
