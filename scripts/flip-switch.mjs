@@ -128,6 +128,14 @@ const SWITCHES = {
   storesLive: { live: [['storesLive', true]], day: null, step: 'release day, both stores public' },
   // site-origin-faq-1202: Help #item-origin. Thursday after the reset, once app stack-19 (item origins) is on phones. Help only, no date.
   originFaq: { live: [['originFaq', true]], day: null, step: 'Thu reset + stack-19' },
+  // help-web-steam-1212: Help's browser topic, with the browser open to everyone (private rooms first); --day "December 21, 2026".
+  helpWebOpen: { live: [['helpWebOpen', true]], day: 'HELP_WEB_OPEN_DAY', step: 'web_beta.gate false (WEB-PLAY-OPEN s.5 step 1)' },
+  // help-web-steam-1212: Play Online + Game Night in the browser, the hour webmatch goes "public"; --day "January 4, 2027".
+  helpWebPublic: { live: [['helpWebPublic', true]], day: 'HELP_WEB_PUBLIC_DAY', step: 'webmatch public (WEB-PLAY-OPEN s.5 step 2)' },
+  // help-web-steam-1212: Help #browser-translate, the hour web_beta.browser_translate goes true. Help only, no date.
+  helpBrowserTranslate: { live: [['helpBrowserTranslate', true]], day: null, step: 'web_beta.browser_translate true' },
+  // help-web-steam-1212: Help's Steam topic (/support#steam), before the Steam page goes to review. Help only, no date.
+  helpSteam: { live: [['helpSteam', true]], day: null, step: 'before Steam page review' },
 }
 
 const args = process.argv.slice(2)

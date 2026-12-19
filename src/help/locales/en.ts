@@ -377,6 +377,72 @@ const en: HelpText = {
         },
       ],
     },
+    ...(o.webOpen
+      ? [
+          {
+            id: 'browser',
+            title: "Playing in your browser",
+            items: [
+              {
+                id: 'browser-play',
+                q: "Can I play SpySocial in my browser?",
+                a: [
+                  "Yes. Open play.spysocial.app on a computer, tablet or phone. There’s nothing to download.",
+                  "Use the latest Chrome, Edge, Firefox or Safari (Safari 16.4 or newer). An older browser tells you it’s too old: update it, or try another one.",
+                  "It’s the same game and the same account as in the app, so friends on phones and friends in a browser play in one room.",
+                ],
+              },
+              {
+                id: 'browser-start',
+                q: "How do I start playing in my browser?",
+                a: [
+                  "<b>Right away:</b> tap <b>Continue as Guest</b>. A guest can play the tutorials and private rooms.",
+                  "<b>Have an account?</b> Tap <b>Log In</b> and sign in the way you do in the app. Your agent, your Vault and your friends come with you.",
+                  "<b>With friends:</b> tap <b>Private Room</b>, then <b>Create Room</b>, and share the room code or the invite link.",
+                  o.webPublic
+                    ? "<b>With anyone:</b> tap <b>Play Online</b>, then <b>Find a Game</b>. Play Online needs a saved account."
+                    : "For now, the browser has private rooms. <b>Play Online</b> comes to the browser later; until then, play it in the app.",
+                ],
+              },
+              {
+                id: 'safari-guest',
+                q: "How do I keep my guest account on iPhone or in Safari?",
+                a: [
+                  "Safari deletes a website’s data when you don’t visit it for 7 days. A guest lives only in that data, so after 7 days away the guest is gone for good.",
+                  "<b>The safe way: save your account.</b> Open your Account page, or tap <b>Save Your Account</b> on Home, and add an email, Apple or Google. Then you can log in again on any phone or browser.",
+                  "<b>Or play from your Home Screen</b> (see the next answer). Safari doesn’t clear a Home Screen app after 7 days. On iPhone and iPad it has its own storage, though: a guest from a Safari tab doesn’t come with it. Save that guest first, or start a new one in the Home Screen app.",
+                ],
+              },
+              {
+                id: 'home-screen',
+                q: "How do I add SpySocial to my Home Screen?",
+                a: [
+                  "<b>iPhone or iPad (Safari):</b> open play.spysocial.app, tap <b>Share</b> (the square with an arrow; on newer iPhones it’s in the <b>•••</b> menu), then <b>Add to Home Screen</b>, then <b>Add</b>.",
+                  "<b>Android (Chrome):</b> open play.spysocial.app, tap the <b>⋮</b> menu, then <b>Install and create shortcut</b>, then <b>Install</b>.",
+                  "<b>Computer (Chrome or Edge):</b> open play.spysocial.app, click the install icon at the right end of the address bar, then <b>Install</b>. Or open the browser’s menu and choose <b>Install SpySocial</b> (in Chrome it’s under <b>Cast, save and share</b>; in Edge, under <b>Apps</b>).",
+                  "SpySocial then opens in its own window, with its own icon, like an app.",
+                  "On iPhone and iPad, the Home Screen app keeps its own storage, apart from Safari. Log in there, or save a Safari guest first.",
+                ],
+              },
+              ...(o.browserTranslate
+                ? [
+                    {
+                      id: 'browser-translate',
+                      q: "Can my browser translate chat?",
+                      a: [
+                        "Yes, in Chrome on a computer and on some Android phones. If you’re not a member, Chrome’s own built-in translator translates other players’ messages, marked <b>Translated by your browser</b>.",
+                        "The first time for each language, tap <b>Translate chats in this browser</b>: Chrome downloads that language once, for free.",
+                        "The translating happens inside your browser, on your device. Nothing is sent to us, or to anyone else, to translate it.",
+                        "Safari and Firefox don’t have this yet. There you see <b>Free translation isn’t available in this browser</b>.",
+                        "Members get smarter AI translation that understands the game, in any browser.",
+                      ],
+                    },
+                  ]
+                : []),
+            ],
+          },
+        ]
+      : []),
     {
       id: 'in-game',
       title: 'In the game',
@@ -1210,6 +1276,41 @@ const en: HelpText = {
         },
       ],
     },
+    ...(o.steam
+      ? [
+          {
+            id: 'steam',
+            title: "SpySocial on Steam",
+            items: [
+              {
+                id: 'steam-help',
+                q: "How do I get help with SpySocial on Steam?",
+                a: [
+                  "Email <email/>. Say that you play on Steam, and add your SpySocial username, what happened and when (with your time zone). A person reads every message.",
+                  "For news and players looking for a game, join our <discord>Discord</discord>.",
+                ],
+              },
+              {
+                id: 'steam-account',
+                q: "Do I need an account to play on Steam?",
+                a: [
+                  "Yes, a SpySocial account. Create one in the game with a code we email you, or sign in with Apple or Google. There’s no guest play on Steam.",
+                  "It’s the same account as in the app and in the browser, so your agent, your Vault and your friends come with you.",
+                ],
+              },
+              {
+                id: 'steam-different',
+                q: "Is the Steam version different?",
+                a: [
+                  "It’s the same game, with the same account as on phones and in the browser.",
+                  "Nothing is for sale in the Steam version, and there are no ads.",
+                  "There’s no mic button on Steam: type your questions and answers in the chat.",
+                ],
+              },
+            ],
+          },
+        ]
+      : []),
     {
       id: 'troubleshooting',
       title: 'Troubleshooting',
@@ -1278,7 +1379,7 @@ const en: HelpText = {
             'A game in progress can’t be joined: wait for it to end. The room may also be full or locked.',
             'If the host changed the code, old links and QR codes stop working. If the host removed you, you can’t rejoin that room.',
             'An invite to a room that’s gone says <b>This Invite Doesn’t Work</b> or <b>Room Closed</b> straight away, before it asks your birth year.',
-            'Play Online and Game Night need a saved account.',
+            'Play Online needs a saved account.',
           ],
         },
         {

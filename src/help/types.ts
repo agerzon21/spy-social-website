@@ -143,6 +143,19 @@ export interface HelpOpts {
    * (uniqueOrigin.ts) and a link to The Archive. TRANSLATIONS UNREVIEWED: every language but English is an agent's, in the app's words.
    */
   originFaq: boolean
+  /**
+   * help-web-steam-1212: the browser is open to everyone, private rooms first (LIVE.helpWebOpen): the "Playing in your browser"
+   * topic (#browser), whose #browser-play replaces the Ways to play answer of the same anchor (FAQ.tsx onSite).
+   * TRANSLATIONS: every language but English and Russian is an agent's, in the app's own words for each button; reviewed by a
+   * second agent against the app's terms and the iOS / Chrome labels (HELP-WEB-STEAM-1212 Review), still no native speaker.
+   */
+  webOpen: boolean
+  /** help-web-steam-1212: Play Online and Game Night in the browser too (LIVE.helpWebPublic): #browser-start's last line. */
+  webPublic: boolean
+  /** help-web-steam-1212: a browser's own translator for non-members (LIVE.helpBrowserTranslate, with webOpen): #browser-translate. */
+  browserTranslate: boolean
+  /** help-web-steam-1212: the "SpySocial on Steam" topic (#steam), the Steam listing's support URL (LIVE.helpSteam). Same translation note. */
+  steam: boolean
 }
 
 export interface HelpItem {

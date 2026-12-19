@@ -347,6 +347,72 @@ const id: HelpText = {
         },
       ],
     },
+    ...(o.webOpen
+      ? [
+          {
+            id: 'browser',
+            title: "Main di browser",
+            items: [
+              {
+                id: 'browser-play',
+                q: "Bisakah saya main SpySocial di browser?",
+                a: [
+                  "Bisa. Buka play.spysocial.app di komputer, tablet, atau ponsel. Tidak ada yang perlu diunduh.",
+                  "Pakai Chrome, Edge, Firefox, atau Safari versi terbaru (Safari 16.4 atau lebih baru). Browser versi lama akan memberitahumu: perbarui atau coba browser lain.",
+                  "Permainan dan akunnya sama dengan yang di aplikasi, jadi teman di ponsel dan teman di browser bisa main di satu room.",
+                ],
+              },
+              {
+                id: 'browser-start',
+                q: "Bagaimana cara mulai main di browser?",
+                a: [
+                  "<b>Langsung:</b> ketuk <b>Lanjut sebagai tamu</b>. Tamu bisa ikut tutorial dan main di room privat.",
+                  "<b>Sudah punya akun?</b> Ketuk <b>Masuk</b> dan masuk seperti di aplikasi. Agen, Brankas, dan temanmu ikut bersamamu.",
+                  "<b>Dengan teman:</b> ketuk <b>Room privat</b>, lalu <b>Buat room</b>, dan bagikan kode room atau link undangan.",
+                  o.webPublic
+                    ? "<b>Dengan siapa saja:</b> ketuk <b>Main online</b>, lalu <b>Cari permainan</b>. Main online butuh akun tersimpan."
+                    : "Untuk sekarang, browser punya room privat. <b>Main online</b> akan hadir di browser nanti; sampai saat itu, mainkan di aplikasi.",
+                ],
+              },
+              {
+                id: 'safari-guest',
+                q: "Bagaimana agar akun tamu saya tidak hilang di iPhone atau Safari?",
+                a: [
+                  "Safari menghapus data situs jika kamu tidak membukanya selama 7 hari. Tamu hanya ada di data itu, jadi setelah 7 hari tidak dibuka, akun tamu hilang selamanya.",
+                  "<b>Cara aman: simpan akunmu.</b> Buka halaman Akun, atau ketuk <b>Simpan akunmu</b> di Beranda, lalu tambahkan email, Apple, atau Google. Setelah itu kamu bisa masuk lagi di ponsel atau browser mana pun.",
+                  "<b>Atau main dari Layar Utama</b> (lihat jawaban berikutnya). Safari tidak menghapus aplikasi Layar Utama setelah 7 hari. Tapi di iPhone dan iPad, aplikasi itu punya penyimpanan sendiri: tamu dari tab Safari tidak ikut pindah. Simpan dulu tamu itu, atau mulai tamu baru di aplikasi Layar Utama.",
+                ],
+              },
+              {
+                id: 'home-screen',
+                q: "Bagaimana cara menambahkan SpySocial ke Layar Utama?",
+                a: [
+                  "<b>iPhone atau iPad (Safari):</b> buka play.spysocial.app, ketuk <b>Bagikan</b> (kotak dengan panah; di iPhone yang lebih baru ada di menu <b>•••</b>), lalu <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.",
+                  "<b>Android (Chrome):</b> buka play.spysocial.app, ketuk menu <b>⋮</b>, lalu <b>Instal dan buat pintasan</b>, lalu <b>Instal</b>.",
+                  "<b>Komputer (Chrome atau Edge):</b> buka play.spysocial.app, klik ikon instal di ujung kanan bilah alamat, lalu <b>Instal</b>. Atau cari <b>Instal SpySocial</b> di menu browser.",
+                  "Setelah itu SpySocial terbuka di jendelanya sendiri, dengan ikonnya sendiri, seperti aplikasi.",
+                  "Di iPhone dan iPad, aplikasi Layar Utama punya penyimpanan sendiri, terpisah dari Safari. Masuk di sana, atau simpan dulu tamu Safari-mu.",
+                ],
+              },
+              ...(o.browserTranslate
+                ? [
+                    {
+                      id: 'browser-translate',
+                      q: "Bisakah browser saya menerjemahkan chat?",
+                      a: [
+                        "Bisa, di Chrome di komputer dan di sebagian ponsel Android. Jika kamu bukan member, penerjemah bawaan Chrome menerjemahkan pesan pemain lain, ditandai <b>Diterjemahkan oleh browsermu</b>.",
+                        "Saat pertama kali memakai tiap bahasa, ketuk <b>Terjemahkan chat di browser ini</b>: Chrome mengunduh bahasa itu sekali, gratis.",
+                        "Penerjemahan terjadi di dalam browser, di perangkatmu. Tidak ada yang dikirim ke kami atau ke siapa pun untuk diterjemahkan.",
+                        "Safari dan Firefox belum punya fitur ini. Di sana kamu akan melihat <b>Terjemahan gratis tidak tersedia di browser ini</b>.",
+                        "Member mendapat terjemahan AI yang lebih pintar dan paham permainannya, di browser mana pun.",
+                      ],
+                    },
+                  ]
+                : []),
+            ],
+          },
+        ]
+      : []),
     {
       id: 'in-game',
       title: 'Saat bermain',
@@ -1182,6 +1248,41 @@ const id: HelpText = {
         },
       ],
     },
+    ...(o.steam
+      ? [
+          {
+            id: 'steam',
+            title: "SpySocial di Steam",
+            items: [
+              {
+                id: 'steam-help',
+                q: "Bagaimana cara mendapat bantuan untuk SpySocial di Steam?",
+                a: [
+                  "Kirim email ke <email/>. Sebutkan bahwa kamu main di Steam, lalu tulis nama pengguna SpySocial-mu, apa yang terjadi, dan kapan (dengan zona waktumu). Setiap pesan dibaca langsung oleh orang sungguhan.",
+                  "Untuk kabar terbaru dan pemain yang mencari teman main, gabung ke <discord>Discord</discord> kami.",
+                ],
+              },
+              {
+                id: 'steam-account',
+                q: "Apakah saya butuh akun untuk main di Steam?",
+                a: [
+                  "Ya, akun SpySocial. Buat akun di dalam permainan dengan kode yang kami kirim lewat email, atau masuk dengan Apple atau Google. Di Steam tidak bisa main sebagai tamu.",
+                  "Ini akun yang sama dengan di aplikasi dan di browser, jadi agen, Brankas, dan temanmu ikut bersamamu.",
+                ],
+              },
+              {
+                id: 'steam-different',
+                q: "Apakah versi Steam berbeda?",
+                a: [
+                  "Ini permainan yang sama, dengan akun yang sama seperti di ponsel dan di browser.",
+                  "Tidak ada yang dijual di versi Steam, dan tidak ada iklan.",
+                  "Di Steam tidak ada tombol mikrofon: ketik pertanyaan dan jawabanmu di chat.",
+                ],
+              },
+            ],
+          },
+        ]
+      : []),
     {
       id: 'troubleshooting',
       title: 'Mengatasi masalah',
@@ -1250,7 +1351,7 @@ const id: HelpText = {
             'Permainan yang sedang berlangsung tidak bisa dimasuki: tunggu sampai selesai. Room-nya juga bisa penuh atau dikunci.',
             'Kalau host mengganti kode, link dan kode QR lama tidak berlaku lagi. Kalau host mengeluarkanmu, kamu tidak bisa kembali ke room itu.',
             'Undangan ke room yang sudah tidak ada langsung menampilkan <b>Undangan ini tidak berlaku</b> atau <b>Room ditutup</b>, sebelum menanyakan tahun lahirmu.',
-            'Main online dan Malam Permainan butuh akun tersimpan.',
+            'Main online butuh akun tersimpan.',
           ],
         },
         {
