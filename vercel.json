@@ -233,6 +233,22 @@
   ],
   "redirects": [
     {
+      "source": "/:path((?!\\.well-known/).+)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "spysocial.app"
+        }
+      ],
+      "destination": "https://www.spysocial.app/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!\\.well-known/).+)/",
+      "destination": "/:path",
+      "permanent": true
+    },
+    {
       "source": "/archive",
       "destination": "https://archive.spysocial.app/",
       "statusCode": 301
@@ -272,7 +288,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/((?:join|agree|profile)(?:/.*)?)",
@@ -283,7 +299,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(support|contact-us|rules|safety|privacy|terms|child-safety|giveaway|instagram-giveaway|threads-giveaway|x-giveaway|discord-giveaway|whats-new|roadmap|press|news|delete-account|transparency|game-night-rules|ledger|beta|hello|help|reset-password|confirm-success|shop|merch|download|app|get|megan|megans-party){/}?",
@@ -294,7 +310,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/((?:join|agree)(?:/.*)?)",
@@ -305,7 +321,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/((?!\\.well-known/).*)",
@@ -316,7 +332,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
@@ -327,7 +343,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(guides|imposter-game-words|imposter-drawing-game|games-for-3-players|games-for-video-calls|play-spy-sketch-online){/}?",
@@ -338,7 +354,7 @@
         }
       ],
       "destination": "https://www.spysocial.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/shop",

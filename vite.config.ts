@@ -130,15 +130,28 @@ function switchedSitemap(): Plugin {
       const file = resolve(outDir, 'sitemap.xml')
       const xml = await readFile(file, 'utf8')
       if (!xml.includes('</urlset>')) throw new Error(`${file} has no </urlset>`)
+      // A page that is English in every language has one address, the bare one (src/lib/englishOnly, seo-canonical-1224).
+      const { ENGLISH_ONLY_PAGES } = (await siteModule(root, 'src/lib/englishOnly.ts')) as { ENGLISH_ONLY_PAGES: string[] }
+      const langsOf = (path: string) => (ENGLISH_ONLY_PAGES.includes(path) ? ['en'] : langs)
       // The Archive's and the Market's hosts too: robots.txt (one file, every host) names this sitemap, which lets it
-      // list their addresses.
-      const routed = await routedHostPaths(root)
+      // list their addresses. Not the Market's lists and catalogue sections (/movers/<list>, /catalogue/<section>,
+      // routedHostPaths): their HTML is the same page with another heading until the app has read the market, so search
+      // engines took them for copies of one another (Search Console, Dec 23: "Duplicate, Google chose different canonical
+      // than user"; seo-canonical-1224). They keep their own canonical and stay reachable from the Market's links; list
+      // them again once the build draws their items into the HTML.
       const added = [
-        ...on.map((page) => entries(page.path, langs)),
+        ...on.map((page) => entries(page.path, langsOf(page.path))),
         ...(await guidesOf(root, legal.LIVE)).on.map((guide) => entries(guide.path, guide.langs)),
-        ...hosts.flatMap((h) => [...h.paths, ...(routed[h.host] ?? [])].map((path) => entries(path, langs, h.origin))),
+        ...hosts.flatMap((h) => h.paths.map((path) => entries(path, langs, h.origin))),
       ].join('')
-      await writeFile(file, xml.replace('</urlset>', `${added}</urlset>`))
+      const out = xml.replace('</urlset>', `${added}</urlset>`)
+      // Every address once, and an English-only page never with ?lang= (public/sitemap.xml's own entries too).
+      const locs = [...out.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
+      const twice = locs.filter((loc, i) => locs.indexOf(loc) !== i)
+      if (twice.length) throw new Error(`sitemap.xml lists ${twice.join(', ')} more than once`)
+      const english = locs.filter((loc) => loc.includes('?lang=') && ENGLISH_ONLY_PAGES.includes(new URL(loc).pathname))
+      if (english.length) throw new Error(`sitemap.xml lists English-only pages in other languages: ${english.join(', ')}`)
+      await writeFile(file, out)
     },
   }
 }

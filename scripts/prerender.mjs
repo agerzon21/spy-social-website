@@ -130,7 +130,10 @@ function localHead(out, lang, head, previews = lang !== 'en', guide = null) {
   if (!title || desc === undefined) throw new Error(`prerender: ${lang}: the rendered head has no title or description`)
   let link = head.link
   // A guide that isn't written in this language is the English page (guides/meta): its address stays the English one.
-  if (lang !== 'en' && (!guide || guide.own)) link = link.replace(/(rel="canonical" href="[^"?]*)"/, `$1?lang=${lang}"`)
+  // So is a page SiteHead gives no alternate in this language (src/lib/englishOnly: Privacy, Terms, the giveaways'
+  // rules, English in every language; seo-canonical-1224): its one address is the English one.
+  const ownLang = new RegExp(`rel="alternate"[^>]*hreflang="${lang}"`, 'i').test(link)
+  if (lang !== 'en' && (!guide || guide.own) && ownLang) link = link.replace(/(rel="canonical" href="[^"?]*)"/, `$1?lang=${lang}"`)
   if (!/<title>[^<]*<\/title>/.test(out)) throw new Error('prerender: the built page has no <title>')
   if (!/<meta name="description"[^>]*>/.test(out)) throw new Error('prerender: the built page has no description')
   out = out.replace(/<meta name="description"[^>]*>\s*/, '')

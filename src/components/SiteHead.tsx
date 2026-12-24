@@ -5,6 +5,7 @@ import { HELLO_STRINGS } from '../hello/strings'
 import { LIVE, ONLINE_SAFETY_TEXT, STORES_OPEN } from '../lib/legalRelease'
 import { LEDGER_DESCRIPTION_UNIQUES } from '../lib/ledgerScope'
 import { canonicalPath, publicUrl } from '../lib/siteHost'
+import { isEnglishOnly } from '../lib/englishOnly'
 import { guidesOn } from '../guides/meta'
 import GuideHead from './guides/GuideHead'
 
@@ -75,7 +76,8 @@ function pageOf(path: string): PageKey | null {
  * Every page's <head> in its language: <html lang> and dir (public/lang.js set them before the first paint; this
  * keeps them), the title and the page's own description, and for the pages search engines index, the canonical
  * address (the page in this language: ?lang=xx when the address asked for it) and the same page in the other nine
- * languages (?lang=xx, which public/lang.js reads), with the bare address as the default. A page's own Helmet
+ * languages (?lang=xx, which public/lang.js reads), with the bare address as the default. A page that is English in
+ * every language (lib/englishOnly) keeps the bare address as its canonical and has no other language's alternate. A page's own Helmet
  * (Agree, an expired confirmation link) can still set its title after this one.
  */
 const PageHead = () => {
@@ -107,7 +109,11 @@ const PageHead = () => {
   // English's address is the bare one (site-audit-1116): the server answers ?lang=en with the bare address's file, whose
   // canonical is the bare address, so the 'en' alternate names it too (an alternate must be a canonical address).
   const at = (code: string) => (code === 'en' ? here : `${here}?lang=${code}`)
-  const canonical = asked === lang ? at(lang) : here
+  // A page that is English in every language (lib/englishOnly: Privacy, Terms, the giveaways' rules...) has one address,
+  // the English one, and no other language's (seo-canonical-1224), as a guide not written in a language (GuideHead).
+  const english = isEnglishOnly(path)
+  const langs = english ? LANGUAGES.filter((l) => l.code === 'en') : LANGUAGES
+  const canonical = asked === lang && !english ? at(lang) : here
 
   return (
     <Helmet htmlAttributes={{ lang, dir: language.rtl ? 'rtl' : 'ltr' }}>
@@ -116,7 +122,7 @@ const PageHead = () => {
       <meta property="og:locale" content={language.og} />
       {!indexed && <meta name="robots" content="noindex" />}
       {indexed && <link rel="canonical" href={canonical} />}
-      {indexed && LANGUAGES.map((l) => <link key={l.code} rel="alternate" hrefLang={l.code} href={at(l.code)} />)}
+      {indexed && langs.map((l) => <link key={l.code} rel="alternate" hrefLang={l.code} href={at(l.code)} />)}
       {indexed && <link rel="alternate" hrefLang="x-default" href={here} />}
     </Helmet>
   )
