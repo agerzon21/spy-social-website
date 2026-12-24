@@ -384,3 +384,8 @@
   .mkWord { display: inline; }
   .table.mkTable tbody .mkNotYet { display: none; }
 }
+/* ---- Outreach (ADMIN-OUTREACH-1224): the page takes the whole window width while the tab is open ---- */
+.wrapWide { max-width: none; }
+@media (min-width: 1024px) {
+  .wrapWide { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+}

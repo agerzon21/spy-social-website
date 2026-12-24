@@ -17,6 +17,8 @@
  * Part 3: Costs & Revenue (AdminCosts), from public.owner_stats_costs; once it is there it takes Money's place (#money opens it).
  * Part 5: Marketing (AdminMarketing), from public.owner_stats_marketing: outreach to creators and their codes; hidden until that is there.
  * ADMIN-APP-1218: installable as a Home Screen app (lib/adminApp.ts, public/admin.webmanifest).
+ * ADMIN-OUTREACH-1224: Outreach (AdminOutreach), the owner's tracker of creator outreach, over the same read as Marketing; the
+ * page uses the whole window width while it is open.
  */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -29,6 +31,7 @@ import AdminGroups from './AdminGroups'
 import { HubEvents, HubFound, HubGroups, HubHeavy, HubReturning, HubSteps } from './AdminHub'
 import AdminCosts from './AdminCosts'
 import AdminMarketing from './AdminMarketing'
+import AdminOutreach from './AdminOutreach'
 import { OpsMembership, OpsMoney, OpsOnline, OpsSafety } from './AdminOps'
 import { loadCosts, type OwnerCosts } from '../lib/adminCosts'
 import { loadHub, type OwnerHub } from '../lib/adminHub'
@@ -62,7 +65,7 @@ const MOCK = import.meta.env.DEV && typeof window !== 'undefined' && new URLSear
 const LAYOUT_TABS = MOCK && new URLSearchParams(window.location.search).get('layout') === 'tabs'
 
 /** The page's sections, in order. `ready` = this server answer has what the section shows. */
-type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'costs' | 'online' | 'safety' | 'membership' | 'marketing'
+type SectionId = 'play' | 'returning' | 'economy' | 'groups' | 'events' | 'money' | 'costs' | 'online' | 'safety' | 'membership' | 'outreach' | 'marketing'
 const SECTIONS: {
   id: SectionId
   label: string
@@ -79,6 +82,7 @@ const SECTIONS: {
   { id: 'online', label: 'Online health', blurb: 'Play Online searches, matches, waits', ready: (_st, _hub, ops) => !!ops },
   { id: 'safety', label: 'Safety', blurb: 'Cases, alerts, holds, drawing checks', ready: (_st, _hub, ops) => !!ops },
   { id: 'membership', label: 'Membership', blurb: 'Who saw the page, from where, who bought', ready: (_st, _hub, ops) => !!ops },
+  { id: 'outreach', label: 'Outreach', blurb: 'Creators: good matches, replies, no, live', ready: (_st, _hub, _ops, _costs, marketing) => !!marketing },
   { id: 'marketing', label: 'Marketing', blurb: 'Emails to creators, replies, creator codes', ready: (_st, _hub, _ops, _costs, marketing) => !!marketing },
 ]
 const sectionFromHash = (): SectionId => {
@@ -804,7 +808,7 @@ const Admin = () => {
         <title>Stats · SpySocial</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <div className={ui.wrap}>
+      <div className={`${ui.wrap} ${signedIn && stats && shown === 'outreach' ? s.wrapWide : ''}`}>
         <header className={s.head}>
           <Eyebrow>Owner only</Eyebrow>
           <DisplayHeading as="h1" size={3}>
@@ -988,6 +992,7 @@ const Admin = () => {
               {shown === 'online' && ops ? <OpsOnline key={ops.days} ops={ops} mixed={includeTest} /> : null}
               {shown === 'safety' && ops ? <OpsSafety key={ops.days} ops={ops} /> : null}
               {shown === 'membership' && ops ? <OpsMembership ops={ops} mixed={includeTest} /> : null}
+              {shown === 'outreach' && marketing ? <AdminOutreach marketing={marketing} onSaved={loadMarketingNow} /> : null}
               {shown === 'marketing' && marketing ? <AdminMarketing marketing={marketing} mixed={includeTest} onSaved={loadMarketingNow} /> : null}
 
               {shown === 'economy' ? (

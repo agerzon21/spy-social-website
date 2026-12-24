@@ -121,6 +121,11 @@ export type MarketingLoad = { ok: true; marketing: OwnerMarketing } | { ok: fals
 
 export async function loadMarketing(): Promise<MarketingLoad> {
   const which = mock()
+  if (import.meta.env.DEV && which === 'outreach') {
+    // ADMIN-OUTREACH-1224: the Outreach tab's own made-up list (?mock=outreach).
+    const { mockOutreach } = await import('./adminOutreachMock')
+    return { ok: true, marketing: mockOutreach() }
+  }
   if (import.meta.env.DEV && which !== null) {
     const { mockMarketing } = await import('./adminMarketingMock')
     const marketing = mockMarketing(which)
@@ -142,6 +147,10 @@ export async function loadMarketing(): Promise<MarketingLoad> {
 export type CreatorChange = { status?: OutreachStatus; note?: string; fee?: number; code?: string; url?: string; name?: string }
 
 export async function saveCreator(id: number, c: CreatorChange): Promise<{ ok: boolean; error?: string }> {
+  if (import.meta.env.DEV && mock() === 'outreach') {
+    const { mockOutreachSave } = await import('./adminOutreachMock')
+    return mockOutreachSave(id, c)
+  }
   if (import.meta.env.DEV && mock() !== null) {
     const { mockSave } = await import('./adminMarketingMock')
     return mockSave(id, c)
