@@ -6,6 +6,8 @@
 .gMatch { --g: var(--adm-online, var(--ss-link)); } /* the page's blue (Admin.module.css .page), apart from the warn yellow */
 .gSkipped { --g: var(--ss-line-strong); }
 .gContacted { --g: var(--ss-muted); }
+.gTalking { --g: #b69cff; } /* a violet, apart from Live's orange and the warn yellow */
+:global(:root[data-theme='light']) .gTalking { --g: #6f4cc4; }
 .gPaid { --g: var(--ss-warn); }
 .gYes { --g: var(--ss-success); }
 .gNo { --g: var(--ss-danger); }
@@ -41,10 +43,16 @@
 /* ---- overview cards: buttons that filter the list ---- */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
 @media (min-width: 720px) {
-  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 960px) {
+  .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* Computer: the nine in one row. */
 @media (min-width: 1280px) {
-  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 0.8fr); }
+  .cards { grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 0.8fr); gap: 8px; }
+  .card { padding: 11px 10px 11px 12px; }
+  .cardLabel { letter-spacing: 0.06em; }
 }
 .card {
   display: grid;
@@ -173,6 +181,8 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* Seven buttons: the last (Live) takes its row, so none sits alone. */
+.move:last-child { grid-column: 1 / -1; }
 .move::before { content: ''; position: absolute; inset-inline-start: 7px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--g); }
 .move:hover:not(:disabled) { background: var(--ss-surface-hover); }
 .move[aria-pressed='true'] { border-color: var(--g); box-shadow: inset 0 0 0 1px var(--g); background: var(--ss-surface-strong); cursor: default; }

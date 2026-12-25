@@ -10,14 +10,13 @@ import {
   FOLLOW_UP_DAYS,
   GROUPS,
   NOTE_MAX,
-  WRITES,
+  changeFor,
   cleanNote,
   daysSince,
   erases,
   followUpDue,
   groupLabel,
   groupOf,
-  isSkipped,
   lastContact,
   lastReply,
   looksLikeEmail,
@@ -43,7 +42,7 @@ const MORE = 100
 type Filter = Group | 'due' | 'all'
 /** The six statuses the owner moves a creator between (Skipped is its own button). */
 const MOVES = GROUPS.filter((g) => g.id !== 'skipped')
-const DOT: Record<Group, string> = { match: s.gMatch, skipped: s.gSkipped, contacted: s.gContacted, paid: s.gPaid, yes: s.gYes, no: s.gNo, live: s.gLive }
+const DOT: Record<Group, string> = { match: s.gMatch, skipped: s.gSkipped, contacted: s.gContacted, talking: s.gTalking, paid: s.gPaid, yes: s.gYes, no: s.gNo, live: s.gLive }
 
 type Props = { marketing: OwnerMarketing; onSaved: () => void | Promise<void> }
 
@@ -54,7 +53,7 @@ const AdminOutreach = ({ marketing: m, onSaved }: Props) => {
   const [sort, setSort] = useState<Sort>('list')
   const [limit, setLimit] = useState(FIRST)
 
-  const count: Record<Filter, number> = { all: m.creators.length, due: 0, match: 0, skipped: 0, contacted: 0, paid: 0, yes: 0, no: 0, live: 0 }
+  const count: Record<Filter, number> = { all: m.creators.length, due: 0, match: 0, skipped: 0, contacted: 0, talking: 0, paid: 0, yes: 0, no: 0, live: 0 }
   let bounced = 0
   for (const c of m.creators) {
     count[groupOf(c)] += 1
@@ -92,7 +91,7 @@ const AdminOutreach = ({ marketing: m, onSaved }: Props) => {
           {fmt(count.match)} good {count.match === 1 ? 'match' : 'matches'} to write to, {fmt(count.contacted)} waiting on a reply
           {count.due ? ` (${fmt(count.due)} due a follow-up)` : ''}.
         </strong>{' '}
-        {fmt(count.yes)} said yes, {fmt(count.paid)} {count.paid === 1 ? 'wants' : 'want'} to be paid, {fmt(count.no)} said no, {fmt(count.live)} went live.
+        {fmt(count.yes)} said yes, {fmt(count.talking)} still talking, {fmt(count.paid)} {count.paid === 1 ? 'wants' : 'want'} to be paid, {fmt(count.no)} said no, {fmt(count.live)} went live.
       </p>
 
       <div className={s.cards} role="group" aria-label="Show creators by status">
@@ -176,7 +175,7 @@ const AdminOutreach = ({ marketing: m, onSaved }: Props) => {
         </button>
       ) : null}
       <p className={a.small}>
-        A status button saves at once. “Wants paid” asks for the amount they named (leave it blank when they named none). Moving a creator back (to Good match, or to No reply
+        A status button saves at once. “Wants paid” puts “Wants paid:” in front of the note and asks for the amount they named (leave it blank when they named none); “Talking” takes it off. Moving a creator back (to Good match, or to No reply
         after an answer) clears the later dates, so it asks first. Follow-up due = no reply {FOLLOW_UP_DAYS} days or more after the email or the last follow-up. Creator codes are
         given in the Marketing tab. Days are New York time. Email addresses never appear here.
       </p>
@@ -220,10 +219,22 @@ const Row = ({ c, today, onSaved }: RowProps) => {
       return
     }
     if (to === g) return
-    if (erases(c, to) && !window.confirm(`Move ${c.name} back to “${groupLabel(to)}”? This clears their later dates (${to === 'match' ? 'the email day and replies' : 'the reply days'}).`)) return
-    const change: CreatorChange = { status: WRITES[to] }
-    if (isSkipped(c.note)) change.note = unskipNote(c.note) // a skipped creator moved on is not skipped any more
-    run(change, `now “${groupLabel(to)}”`)
+    if (erases(c, to) && !window.confirm(`Move ${c.name} back to “${groupLabel(to)}”? This clears their later dates (${to === 'match' ? 'the email day and replies' : to === 'contacted' ? 'the reply days' : 'yes, no, code and stream days'}).`)) return
+    if (to === 'talking' && c.fee > 0 && !window.confirm(`Move ${c.name} to “${groupLabel(to)}”? This also sets their ${usd(c.fee)} fee to $0.`)) return
+    send(changeFor(c, to), `now “${groupLabel(to)}”`)
+  }
+
+  /** One status button's call (lib/adminOutreach: changeFor), or its error. */
+  const send = (ch: CreatorChange | { error: string }, done: string) => {
+    if ('error' in ch) {
+      setMsg({ ok: false, text: ch.error })
+      return
+    }
+    if (!Object.keys(ch).length) {
+      setMode(null)
+      return
+    }
+    run(ch, done)
   }
 
   const saveFee = (e: { preventDefault: () => void }) => {
@@ -234,9 +245,8 @@ const Row = ({ c, today, onSaved }: RowProps) => {
       setMsg({ ok: false, text: 'Type an amount like 50 or 49.50, or leave it blank.' })
       return
     }
-    const change: CreatorChange = { status: WRITES.paid, ...(amount !== undefined ? { fee: amount } : {}) }
-    if (isSkipped(c.note)) change.note = unskipNote(c.note)
-    run(change, amount ? `wants paid, ${usd(amount)}` : 'wants paid')
+    if (g !== 'paid' && erases(c, 'paid') && !window.confirm(`Move ${c.name} back to “${groupLabel('paid')}”? This clears their later dates (yes, no, code and stream days).`)) return
+    send(changeFor(c, 'paid', amount), amount ? `wants paid, ${usd(amount)}` : 'wants paid')
   }
 
   const saveNote = (e: { preventDefault: () => void }) => {
